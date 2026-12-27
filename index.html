@@ -820,7 +820,7 @@ const SHEET_URL =
 
 const DURASI_BUKA = 900;
 const DURASI_TUTUP = 700;
-const SFX_MASTER = 0.75;
+const SFX_MASTER = 0.85;
 
 const $ = id => document.getElementById(id);
 
@@ -835,7 +835,7 @@ let animasi = [];
 let sedangMenutup = false;
 let rodaStepTerakhir = 0;
 
-/* SYSTEM SOUND ENGINE (WEB AUDIO API) */
+/* SOLO LEVELING SYSTEM SOUND ENGINE (CRISP CHIMES + SUB-BASS + GLASS FILTER) */
 
 let audioCtx = null;
 let audioOut = null;
@@ -848,8 +848,9 @@ function getAudio() {
     if (Ctx) {
       audioCtx = new Ctx();
       const comp = audioCtx.createDynamicsCompressor();
-      comp.threshold.value = -10;
-      comp.ratio.value = 6;
+      comp.threshold.value = -14;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
       const master = audioCtx.createGain();
       master.gain.value = SFX_MASTER;
       comp.connect(master);
@@ -863,136 +864,132 @@ function getAudio() {
   return audioCtx;
 }
 
+function tone({ freq, endFreq, type = "sine", dur = 0.35, gainPeak = 0.35, filterFreq = 4200, delay = 0, attack = 0.008 }) {
+  const ctx = getAudio();
+  if (!ctx) return;
+  const start = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, start);
+  if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
+
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(filterFreq, start);
+  filter.Q.setValueAtTime(1.2, start);
+
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.linearRampToValueAtTime(gainPeak, start + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioOut);
+
+  osc.start(start);
+  osc.stop(start + dur + 0.02);
+}
+
+function subPulse(freq = 68, dur = 0.55, peak = 0.45, delay = 0) {
+  tone({
+    freq,
+    endFreq: freq * 0.62,
+    type: "sine",
+    dur,
+    gainPeak: peak,
+    filterFreq: 240,
+    delay,
+    attack: 0.015
+  });
+}
+
 const SFX = {
+  // Awakening chime + sub drop (gaya System muncul)
   boot() {
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(180, now);
-    osc.frequency.exponentialRampToValueAtTime(780, now + 0.35);
-    gain.gain.setValueAtTime(0.01, now);
-    gain.gain.linearRampToValueAtTime(0.55, now + 0.07);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-    osc.connect(gain);
-    gain.connect(audioOut);
-    osc.start(now);
-    osc.stop(now + 0.45);
+    subPulse(72, 0.7, 0.5, 0);
+    tone({ freq: 440, endFreq: 880, type: "sine", dur: 0.28, gainPeak: 0.24, filterFreq: 5500, delay: 0.02 });
+    tone({ freq: 1318.5, type: "triangle", dur: 0.55, gainPeak: 0.16, filterFreq: 7500, delay: 0.12 });
+    tone({ freq: 1760, type: "sine", dur: 0.65, gainPeak: 0.12, filterFreq: 8500, delay: 0.19 });
   },
 
+  // Notification triad renyah (System quest/access cleared)
   access() {
-    const ctx = getAudio();
-    if (!ctx) return;
-    [587.33, 783.99, 1174.66].forEach((freq, i) => {
-      const now = ctx.currentTime + i * 0.075;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "square";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.35, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      osc.connect(gain);
-      gain.connect(audioOut);
-      osc.start(now);
-      osc.stop(now + 0.24);
+    subPulse(82, 0.45, 0.32, 0);
+    [880, 1174.66, 1760].forEach((f, i) => {
+      tone({
+        freq: f,
+        type: "sine",
+        dur: 0.42 - i * 0.05,
+        gainPeak: 0.28 - i * 0.04,
+        filterFreq: 7500,
+        delay: i * 0.085,
+        attack: 0.006
+      });
+      tone({
+        freq: f * 2,
+        type: "triangle",
+        dur: 0.22,
+        gainPeak: 0.08,
+        filterFreq: 9000,
+        delay: i * 0.085 + 0.01,
+        attack: 0.004
+      });
     });
   },
 
+  // Warning tone tanpa suara kasar berlebihan
   error() {
-    const ctx = getAudio();
-    if (!ctx) return;
-    [160, 110].forEach((freq, i) => {
-      const now = ctx.currentTime + i * 0.13;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.55, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-      osc.connect(gain);
-      gain.connect(audioOut);
-      osc.start(now);
-      osc.stop(now + 0.14);
-    });
+    subPulse(65, 0.35, 0.35, 0);
+    tone({ freq: 311.13, endFreq: 277.18, type: "triangle", dur: 0.22, gainPeak: 0.3, filterFreq: 1800, delay: 0 });
+    tone({ freq: 277.18, endFreq: 207.65, type: "triangle", dur: 0.28, gainPeak: 0.28, filterFreq: 1500, delay: 0.15 });
   },
 
+  // Klik kaca/UI renyah
   click() {
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "square";
-    osc.frequency.setValueAtTime(1100, now);
-    osc.frequency.exponentialRampToValueAtTime(520, now + 0.055);
-    gain.gain.setValueAtTime(0.35, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-    osc.connect(gain);
-    gain.connect(audioOut);
-    osc.start(now);
-    osc.stop(now + 0.06);
+    tone({ freq: 1650, endFreq: 980, type: "sine", dur: 0.07, gainPeak: 0.22, filterFreq: 6800, attack: 0.003 });
+    tone({ freq: 3100, type: "triangle", dur: 0.045, gainPeak: 0.09, filterFreq: 8500, delay: 0.005, attack: 0.002 });
   },
 
+  // Tick roda 3D halus seperti detent presisi
   tick() {
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "square";
-    osc.frequency.setValueAtTime(860, now);
-    osc.frequency.exponentialRampToValueAtTime(320, now + 0.03);
-    gain.gain.setValueAtTime(0.28, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
-    osc.connect(gain);
-    gain.connect(audioOut);
-    osc.start(now);
-    osc.stop(now + 0.035);
+    tone({ freq: 1420, endFreq: 760, type: "sine", dur: 0.045, gainPeak: 0.15, filterFreq: 5500, attack: 0.002 });
   },
 
+  // Status Window buka / tutup (glass sweep + chime)
   window(buka = true) {
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sawtooth";
     if (buka) {
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(980, now + 0.32);
+      subPulse(64, 0.55, 0.45, 0);
+      tone({ freq: 520, endFreq: 1560, type: "sine", dur: 0.32, gainPeak: 0.22, filterFreq: 6500, attack: 0.01 });
+      tone({ freq: 1567.98, type: "sine", dur: 0.55, gainPeak: 0.18, filterFreq: 8500, delay: 0.14, attack: 0.008 });
+      tone({ freq: 2349.32, type: "triangle", dur: 0.4, gainPeak: 0.08, filterFreq: 9500, delay: 0.18, attack: 0.005 });
     } else {
-      osc.frequency.setValueAtTime(860, now);
-      osc.frequency.exponentialRampToValueAtTime(200, now + 0.28);
+      tone({ freq: 1240, endFreq: 380, type: "sine", dur: 0.28, gainPeak: 0.18, filterFreq: 4200, attack: 0.008 });
+      subPulse(58, 0.32, 0.25, 0.04);
     }
-    gain.gain.setValueAtTime(0.01, now);
-    gain.gain.linearRampToValueAtTime(0.45, now + 0.05);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-    osc.connect(gain);
-    gain.connect(audioOut);
-    osc.start(now);
-    osc.stop(now + 0.35);
   },
 
+  // Glitch tipis bernuansa data shimmer
   glitch() {
     const ctx = getAudio();
     if (!ctx || !audioCtx || audioCtx.state !== "running") return;
-    const dur = 0.11;
+    tone({ freq: 2480, endFreq: 1860, type: "sine", dur: 0.08, gainPeak: 0.08, filterFreq: 7000, attack: 0.004 });
+    const dur = 0.07;
     const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
     const ch = buf.getChannelData(0);
     for (let i = 0; i < ch.length; i++) {
       ch[i] = (Math.random() * 2 - 1) * Math.sin((i / ch.length) * Math.PI);
     }
     const src = ctx.createBufferSource();
-    const filter = ctx.createBiquadFilter();
+    const hp = ctx.createBiquadFilter();
     const gain = ctx.createGain();
     src.buffer = buf;
-    filter.type = "bandpass";
-    filter.frequency.value = 1900;
-    gain.gain.value = 0.38;
-    src.connect(filter);
-    filter.connect(gain);
+    hp.type = "highpass";
+    hp.frequency.value = 2800;
+    gain.gain.value = 0.06;
+    src.connect(hp);
+    hp.connect(gain);
     gain.connect(audioOut);
     src.start();
   }
