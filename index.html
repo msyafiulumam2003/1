@@ -15,13 +15,8 @@
   --border:#087db7;
 }
 
-* {
-  box-sizing:border-box;
-}
-
-[hidden] {
-  display:none !important;
-}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
 
 body {
   margin:0;
@@ -37,9 +32,7 @@ body {
   background-size:100% 100%,40px 40px,40px 40px;
 }
 
-button,
-input,
-select {
+button, input, select {
   font:inherit;
   color:var(--light);
   background:#04182b;
@@ -56,18 +49,13 @@ button {
   transition:.2s;
 }
 
-button:hover:not(:disabled),
-button:focus-visible {
+button:hover:not(:disabled), button:focus-visible {
   border-color:var(--cyan);
   box-shadow:0 0 18px #00cfff77;
   background:#073052;
 }
 
-button:disabled {
-  opacity:.45;
-  cursor:not-allowed;
-}
-
+button:disabled { opacity:.45; cursor:not-allowed; }
 button.active-mode {
   background:#083d69;
   border-color:var(--cyan);
@@ -75,38 +63,16 @@ button.active-mode {
   box-shadow:0 0 14px #00cfff55;
 }
 
-input,
-select {
-  padding:10px 12px;
-}
-
-input:focus,
-select:focus {
-  border-color:var(--cyan);
-  box-shadow:0 0 12px #00cfff44;
-}
+input, select { padding:10px 12px; }
+input:focus, select:focus { border-color:var(--cyan); box-shadow:0 0 12px #00cfff44; }
 
 /* GLOBAL SIGNAL GLITCH */
-
-#global-glitch {
-  position:fixed;
-  inset:0;
-  z-index:999;
-  pointer-events:none;
-  overflow:hidden;
-}
-
+#global-glitch { position:fixed; inset:0; z-index:999; pointer-events:none; overflow:hidden; }
 .signal-line {
-  position:absolute;
-  left:-10%;
-  width:120%;
-  height:2px;
-  opacity:0;
-  background:var(--blue);
-  box-shadow:0 0 12px var(--blue);
+  position:absolute; left:-10%; width:120%; height:2px; opacity:0;
+  background:var(--blue); box-shadow:0 0 12px var(--blue);
   animation:signal-random 7s infinite steps(1);
 }
-
 .signal-line:nth-child(1) { top:15%; animation-delay:0s; }
 .signal-line:nth-child(2) { top:48%; animation-delay:2s; }
 .signal-line:nth-child(3) { top:80%; animation-delay:4s; }
@@ -118,776 +84,278 @@ select:focus {
   90% { opacity:.9; transform:translateX(-8px); }
 }
 
-/* WELCOME */
-
+/* WELCOME & LOGIN */
 #welcome {
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:22px;
-  width:100%;
-  min-height:100vh;
-  background:transparent;
-  border:0;
-  position:relative;
-  z-index:2;
-  text-align:center;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:22px;
+  width:100%; min-height:100vh; background:transparent; border:0; position:relative; z-index:2; text-align:center;
 }
-
-#welcome strong {
-  font:900 clamp(2rem,8vw,4.5rem) 'Orbitron';
-  color:white;
-  text-shadow:0 0 15px #00cfff,0 0 45px #007bff;
-}
-
-#welcome span {
-  color:var(--cyan);
-  font:.75rem 'Orbitron';
-  letter-spacing:.2em;
-}
-
-/* LOGIN */
+#welcome strong { font:900 clamp(2rem,8vw,4.5rem) 'Orbitron'; color:white; text-shadow:0 0 15px #00cfff,0 0 45px #007bff; }
+#welcome span { color:var(--cyan); font:.75rem 'Orbitron'; letter-spacing:.2em; }
 
 #kunci {
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-  width:min(400px,90%);
-  margin:22vh auto 0;
-  padding:28px;
-  text-align:center;
-  background:#06182b;
-  border:1px solid var(--blue);
-  box-shadow:0 0 30px #008cff55;
-  position:relative;
-  z-index:2;
+  display:flex; flex-direction:column; gap:15px; width:min(400px,90%); margin:22vh auto 0; padding:28px;
+  text-align:center; background:#06182b; border:1px solid var(--blue); box-shadow:0 0 30px #008cff55; position:relative; z-index:2;
 }
+#kunci h2 { font:700 1rem 'Orbitron'; color:var(--cyan); }
+#sandi { text-align:center; letter-spacing:.3em; }
+#salah { color:#ff5b79; }
 
-#kunci h2 {
-  font:700 1rem 'Orbitron';
-  color:var(--cyan);
-}
-
-#sandi {
-  text-align:center;
-  letter-spacing:.3em;
-}
-
-#salah {
-  color:#ff5b79;
-}
-
-/* HEADER */
-
+/* HEADER & MAIN */
 .topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:13px 22px;
-  background:#03101e;
-  border-bottom:1px solid var(--border);
-  font:.7rem 'Orbitron';
+  display:flex; justify-content:space-between; align-items:center; padding:13px 22px;
+  background:#03101e; border-bottom:1px solid var(--border); font:.7rem 'Orbitron';
 }
+.topbar-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#btn-sfx, #btn-test-sfx { padding:5px 10px; font-size:.62rem; letter-spacing:.08em; }
+.badge-sys { padding:6px 10px; background:#062c4d; border:1px solid var(--blue); color:var(--cyan); }
+.status-online { color:#56eaff; }
+.dot { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--blue); box-shadow:0 0 12px var(--blue); animation:pulse 1.5s infinite; }
+@keyframes pulse { 50% { opacity:.3; } }
 
-.topbar-right {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
+.container { max-width:1180px; margin:auto; padding:38px 20px 60px; }
+.hero { text-align:center; margin-bottom:35px; }
+.sub-badge { display:inline-block; padding:6px 14px; margin-bottom:15px; background:#052d50; border:1px solid var(--blue); color:var(--cyan); font:.7rem 'Orbitron'; letter-spacing:.18em; }
+h1 { margin:0; font:900 clamp(2rem,6vw,3.7rem) 'Orbitron'; color:white; letter-spacing:.13em; text-shadow:0 0 20px #00aaff,0 0 45px #0066ff; }
+.subtitle { color:#6daed0; font:.75rem 'Orbitron'; letter-spacing:.2em; }
 
-#btn-sfx,
-#btn-test-sfx {
-  padding:5px 10px;
-  font-size:.62rem;
-  letter-spacing:.08em;
-}
+.stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px; }
+.stat-card { background:linear-gradient(135deg,#082440,#041324); border:1px solid #096b9d; padding:20px; }
+.stat-label { font:.65rem 'Orbitron'; color:#75a9c8; margin-bottom:12px; }
+.stat-value { font:700 1.5rem 'Orbitron'; color:var(--cyan); text-shadow:0 0 15px #00aaff; }
 
-.badge-sys {
-  padding:6px 10px;
-  background:#062c4d;
-  border:1px solid var(--blue);
-  color:var(--cyan);
-}
+.db-panel { background:#041426; border:1px solid var(--border); box-shadow:0 0 25px #007bff1a; }
+.db-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:16px 20px; border-bottom:1px solid var(--border); }
+.db-title { font:.8rem 'Orbitron'; color:white; }
+.db-title span { color:var(--blue); }
+.db-controls { display:flex; flex:1; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+#cari { width:min(230px,100%); }
 
-.status-online {
-  color:#56eaff;
-}
-
-.dot {
-  display:inline-block;
-  width:8px;
-  height:8px;
-  margin-right:7px;
-  border-radius:50%;
-  background:var(--blue);
-  box-shadow:0 0 12px var(--blue);
-  animation:pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  50% { opacity:.3; }
-}
-
-/* MAIN */
-
-.container {
-  max-width:1180px;
-  margin:auto;
-  padding:38px 20px 60px;
-}
-
-.hero {
-  text-align:center;
-  margin-bottom:35px;
-}
-
-.sub-badge {
-  display:inline-block;
-  padding:6px 14px;
-  margin-bottom:15px;
-  background:#052d50;
-  border:1px solid var(--blue);
-  color:var(--cyan);
-  font:.7rem 'Orbitron';
-  letter-spacing:.18em;
-}
-
-h1 {
-  margin:0;
-  font:900 clamp(2rem,6vw,3.7rem) 'Orbitron';
-  color:white;
-  letter-spacing:.13em;
-  text-shadow:0 0 20px #00aaff,0 0 45px #0066ff;
-}
-
-.subtitle {
-  color:#6daed0;
-  font:.75rem 'Orbitron';
-  letter-spacing:.2em;
-}
-
-/* STATS */
-
-.stats-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  margin-bottom:28px;
-}
-
-.stat-card {
-  background:linear-gradient(135deg,#082440,#041324);
-  border:1px solid #096b9d;
-  padding:20px;
-}
-
-.stat-label {
-  font:.65rem 'Orbitron';
-  color:#75a9c8;
-  margin-bottom:12px;
-}
-
-.stat-value {
-  font:700 1.5rem 'Orbitron';
-  color:var(--cyan);
-  text-shadow:0 0 15px #00aaff;
-}
-
-/* DATABASE */
-
-.db-panel {
-  background:#041426;
-  border:1px solid var(--border);
-  box-shadow:0 0 25px #007bff1a;
-}
-
-.db-toolbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  padding:16px 20px;
-  border-bottom:1px solid var(--border);
-}
-
-.db-title {
-  font:.8rem 'Orbitron';
-  color:white;
-}
-
-.db-title span {
-  color:var(--blue);
-}
-
-.db-controls {
-  display:flex;
-  flex:1;
-  justify-content:flex-end;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-#cari {
-  width:min(230px,100%);
-}
-
-.table-wrap {
-  width:100%;
-  overflow-x:auto;
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  text-align:left;
-}
-
-th {
-  padding:14px 16px;
-  background:#082644;
-  color:#5edfff;
-  font:.65rem 'Orbitron';
-  border-bottom:1px solid var(--border);
-  white-space:nowrap;
-}
-
-td {
-  padding:13px 16px;
-  border-bottom:1px solid #12324b;
-  font-weight:600;
-}
-
-tbody tr {
-  cursor:pointer;
-}
-
-tbody tr:hover {
-  background:#00aaff12;
-}
-
+/* TABLE */
+.table-wrap { width:100%; overflow-x:auto; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th { padding:14px 16px; background:#082644; color:#5edfff; font:.65rem 'Orbitron'; border-bottom:1px solid var(--border); white-space:nowrap; }
+td { padding:13px 16px; border-bottom:1px solid #12324b; font-weight:600; }
+tbody tr { cursor:pointer; }
+tbody tr:hover { background:#00aaff12; }
 .td-no { color:#5596b8; font-family:'Orbitron'; }
 .td-name { color:white; font-family:'Orbitron'; font-size:.8rem; }
 .td-stat { color:#55e2ff; font-family:'Orbitron'; font-size:.8rem; }
 .td-note { max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#status { padding:14px 20px 22px; text-align:center; color:#64b9dc; font:.7rem 'Orbitron'; }
 
-#status {
-  padding:14px 20px 22px;
-  text-align:center;
-  color:#64b9dc;
-  font:.7rem 'Orbitron';
+/* SPIN WHEEL */
+#spin-panel { padding:24px 20px 10px; }
+.spin-filters, .wc-bar {
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+  margin-bottom:18px; padding:14px; background:#031222; border:1px solid #095b87;
 }
+.spin-filter-group { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.spin-filter-group label { font:.65rem 'Orbitron'; color:#7edfff; display:flex; align-items:center; gap:6px; }
+.spin-meta { font:.68rem 'Orbitron'; color:var(--cyan); }
+.spin-stage { display:grid; grid-template-columns:minmax(260px,440px) 1fr; gap:24px; align-items:center; }
+.wheel-box { position:relative; width:100%; aspect-ratio:1/1; max-width:420px; margin:0 auto; display:flex; align-items:center; justify-content:center; }
+.wheel-pointer { position:absolute; top:-10px; left:50%; transform:translateX(-50%); z-index:10; width:0; height:0; border-left:16px solid transparent; border-right:16px solid transparent; border-top:30px solid #ffdf6b; filter:drop-shadow(0 0 12px #00cfff); }
+#wheel-canvas { width:100%; height:100%; border-radius:50%; box-shadow:0 0 28px #00aaff55, inset 0 0 25px #000814; }
+.spin-side { display:flex; flex-direction:column; gap:14px; }
+.spin-winner { padding:18px; background:linear-gradient(135deg,#07233f,#031222); border:1px solid var(--blue); box-shadow:0 0 20px #00aaff26; }
+.spin-winner-label { font:.65rem 'Orbitron'; color:#75a9c8; letter-spacing:.14em; }
+.spin-winner-name { margin-top:6px; font:900 clamp(1.2rem,3vw,1.9rem) 'Orbitron'; color:white; text-shadow:0 0 16px #00cfff; }
+.spin-winner-sub { margin-top:4px; font:.72rem 'Orbitron'; color:var(--cyan); }
+.spin-actions { display:flex; flex-wrap:wrap; gap:10px; }
+#btn-spin { flex:1 1 160px; padding:13px 18px; background:#07365e; border-color:var(--cyan); color:white; font-size:.8rem; }
+.removed-box { padding:14px; background:#03101e; border:1px solid #123e5c; }
+.removed-title { font:.65rem 'Orbitron'; color:#8cc8e6; margin-bottom:10px; }
+.removed-list { display:flex; flex-wrap:wrap; gap:8px; max-height:140px; overflow:auto; }
+.removed-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; font:.68rem 'Orbitron'; background:#092038; border:1px solid #2b6f96; color:#b6ecff; }
+.removed-chip button { padding:2px 6px; font-size:.6rem; border-color:#3aa6dc; }
 
-/* SPIN WHEEL GAME */
+/* WORLD CUP STAGE */
+#worldcup-panel { padding:22px 20px 10px; }
 
-#spin-panel {
-  padding:24px 20px 10px;
+.wc-setup {
+  padding:16px; margin-bottom:18px; background:#031222; border:1px solid #0b5d8a;
 }
-
-.spin-filters,
-.arcade-bar {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:18px;
-  padding:14px;
-  background:#031222;
-  border:1px solid #095b87;
+.wc-manual-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px;
+  max-height:220px; overflow:auto; margin-top:12px;
 }
-
-.spin-filter-group {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  align-items:center;
-}
-
-.spin-filter-group label {
-  font:.65rem 'Orbitron';
-  color:#7edfff;
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-
-.spin-meta {
-  font:.68rem 'Orbitron';
-  color:var(--cyan);
-}
-
-.spin-stage {
-  display:grid;
-  grid-template-columns:minmax(260px,440px) 1fr;
-  gap:24px;
-  align-items:center;
-}
-
-.wheel-box {
-  position:relative;
-  width:100%;
-  aspect-ratio:1 / 1;
-  max-width:420px;
-  margin:0 auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.wheel-pointer {
-  position:absolute;
-  top:-10px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:10;
-  width:0;
-  height:0;
-  border-left:16px solid transparent;
-  border-right:16px solid transparent;
-  border-top:30px solid #ffdf6b;
-  filter:drop-shadow(0 0 12px #00cfff);
-}
-
-#wheel-canvas {
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  box-shadow:0 0 28px #00aaff55, inset 0 0 25px #000814;
-}
-
-.spin-side {
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-
-.spin-winner {
-  padding:18px;
-  background:linear-gradient(135deg,#07233f,#031222);
-  border:1px solid var(--blue);
-  box-shadow:0 0 20px #00aaff26;
-}
-
-.spin-winner-label {
-  font:.65rem 'Orbitron';
-  color:#75a9c8;
-  letter-spacing:.14em;
-}
-
-.spin-winner-name {
-  margin-top:6px;
-  font:900 clamp(1.2rem,3vw,1.9rem) 'Orbitron';
-  color:white;
-  text-shadow:0 0 16px #00cfff;
-}
-
-.spin-winner-sub {
-  margin-top:4px;
-  font:.72rem 'Orbitron';
-  color:var(--cyan);
-}
-
-.spin-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-#btn-spin {
-  flex:1 1 160px;
-  padding:13px 18px;
-  background:#07365e;
-  border-color:var(--cyan);
-  color:white;
-  font-size:.8rem;
-}
-
-.removed-box {
-  padding:14px;
-  background:#03101e;
-  border:1px solid #123e5c;
-}
-
-.removed-title {
-  font:.65rem 'Orbitron';
-  color:#8cc8e6;
-  margin-bottom:10px;
-}
-
-.removed-list {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  max-height:140px;
-  overflow:auto;
-}
-
-.removed-chip {
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:5px 10px;
-  font:.68rem 'Orbitron';
-  background:#092038;
-  border:1px solid #2b6f96;
-  color:#b6ecff;
-}
-
-.removed-chip button {
-  padding:2px 6px;
-  font-size:.6rem;
-  border-color:#3aa6dc;
-}
-
-/* ARCADE MODE */
-
-#arcade-panel {
-  padding:22px 20px 10px;
-}
-
-.arcade-setup {
-  padding:16px;
-  margin-bottom:18px;
-  background:#031222;
-  border:1px solid #0b5d8a;
-}
-
-.arcade-manual-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
-  gap:8px;
-  max-height:240px;
-  overflow:auto;
-  margin-top:12px;
-  padding-right:4px;
-}
-
 .pick-item {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:8px 10px;
-  background:#051c33;
-  border:1px solid #134b70;
-  font-size:.9rem;
-  cursor:pointer;
+  padding:8px 10px; background:#051c33; border:1px solid #134b70; font-size:.9rem; cursor:pointer;
+}
+.pick-item.selected { border-color:var(--cyan); background:#093357; box-shadow:0 0 10px #00cfff33; }
+
+.wc-spotlight {
+  position:relative;
+  padding:22px;
+  margin-bottom:20px;
+  background:linear-gradient(135deg,#072542,#03101e 60%,#072b4d);
+  border:1px solid var(--blue);
+  box-shadow:0 0 28px #00aaff2a;
 }
 
-.pick-item.selected {
-  border-color:var(--cyan);
-  background:#093357;
-  box-shadow:0 0 10px #00cfff33;
+.wc-stage-tag {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+  font:.72rem 'Orbitron'; color:#ffd54a; margin-bottom:14px; letter-spacing:.12em;
 }
 
-.arcade-rounds {
+.wc-arena {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  grid-template-columns:1fr auto 1fr;
+  gap:16px;
+  align-items:center;
+}
+
+.wc-vs {
+  font:900 1.4rem 'Orbitron';
+  color:var(--cyan);
+  text-shadow:0 0 14px #00cfff;
+  padding:0 6px;
+}
+
+.wc-fighter {
+  position:relative;
+  padding:18px;
+  background:#04182c;
+  border:1.5px solid #186491;
+  transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease, border-color .3s ease;
+}
+
+.wc-fighter.advance-anim {
+  transform:translateY(-10px) scale(1.05);
+  border-color:#5dff9b;
+  background:#09382a;
+  box-shadow:0 0 28px #5dff9b66;
+}
+
+.wc-fighter.eliminated-anim {
+  opacity:.42;
+  transform:scale(.96);
+  border-color:#ff4d6d;
+  background:#280814;
+}
+
+.wc-fighter.eliminated-anim::after {
+  content:"✕ GUGUR";
+  position:absolute;
+  top:10px; right:10px;
+  padding:3px 8px;
+  font:.65rem 'Orbitron';
+  color:#ff8fa3;
+  background:#4a0c1e;
+  border:1px solid #ff4d6d;
+}
+
+.wc-fighter.advance-anim::before {
+  content:"▲ MAJU";
+  position:absolute;
+  top:10px; right:10px;
+  padding:3px 8px;
+  font:.65rem 'Orbitron';
+  color:#b8ffd2;
+  background:#0b4d38;
+  border:1px solid #5dff9b;
+}
+
+.wc-fighter-name { font:900 clamp(1rem,2.4vw,1.45rem) 'Orbitron'; color:white; }
+.wc-fighter-meta { margin-top:4px; font:.72rem 'Orbitron'; color:var(--cyan); }
+
+.wc-banner {
+  margin-top:16px;
+  padding:12px 16px;
+  text-align:center;
+  font:.85rem 'Orbitron';
+  color:#ffd54a;
+  background:#06233d;
+  border:1px solid #ffd54a;
+  letter-spacing:.08em;
+}
+
+.wc-controls {
+  display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;
+}
+
+.wc-list-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
   gap:16px;
 }
 
-.round-col {
+.wc-box {
   padding:14px;
   background:#03101e;
   border:1px solid #0f4d73;
 }
 
-.round-title {
-  font:.75rem 'Orbitron';
+.wc-box-title {
+  font:.72rem 'Orbitron';
   color:var(--cyan);
-  margin-bottom:12px;
-  padding-bottom:8px;
-  border-bottom:1px solid #114566;
+  margin-bottom:10px;
 }
 
-.match-card {
-  padding:12px;
-  margin-bottom:12px;
-  background:#051b31;
-  border:1px solid #155880;
+.wc-chips {
+  display:flex; flex-wrap:wrap; gap:8px;
 }
 
-.match-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font:.62rem 'Orbitron';
-  color:#84c8e8;
-  margin-bottom:8px;
+.wc-chip {
+  padding:6px 10px;
+  font:.68rem 'Orbitron';
+  border:1px solid #1e6691;
+  background:#051e36;
 }
 
-.fighter-btn {
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  padding:9px 11px;
-  margin-bottom:6px;
-  text-align:left;
-  background:#041526;
+.wc-chip.out {
+  border-color:#ff4d6d;
+  background:#280814;
+  color:#ff9fb0;
+  text-decoration:line-through;
 }
 
-.fighter-btn.winner {
+.wc-chip.qualified {
   border-color:#5dff9b;
-  background:#09382a;
+  background:#083326;
   color:#b8ffd2;
 }
 
-.fighter-btn.loser {
-  opacity:.48;
-}
-
-.fighter-btn.pulse-pick {
-  border-color:#ffd54a;
-  box-shadow:0 0 16px #ffd54a88;
-}
-
-.match-actions {
-  display:flex;
-  gap:8px;
-  margin-top:6px;
-}
-
-.match-actions button {
-  flex:1;
-  padding:6px 8px;
-  font-size:.6rem;
-}
-
-.champion-banner {
-  padding:18px;
-  margin-bottom:16px;
-  text-align:center;
-  background:linear-gradient(135deg,#09355c,#04182c);
-  border:1px solid #ffd54a;
-  box-shadow:0 0 24px #ffd54a33;
-}
-
-.champion-banner strong {
-  display:block;
-  font:900 clamp(1.2rem,3vw,2rem) 'Orbitron';
-  color:#ffd54a;
-  margin-top:6px;
-}
-
 /* STATUS DIALOG */
-
-dialog {
-  width:min(460px,94vw);
-  max-height:94vh;
-  padding:8px;
-  overflow:visible;
-  background:transparent;
-  border:0;
-  color:var(--light);
-}
-
-dialog::backdrop {
-  background:#000814ed;
-  backdrop-filter:blur(6px);
-}
-
+dialog { width:min(460px,94vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
+dialog::backdrop { background:#000814ed; backdrop-filter:blur(6px); }
 #kartu {
-  position:relative;
-  isolation:isolate;
-  max-height:calc(94vh - 16px);
-  overflow:auto;
-  padding:22px;
-  background:
-    repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 5px),
-    linear-gradient(135deg,#061b30,#020b19,#082b49);
-  border:1px solid #20cfff;
-  box-shadow:
-    0 0 20px #00aaff55,
-    0 0 50px #007bff33,
-    inset 0 0 35px #008cff22;
+  position:relative; isolation:isolate; max-height:calc(94vh - 16px); overflow:auto; padding:22px;
+  background:repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 5px), linear-gradient(135deg,#061b30,#020b19,#082b49);
+  border:1px solid #20cfff; box-shadow:0 0 20px #00aaff55, 0 0 50px #007bff33, inset 0 0 35px #008cff22;
 }
-
-/* GARIS ANIMASI BUKA / TUTUP */
-
 #garis {
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  width:0;
-  height:0;
-  opacity:0;
-  z-index:20;
-  pointer-events:none;
-  border-top:2px solid white;
-  border-bottom:2px solid white;
-  filter:drop-shadow(0 0 6px #00cfff) drop-shadow(0 0 16px #008cff);
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:0; height:0; opacity:0; z-index:20; pointer-events:none;
+  border-top:2px solid white; border-bottom:2px solid white; filter:drop-shadow(0 0 6px #00cfff) drop-shadow(0 0 16px #008cff);
 }
-
-/* HOLOGRAM SCAN */
-
 #kartu::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:5;
-  pointer-events:none;
-  background:linear-gradient(
-    transparent,
-    #00cfff16 48%,
-    #8beaff55 50%,
-    #00cfff16 52%,
-    transparent
-  );
-  background-size:100% 200%;
-  animation:hologram-scan 3s linear infinite;
+  content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
+  background:linear-gradient(transparent,#00cfff16 48%,#8beaff55 50%,#00cfff16 52%,transparent);
+  background-size:100% 200%; animation:hologram-scan 3s linear infinite;
 }
-
-@keyframes hologram-scan {
-  from { background-position:0 -100%; }
-  to { background-position:0 200%; }
-}
-
-/* STATUS CONTENT */
-
-.win-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:14px;
-  color:#80eaff;
-  font:.65rem 'Orbitron';
-  letter-spacing:.16em;
-}
-
-.win-top b {
-  color:#b4f5ff;
-  background:#053454;
-  border:1px solid #00bfff;
-  padding:4px 8px;
-}
-
-h3 {
-  margin:0 0 18px;
-  padding:12px;
-  text-align:center;
-  background:#052744;
-  border:1px solid var(--border);
-  border-left:3px solid var(--blue);
-  font:700 1rem 'Orbitron';
-  letter-spacing:.2em;
-  color:white;
-  text-shadow:0 0 12px #00cfff;
-}
-
-.kepala {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:14px;
-  padding:14px 16px;
-  background:#04182b;
-  border:1px solid var(--border);
-}
-
+@keyframes hologram-scan { from { background-position:0 -100%; } to { background-position:0 200%; } }
+.win-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; color:#80eaff; font:.65rem 'Orbitron'; letter-spacing:.16em; }
+.win-top b { color:#b4f5ff; background:#053454; border:1px solid #00bfff; padding:4px 8px; }
+h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; border:1px solid var(--border); border-left:3px solid var(--blue); font:700 1rem 'Orbitron'; letter-spacing:.2em; color:white; text-shadow:0 0 12px #00cfff; }
+.kepala { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 16px; background:#04182b; border:1px solid var(--border); }
 #nama { font:700 1rem 'Orbitron'; color:white; }
 #kelas { margin-top:5px; color:#7edfff; font:.7rem 'Orbitron'; }
-
-.kotakrank {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  color:#7eb5d1;
-  font:.65rem 'Orbitron';
-}
-
-#rank {
-  width:52px;
-  height:52px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font:900 1.8rem 'Orbitron';
-  color:var(--warna);
-  background:#04182b;
-  border:1.5px solid var(--warna);
-  box-shadow:0 0 15px var(--warna);
-}
-
-.label {
-  display:flex;
-  justify-content:space-between;
-  margin-top:15px;
-  color:#80dfff;
-  font:.72rem 'Orbitron';
-}
-
-.bar {
-  height:9px;
-  margin-top:6px;
-  padding:1px;
-  background:#020b17;
-  border:1px solid var(--border);
-}
-
-.bar i {
-  display:block;
-  height:100%;
-  width:0;
-  transition:width .85s ease;
-  background:linear-gradient(90deg,#0066ff,#00cfff,#b4f5ff);
-  box-shadow:0 0 12px #00bfff;
-}
-
-.notes-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:18px;
-}
-
-.info {
-  margin:0;
-  padding:11px 13px;
-  background:#04182b;
-  border:1px solid var(--border);
-  font-size:.95rem;
-  line-height:1.4;
-}
-
-.info b {
-  display:block;
-  margin-bottom:4px;
-  color:#50dfff;
-  font:.65rem 'Orbitron';
-}
-
-#tutup {
-  width:100%;
-  margin-top:16px;
-  padding:12px;
-  color:#b8f1ff;
-  background:#052744;
-  border:1px solid #20caff;
-  font:.75rem 'Orbitron';
-}
-
-/* MOBILE */
+.kotakrank { display:flex; flex-direction:column; align-items:center; gap:4px; color:#7eb5d1; font:.65rem 'Orbitron'; }
+#rank { width:52px; height:52px; display:flex; align-items:center; justify-content:center; font:900 1.8rem 'Orbitron'; color:var(--warna); background:#04182b; border:1.5px solid var(--warna); box-shadow:0 0 15px var(--warna); }
+.label { display:flex; justify-content:space-between; margin-top:15px; color:#80dfff; font:.72rem 'Orbitron'; }
+.bar { height:9px; margin-top:6px; padding:1px; background:#020b17; border:1px solid var(--border); }
+.bar i { display:block; height:100%; width:0; transition:width .85s ease; background:linear-gradient(90deg,#0066ff,#00cfff,#b4f5ff); box-shadow:0 0 12px #00bfff; }
+.notes-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+.info { margin:0; padding:11px 13px; background:#04182b; border:1px solid var(--border); font-size:.95rem; line-height:1.4; }
+.info b { display:block; margin-bottom:4px; color:#50dfff; font:.65rem 'Orbitron'; }
+#tutup { width:100%; margin-top:16px; padding:12px; color:#b8f1ff; background:#052744; border:1px solid #20caff; font:.75rem 'Orbitron'; }
 
 @media(max-width:860px) {
-  .spin-stage { grid-template-columns:1fr; }
+  .spin-stage, .wc-arena, .wc-list-grid { grid-template-columns:1fr; }
+  .wc-vs { text-align:center; }
 }
-
-@media(max-width:720px) {
-  .stats-grid { grid-template-columns:1fr; }
-}
-
-@media(max-width:460px) {
-  .notes-grid { grid-template-columns:1fr; }
-  .db-controls { flex-wrap:wrap; }
-  #cari { width:100%; }
-  .container { padding:25px 12px; }
-}
+@media(max-width:720px) { .stats-grid { grid-template-columns:1fr; } }
+@media(max-width:460px) { .notes-grid { grid-template-columns:1fr; } .db-controls { flex-wrap:wrap; } #cari { width:100%; } .container { padding:25px 12px; } }
 </style>
 </head>
 
@@ -912,20 +380,16 @@ h3 {
 </form>
 
 <div id="utama" hidden>
-
   <header class="topbar">
     <div class="badge-sys">SYSTEM INTERFACE</div>
     <div class="topbar-right">
       <button id="btn-test-sfx" type="button">TEST SFX</button>
       <button id="btn-sfx" type="button">SFX: CHECK</button>
-      <div class="status-online">
-        <span class="dot"></span>SYSTEM ONLINE
-      </div>
+      <div class="status-online"><span class="dot"></span>SYSTEM ONLINE</div>
     </div>
   </header>
 
   <main class="container">
-
     <section class="hero">
       <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
       <h1>THE SECRET</h1>
@@ -948,16 +412,13 @@ h3 {
     </section>
 
     <section class="db-panel">
-
       <div class="db-toolbar">
-        <div class="db-title">
-          <span>▶</span> PLAYER DATABASE
-        </div>
+        <div class="db-title"><span>▶</span> PLAYER DATABASE</div>
         <div class="db-controls">
           <input id="cari" type="search" placeholder="Search player...">
           <button id="mode-table" type="button" class="active-mode">TABLE VIEW</button>
           <button id="mode-spin" type="button">SPIN WHEEL</button>
-          <button id="mode-arcade" type="button">ARCADE MODE</button>
+          <button id="mode-wc" type="button">WORLD CUP</button>
         </div>
       </div>
 
@@ -965,14 +426,8 @@ h3 {
         <table>
           <thead>
             <tr>
-              <th>NO</th>
-              <th>PLAYER NAME</th>
-              <th>READING</th>
-              <th>SPEAKING</th>
-              <th>LISTENING</th>
-              <th>WRITING</th>
-              <th>STRENGTH</th>
-              <th>WEAKNESS</th>
+              <th>NO</th><th>PLAYER NAME</th><th>READING</th><th>SPEAKING</th>
+              <th>LISTENING</th><th>WRITING</th><th>STRENGTH</th><th>WEAKNESS</th>
             </tr>
           </thead>
           <tbody id="daftar"></tbody>
@@ -982,22 +437,12 @@ h3 {
       <div id="spin-panel" hidden>
         <div class="spin-filters">
           <div class="spin-filter-group">
-            <label>
-              CLASS
-              <select id="filter-class">
-                <option value="">ALL CLASS</option>
-              </select>
-            </label>
-            <label>
-              RANK
+            <label>CLASS <select id="filter-class"><option value="">ALL CLASS</option></select></label>
+            <label>RANK
               <select id="filter-rank">
                 <option value="">ALL RANK</option>
-                <option value="S">RANK S</option>
-                <option value="A">RANK A</option>
-                <option value="B">RANK B</option>
-                <option value="C">RANK C</option>
-                <option value="D">RANK D</option>
-                <option value="E">RANK E</option>
+                <option value="S">RANK S</option><option value="A">RANK A</option><option value="B">RANK B</option>
+                <option value="C">RANK C</option><option value="D">RANK D</option><option value="E">RANK E</option>
               </select>
             </label>
           </div>
@@ -1009,21 +454,18 @@ h3 {
             <div class="wheel-pointer"></div>
             <canvas id="wheel-canvas" width="440" height="440"></canvas>
           </div>
-
           <div class="spin-side">
             <div class="spin-winner">
               <div class="spin-winner-label">SELECTED TARGET</div>
               <div class="spin-winner-name" id="spin-winner-name">READY TO SPIN</div>
               <div class="spin-winner-sub" id="spin-winner-sub">Filter class/rank then press SPIN</div>
             </div>
-
             <div class="spin-actions">
               <button id="btn-spin" type="button">SPIN WHEEL</button>
               <button id="btn-inspect-winner" type="button" disabled>OPEN STATUS</button>
               <button id="btn-remove-winner" type="button" disabled>ELIMINATE</button>
               <button id="btn-restore-all" type="button">RESTORE ALL</button>
             </div>
-
             <div class="removed-box">
               <div class="removed-title">ELIMINATED / REMOVED FROM SPIN</div>
               <div class="removed-list" id="removed-list"></div>
@@ -1032,79 +474,97 @@ h3 {
         </div>
       </div>
 
-      <div id="arcade-panel" hidden>
-        <div class="arcade-bar">
+      <div id="worldcup-panel" hidden>
+        <div class="wc-bar">
           <div class="spin-filter-group">
-            <label>
-              CLASS
-              <select id="arcade-class">
-                <option value="">ALL CLASS</option>
-              </select>
-            </label>
-            <label>
-              RANK
-              <select id="arcade-rank">
+            <label>CLASS <select id="wc-class"><option value="">ALL CLASS</option></select></label>
+            <label>RANK
+              <select id="wc-rank">
                 <option value="">ALL RANK</option>
-                <option value="S">RANK S</option>
-                <option value="A">RANK A</option>
-                <option value="B">RANK B</option>
-                <option value="C">RANK C</option>
-                <option value="D">RANK D</option>
-                <option value="E">RANK E</option>
+                <option value="S">RANK S</option><option value="A">RANK A</option><option value="B">RANK B</option>
+                <option value="C">RANK C</option><option value="D">RANK D</option><option value="E">RANK E</option>
               </select>
             </label>
-            <button id="arcade-mode-auto" type="button" class="active-mode">AUTO BRACKET</button>
-            <button id="arcade-mode-manual" type="button">MANUAL PICK</button>
+            <button id="wc-mode-auto" type="button" class="active-mode">ACAK</button>
+            <button id="wc-mode-manual" type="button">MANUAL</button>
           </div>
           <div class="spin-filter-group">
-            <button id="arcade-start" type="button">START QUALIFIERS</button>
-            <button id="arcade-undo" type="button" disabled>UNDO LAST</button>
-            <button id="arcade-reset" type="button">RESET</button>
+            <button id="wc-start" type="button">MULAI TURNAMEN</button>
+            <button id="wc-undo" type="button" disabled>UNDO</button>
+            <button id="wc-reset" type="button">RESET</button>
           </div>
         </div>
 
-        <div id="arcade-setup" class="arcade-setup" hidden>
-          <div class="spin-meta" id="arcade-pick-meta">MANUAL PICK: 0 SELECTED (MIN 2)</div>
+        <div id="wc-setup" class="wc-setup" hidden>
+          <div class="spin-meta" id="wc-pick-meta">PILIH MANUAL: 0 PEMAIN (MIN 2)</div>
           <div class="spin-actions" style="margin-top:10px;">
-            <button id="arcade-pick-all" type="button">SELECT FILTERED</button>
-            <button id="arcade-clear-pick" type="button">CLEAR PICK</button>
+            <button id="wc-pick-all" type="button">PILIH HASIL FILTER</button>
+            <button id="wc-clear-pick" type="button">KOSONGKAN</button>
           </div>
-          <div id="arcade-manual-grid" class="arcade-manual-grid"></div>
+          <div id="wc-manual-grid" class="wc-manual-grid"></div>
         </div>
 
-        <div id="arcade-champion" class="champion-banner" hidden>
-          <div class="spin-winner-label">ARCADE CHAMPION</div>
-          <strong id="arcade-champion-name">-</strong>
-          <div class="spin-winner-sub" id="arcade-champion-sub"></div>
+        <div id="wc-spotlight" class="wc-spotlight" hidden>
+          <div class="wc-stage-tag">
+            <span id="wc-phase-label">BABAK 32 BESAR</span>
+            <span id="wc-match-counter">MATCH 1 / 16</span>
+          </div>
+
+          <div class="wc-arena">
+            <div id="wc-card-1" class="wc-fighter">
+              <div class="wc-fighter-name" id="wc-name-1">-</div>
+              <div class="wc-fighter-meta" id="wc-meta-1">-</div>
+              <div class="wc-controls">
+                <button id="wc-win-1" type="button">MENANGKAN (MAJU)</button>
+                <button id="wc-status-1" type="button">STATUS</button>
+              </div>
+            </div>
+
+            <div class="wc-vs">VS</div>
+
+            <div id="wc-card-2" class="wc-fighter">
+              <div class="wc-fighter-name" id="wc-name-2">-</div>
+              <div class="wc-fighter-meta" id="wc-meta-2">-</div>
+              <div class="wc-controls">
+                <button id="wc-win-2" type="button">MENANGKAN (MAJU)</button>
+                <button id="wc-status-2" type="button">STATUS</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="wc-banner" class="wc-banner">MENUNGGU HASIL PERTANDINGAN...</div>
+
+          <div class="wc-controls">
+            <button id="wc-spin-match" type="button">SPIN PEMENANG</button>
+            <button id="wc-next-match" type="button" disabled>LANJUT PERTANDINGAN ▶</button>
+          </div>
         </div>
 
-        <div id="arcade-rounds" class="arcade-rounds"></div>
+        <div class="wc-list-grid">
+          <div class="wc-box">
+            <div class="wc-box-title">MAJU KE BABAK BERIKUTNYA</div>
+            <div id="wc-qualified-list" class="wc-chips"></div>
+          </div>
+          <div class="wc-box">
+            <div class="wc-box-title">GUGUR (✕)</div>
+            <div id="wc-eliminated-list" class="wc-chips"></div>
+          </div>
+        </div>
       </div>
 
       <p id="status">SYNCING DATABASE...</p>
-
     </section>
-
   </main>
 </div>
 
 <dialog id="jendela">
   <div id="garis"></div>
   <div id="kartu">
-    <div class="win-top">
-      <span>PLAYER DOSSIER</span>
-      <b>ACTIVE</b>
-    </div>
+    <div class="win-top"><span>PLAYER DOSSIER</span><b>ACTIVE</b></div>
     <h3>STATUS WINDOW</h3>
     <div class="kepala">
-      <div>
-        <div id="nama"></div>
-        <div id="kelas"></div>
-      </div>
-      <div class="kotakrank">
-        <span>RANK</span>
-        <div id="rank"></div>
-      </div>
+      <div><div id="nama"></div><div id="kelas"></div></div>
+      <div class="kotakrank"><span>RANK</span><div id="rank"></div></div>
     </div>
     <div id="detail"></div>
     <button id="tutup" type="button">CLOSE WINDOW</button>
@@ -1114,72 +574,42 @@ h3 {
 <script>
 "use strict";
 
-/* CONFIGURATION */
-
 const KATA_SANDI = "12345";
-
-const SHEET_URL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
-
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
-
-const DURASI_BUKA = 900;
-const DURASI_TUTUP = 700;
-const SFX_MASTER = 0.85;
-
+const DURASI_BUKA = 900, DURASI_TUTUP = 700, SFX_MASTER = 0.85;
 const $ = id => document.getElementById(id);
 
-let data = [];
-let keadaan = "memuat";
-let animasi = [];
-let sedangMenutup = false;
-let lastTypeSfx = 0;
-let activeView = "table";
+let data = [], keadaan = "memuat", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
 
-/* SPIN GAME STATE */
-
+/* SPIN STATE */
 const removedIds = new Set();
-let wheelAngle = 0;
-let spinning = false;
-let lastWinner = null;
-let lastTickSegment = -1;
+let wheelAngle = 0, spinning = false, lastWinner = null, lastTickSegment = -1;
 
-/* ARCADE MODE STATE */
+/* WORLD CUP STATE */
+let wcMode = "auto"; // "auto" | "manual"
+const wcManualIds = new Set();
+let wcQueue = [];       // pasangan/antrean pemain di babak aktif
+let wcCurrentPair = []; // [p1Id, p2Id]
+let wcQualified = [];   // pemain yang lolos ke babak berikutnya
+let wcEliminated = [];  // pemain yang gugur (✕)
+let wcPhaseCount = 0;   // jumlah peserta awal babak aktif
+let wcChampionId = null;
+let wcMatchResolved = false;
+let wcBusy = false;
+let wcHistory = [];
 
-let arcadeSetupMode = "auto"; // "auto" | "manual"
-const manualSelectedIds = new Set();
-let arcadeRounds = []; // Array of rounds: Array of matches { id, p1, p2, winnerId, bye }
-let arcadeHistory = []; // Snapshots for UNDO LAST
-let arcadeBusy = false;
-
-/* SOLO LEVELING SYSTEM SOUND ENGINE (ALL SFX USING MP3 + FALLBACK) */
-
-let audioCtx = null;
-let audioOut = null;
-let sfxAktif = true;
-let mp3Ready = false;
-
+/* SFX ENGINE */
+let audioCtx = null, audioOut = null, sfxAktif = true, mp3Ready = false;
 const masterNotifyAudio = new Audio(SYSTEM_NOTIFY_SRC);
 masterNotifyAudio.preload = "auto";
 masterNotifyAudio.volume = 0.95;
 
 function updateSfxLabel() {
-  if (!sfxAktif) {
-    $("btn-sfx").textContent = "SFX: OFF";
-    return;
-  }
-  $("btn-sfx").textContent = mp3Ready ? "SFX: MP3 ALL" : "SFX: SYNTH";
+  $("btn-sfx").textContent = !sfxAktif ? "SFX: OFF" : (mp3Ready ? "SFX: MP3 ALL" : "SFX: SYNTH");
 }
-
-masterNotifyAudio.addEventListener("canplaythrough", () => {
-  mp3Ready = true;
-  updateSfxLabel();
-});
-
-masterNotifyAudio.addEventListener("error", () => {
-  mp3Ready = false;
-  updateSfxLabel();
-});
+masterNotifyAudio.addEventListener("canplaythrough", () => { mp3Ready = true; updateSfxLabel(); });
+masterNotifyAudio.addEventListener("error", () => { mp3Ready = false; updateSfxLabel(); });
 
 function getAudio() {
   if (!sfxAktif) return null;
@@ -1188,686 +618,462 @@ function getAudio() {
     if (Ctx) {
       audioCtx = new Ctx();
       const comp = audioCtx.createDynamicsCompressor();
-      comp.threshold.value = -14;
-      comp.knee.value = 18;
-      comp.ratio.value = 4;
-      const master = audioCtx.createGain();
-      master.gain.value = SFX_MASTER;
-      comp.connect(master);
-      master.connect(audioCtx.destination);
-      audioOut = comp;
+      comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4;
+      const master = audioCtx.createGain(); master.gain.value = SFX_MASTER;
+      comp.connect(master); master.connect(audioCtx.destination); audioOut = comp;
     }
   }
   if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
   return audioCtx;
 }
 
-function tone({ freq, endFreq, type = "sine", dur = 0.35, gainPeak = 0.35, filterFreq = 4200, delay = 0, attack = 0.008 }) {
-  const ctx = getAudio();
-  if (!ctx) return;
+function tone({ freq, endFreq, type="sine", dur=.35, gainPeak=.35, filterFreq=4200, delay=0, attack=.008 }) {
+  const ctx = getAudio(); if (!ctx) return;
   const start = ctx.currentTime + delay;
   const osc = ctx.createOscillator(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, start);
+  osc.type = type; osc.frequency.setValueAtTime(freq, start);
   if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
-  filter.type = "lowpass"; filter.frequency.setValueAtTime(filterFreq, start); filter.Q.setValueAtTime(1.2, start);
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.linearRampToValueAtTime(gainPeak, start + attack);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  filter.type = "lowpass"; filter.frequency.setValueAtTime(filterFreq, start);
+  gain.gain.setValueAtTime(.0001, start); gain.gain.linearRampToValueAtTime(gainPeak, start + attack); gain.gain.exponentialRampToValueAtTime(.0001, start + dur);
   osc.connect(filter); filter.connect(gain); gain.connect(audioOut);
-  osc.start(start); osc.stop(start + dur + 0.02);
+  osc.start(start); osc.stop(start + dur + .02);
 }
 
-function subPulse(freq = 68, dur = 0.55, peak = 0.45, delay = 0) {
-  tone({ freq, endFreq: freq * 0.62, type: "sine", dur, gainPeak: peak, filterFreq: 240, delay, attack: 0.015 });
-}
-
-const FALLBACK_SFX = {
-  boot() { subPulse(72, 0.7, 0.5, 0); tone({ freq: 440, endFreq: 880, type: "sine", dur: 0.28, gainPeak: 0.24, filterFreq: 5500, delay: 0.02 }); },
-  access() { subPulse(82, 0.45, 0.32, 0); [880, 1174.66, 1760].forEach((f, i) => tone({ freq: f, type: "sine", dur: 0.35, gainPeak: 0.24, filterFreq: 7500, delay: i * 0.08 })); },
-  error() { subPulse(65, 0.35, 0.35, 0); tone({ freq: 311.13, endFreq: 207.65, type: "triangle", dur: 0.28, gainPeak: 0.3, filterFreq: 1800 }); },
-  click() { tone({ freq: 1650, endFreq: 980, type: "sine", dur: 0.07, gainPeak: 0.22, filterFreq: 6800, attack: 0.003 }); },
-  tick() { tone({ freq: 1420, endFreq: 760, type: "sine", dur: 0.045, gainPeak: 0.15, filterFreq: 5500, attack: 0.002 }); },
-  window(buka = true) { tone(buka ? { freq: 520, endFreq: 1560, type: "sine", dur: 0.32, gainPeak: 0.22, filterFreq: 6500 } : { freq: 1240, endFreq: 380, type: "sine", dur: 0.28, gainPeak: 0.18, filterFreq: 4200 }); },
-  type() { tone({ freq: 1920, endFreq: 1280, type: "sine", dur: 0.035, gainPeak: 0.1, filterFreq: 7500, attack: 0.002 }); }
-};
-
-function playSoloClip({ rate = 1, volume = 0.95, maxMs = 0, fallback } = {}) {
+function playSoloClip({ rate=1, volume=.95, maxMs=0, fallback } = {}) {
   if (!sfxAktif) return;
   const clip = new Audio(SYSTEM_NOTIFY_SRC);
-  clip.preload = "auto";
-  clip.playbackRate = rate;
-  clip.volume = Math.min(1, Math.max(0, volume));
-
+  clip.preload = "auto"; clip.playbackRate = rate; clip.volume = Math.min(1, Math.max(0, volume));
   let timer = null;
-  if (maxMs > 0) {
-    timer = setTimeout(() => { clip.pause(); clip.currentTime = 0; }, maxMs);
-  }
-  clip.addEventListener("canplaythrough", () => { mp3Ready = true; updateSfxLabel(); }, { once: true });
-  clip.addEventListener("ended", () => { if (timer) clearTimeout(timer); }, { once: true });
-
+  if (maxMs > 0) timer = setTimeout(() => { clip.pause(); clip.currentTime = 0; }, maxMs);
+  clip.addEventListener("canplaythrough", () => { mp3Ready = true; updateSfxLabel(); }, { once:true });
+  clip.addEventListener("ended", () => { if (timer) clearTimeout(timer); }, { once:true });
   const p = clip.play();
-  if (p && p.catch) {
-    p.catch(() => {
-      if (timer) clearTimeout(timer);
-      mp3Ready = false;
-      updateSfxLabel();
-      if (typeof fallback === "function") fallback();
-    });
-  }
+  if (p && p.catch) p.catch(() => { if (timer) clearTimeout(timer); mp3Ready = false; updateSfxLabel(); if (fallback) fallback(); });
 }
 
 const SFX = {
-  boot() { playSoloClip({ rate: 0.96, volume: 0.95, fallback: FALLBACK_SFX.boot }); },
-  access() { playSoloClip({ rate: 1.06, volume: 1.0, fallback: FALLBACK_SFX.access }); },
-  error() { playSoloClip({ rate: 0.78, volume: 0.9, maxMs: 650, fallback: FALLBACK_SFX.error }); },
-  click() { playSoloClip({ rate: 1.24, volume: 0.65, maxMs: 320, fallback: FALLBACK_SFX.click }); },
-  tick() { playSoloClip({ rate: 1.38, volume: 0.45, maxMs: 180, fallback: FALLBACK_SFX.tick }); },
-  window(buka = true) {
-    playSoloClip(buka
-      ? { rate: 1.0, volume: 0.98, fallback: () => FALLBACK_SFX.window(true) }
-      : { rate: 0.86, volume: 0.75, maxMs: 520, fallback: () => FALLBACK_SFX.window(false) }
-    );
-  },
-  type() {
-    const now = Date.now();
-    if (now - lastTypeSfx < 65) return;
-    lastTypeSfx = now;
-    playSoloClip({ rate: 1.5, volume: 0.32, maxMs: 110, fallback: FALLBACK_SFX.type });
-  },
-  glitch() {
-    if (!$("utama").hidden && document.visibilityState === "visible") {
-      playSoloClip({ rate: 1.18, volume: 0.25, maxMs: 220 });
-    }
-  }
+  boot() { playSoloClip({ rate:.96, volume:.95, fallback: () => tone({ freq:440, endFreq:880, dur:.28 }) }); },
+  access() { playSoloClip({ rate:1.06, volume:1, fallback: () => tone({ freq:880, dur:.35 }) }); },
+  error() { playSoloClip({ rate:.78, volume:.9, maxMs:650, fallback: () => tone({ freq:311, endFreq:207, type:"triangle", dur:.28 }) }); },
+  click() { playSoloClip({ rate:1.24, volume:.65, maxMs:320, fallback: () => tone({ freq:1650, endFreq:980, dur:.07 }) }); },
+  tick() { playSoloClip({ rate:1.38, volume:.45, maxMs:180, fallback: () => tone({ freq:1420, endFreq:760, dur:.045 }) }); },
+  window(buka=true) { playSoloClip(buka ? { rate:1, volume:.98 } : { rate:.86, volume:.75, maxMs:520 }); },
+  type() { const now = Date.now(); if (now - lastTypeSfx < 65) return; lastTypeSfx = now; playSoloClip({ rate:1.5, volume:.32, maxMs:110 }); },
+  glitch() { if (!$("utama").hidden && document.visibilityState === "visible") playSoloClip({ rate:1.18, volume:.25, maxMs:220 }); }
 };
 
-$("btn-test-sfx").onclick = () => {
-  if (!sfxAktif) { sfxAktif = true; updateSfxLabel(); }
-  SFX.window(true);
-};
+$("btn-test-sfx").onclick = () => { if (!sfxAktif) { sfxAktif = true; updateSfxLabel(); } SFX.window(true); };
+setInterval(() => SFX.glitch(), 7000);
+$("btn-sfx").onclick = () => { sfxAktif = !sfxAktif; updateSfxLabel(); if (sfxAktif) SFX.click(); };
+["sandi", "cari"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
 
-setInterval(() => { SFX.glitch(); }, 7000);
-
-$("btn-sfx").onclick = () => {
-  sfxAktif = !sfxAktif;
-  updateSfxLabel();
-  if (sfxAktif) SFX.click();
-};
-
-["sandi", "cari"].forEach(id => {
-  $(id).addEventListener("keydown", e => {
-    if (e.key.length === 1 || e.key === "Backspace") SFX.type();
-  });
-});
-
-/* CSV & HELPERS */
-
+/* HELPERS */
 function bacaCSV(teks) {
   const hasil = [[""]]; let kutip = false;
-  for (let i = 0; i < teks.length; i++) {
-    const c = teks[i], baris = hasil[hasil.length - 1];
-    if (c === '"') { if (kutip && teks[i + 1] === '"') { baris[baris.length - 1] += '"'; i++; } else kutip = !kutip; }
+  for (let i=0;i<teks.length;i++) {
+    const c = teks[i], baris = hasil[hasil.length-1];
+    if (c === '"') { if (kutip && teks[i+1] === '"') { baris[baris.length-1] += '"'; i++; } else kutip = !kutip; }
     else if (c === "," && !kutip) baris.push("");
     else if (c === "\n" && !kutip) hasil.push([""]);
-    else if (c !== "\r") baris[baris.length - 1] += c;
+    else if (c !== "\r") baris[baris.length-1] += c;
   }
   return hasil;
 }
-
-function buat(tag, teks, induk, kelas = "") {
-  const el = document.createElement(tag);
-  el.textContent = teks;
-  if (kelas) el.className = kelas;
-  if (induk) induk.appendChild(el);
-  return el;
-}
-
-function shuffle(arr) {
-  const copy = arr.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-/* RANK SYSTEM */
+function buat(tag, teks, induk, kelas="") { const el = document.createElement(tag); el.textContent = teks; if (kelas) el.className = kelas; if (induk) induk.appendChild(el); return el; }
+function shuffle(arr) { const a = arr.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function getPlayer(id) { return data.find(s => s._id === id) || null; }
 
 const RANK = [[90,"S","#ffd54a"],[80,"A","#5dff9b"],[60,"B","#38c6ff"],[40,"C","#c79bff"],[20,"D","#ff9f4a"],[0,"E","#ff6b6b"]];
-
 function getRankInfo(s) {
   let total = 0;
-  ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
-    total += Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
-  });
+  ["READING","SPEAKING","LISTENING","WRITING"].forEach(k => total += Math.min(100, Math.max(0, parseFloat(s[k]) || 0)));
   const avg = total / 4;
-  const [, huruf, warna] = RANK.find(([batas]) => avg >= batas) || RANK[5];
-  return { avg, rank: huruf, color: warna };
+  const [, rank, color] = RANK.find(([b]) => avg >= b) || RANK[5];
+  return { avg, rank, color };
 }
 
 /* STATUS WINDOW */
-
 function animasikan(arah, durasi) {
   animasi.forEach(a => a.cancel());
-  const opsi = { duration: durasi, direction: arah, fill: "both" };
-  const penuh = "calc(100% - 16px)", e = "ease-in-out";
+  const opsi = { duration:durasi, direction:arah, fill:"both" }, penuh = "calc(100% - 16px)", e = "ease-in-out";
   const garis = $("garis").animate([
-    { offset: 0, width: "0px", height: "0px", borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
-    { offset: .15, width: "12px", height: "12px", borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
-    { offset: .25, width: "12px", height: "12px", borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
-    { offset: .5, width: penuh, height: "4px", borderRadius: "0%", background: "#fff", opacity: 1, easing: e },
-    { offset: .55, width: penuh, height: "10%", borderRadius: "0%", background: "transparent", opacity: 1, easing: e },
-    { offset: .9, width: penuh, height: penuh, borderRadius: "0%", background: "transparent", opacity: 1 },
-    { offset: 1, width: penuh, height: penuh, borderRadius: "0%", background: "transparent", opacity: 0 }
+    { offset:0, width:"0px", height:"0px", borderRadius:"50%", background:"#fff", opacity:1, easing:e },
+    { offset:.5, width:penuh, height:"4px", borderRadius:"0%", background:"#fff", opacity:1, easing:e },
+    { offset:.9, width:penuh, height:penuh, borderRadius:"0%", background:"transparent", opacity:1 },
+    { offset:1, width:penuh, height:penuh, borderRadius:"0%", background:"transparent", opacity:0 }
   ], opsi);
   const kartu = $("kartu").animate([
-    { offset: 0, clipPath: "inset(50% 0% 50% 0%)", opacity: 0 },
-    { offset: .5, clipPath: "inset(50% 0% 50% 0%)", opacity: 0, easing: e },
-    { offset: .55, clipPath: "inset(45% 0% 45% 0%)", opacity: 1, easing: e },
-    { offset: .9, clipPath: "inset(0% 0% 0% 0%)", opacity: 1 },
-    { offset: 1, clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
+    { offset:0, clipPath:"inset(50% 0% 50% 0%)", opacity:0 },
+    { offset:.5, clipPath:"inset(50% 0% 50% 0%)", opacity:0, easing:e },
+    { offset:.9, clipPath:"inset(0% 0% 0% 0%)", opacity:1 },
+    { offset:1, clipPath:"inset(0% 0% 0% 0%)", opacity:1 }
   ], opsi);
-  animasi = [garis, kartu];
-  return kartu;
+  animasi = [garis, kartu]; return kartu;
 }
-
-function tutupStatus() {
-  if (sedangMenutup || !$("jendela").open) return;
-  sedangMenutup = true; SFX.window(false);
-  animasikan("reverse", DURASI_TUTUP).onfinish = () => $("jendela").close();
-}
-
+function tutupStatus() { if (sedangMenutup || !$("jendela").open) return; sedangMenutup = true; SFX.window(false); animasikan("reverse", DURASI_TUTUP).onfinish = () => $("jendela").close(); }
 $("tutup").onclick = tutupStatus;
 $("jendela").addEventListener("cancel", e => { e.preventDefault(); tutupStatus(); });
 $("jendela").addEventListener("close", () => { animasi.forEach(a => a.cancel()); sedangMenutup = false; });
 
 function bukaStatus(s) {
-  if (!s) return;
-  SFX.window(true);
+  if (!s) return; SFX.window(true);
   $("nama").textContent = "Name: " + (s.NAME || "-");
   $("kelas").textContent = "Class: " + (s.CLASS || "-");
   const detail = $("detail"); detail.innerHTML = "";
-  ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
-    const nilai = Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
-    const label = buat("div","",detail,"label");
-    buat("span",kol,label); buat("span",nilai+"%",label);
-    const bar = buat("div","",detail,"bar");
-    const isi = buat("i","",bar);
-    setTimeout(() => { isi.style.width = nilai+"%"; }, DURASI_BUKA);
+  ["READING","SPEAKING","LISTENING","WRITING"].forEach(k => {
+    const val = Math.min(100, Math.max(0, parseFloat(s[k]) || 0));
+    const lbl = buat("div","",detail,"label"); buat("span",k,lbl); buat("span",val+"%",lbl);
+    const bar = buat("div","",detail,"bar"); const isi = buat("i","",bar);
+    setTimeout(() => { isi.style.width = val+"%"; }, DURASI_BUKA);
   });
   const info = getRankInfo(s);
   $("rank").textContent = info.rank; $("rank").style.setProperty("--warna", info.color);
   const grid = buat("div","",detail,"notes-grid");
-  [["STRENGTH", s.STRENGTH || s.STRENGHT], ["WEAKNESS", s.WEAKNESS]].forEach(([judul, isi]) => {
-    const p = buat("p","",grid,"info"); buat("b",judul,p); p.append(isi || "-");
-  });
-  const dialog = $("jendela"); sedangMenutup = false;
-  if (!dialog.open) dialog.showModal();
-  $("kartu").scrollTop = 0;
-  animasikan("normal", DURASI_BUKA);
+  [["STRENGTH",s.STRENGTH||s.STRENGHT],["WEAKNESS",s.WEAKNESS]].forEach(([t,v]) => { const p = buat("p","",grid,"info"); buat("b",t,p); p.append(v||"-"); });
+  sedangMenutup = false;
+  if (!$("jendela").open) $("jendela").showModal();
+  $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
 }
 
-/* FILTER HELPERS */
-
-function isiSelectKelas(selectId) {
-  const select = $(selectId);
-  const current = select.value;
-  const classes = [...new Set(data.map(s => (s.CLASS || "").trim()).filter(Boolean))].sort();
-  select.innerHTML = '<option value="">ALL CLASS</option>';
-  classes.forEach(cls => {
-    const opt = document.createElement("option");
-    opt.value = cls; opt.textContent = cls;
-    select.appendChild(opt);
-  });
-  if (classes.includes(current)) select.value = current;
+/* FILTER & SPIN */
+function isiSelectKelas(id) {
+  const sel = $(id), cur = sel.value;
+  const classes = [...new Set(data.map(s => (s.CLASS||"").trim()).filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">ALL CLASS</option>';
+  classes.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
+  if (classes.includes(cur)) sel.value = cur;
 }
-
-function filterDataBySelect(classId, rankId) {
-  const cls = $(classId).value;
-  const rnk = $(rankId).value;
-  return data.filter(s => {
-    const okClass = !cls || (s.CLASS || "").trim() === cls;
-    const okRank = !rnk || getRankInfo(s).rank === rnk;
-    return okClass && okRank;
-  });
+function filterBy(classId, rankId) {
+  const c = $(classId).value, r = $(rankId).value;
+  return data.filter(s => (!c || (s.CLASS||"").trim() === c) && (!r || getRankInfo(s).rank === r));
 }
-
-/* SPIN WHEEL */
-
 function getFilteredPool() {
-  const filtered = filterDataBySelect("filter-class", "filter-rank");
-  return {
-    filtered,
-    active: filtered.filter(s => !removedIds.has(s._id)),
-    removed: filtered.filter(s => removedIds.has(s._id))
-  };
+  const filtered = filterBy("filter-class", "filter-rank");
+  return { filtered, active: filtered.filter(s => !removedIds.has(s._id)), removed: filtered.filter(s => removedIds.has(s._id)) };
 }
-
 function gambarWheel() {
-  const canvas = $("wheel-canvas"), ctx = canvas.getContext("2d");
-  const { active } = getFilteredPool();
-  const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, radius = w / 2 - 8;
-  ctx.clearRect(0, 0, w, h);
-
+  const canvas = $("wheel-canvas"), ctx = canvas.getContext("2d"), { active } = getFilteredPool();
+  const cx = canvas.width/2, cy = canvas.height/2, radius = canvas.width/2 - 8;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
   if (!active.length) {
-    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.fillStyle = "#04182b"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#087db7"; ctx.stroke();
-    ctx.fillStyle = "#7edfff"; ctx.font = "700 18px Orbitron, sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("NO PLAYERS IN POOL", cx, cy);
-    return;
+    ctx.beginPath(); ctx.arc(cx,cy,radius,0,Math.PI*2); ctx.fillStyle="#04182b"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle="#087db7"; ctx.stroke();
+    ctx.fillStyle="#7edfff"; ctx.font="700 18px Orbitron, sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("NO PLAYERS IN POOL",cx,cy); return;
   }
-
-  const n = active.length, arc = (Math.PI * 2) / n;
-  const palette = ["#073861", "#052644", "#09487a", "#041e36"];
-  for (let i = 0; i < n; i++) {
-    const start = wheelAngle + i * arc, end = start + arc;
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, start, end); ctx.closePath();
-    ctx.fillStyle = palette[i % palette.length]; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#00cfff"; ctx.stroke();
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
-    ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = "#dffaff";
-    ctx.font = n > 14 ? "700 11px Rajdhani, sans-serif" : "700 14px Orbitron, sans-serif";
-    ctx.fillText(String(active[i].NAME || "-").slice(0, 18), radius - 14, 0);
-    ctx.restore();
+  const n = active.length, arc = Math.PI*2/n, pal = ["#073861","#052644","#09487a","#041e36"];
+  for (let i=0;i<n;i++) {
+    const start = wheelAngle + i*arc, end = start + arc;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,radius,start,end); ctx.closePath();
+    ctx.fillStyle = pal[i%pal.length]; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle="#00cfff"; ctx.stroke();
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(start + arc/2); ctx.textAlign="right"; ctx.textBaseline="middle"; ctx.fillStyle="#dffaff";
+    ctx.font = n>14 ? "700 11px Rajdhani, sans-serif" : "700 14px Orbitron, sans-serif";
+    ctx.fillText(String(active[i].NAME||"-").slice(0,18), radius-14, 0); ctx.restore();
   }
-  ctx.beginPath(); ctx.arc(cx, cy, 34, 0, Math.PI * 2);
-  ctx.fillStyle = "#031222"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#8beaff"; ctx.stroke();
-  ctx.fillStyle = "#8beaff"; ctx.font = "900 11px Orbitron, sans-serif";
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("SPIN", cx, cy);
+  ctx.beginPath(); ctx.arc(cx,cy,34,0,Math.PI*2); ctx.fillStyle="#031222"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle="#8beaff"; ctx.stroke();
+  ctx.fillStyle="#8beaff"; ctx.font="900 11px Orbitron, sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("SPIN",cx,cy);
 }
-
 function syncSpinUI() {
   const { active, removed } = getFilteredPool();
   $("spin-count").textContent = `POOL: ${active.length} | REMOVED: ${removed.length}`;
-  $("btn-spin").disabled = spinning || active.length === 0;
-  $("btn-restore-all").disabled = spinning || removed.length === 0;
-  const winnerStillActive = lastWinner && active.some(s => s._id === lastWinner._id);
+  $("btn-spin").disabled = spinning || !active.length;
+  $("btn-restore-all").disabled = spinning || !removed.length;
+  const activeWin = lastWinner && active.some(s => s._id === lastWinner._id);
   $("btn-inspect-winner").disabled = spinning || !lastWinner;
-  $("btn-remove-winner").disabled = spinning || !winnerStillActive;
-
+  $("btn-remove-winner").disabled = spinning || !activeWin;
   const list = $("removed-list"); list.innerHTML = "";
-  if (!removed.length) {
-    buat("span", "None", list, "spin-winner-sub");
-  } else {
-    removed.forEach(s => {
-      const chip = buat("div", "", list, "removed-chip");
-      buat("span", s.NAME, chip);
-      const btn = buat("button", "↩", chip);
-      btn.type = "button";
-      btn.onclick = () => { SFX.click(); removedIds.delete(s._id); syncSpinUI(); };
-    });
-  }
+  if (!removed.length) buat("span","None",list,"spin-winner-sub");
+  else removed.forEach(s => {
+    const chip = buat("div","",list,"removed-chip"); buat("span",s.NAME,chip);
+    const b = buat("button","↩",chip); b.type="button"; b.onclick = () => { SFX.click(); removedIds.delete(s._id); syncSpinUI(); };
+  });
   gambarWheel();
 }
-
 function spinWheel() {
-  const { active } = getFilteredPool();
-  if (spinning || !active.length) return;
+  const { active } = getFilteredPool(); if (spinning || !active.length) return;
   spinning = true; syncSpinUI(); SFX.boot();
-
-  const n = active.length, arc = (Math.PI * 2) / n;
-  const startAngle = wheelAngle;
-  const targetAngle = wheelAngle + (5 + Math.random() * 4) * Math.PI * 2 + Math.random() * Math.PI * 2;
+  const n = active.length, arc = Math.PI*2/n, startAngle = wheelAngle;
+  const targetAngle = wheelAngle + (5+Math.random()*4)*Math.PI*2 + Math.random()*Math.PI*2;
   const duration = 3600, startTime = performance.now();
-
   function frame(now) {
-    const t = Math.min(1, (now - startTime) / duration);
-    wheelAngle = startAngle + (targetAngle - startAngle) * (1 - Math.pow(1 - t, 3));
-    const pointerAngle = ((Math.PI * 1.5 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-    const idx = Math.floor(pointerAngle / arc) % n;
+    const t = Math.min(1,(now-startTime)/duration);
+    wheelAngle = startAngle + (targetAngle-startAngle)*(1-Math.pow(1-t,3));
+    const pAngle = ((Math.PI*1.5-wheelAngle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+    const idx = Math.floor(pAngle/arc)%n;
     if (idx !== lastTickSegment) { lastTickSegment = idx; SFX.tick(); }
     gambarWheel();
-    if (t < 1) requestAnimationFrame(frame);
+    if (t<1) requestAnimationFrame(frame);
     else {
-      spinning = false;
-      const chosen = active[idx];
-      lastWinner = chosen;
-      const info = getRankInfo(chosen);
-      $("spin-winner-name").textContent = chosen.NAME;
-      $("spin-winner-sub").textContent = `CLASS: ${chosen.CLASS || "-"} | RANK: ${info.rank} (${info.avg.toFixed(1)}%)`;
+      spinning = false; lastWinner = active[idx];
+      const info = getRankInfo(lastWinner);
+      $("spin-winner-name").textContent = lastWinner.NAME;
+      $("spin-winner-sub").textContent = `CLASS: ${lastWinner.CLASS||"-"} | RANK: ${info.rank} (${info.avg.toFixed(1)}%)`;
       SFX.access(); syncSpinUI();
     }
   }
   requestAnimationFrame(frame);
 }
-
 $("filter-class").onchange = () => { SFX.click(); syncSpinUI(); };
 $("filter-rank").onchange = () => { SFX.click(); syncSpinUI(); };
-$("btn-spin").onclick = spinWheel;
-$("wheel-canvas").onclick = spinWheel;
+$("btn-spin").onclick = spinWheel; $("wheel-canvas").onclick = spinWheel;
 $("btn-inspect-winner").onclick = () => { if (lastWinner) bukaStatus(lastWinner); };
-$("btn-remove-winner").onclick = () => {
-  if (!lastWinner) return;
-  SFX.click(); removedIds.add(lastWinner._id);
-  $("spin-winner-sub").textContent = `${lastWinner.NAME} eliminated from pool`;
-  syncSpinUI();
-};
-$("btn-restore-all").onclick = () => {
-  SFX.click();
-  getFilteredPool().removed.forEach(s => removedIds.delete(s._id));
-  syncSpinUI();
-};
+$("btn-remove-winner").onclick = () => { if (!lastWinner) return; SFX.click(); removedIds.add(lastWinner._id); $("spin-winner-sub").textContent = `${lastWinner.NAME} eliminated from pool`; syncSpinUI(); };
+$("btn-restore-all").onclick = () => { SFX.click(); getFilteredPool().removed.forEach(s => removedIds.delete(s._id)); syncSpinUI(); };
 
-/* ARCADE MODE */
-
-function getPlayerById(id) {
-  return data.find(s => s._id === id) || null;
+/* WORLD CUP LOGIC */
+function phaseName(count) {
+  if (count <= 2) return "FINAL";
+  if (count <= 4) return "SEMI-FINAL";
+  if (count <= 8) return "BABAK 8 BESAR";
+  if (count <= 16) return "BABAK 16 BESAR";
+  return `BABAK ${count} BESAR`;
 }
 
-function renderArcadeManualGrid() {
-  const filtered = filterDataBySelect("arcade-class", "arcade-rank");
-  const grid = $("arcade-manual-grid");
-  grid.innerHTML = "";
-  $("arcade-pick-meta").textContent = `MANUAL PICK: ${manualSelectedIds.size} SELECTED (MIN 2)`;
+function saveWcHistory() {
+  wcHistory.push(JSON.stringify({
+    wcQueue, wcCurrentPair, wcQualified, wcEliminated, wcPhaseCount, wcChampionId, wcMatchResolved
+  }));
+  if (wcHistory.length > 40) wcHistory.shift();
+}
 
+function renderWcManualGrid() {
+  const filtered = filterBy("wc-class", "wc-rank");
+  const grid = $("wc-manual-grid"); grid.innerHTML = "";
+  $("wc-pick-meta").textContent = `PILIH MANUAL: ${wcManualIds.size} PEMAIN (MIN 2)`;
   filtered.forEach(s => {
-    const selected = manualSelectedIds.has(s._id);
-    const item = buat("div", "", grid, "pick-item" + (selected ? " selected" : ""));
-    const info = getRankInfo(s);
-    item.textContent = `${s.NAME} [${info.rank}]`;
-    item.onclick = () => {
-      SFX.click();
-      if (manualSelectedIds.has(s._id)) manualSelectedIds.delete(s._id);
-      else manualSelectedIds.add(s._id);
-      renderArcadeManualGrid();
-    };
+    const sel = wcManualIds.has(s._id);
+    const item = buat("div", `${s.NAME} [${getRankInfo(s).rank}]`, grid, "pick-item" + (sel ? " selected" : ""));
+    item.onclick = () => { SFX.click(); sel ? wcManualIds.delete(s._id) : wcManualIds.add(s._id); renderWcManualGrid(); };
   });
 }
 
-function buildRoundMatches(players, roundIndex) {
-  const matches = [];
-  for (let i = 0; i < players.length; i += 2) {
-    const p1 = players[i];
-    const p2 = players[i + 1] || null;
-    matches.push({
-      id: `R${roundIndex + 1}-M${i / 2 + 1}`,
-      p1Id: p1._id,
-      p2Id: p2 ? p2._id : null,
-      winnerId: p2 ? null : p1._id,
-      bye: !p2
-    });
+function prepareNextWcMatch() {
+  wcMatchResolved = false;
+  if (wcQueue.length >= 2) {
+    wcCurrentPair = [wcQueue.shift(), wcQueue.shift()];
+    return;
   }
-  return matches;
+  if (wcQueue.length === 1) {
+    // Bye otomatis maju ke babak berikutnya
+    const byeId = wcQueue.shift();
+    wcQualified.push(byeId);
+  }
+  // Cek juara
+  if (wcQualified.length === 1 && wcQueue.length === 0) {
+    wcChampionId = wcQualified[0];
+    wcCurrentPair = [];
+    return;
+  }
+  // Naik ke babak berikutnya
+  if (wcQualified.length >= 2) {
+    wcQueue = wcQualified.slice();
+    wcQualified = [];
+    wcPhaseCount = wcQueue.length;
+    wcCurrentPair = [wcQueue.shift(), wcQueue.shift()];
+  } else {
+    wcCurrentPair = [];
+  }
 }
 
-function advanceArcadeIfReady() {
-  const lastRound = arcadeRounds[arcadeRounds.length - 1];
-  if (!lastRound || !lastRound.every(m => m.winnerId)) return;
-  const winners = lastRound.map(m => getPlayerById(m.winnerId)).filter(Boolean);
-  if (winners.length <= 1) return;
-  arcadeRounds.push(buildRoundMatches(winners, arcadeRounds.length));
+function renderWorldCup() {
+  $("wc-setup").hidden = wcMode !== "manual";
+  $("wc-mode-auto").classList.toggle("active-mode", wcMode === "auto");
+  $("wc-mode-manual").classList.toggle("active-mode", wcMode === "manual");
+  $("wc-undo").disabled = !wcHistory.length || wcBusy;
+  if (wcMode === "manual") renderWcManualGrid();
+
+  const hasTournament = wcCurrentPair.length === 2 || !!wcChampionId;
+  $("wc-spotlight").hidden = !hasTournament;
+
+  if (wcChampionId) {
+    const champ = getPlayer(wcChampionId);
+    $("wc-phase-label").textContent = "JUARA PIALA DUNIA";
+    $("wc-match-counter").textContent = "COMPLETED";
+    $("wc-name-1").textContent = champ ? champ.NAME : "-";
+    $("wc-meta-1").textContent = champ ? `CHAMPION · ${champ.CLASS || "-"}` : "";
+    $("wc-card-1").className = "wc-fighter advance-anim";
+    $("wc-card-2").className = "wc-fighter";
+    $("wc-name-2").textContent = "-";
+    $("wc-meta-2").textContent = "TURNAMEN SELESAI";
+    $("wc-win-1").disabled = true; $("wc-win-2").disabled = true; $("wc-spin-match").disabled = true;
+    $("wc-next-match").disabled = true;
+    $("wc-banner").textContent = `🏆 ${champ ? champ.NAME : ""} JUARA!`;
+  } else if (wcCurrentPair.length === 2) {
+    const p1 = getPlayer(wcCurrentPair[0]), p2 = getPlayer(wcCurrentPair[1]);
+    const i1 = getRankInfo(p1), i2 = getRankInfo(p2);
+    const totalMatches = Math.max(1, Math.ceil(wcPhaseCount / 2));
+    const remainingMatches = Math.ceil(wcQueue.length / 2) + 1;
+    const currentMatchNo = Math.min(totalMatches, totalMatches - remainingMatches + 1);
+
+    $("wc-phase-label").textContent = phaseName(wcPhaseCount);
+    $("wc-match-counter").textContent = `MATCH ${currentMatchNo} / ${totalMatches}`;
+    $("wc-name-1").textContent = p1.NAME; $("wc-meta-1").textContent = `${p1.CLASS || "-"} · RANK ${i1.rank} (${i1.avg.toFixed(0)}%)`;
+    $("wc-name-2").textContent = p2.NAME; $("wc-meta-2").textContent = `${p2.CLASS || "-"} · RANK ${i2.rank} (${i2.avg.toFixed(0)}%)`;
+    $("wc-card-1").className = "wc-fighter"; $("wc-card-2").className = "wc-fighter";
+    $("wc-win-1").disabled = wcMatchResolved || wcBusy;
+    $("wc-win-2").disabled = wcMatchResolved || wcBusy;
+    $("wc-spin-match").disabled = wcMatchResolved || wcBusy;
+    $("wc-next-match").disabled = !wcMatchResolved || wcBusy;
+    $("wc-status-1").onclick = () => bukaStatus(p1);
+    $("wc-status-2").onclick = () => bukaStatus(p2);
+    if (!wcMatchResolved) $("wc-banner").textContent = `PERTANDINGAN ${phaseName(wcPhaseCount)}: ${p1.NAME} VS ${p2.NAME}`;
+  }
+
+  const qWrap = $("wc-qualified-list"); qWrap.innerHTML = "";
+  wcQualified.forEach(id => { const p = getPlayer(id); if (p) buat("span", `▲ ${p.NAME}`, qWrap, "wc-chip qualified"); });
+
+  const eWrap = $("wc-eliminated-list"); eWrap.innerHTML = "";
+  wcEliminated.forEach(id => { const p = getPlayer(id); if (p) buat("span", `✕ ${p.NAME}`, eWrap, "wc-chip out"); });
 }
 
-function saveArcadeHistory() {
-  arcadeHistory.push(JSON.stringify(arcadeRounds));
-  if (arcadeHistory.length > 30) arcadeHistory.shift();
-}
+function resolveWcMatch(winnerSlot) {
+  if (wcBusy || wcMatchResolved || wcCurrentPair.length !== 2) return;
+  saveWcHistory();
+  const winId = wcCurrentPair[winnerSlot === 1 ? 0 : 1];
+  const loseId = wcCurrentPair[winnerSlot === 1 ? 1 : 0];
+  const winP = getPlayer(winId), loseP = getPlayer(loseId);
 
-function setMatchWinner(roundIdx, matchIdx, winnerId) {
-  if (arcadeBusy) return;
-  const match = arcadeRounds[roundIdx]?.[matchIdx];
-  if (!match || match.bye) return;
-  saveArcadeHistory();
-  match.winnerId = winnerId;
-  // Hapus ronde berikutnya jika sedang edit ulang ronde lama
-  arcadeRounds = arcadeRounds.slice(0, roundIdx + 1);
-  advanceArcadeIfReady();
+  wcQualified.push(winId);
+  wcEliminated.push(loseId);
+  wcMatchResolved = true;
+
+  $("wc-card-1").classList.toggle("advance-anim", winnerSlot === 1);
+  $("wc-card-1").classList.toggle("eliminated-anim", winnerSlot !== 1);
+  $("wc-card-2").classList.toggle("advance-anim", winnerSlot === 2);
+  $("wc-card-2").classList.toggle("eliminated-anim", winnerSlot !== 2);
+
+  const nextLabel = wcQualified.length === 1 && wcQueue.length === 0 ? "FINAL / JUARA" : phaseName(Math.max(2, wcQualified.length));
+  $("wc-banner").textContent = `${winP.NAME} MENANG — MAJU KE ${nextLabel}! (${loseP.NAME} ✕ GUGUR)`;
+  $("wc-win-1").disabled = true; $("wc-win-2").disabled = true; $("wc-spin-match").disabled = true;
+  $("wc-next-match").disabled = false;
+  $("wc-undo").disabled = false;
   SFX.access();
-  renderArcade();
 }
 
-function spinMatchWinner(roundIdx, matchIdx) {
-  if (arcadeBusy) return;
-  const match = arcadeRounds[roundIdx]?.[matchIdx];
-  if (!match || match.bye || !match.p2Id) return;
-  arcadeBusy = true;
-  SFX.boot();
-
-  const card = document.querySelector(`[data-match="${match.id}"]`);
-  const btns = card ? [...card.querySelectorAll(".fighter-btn")] : [];
+function spinWcMatch() {
+  if (wcBusy || wcMatchResolved || wcCurrentPair.length !== 2) return;
+  wcBusy = true; SFX.boot();
   let ticks = 0;
-  const totalTicks = 10;
-
   const timer = setInterval(() => {
-    btns.forEach(b => b.classList.remove("pulse-pick"));
-    const activeBtn = btns[ticks % 2];
-    if (activeBtn) activeBtn.classList.add("pulse-pick");
+    const slot = (ticks % 2) + 1;
+    $("wc-card-1").style.borderColor = slot === 1 ? "#ffd54a" : "#186491";
+    $("wc-card-2").style.borderColor = slot === 2 ? "#ffd54a" : "#186491";
     SFX.tick();
     ticks++;
-    if (ticks >= totalTicks) {
+    if (ticks >= 10) {
       clearInterval(timer);
-      const winnerId = Math.random() < 0.5 ? match.p1Id : match.p2Id;
-      arcadeBusy = false;
-      setMatchWinner(roundIdx, matchIdx, winnerId);
+      $("wc-card-1").style.borderColor = ""; $("wc-card-2").style.borderColor = "";
+      wcBusy = false;
+      resolveWcMatch(Math.random() < 0.5 ? 1 : 2);
     }
-  }, 110);
+  }, 115);
 }
 
-function renderArcade() {
-  $("arcade-setup").hidden = arcadeSetupMode !== "manual";
-  $("arcade-mode-auto").classList.toggle("active-mode", arcadeSetupMode === "auto");
-  $("arcade-mode-manual").classList.toggle("active-mode", arcadeSetupMode === "manual");
-  $("arcade-undo").disabled = arcadeHistory.length === 0 || arcadeBusy;
+$("wc-class").onchange = () => { SFX.click(); renderWcManualGrid(); };
+$("wc-rank").onchange = () => { SFX.click(); renderWcManualGrid(); };
+$("wc-mode-auto").onclick = () => { SFX.click(); wcMode = "auto"; renderWorldCup(); };
+$("wc-mode-manual").onclick = () => { SFX.click(); wcMode = "manual"; renderWorldCup(); };
+$("wc-pick-all").onclick = () => { SFX.click(); filterBy("wc-class","wc-rank").forEach(s => wcManualIds.add(s._id)); renderWcManualGrid(); };
+$("wc-clear-pick").onclick = () => { SFX.click(); wcManualIds.clear(); renderWcManualGrid(); };
 
-  if (arcadeSetupMode === "manual") renderArcadeManualGrid();
+$("wc-start").onclick = () => {
+  if (wcBusy) return;
+  let pool = wcMode === "manual"
+    ? data.filter(s => wcManualIds.has(s._id))
+    : shuffle(filterBy("wc-class", "wc-rank"));
+  if (pool.length < 2) { SFX.error(); $("status").textContent = "MINIMAL 2 PEMAIN UNTUK MULAI PIALA DUNIA."; return; }
+  wcHistory = []; wcQualified = []; wcEliminated = []; wcChampionId = null;
+  wcQueue = pool.map(s => s._id);
+  wcPhaseCount = wcQueue.length;
+  prepareNextWcMatch();
+  $("status").textContent = ""; SFX.access(); renderWorldCup();
+};
 
-  const roundsWrap = $("arcade-rounds");
-  roundsWrap.innerHTML = "";
-
-  const lastRound = arcadeRounds[arcadeRounds.length - 1];
-  const championId = lastRound && lastRound.length === 1 ? lastRound[0].winnerId : null;
-  const champion = championId ? getPlayerById(championId) : null;
-
-  if (champion) {
-    const info = getRankInfo(champion);
-    $("arcade-champion").hidden = false;
-    $("arcade-champion-name").textContent = champion.NAME;
-    $("arcade-champion-sub").textContent = `CLASS: ${champion.CLASS || "-"} | RANK: ${info.rank} (${info.avg.toFixed(1)}%)`;
-  } else {
-    $("arcade-champion").hidden = true;
-  }
-
-  arcadeRounds.forEach((matches, rIdx) => {
-    const col = buat("div", "", roundsWrap, "round-col");
-    const label = matches.length === 1 ? "FINAL" : matches.length === 2 ? "SEMI-FINAL" : `ROUND ${rIdx + 1}`;
-    buat("div", `${label} (${matches.length} MATCH)`, col, "round-title");
-
-    matches.forEach((m, mIdx) => {
-      const card = buat("div", "", col, "match-card");
-      card.dataset.match = m.id;
-      const head = buat("div", "", card, "match-head");
-      buat("span", m.id, head);
-      buat("span", m.bye ? "AUTO BYE" : m.winnerId ? "CLEARED" : "PENDING", head);
-
-      [m.p1Id, m.p2Id].forEach(pid => {
-        if (!pid) return;
-        const p = getPlayerById(pid);
-        if (!p) return;
-        const info = getRankInfo(p);
-        const btn = buat("button", "", card, "fighter-btn");
-        btn.type = "button";
-        if (m.winnerId) {
-          btn.classList.add(m.winnerId === pid ? "winner" : "loser");
-        }
-        btn.innerHTML = `<span>${p.NAME}</span><span>${info.rank} · ${info.avg.toFixed(0)}%</span>`;
-        btn.onclick = () => setMatchWinner(rIdx, mIdx, pid);
-      });
-
-      const actions = buat("div", "", card, "match-actions");
-      if (!m.bye) {
-        const spinBtn = buat("button", "SPIN MATCH", actions);
-        spinBtn.type = "button";
-        spinBtn.onclick = () => spinMatchWinner(rIdx, mIdx);
-      }
-      const p1 = getPlayerById(m.p1Id);
-      if (p1) {
-        const st1 = buat("button", "STATUS 1", actions);
-        st1.type = "button";
-        st1.onclick = () => bukaStatus(p1);
-      }
-      if (m.p2Id) {
-        const p2 = getPlayerById(m.p2Id);
-        const st2 = buat("button", "STATUS 2", actions);
-        st2.type = "button";
-        st2.onclick = () => bukaStatus(p2);
-      }
-    });
-  });
-}
-
-$("arcade-class").onchange = () => { SFX.click(); renderArcadeManualGrid(); };
-$("arcade-rank").onchange = () => { SFX.click(); renderArcadeManualGrid(); };
-$("arcade-mode-auto").onclick = () => { SFX.click(); arcadeSetupMode = "auto"; renderArcade(); };
-$("arcade-mode-manual").onclick = () => { SFX.click(); arcadeSetupMode = "manual"; renderArcade(); };
-
-$("arcade-pick-all").onclick = () => {
+$("wc-win-1").onclick = () => resolveWcMatch(1);
+$("wc-win-2").onclick = () => resolveWcMatch(2);
+$("wc-spin-match").onclick = spinWcMatch;
+$("wc-next-match").onclick = () => {
+  if (wcBusy || !wcMatchResolved) return;
+  saveWcHistory(); SFX.click(); prepareNextWcMatch(); renderWorldCup();
+};
+$("wc-undo").onclick = () => {
+  if (!wcHistory.length || wcBusy) return;
   SFX.click();
-  filterDataBySelect("arcade-class", "arcade-rank").forEach(s => manualSelectedIds.add(s._id));
-  renderArcadeManualGrid();
+  const snap = JSON.parse(wcHistory.pop());
+  wcQueue = snap.wcQueue; wcCurrentPair = snap.wcCurrentPair; wcQualified = snap.wcQualified;
+  wcEliminated = snap.wcEliminated; wcPhaseCount = snap.wcPhaseCount; wcChampionId = snap.wcChampionId;
+  wcMatchResolved = snap.wcMatchResolved;
+  renderWorldCup();
+};
+$("wc-reset").onclick = () => {
+  if (wcBusy) return;
+  SFX.click(); wcQueue = []; wcCurrentPair = []; wcQualified = []; wcEliminated = [];
+  wcChampionId = null; wcMatchResolved = false; wcHistory = []; renderWorldCup();
 };
 
-$("arcade-clear-pick").onclick = () => {
-  SFX.click();
-  manualSelectedIds.clear();
-  renderArcadeManualGrid();
-};
-
-$("arcade-start").onclick = () => {
-  if (arcadeBusy) return;
-  let pool = [];
-  if (arcadeSetupMode === "manual") {
-    pool = data.filter(s => manualSelectedIds.has(s._id));
-    if (pool.length < 2) {
-      SFX.error();
-      $("status").textContent = "SELECT AT LEAST 2 PLAYERS FOR MANUAL ARCADE.";
-      return;
-    }
-  } else {
-    pool = shuffle(filterDataBySelect("arcade-class", "arcade-rank"));
-    if (pool.length < 2) {
-      SFX.error();
-      $("status").textContent = "NEED AT LEAST 2 PLAYERS IN FILTER FOR ARCADE.";
-      return;
-    }
-  }
-  arcadeHistory = [];
-  arcadeRounds = [buildRoundMatches(pool, 0)];
-  advanceArcadeIfReady();
-  $("status").textContent = "";
-  SFX.access();
-  renderArcade();
-};
-
-$("arcade-undo").onclick = () => {
-  if (!arcadeHistory.length || arcadeBusy) return;
-  SFX.click();
-  arcadeRounds = JSON.parse(arcadeHistory.pop());
-  renderArcade();
-};
-
-$("arcade-reset").onclick = () => {
-  if (arcadeBusy) return;
-  SFX.click();
-  arcadeRounds = [];
-  arcadeHistory = [];
-  renderArcade();
-};
-
-/* VIEW SWITCHER */
-
+/* VIEW SWITCHER & TABLE */
 function setView(view) {
-  SFX.click();
-  activeView = view;
+  SFX.click(); activeView = view;
   $("wadah-tabel").hidden = view !== "table";
   $("spin-panel").hidden = view !== "spin";
-  $("arcade-panel").hidden = view !== "arcade";
+  $("worldcup-panel").hidden = view !== "wc";
   $("cari").hidden = view !== "table";
-
   $("mode-table").classList.toggle("active-mode", view === "table");
   $("mode-spin").classList.toggle("active-mode", view === "spin");
-  $("mode-arcade").classList.toggle("active-mode", view === "arcade");
-
+  $("mode-wc").classList.toggle("active-mode", view === "wc");
   tampilkan();
 }
-
 $("mode-table").onclick = () => setView("table");
 $("mode-spin").onclick = () => setView("spin");
-$("mode-arcade").onclick = () => setView("arcade");
-
-/* TABLE AND SEARCH */
+$("mode-wc").onclick = () => setView("wc");
 
 function tampilkan() {
   const kata = $("cari").value.trim().toLowerCase();
-  const cocok = kata
-    ? data.filter(s => (s.NAME || "").toLowerCase().includes(kata) || (s.CLASS || "").toLowerCase().includes(kata))
-    : data;
-
+  const cocok = kata ? data.filter(s => (s.NAME||"").toLowerCase().includes(kata) || (s.CLASS||"").toLowerCase().includes(kata)) : data;
   $("daftar").innerHTML = "";
   cocok.forEach((s, idx) => {
     const tr = buat("tr","",$("daftar"));
     buat("td",String(idx+1).padStart(2,"0"),tr,"td-no");
-    buat("td", s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME, tr, "td-name");
+    buat("td",s.CLASS?`${s.NAME} [${s.CLASS}]`:s.NAME,tr,"td-name");
     ["READING","SPEAKING","LISTENING","WRITING"].forEach(k => buat("td",(s[k]||"0")+"%",tr,"td-stat"));
     buat("td",s.STRENGTH||s.STRENGHT||"-",tr,"td-note");
     buat("td",s.WEAKNESS||"-",tr,"td-note");
     tr.onclick = () => bukaStatus(s);
   });
-
-  isiSelectKelas("filter-class");
-  isiSelectKelas("arcade-class");
-  syncSpinUI();
-  renderArcade();
+  isiSelectKelas("filter-class"); isiSelectKelas("wc-class");
+  syncSpinUI(); renderWorldCup();
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
-  else if (activeView === "arcade") $("status").textContent = "CHOOSE AUTO OR MANUAL PICK, START QUALIFIERS, THEN PLAY MATCH BY MATCH.";
+  else if (activeView === "wc") $("status").textContent = "PILIH ACAK/MANUAL, MULAI TURNAMEN, LALU MENANGKAN ATAU SPIN TIAP MATCH.";
   else if (!cocok.length) $("status").textContent = "PLAYER NOT FOUND.";
   else $("status").textContent = "";
 }
 
-/* WELCOME AND LOGIN */
-
+/* AUTH & SHEET */
 $("welcome").onclick = () => { SFX.boot(); $("welcome").hidden = true; $("kunci").hidden = false; $("sandi").focus(); };
 $("kunci").onsubmit = e => {
   e.preventDefault();
-  if ($("sandi").value === KATA_SANDI) {
-    SFX.access(); $("kunci").hidden = true; $("utama").hidden = false; $("cari").focus();
-  } else {
-    SFX.error(); $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE."; $("sandi").value = ""; $("sandi").focus();
-  }
+  if ($("sandi").value === KATA_SANDI) { SFX.access(); $("kunci").hidden = true; $("utama").hidden = false; $("cari").focus(); }
+  else { SFX.error(); $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE."; $("sandi").value = ""; $("sandi").focus(); }
 };
 $("cari").oninput = tampilkan;
 
-/* GOOGLE SHEETS */
-
 async function muatDatabase() {
   try {
-    const response = await fetch(SHEET_URL);
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    const baris = bacaCSV(await response.text());
-    const posisi = baris.findIndex(b => b.some(x => x.trim().toUpperCase() === "NAME"));
-    if (posisi < 0) throw new Error("Kolom NAME tidak ditemukan.");
-    const kolom = baris[posisi].map(x => x.trim().toUpperCase());
-
-    data = baris.slice(posisi + 1)
-      .map((b, idx) => {
-        const obj = Object.fromEntries(kolom.map((k, i) => [k, (b[i] || "").trim()]));
-        obj._id = `${idx}__${obj.NAME || ""}__${obj.CLASS || ""}`;
-        return obj;
-      })
-      .filter(s => s.NAME);
-
-    keadaan = "siap";
-    $("stat-total").textContent = data.length;
-    $("stat-db").textContent = "LIVE DATA";
-  } catch (err) {
-    console.error("DATABASE ERROR:", err);
-    keadaan = "gagal";
-    $("stat-db").textContent = "OFFLINE";
-  }
+    const res = await fetch(SHEET_URL);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const baris = bacaCSV(await res.text());
+    const pos = baris.findIndex(b => b.some(x => x.trim().toUpperCase() === "NAME"));
+    if (pos < 0) throw new Error("Kolom NAME tidak ditemukan.");
+    const kolom = baris[pos].map(x => x.trim().toUpperCase());
+    data = baris.slice(pos+1).map((b, idx) => {
+      const obj = Object.fromEntries(kolom.map((k,i) => [k, (b[i]||"").trim()]));
+      obj._id = `${idx}__${obj.NAME||""}__${obj.CLASS||""}`;
+      return obj;
+    }).filter(s => s.NAME);
+    keadaan = "siap"; $("stat-total").textContent = data.length; $("stat-db").textContent = "LIVE DATA";
+  } catch (err) { console.error(err); keadaan = "gagal"; $("stat-db").textContent = "OFFLINE"; }
   tampilkan();
 }
 
