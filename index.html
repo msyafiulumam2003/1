@@ -818,6 +818,8 @@ const KATA_SANDI = "12345";
 const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
 
+const SYSTEM_NOTIFY_SRC = "system-notify.mp3";
+
 const DURASI_BUKA = 900;
 const DURASI_TUTUP = 700;
 const SFX_MASTER = 0.85;
@@ -835,11 +837,15 @@ let animasi = [];
 let sedangMenutup = false;
 let rodaStepTerakhir = 0;
 
-/* SOLO LEVELING SYSTEM SOUND ENGINE (CRISP CHIMES + SUB-BASS + GLASS FILTER) */
+/* SOLO LEVELING SYSTEM SOUND ENGINE + CUSTOM CLIP */
 
 let audioCtx = null;
 let audioOut = null;
 let sfxAktif = true;
+
+const systemNotifyAudio = new Audio(SYSTEM_NOTIFY_SRC);
+systemNotifyAudio.preload = "auto";
+systemNotifyAudio.volume = 0.9;
 
 function getAudio() {
   if (!sfxAktif) return null;
@@ -906,7 +912,6 @@ function subPulse(freq = 68, dur = 0.55, peak = 0.45, delay = 0) {
 }
 
 const SFX = {
-  // Awakening chime + sub drop (gaya System muncul)
   boot() {
     subPulse(72, 0.7, 0.5, 0);
     tone({ freq: 440, endFreq: 880, type: "sine", dur: 0.28, gainPeak: 0.24, filterFreq: 5500, delay: 0.02 });
@@ -914,7 +919,6 @@ const SFX = {
     tone({ freq: 1760, type: "sine", dur: 0.65, gainPeak: 0.12, filterFreq: 8500, delay: 0.19 });
   },
 
-  // Notification triad renyah (System quest/access cleared)
   access() {
     subPulse(82, 0.45, 0.32, 0);
     [880, 1174.66, 1760].forEach((f, i) => {
@@ -939,25 +943,21 @@ const SFX = {
     });
   },
 
-  // Warning tone tanpa suara kasar berlebihan
   error() {
     subPulse(65, 0.35, 0.35, 0);
     tone({ freq: 311.13, endFreq: 277.18, type: "triangle", dur: 0.22, gainPeak: 0.3, filterFreq: 1800, delay: 0 });
     tone({ freq: 277.18, endFreq: 207.65, type: "triangle", dur: 0.28, gainPeak: 0.28, filterFreq: 1500, delay: 0.15 });
   },
 
-  // Klik kaca/UI renyah
   click() {
     tone({ freq: 1650, endFreq: 980, type: "sine", dur: 0.07, gainPeak: 0.22, filterFreq: 6800, attack: 0.003 });
     tone({ freq: 3100, type: "triangle", dur: 0.045, gainPeak: 0.09, filterFreq: 8500, delay: 0.005, attack: 0.002 });
   },
 
-  // Tick roda 3D halus seperti detent presisi
   tick() {
     tone({ freq: 1420, endFreq: 760, type: "sine", dur: 0.045, gainPeak: 0.15, filterFreq: 5500, attack: 0.002 });
   },
 
-  // Status Window buka / tutup (glass sweep + chime)
   window(buka = true) {
     if (buka) {
       subPulse(64, 0.55, 0.45, 0);
@@ -970,7 +970,6 @@ const SFX = {
     }
   },
 
-  // Glitch tipis bernuansa data shimmer
   glitch() {
     const ctx = getAudio();
     if (!ctx || !audioCtx || audioCtx.state !== "running") return;
@@ -994,6 +993,14 @@ const SFX = {
     src.start();
   }
 };
+
+function playSystemNotify() {
+  if (!sfxAktif) return;
+  systemNotifyAudio.currentTime = 0;
+  systemNotifyAudio.play().catch(() => {
+    SFX.window(true);
+  });
+}
 
 setInterval(() => {
   if (!$("utama").hidden && document.visibilityState === "visible") {
@@ -1132,7 +1139,7 @@ const RANK = [
 
 function bukaStatus(s) {
 
-  SFX.window(true);
+  playSystemNotify();
 
   $("nama").textContent = "Name: " + (s.NAME || "-");
   $("kelas").textContent = "Class: " + (s.CLASS || "-");
