@@ -46,7 +46,7 @@ tbody tr:hover{background:#12304a}
 .footer{text-align:center;color:#5e7895;font-size:12px;letter-spacing:2px;margin-top:22px}
 .modal{display:none;position:fixed;inset:0;background:#020711dc;z-index:10;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
-.modal-card{width:min(520px,100%);background:linear-gradient(145deg,#10243a,#07111e);border:1px solid var(--cyan);box-shadow:0 0 50px #168cff35;padding:26px;position:relative}
+.modal-card{width:min(520px,100%);max-height:90vh;overflow-y:auto;background:linear-gradient(145deg,#10243a,#07111e);border:1px solid var(--cyan);box-shadow:0 0 50px #168cff35;padding:26px;position:relative}
 .close{position:absolute;right:18px;top:14px;border:0;background:none;color:var(--cyan);font-size:27px;cursor:pointer}
 .modal-kicker{font:10px Orbitron,sans-serif;color:var(--cyan);letter-spacing:3px}
 #modalName{font:700 23px Orbitron,sans-serif;margin:12px 0 24px;overflow-wrap:anywhere}
@@ -108,41 +108,41 @@ const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9
 let players = [];
 const list = document.getElementById("playerList");
 
+function parseCSV(text) {
+  const rows=[]; let row=[]; let value=""; let quoted=false;
+  for(let i=0;i<text.length;i++){
+    const char=text[i];
+    if(char === '"'){
+      if(quoted && text[i+1] === '"'){value+='"';i++;}
+      else quoted=!quoted;
+    } else if(char === "," && !quoted){row.push(value.trim());value="";}
+    else if((char === "\n" || char === "\r") && !quoted){
+      if(char === "\r" && text[i+1] === "\n") i++;
+      row.push(value.trim());
+      if(row.some(cell=>cell!=="")) rows.push(row);
+      row=[];value="";
+    } else value+=char;
+  }
+  row.push(value.trim());
+  if(row.some(cell=>cell!=="")) rows.push(row);
+  return rows;
+}
+
 async function loadPlayers() {
-  list.innerHTML = `<tr><td colspan="8" class="loading">LOADING SYSTEM DATA...</td></tr>`;
   try {
     const response = await fetch(SHEET_URL + "&cache=" + Date.now(), {cache:"no-store"});
     if (!response.ok) throw new Error("Gagal mengambil data spreadsheet");
     const csv = await response.text();
 
-    function parseCSV(text) {
-      const rows=[]; let row=[]; let value=""; let quoted=false;
-      for(let i=0;i<text.length;i++){
-        const char=text[i];
-        if(char === '"'){
-          if(quoted && text[i+1] === '"'){value+='"';i++;}
-          else quoted=!quoted;
-        } else if(char === "," && !quoted){row.push(value.trim());value="";}
-        else if((char === "\n" || char === "\r") && !quoted){
-          if(char === "\r" && text[i+1] === "\n") i++;
-          row.push(value.trim());
-          if(row.some(cell=>cell!=="")) rows.push(row);
-          row=[];value="";
-        } else value+=char;
-      }
-      row.push(value.trim());
-      if(row.some(cell=>cell!=="")) rows.push(row);
-      return rows;
-    }
-
     const rows=parseCSV(csv.replace(/^\uFEFF/,""));
-    if(rows.length<2) throw new Error("Data spreadsheet kosong atau format CSV tidak sesuai");
-    const headers=rows[0].map(h=>h.trim().toUpperCase().replace(/\s+/g,"_"));
+    const start=rows.findIndex(r=>r.some(c=>c.toUpperCase()==="NAME"));
+    if(start<0) throw new Error("Kolom NAME tidak ditemukan");
+    const headers=rows[start].map(h=>h.toUpperCase().replace(/\s+/g,"_"));
     const get=(row,...keys)=>{
       const index=keys.map(key=>headers.indexOf(key)).find(index=>index!==-1);
       return index===undefined ? "" : (row[index]||"").trim();
     };
-    players=rows.slice(1).map((row,index)=>({
+    players=rows.slice(start+1).map((row,index)=>({
       no:Number(get(row,"NO"))||index+1,
       name:get(row,"NAME"),
       reading:Number(get(row,"READING"))||0,
@@ -152,10 +152,10 @@ async function loadPlayers() {
       strength:get(row,"STRENGTH","STRENGHT"),
       weakness:get(row,"WEAKNESS")
     })).filter(p=>p.name);
-    renderPlayers(players);
+    applySearch();
   } catch(error) {
     console.error("SYSTEM ERROR:",error);
-    list.innerHTML=`<tr><td colspan="8" class="loading error">SYSTEM ERROR: FAILED TO LOAD DATABASE<br><small>${error.message}</small><br><small>Pastikan Google Sheets sudah dipublikasikan sebagai CSV.</small></td></tr>`;
+    list.innerHTML=`<tr><td colspan="8" class="loading error">SYSTEM ERROR: FAILED TO LOAD DATABASE<br><small>${escapeHTML(error.message)}</small></td></tr>`;
     document.getElementById("total").textContent="!";
   }
 }
@@ -165,12 +165,12 @@ function renderPlayers(data){
     <tr onclick="showDetails(${p.no})">
       <td class="number">${String(p.no).padStart(2,"0")}</td>
       <td class="player">${escapeHTML(p.name)}</td>
-      <td class="score">${p.reading}</td><td class="score">${p.speaking}</td>
-      <td class="score">${p.listening}</td><td class="score">${p.writing}</td>
+      <td class="score">${p.reading}%</td><td class="score">${p.speaking}%</td>
+      <td class="score">${p.listening}%</td><td class="score">${p.writing}%</td>
       <td class="strength">${escapeHTML(p.strength)}</td><td class="weakness">${escapeHTML(p.weakness)}</td>
     </tr>`).join("");
   if(!data.length) list.innerHTML=`<tr><td colspan="8" class="loading">NO PLAYER FOUND</td></tr>`;
-  document.getElementById("total").textContent=data.length;
+  document.getElementById("total").textContent=players.length;
 }
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -187,10 +187,11 @@ function showDetails(no){
   document.getElementById("modal").classList.add("show");
 }
 function closeModal(){document.getElementById("modal").classList.remove("show");}
-document.getElementById("search").addEventListener("input",e=>{
-  const value=e.target.value.toLowerCase();
+function applySearch(){
+  const value=document.getElementById("search").value.toLowerCase();
   renderPlayers(players.filter(p=>p.name.toLowerCase().includes(value)||String(p.no).includes(value)));
-});
+}
+document.getElementById("search").addEventListener("input",applySearch);
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 loadPlayers();
