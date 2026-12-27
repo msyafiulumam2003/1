@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THE SECRET | SOLO LEVELING SYSTEM</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -17,9 +16,7 @@
   --panel:#06182b;
   --muted:#5596b8;
 }
-
 *{box-sizing:border-box}
-
 body{
   margin:0;
   min-height:100vh;
@@ -33,9 +30,7 @@ body{
     #020814;
   background-size:100% 100%,40px 40px,40px 40px,auto;
 }
-
 [hidden]{display:none!important}
-
 button,input{
   font:inherit;
   color:var(--light);
@@ -43,7 +38,6 @@ button,input{
   border:1px solid var(--border);
   outline:none;
 }
-
 button{
   cursor:pointer;
   padding:10px 17px;
@@ -52,22 +46,19 @@ button{
   letter-spacing:.08em;
   transition:.2s;
 }
-
 button:hover{
   color:white;
   border-color:var(--cyan);
   box-shadow:0 0 18px #00cfff66;
   background:#073052;
 }
-
 input{padding:11px 14px}
-
 input:focus{
   border-color:var(--cyan);
   box-shadow:0 0 12px #00cfff44;
 }
 
-/* GLOBAL TV SIGNAL GLITCH */
+/* GLOBAL GLITCH */
 
 body::before,
 body::after{
@@ -79,7 +70,6 @@ body::after{
   pointer-events:none;
   z-index:9999;
 }
-
 body::before{
   background:
     linear-gradient(transparent 0%,transparent 15%,#00cfff30 15.2%,#00aaff10 15.5%,transparent 16%),
@@ -88,7 +78,6 @@ body::before{
   opacity:0;
   animation:global-signal 6s infinite steps(1);
 }
-
 body::after{
   background:
     linear-gradient(90deg,transparent,#00cfff30 30%,transparent 45%),
@@ -98,14 +87,12 @@ body::after{
   opacity:0;
   animation:signal-tear 7s infinite steps(1);
 }
-
 @keyframes global-signal{
   0%,12%,14%,35%,37%,60%,62%,100%{opacity:0}
   13%{opacity:.8;background-position:0 0,0 0,0 0}
   36%{opacity:.6;background-position:0 30%,0 50%,0 90%}
   61%{opacity:.8;background-position:0 70%,0 20%,0 40%}
 }
-
 @keyframes signal-tear{
   0%,19%,21%,48%,50%,76%,78%,100%{opacity:0;transform:translateX(0)}
   20%{opacity:.9;transform:translateX(-12px);background-position:0 12%,0 80%}
@@ -129,20 +116,17 @@ body::after{
   position:relative;
   z-index:1;
 }
-
 #welcome strong{
   font:900 clamp(2rem,8vw,4.5rem) 'Orbitron';
   color:white;
   text-shadow:0 0 10px #00cfff,0 0 30px #008cff,0 0 60px #0066ff;
   animation:welcome-glow 2s infinite;
 }
-
 #welcome span{
   color:var(--cyan);
   font:.75rem 'Orbitron';
   letter-spacing:.25em;
 }
-
 @keyframes welcome-glow{
   50%{text-shadow:0 0 30px #00cfff,0 0 70px #007bff}
 }
@@ -163,22 +147,13 @@ body::after{
   position:relative;
   z-index:1;
 }
-
 #kunci h2{
   margin:0;
   font:700 1rem 'Orbitron';
   color:var(--cyan);
 }
-
-#sandi{
-  text-align:center;
-  letter-spacing:.3em;
-}
-
-#salah{
-  color:#ff5b79;
-  margin:0;
-}
+#sandi{text-align:center;letter-spacing:.3em}
+#salah{color:#ff5b79;margin:0}
 
 /* TOP BAR */
 
@@ -193,16 +168,13 @@ body::after{
   font:.7rem 'Orbitron';
   letter-spacing:.12em;
 }
-
 .badge-sys{
   background:#062c4d;
   border:1px solid var(--blue);
   padding:6px 10px;
   color:var(--cyan);
 }
-
 .status-online{color:#56eaff}
-
 .dot{
   display:inline-block;
   width:8px;
@@ -213,7 +185,6 @@ body::after{
   margin-right:7px;
   animation:dot-pulse 1.5s infinite;
 }
-
 @keyframes dot-pulse{50%{opacity:.3}}
 
 /* MAIN */
@@ -223,12 +194,7 @@ body::after{
   margin:auto;
   padding:38px 20px 60px;
 }
-
-.hero{
-  text-align:center;
-  margin-bottom:35px;
-}
-
+.hero{text-align:center;margin-bottom:35px}
 .sub-badge{
   display:inline-block;
   padding:6px 14px;
@@ -239,7 +205,6 @@ body::after{
   font:.7rem 'Orbitron';
   letter-spacing:.18em;
 }
-
 h1{
   margin:0;
   font:900 clamp(2rem,6vw,3.7rem) 'Orbitron';
@@ -247,7 +212,6 @@ h1{
   letter-spacing:.13em;
   text-shadow:0 0 20px #00aaff,0 0 45px #0066ff;
 }
-
 .subtitle{
   color:#6daed0;
   font:.75rem 'Orbitron';
@@ -262,20 +226,17 @@ h1{
   gap:16px;
   margin-bottom:28px;
 }
-
 .stat-card{
   background:linear-gradient(135deg,#082440,#041324);
   border:1px solid #096b9d;
   padding:20px;
   box-shadow:inset 0 0 20px #008cff0a;
 }
-
 .stat-label{
   font:.65rem 'Orbitron';
   color:#75a9c8;
   margin-bottom:12px;
 }
-
 .stat-value{
   font:700 1.5rem 'Orbitron';
   color:var(--cyan);
@@ -289,7 +250,6 @@ h1{
   border:1px solid #087db7;
   box-shadow:0 0 25px #007bff1a;
 }
-
 .db-toolbar{
   display:flex;
   justify-content:space-between;
@@ -299,35 +259,25 @@ h1{
   padding:16px 20px;
   border-bottom:1px solid var(--border);
 }
-
 .db-title{
   font:.8rem 'Orbitron';
   color:white;
   letter-spacing:.1em;
 }
-
 .db-title span{color:var(--blue)}
-
 .db-controls{
   display:flex;
   flex:1;
   justify-content:flex-end;
   gap:10px;
 }
-
 #cari{width:min(300px,100%)}
-
-.table-wrap{
-  width:100%;
-  overflow-x:auto;
-}
-
+.table-wrap{width:100%;overflow-x:auto}
 table{
   width:100%;
   border-collapse:collapse;
   text-align:left;
 }
-
 th{
   padding:14px 16px;
   background:#082644;
@@ -336,40 +286,22 @@ th{
   border-bottom:1px solid #087db7;
   white-space:nowrap;
 }
-
 td{
   padding:13px 16px;
   border-bottom:1px solid #12324b;
   font-weight:600;
 }
-
 tbody tr{cursor:pointer}
 tbody tr:hover{background:#00aaff12}
-
-.td-no{
-  color:#5596b8;
-  font-family:'Orbitron';
-}
-
-.td-name{
-  color:white;
-  font-family:'Orbitron';
-  font-size:.8rem;
-}
-
-.td-stat{
-  color:#55e2ff;
-  font-family:'Orbitron';
-  font-size:.8rem;
-}
-
+.td-no{color:#5596b8;font-family:'Orbitron'}
+.td-name{color:white;font-family:'Orbitron';font-size:.8rem}
+.td-stat{color:#55e2ff;font-family:'Orbitron';font-size:.8rem}
 .td-note{
   max-width:200px;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
 }
-
 #status{
   padding:20px;
   text-align:center;
@@ -390,7 +322,6 @@ tbody tr:hover{background:#00aaff12}
   user-select:none;
   overflow:hidden;
 }
-
 #drum{
   position:absolute;
   left:0;
@@ -400,7 +331,6 @@ tbody tr:hover{background:#00aaff12}
   transform-style:preserve-3d;
   transform:translateZ(-61px);
 }
-
 .wajah{
   position:absolute;
   inset:0;
@@ -427,12 +357,10 @@ dialog{
   border:0;
   color:var(--light);
 }
-
 dialog::backdrop{
   background:#000814ed;
   backdrop-filter:blur(5px);
 }
-
 #kartu{
   position:relative;
   isolation:isolate;
@@ -445,26 +373,15 @@ dialog::backdrop{
   border:1px solid #20cfff;
   box-shadow:0 0 20px #00aaff55,0 0 50px #007bff33,inset 0 0 35px #008cff22;
 }
-
-/* HOLOGRAM OPENING ANIMATION */
-
 #jendela[open]{animation:none}
-
 #kartu{clip-path:inset(49.5% 50% 49.5% 50%)}
 
 #jendela.membuka #kartu{
-  animation:
-    system-materialize 850ms cubic-bezier(.16,1,.3,1) forwards,
-    status-glitch-jitter 850ms steps(1,end) forwards;
+  animation:system-materialize 850ms cubic-bezier(.16,1,.3,1) forwards,
+            status-glitch-jitter 850ms steps(1,end) forwards;
 }
-
-/* DIGITAL GLITCH / HERET-HERET */
-
 @keyframes status-glitch-jitter{
-  0%{
-    transform:translateX(0) skewX(0);
-    filter:brightness(4) drop-shadow(0 0 18px #00cfff);
-  }
+  0%{transform:translateX(0) skewX(0);filter:brightness(4) drop-shadow(0 0 18px #00cfff)}
   7%{transform:translateX(-7px) skewX(-2deg)}
   11%{transform:translateX(6px) skewX(2deg)}
   17%{transform:translateX(-4px) scaleX(1.015)}
@@ -476,37 +393,17 @@ dialog::backdrop{
   63%{transform:translateX(-2px) skewX(-.5deg)}
   72%{transform:translateX(1px)}
   84%{transform:translateX(-1px)}
-  100%{
-    transform:translateX(0) skewX(0);
-    filter:brightness(1) drop-shadow(0 0 0 transparent);
-  }
+  100%{transform:translateX(0) skewX(0);filter:brightness(1) drop-shadow(0 0 0 transparent)}
 }
-
 @keyframes system-materialize{
-  0%{
-    clip-path:inset(49.5% 50% 49.5% 50%);
-    opacity:0;
-    filter:brightness(4);
-  }
-  25%{
-    clip-path:inset(49% 0 49% 0);
-    opacity:1;
-    filter:brightness(3);
-  }
-  60%{
-    clip-path:inset(0 0 0 0);
-    opacity:1;
-    filter:brightness(2);
-  }
+  0%{clip-path:inset(49.5% 50% 49.5% 50%);opacity:0;filter:brightness(4)}
+  25%{clip-path:inset(49% 0 49% 0);opacity:1;filter:brightness(3)}
+  60%{clip-path:inset(0 0 0 0);opacity:1;filter:brightness(2)}
   80%{filter:brightness(1.5)}
-  100%{
-    clip-path:inset(0 0 0 0);
-    opacity:1;
-    filter:brightness(1);
-  }
+  100%{clip-path:inset(0 0 0 0);opacity:1;filter:brightness(1)}
 }
 
-/* HORIZONTAL LIGHT BEAM */
+/* OPENING BEAM */
 
 #kartu .beam{
   position:absolute;
@@ -520,20 +417,15 @@ dialog::backdrop{
   pointer-events:none;
   opacity:0;
 }
-
 #jendela.membuka #kartu .beam{
   animation:beam-flash .85s ease-out forwards;
 }
-
 @keyframes beam-flash{
   0%{opacity:1;height:3px;transform:scaleX(0)}
   25%{opacity:1;height:3px;transform:scaleX(1)}
   55%{opacity:.7;height:100%}
   100%{opacity:0;height:100%}
 }
-
-/* HOLOGRAM SCANNER */
-
 #kartu::before{
   content:"";
   position:absolute;
@@ -544,13 +436,12 @@ dialog::backdrop{
   background-size:100% 200%;
   animation:hologram-scan 3s linear infinite;
 }
-
 @keyframes hologram-scan{
   from{background-position:0 -100%}
   to{background-position:0 200%}
 }
 
-/* CRITICAL ERROR GLITCH */
+/* CRITICAL ERROR PANEL */
 
 #glitch-overlay{
   position:absolute;
@@ -570,11 +461,9 @@ dialog::backdrop{
   opacity:0;
   visibility:hidden;
 }
-
 #jendela.membuka #glitch-overlay{
   animation:critical-flash 3s steps(1) forwards;
 }
-
 .error-content{
   position:relative;
   z-index:5;
@@ -584,7 +473,6 @@ dialog::backdrop{
   font-family:'Orbitron',sans-serif;
   text-shadow:0 0 10px #00cfff,0 0 25px #007bff;
 }
-
 .error-line{
   color:#8beaff;
   font-size:clamp(8px,2vw,12px);
@@ -592,7 +480,6 @@ dialog::backdrop{
   font-weight:900;
   margin-bottom:25px;
 }
-
 .warning-icon{
   color:#20dfff;
   font-size:clamp(65px,17vw,105px);
@@ -600,7 +487,6 @@ dialog::backdrop{
   font-weight:900;
   text-shadow:0 0 10px #00aaff,0 0 35px #00cfff;
 }
-
 .error-title{
   margin-top:12px;
   color:#20dfff;
@@ -608,21 +494,18 @@ dialog::backdrop{
   font-weight:900;
   letter-spacing:1px;
 }
-
 .error-subtitle{
   margin-top:12px;
   color:white;
   font-size:clamp(8px,2vw,11px);
   letter-spacing:1px;
 }
-
 .error-footer{
   display:flex;
   justify-content:space-between;
   gap:5px;
   margin-top:35px;
 }
-
 .error-footer span{
   flex:1;
   padding:7px 4px;
@@ -631,7 +514,6 @@ dialog::backdrop{
   background:#002747;
   font-size:clamp(6px,1.5vw,9px);
 }
-
 @keyframes critical-flash{
   0%,100%{opacity:0;visibility:hidden}
   5%{opacity:1;visibility:visible}
@@ -646,9 +528,6 @@ dialog::backdrop{
   75%{opacity:.5}
   85%{opacity:0}
 }
-
-/* TV DISTORTION */
-
 #glitch-overlay .noise{
   position:absolute;
   inset:-50%;
@@ -659,7 +538,6 @@ dialog::backdrop{
   mix-blend-mode:screen;
   animation:tv-noise .12s steps(2) infinite;
 }
-
 #glitch-overlay .tear{
   position:absolute;
   left:-10%;
@@ -669,7 +547,6 @@ dialog::backdrop{
   box-shadow:0 0 15px #00cfff;
   animation:tv-tear .2s steps(3) infinite;
 }
-
 @keyframes tv-noise{
   0%{transform:translate(0,0)}
   20%{transform:translate(-5%,8%)}
@@ -678,7 +555,6 @@ dialog::backdrop{
   80%{transform:translate(6%,7%)}
   100%{transform:translate(-3%,-5%)}
 }
-
 @keyframes tv-tear{
   0%{top:15%;transform:translateX(-8%)}
   30%{top:60%;transform:translateX(5%)}
@@ -697,14 +573,12 @@ dialog::backdrop{
   font:.65rem 'Orbitron';
   letter-spacing:.16em;
 }
-
 .win-top b{
   color:#b4f5ff;
   background:#053454;
   border:1px solid #00bfff;
   padding:4px 8px;
 }
-
 h3{
   width:100%;
   margin:0 0 18px;
@@ -718,7 +592,6 @@ h3{
   color:white;
   text-shadow:0 0 12px #00cfff;
 }
-
 .kepala{
   display:flex;
   justify-content:space-between;
@@ -728,18 +601,8 @@ h3{
   background:#04182b;
   border:1px solid #087db7;
 }
-
-#nama{
-  font:700 1rem 'Orbitron';
-  color:white;
-}
-
-#kelas{
-  margin-top:5px;
-  color:#7edfff;
-  font:.7rem 'Orbitron';
-}
-
+#nama{font:700 1rem 'Orbitron';color:white}
+#kelas{margin-top:5px;color:#7edfff;font:.7rem 'Orbitron'}
 .kotakrank{
   display:flex;
   flex-direction:column;
@@ -748,7 +611,6 @@ h3{
   color:#7eb5d1;
   font:.65rem 'Orbitron';
 }
-
 #rank{
   width:52px;
   height:52px;
@@ -761,7 +623,6 @@ h3{
   border:1.5px solid var(--warna);
   box-shadow:0 0 15px var(--warna);
 }
-
 .label{
   display:flex;
   justify-content:space-between;
@@ -769,7 +630,6 @@ h3{
   color:#80dfff;
   font:.72rem 'Orbitron';
 }
-
 .bar{
   height:9px;
   margin-top:6px;
@@ -777,7 +637,6 @@ h3{
   background:#020b17;
   border:1px solid #087db7;
 }
-
 .bar i{
   display:block;
   height:100%;
@@ -786,14 +645,12 @@ h3{
   background:linear-gradient(90deg,#0066ff,#00cfff,#b4f5ff);
   box-shadow:0 0 12px #00bfff;
 }
-
 .notes-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
   margin-top:18px;
 }
-
 p.info{
   margin:0;
   padding:11px 13px;
@@ -802,14 +659,12 @@ p.info{
   font-size:.95rem;
   line-height:1.4;
 }
-
 p.info b{
   display:block;
   margin-bottom:4px;
   color:#50dfff;
   font:.65rem 'Orbitron';
 }
-
 #tutup{
   width:100%;
   margin-top:16px;
@@ -819,33 +674,119 @@ p.info b{
   border:1px solid #20caff;
   font:.75rem 'Orbitron';
 }
-
 #tutup:hover{
   background:#07517b;
   box-shadow:0 0 18px #00cfff;
 }
 
-/* RESPONSIVE */
+/* FULL SCREEN BLUE GLITCH EVERY 3 SECONDS */
+
+#screen-glitch{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  pointer-events:none;
+  visibility:hidden;
+  opacity:0;
+  background:rgba(0,18,48,0);
+  mix-blend-mode:screen;
+}
+#screen-glitch.active{
+  visibility:visible;
+  animation:screen-glitch-cycle 3s steps(1,end) infinite;
+}
+#screen-glitch .blue-flash{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,rgba(0,90,255,.08),rgba(0,210,255,.25),rgba(0,65,255,.12));
+  opacity:0;
+}
+#screen-glitch .horizontal-tear{
+  position:absolute;
+  left:-5%;
+  width:110%;
+  height:clamp(5px,2vh,18px);
+  background:linear-gradient(90deg,transparent,#00aaff,#b8f7ff,#008cff,transparent);
+  box-shadow:0 0 12px #00cfff,0 0 30px #007bff;
+  opacity:0;
+}
+#screen-glitch .scanlines{
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,rgba(0,190,255,.28) 4px,transparent 5px);
+  opacity:0;
+}
+#screen-glitch .side-glitch{
+  position:absolute;
+  left:0;
+  right:0;
+  height:18%;
+  background:linear-gradient(90deg,rgba(0,70,255,0),rgba(0,190,255,.22),rgba(150,240,255,.12),rgba(0,70,255,0));
+  opacity:0;
+}
+#screen-glitch.active .blue-flash{
+  animation:blue-screen-flash 3s steps(1,end) infinite;
+}
+#screen-glitch.active .horizontal-tear{
+  animation:horizontal-screen-tear 3s steps(1,end) infinite;
+}
+#screen-glitch.active .scanlines{
+  animation:screen-scanline-flash 3s steps(1,end) infinite;
+}
+#screen-glitch.active .side-glitch{
+  animation:side-screen-tear 3s steps(1,end) infinite;
+}
+@keyframes screen-glitch-cycle{
+  0%,8%{visibility:visible;opacity:1}
+  9%,100%{visibility:hidden;opacity:0}
+}
+@keyframes blue-screen-flash{
+  0%{opacity:.65}
+  2%{opacity:.18}
+  4%{opacity:.48}
+  6%{opacity:.12}
+  8%,100%{opacity:0}
+}
+@keyframes horizontal-screen-tear{
+  0%{top:17%;opacity:1;transform:translateX(-2%)}
+  2%{top:72%;opacity:.9;transform:translateX(3%)}
+  4%{top:39%;opacity:1;transform:translateX(-4%)}
+  6%{top:86%;opacity:.75;transform:translateX(2%)}
+  8%,100%{opacity:0}
+}
+@keyframes screen-scanline-flash{
+  0%,2%,4%,6%{opacity:.75}
+  1%,3%,5%{opacity:.2}
+  8%,100%{opacity:0}
+}
+@keyframes side-screen-tear{
+  0%{top:5%;opacity:.8;transform:translateX(2%)}
+  2%{top:48%;opacity:.35;transform:translateX(-3%)}
+  4%{top:77%;opacity:.75;transform:translateX(4%)}
+  6%{top:25%;opacity:.4;transform:translateX(-2%)}
+  8%,100%{opacity:0}
+}
 
 @media(max-width:720px){
   .stats-grid{grid-template-columns:1fr}
 }
-
 @media(max-width:460px){
   .notes-grid{grid-template-columns:1fr}
   .db-controls{flex-wrap:wrap}
   #cari{width:100%}
   .container{padding:25px 12px}
 }
-
-/* ACCESSIBILITY */
-
 @media(prefers-reduced-motion:reduce){
-  body::before,
-  body::after{
+  body::before,body::after{
     animation:none;
     opacity:0;
   }
+  #screen-glitch.active,
+  #screen-glitch.active *{animation:none!important}
+  #screen-glitch{display:none!important}
 }
 </style>
 </head>
@@ -853,31 +794,21 @@ p.info b{
 <body>
 
 <!-- WELCOME -->
-
 <button id="welcome">
   <strong>WELCOME, SAVIOR</strong>
   <span>[ TOUCH TO ENTER SYSTEM ]</span>
 </button>
 
 <!-- LOGIN -->
-
 <form id="kunci" hidden>
   <h2>SYSTEM AUTHENTICATION</h2>
-  <input
-    id="sandi"
-    type="password"
-    placeholder="ENTER PASSCODE"
-    autocomplete="off"
-    required
-  >
+  <input id="sandi" type="password" placeholder="ENTER PASSCODE" autocomplete="off" required>
   <p id="salah"></p>
   <button type="submit">ACCESS SYSTEM</button>
 </form>
 
 <!-- MAIN SYSTEM -->
-
 <div id="utama" hidden>
-
   <header class="topbar">
     <div class="badge-sys">SYSTEM INTERFACE</div>
     <div class="status-online">
@@ -886,7 +817,6 @@ p.info b{
   </header>
 
   <main class="container">
-
     <section class="hero">
       <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
       <h1>THE SECRET</h1>
@@ -894,50 +824,32 @@ p.info b{
     </section>
 
     <section class="stats-grid">
-
       <div class="stat-card">
         <div class="stat-label">REGISTERED PLAYERS</div>
         <div class="stat-value" id="stat-total">0</div>
       </div>
-
       <div class="stat-card">
         <div class="stat-label">DATABASE STATUS</div>
         <div class="stat-value" id="stat-db">SYNCING</div>
       </div>
-
       <div class="stat-card">
         <div class="stat-label">ACTIVE CYCLE</div>
         <div class="stat-value">2027</div>
       </div>
-
     </section>
 
     <section class="db-panel">
-
       <div class="db-toolbar">
-
         <div class="db-title">
           <span>▶</span> PLAYER DATABASE
         </div>
-
         <div class="db-controls">
-
-          <input
-            id="cari"
-            type="search"
-            placeholder="Search player..."
-            autocomplete="off"
-          >
-
-          <button id="profil" type="button">
-            3D WHEEL
-          </button>
-
+          <input id="cari" type="search" placeholder="Search player..." autocomplete="off">
+          <button id="profil" type="button">3D WHEEL</button>
         </div>
       </div>
 
       <div id="wadah-tabel" class="table-wrap">
-
         <table>
           <thead>
             <tr>
@@ -953,85 +865,63 @@ p.info b{
           </thead>
           <tbody id="daftar"></tbody>
         </table>
-
       </div>
 
       <div id="roda" hidden>
         <div id="drum"></div>
       </div>
-
       <p id="status">SYNCING DATABASE...</p>
-
     </section>
-
   </main>
 </div>
 
 <!-- STATUS WINDOW -->
-
 <dialog id="jendela">
 
-  <div id="glitch-overlay">
+  <!-- FULL SCREEN GLITCH -->
+  <div id="screen-glitch" aria-hidden="true">
+    <div class="blue-flash"></div>
+    <div class="scanlines"></div>
+    <div class="horizontal-tear"></div>
+    <div class="side-glitch"></div>
+  </div>
 
+  <div id="glitch-overlay">
     <div class="noise"></div>
     <div class="tear"></div>
-
     <div class="error-content">
-
-      <div class="error-line">
-        SYSTEM LOCKDOWN IN PROGRESS
-      </div>
-
+      <div class="error-line">SYSTEM LOCKDOWN IN PROGRESS</div>
       <div class="warning-icon">⚠</div>
-
-      <div class="error-title">
-        CRITICAL ERROR
-      </div>
-
-      <div class="error-subtitle">
-        SYSTEM FAILURE — PLAYER DATA DETECTED
-      </div>
-
+      <div class="error-title">CRITICAL ERROR</div>
+      <div class="error-subtitle">SYSTEM FAILURE — PLAYER DATA DETECTED</div>
       <div class="error-footer">
         <span>SECURITY ALERT</span>
         <span>SYS://STATUS</span>
         <span>CODE 0xE-404</span>
       </div>
-
     </div>
   </div>
 
   <div id="kartu">
-
     <div class="beam"></div>
-
     <div class="win-top">
       <span>PLAYER DOSSIER</span>
       <b>ACTIVE</b>
     </div>
-
     <h3>STATUS WINDOW</h3>
-
     <div class="kepala">
       <div>
         <div id="nama"></div>
         <div id="kelas"></div>
       </div>
-
       <div class="kotakrank">
         <span>RANK</span>
         <div id="rank"></div>
       </div>
     </div>
-
     <div id="detail"></div>
-
-    <button id="tutup" type="button">
-      CLOSE WINDOW
-    </button>
-
+    <button id="tutup" type="button">CLOSE WINDOW</button>
   </div>
-
 </dialog>
 
 <script>
@@ -1040,8 +930,6 @@ p.info b{
 /* CONFIGURATION */
 
 const KATA_SANDI = "12345";
-
-/* GOOGLE SHEETS */
 
 const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
@@ -1059,56 +947,39 @@ let terakhir = 0;
 /* CSV PARSER */
 
 function bacaCSV(teks){
-
   const hasil = [[]];
   let kutip = false;
 
   for(let i=0;i<teks.length;i++){
-
     const c = teks[i];
     const baris = hasil[hasil.length-1];
 
     if(c === '"'){
-
       if(kutip && teks[i+1] === '"'){
         baris[baris.length-1] += '"';
         i++;
       }else{
         kutip = !kutip;
       }
-
     }else if(c === "," && !kutip){
-
       baris.push("");
-
     }else if(c === "\n" && !kutip){
-
       hasil.push([""]);
-
     }else if(c !== "\r"){
-
       if(baris.length === 0) baris.push("");
-
       baris[baris.length-1] += c;
-
     }
   }
-
   return hasil;
 }
 
 /* ELEMENT CREATOR */
 
 function buat(tag,teks,induk,kelas=""){
-
   const el = document.createElement(tag);
-
   el.textContent = teks;
-
   if(kelas) el.className = kelas;
-
   if(induk) induk.appendChild(el);
-
   return el;
 }
 
@@ -1126,15 +997,10 @@ const RANK = [
 /* OPEN STATUS WINDOW */
 
 function bukaStatus(s){
-
-  $("nama").textContent =
-    "Name: " + (s.NAME || "-");
-
-  $("kelas").textContent =
-    "Class: " + (s.CLASS || "-");
+  $("nama").textContent = "Name: " + (s.NAME || "-");
+  $("kelas").textContent = "Class: " + (s.CLASS || "-");
 
   const detail = $("detail");
-
   detail.innerHTML = "";
 
   const kemampuan = [
@@ -1147,21 +1013,14 @@ function bukaStatus(s){
   let total = 0;
 
   kemampuan.forEach(kol => {
-
-    const nilai = Math.min(
-      100,
-      Math.max(0,parseFloat(s[kol]) || 0)
-    );
-
+    const nilai = Math.min(100,Math.max(0,parseFloat(s[kol]) || 0));
     total += nilai;
 
     const label = buat("div","",detail,"label");
-
     buat("span",kol,label);
     buat("span",nilai+"%",label);
 
     const bar = buat("div","",detail,"bar");
-
     const isi = buat("i","",bar);
 
     requestAnimationFrame(() => {
@@ -1169,16 +1028,12 @@ function bukaStatus(s){
         isi.style.width = nilai+"%";
       },150);
     });
-
   });
 
-  const hasilRank =
-    RANK.find(([batas]) => total/4 >= batas);
-
+  const hasilRank = RANK.find(([batas]) => total/4 >= batas);
   const [,huruf,warna] = hasilRank || RANK[5];
 
   $("rank").textContent = huruf;
-
   $("rank").style.setProperty("--warna",warna);
 
   const grid = buat("div","",detail,"notes-grid");
@@ -1187,37 +1042,31 @@ function bukaStatus(s){
     ["STRENGTH",s.STRENGHT || s.STRENGTH],
     ["WEAKNESS",s.WEAKNESS]
   ].forEach(([judul,isi]) => {
-
     const p = buat("p","",grid,"info");
-
     buat("b",judul,p);
-
     p.append(isi || "-");
-
   });
 
-  /* RESTART OPENING ANIMATION */
-
   $("jendela").classList.remove("membuka");
-
   $("jendela").showModal();
 
-  void $("kartu").offsetWidth;
+  /* START FULL SCREEN GLITCH */
+  $("screen-glitch").classList.remove("active");
+  void $("screen-glitch").offsetWidth;
+  $("screen-glitch").classList.add("active");
 
+  void $("kartu").offsetWidth;
   $("jendela").classList.add("membuka");
 
   $("kartu").scrollTop = 0;
-
 }
 
 /* CLOSE STATUS WINDOW */
 
 $("tutup").onclick = () => {
-
   $("jendela").classList.remove("membuka");
-
+  $("screen-glitch").classList.remove("active");
   $("jendela").close();
-
 };
 
 /* 3D WHEEL */
@@ -1227,143 +1076,96 @@ const sisi = [0,1,2,3,4,5].map(() =>
 );
 
 function gambarRoda(){
-
   const n = data.length;
 
   sisi.forEach((el,k) => {
-
     el.hidden = !n;
-
     if(!n) return;
 
     const d = ((k-putar+3)%6+6)%6-3;
-
     const urutan = Math.round(putar+d);
-
-    const santri =
-      data[((urutan%n)+n)%n];
-
+    const santri = data[((urutan%n)+n)%n];
     const jauh = Math.abs(d);
 
     el.textContent = santri.NAME;
-
-    el.style.transform =
-      "rotateX("+(-d*60)+"deg) translateZ(61px)";
-
-    el.style.opacity =
-      Math.max(0,1-jauh*.6);
-
-    el.style.filter =
-      "blur("+Math.min(jauh,1.5)*1.8+"px)";
-
-    el.style.pointerEvents =
-      jauh<1.5 ? "auto" : "none";
+    el.style.transform = "rotateX("+(-d*60)+"deg) translateZ(61px)";
+    el.style.opacity = Math.max(0,1-jauh*.6);
+    el.style.filter = "blur("+Math.min(jauh,1.5)*1.8+"px)";
+    el.style.pointerEvents = jauh<1.5 ? "auto" : "none";
 
     el.onclick = () => {
-
       if(!digeser){
         bukaStatus(santri);
       }
-
     };
-
   });
-
 }
 
 /* WHEEL DRAG */
 
 $("roda").onpointerdown = e => {
-
   awalY = e.clientY;
-
   awalPutar = putar;
-
   digeser = false;
-
 };
 
 $("roda").onpointermove = e => {
-
   if(awalY === null) return;
 
   const jarak = e.clientY-awalY;
 
   if(Math.abs(jarak)>8 && !digeser){
-
     digeser = true;
-
     $("roda").setPointerCapture(e.pointerId);
-
   }
 
   if(digeser){
-
     putar = awalPutar-jarak/60;
-
     gambarRoda();
-
   }
-
 };
 
 $("roda").onpointerup =
 $("roda").onpointercancel = () => {
-
   awalY = null;
-
   putar = Math.round(putar);
-
   gambarRoda();
 
   setTimeout(() => {
     digeser = false;
   },100);
-
 };
 
 /* WHEEL SCROLL */
 
 $("roda").addEventListener("wheel",e => {
-
   e.preventDefault();
 
   if(!e.deltaY || Date.now()-terakhir<150) return;
 
   terakhir = Date.now();
-
-  putar =
-    Math.round(putar)+Math.sign(e.deltaY);
-
+  putar = Math.round(putar)+Math.sign(e.deltaY);
   gambarRoda();
-
 },{passive:false});
 
 /* TABLE / WHEEL SWITCH */
 
 $("profil").onclick = () => {
-
   const buka = $("roda").hidden;
 
   $("roda").hidden = !buka;
-
   $("cari").hidden = buka;
-
   $("wadah-tabel").hidden = buka;
 
-  $("profil").textContent =
-    buka ? "TABLE VIEW" : "3D WHEEL";
+  $("profil").textContent = buka ? "TABLE VIEW" : "3D WHEEL";
 
   tampilkan();
-
 };
 
 /* SEARCH & TABLE */
 
 function tampilkan(){
-
-  const kata =
-    $("cari").value.trim().toLowerCase();
+  const kata = $("cari").value.trim().toLowerCase();
 
   const cocok = kata
     ? data.filter(s =>
@@ -1375,21 +1177,13 @@ function tampilkan(){
   $("daftar").innerHTML = "";
 
   cocok.forEach((s,idx) => {
-
     const tr = buat("tr","",$("daftar"));
 
-    buat(
-      "td",
-      String(idx+1).padStart(2,"0"),
-      tr,
-      "td-no"
-    );
+    buat("td",String(idx+1).padStart(2,"0"),tr,"td-no");
 
     buat(
       "td",
-      s.CLASS
-        ? `${s.NAME} [${s.CLASS}]`
-        : s.NAME,
+      s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME,
       tr,
       "td-name"
     );
@@ -1399,96 +1193,51 @@ function tampilkan(){
     buat("td",(s.LISTENING || "0")+"%",tr,"td-stat");
     buat("td",(s.WRITING || "0")+"%",tr,"td-stat");
 
-    buat(
-      "td",
-      s.STRENGHT || s.STRENGTH || "-",
-      tr,
-      "td-note"
-    );
-
-    buat(
-      "td",
-      s.WEAKNESS || "-",
-      tr,
-      "td-note"
-    );
+    buat("td",s.STRENGHT || s.STRENGTH || "-",tr,"td-note");
+    buat("td",s.WEAKNESS || "-",tr,"td-note");
 
     tr.onclick = () => bukaStatus(s);
-
   });
 
   gambarRoda();
 
   if(keadaan === "memuat"){
-
-    $("status").textContent =
-      "SYNCING DATABASE...";
-
+    $("status").textContent = "SYNCING DATABASE...";
   }else if(keadaan === "gagal"){
-
-    $("status").textContent =
-      "CONNECTION ERROR. CHECK SHEET URL.";
-
+    $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
   }else if(!data.length){
-
-    $("status").textContent =
-      "NO REGISTERED PLAYERS.";
-
+    $("status").textContent = "NO REGISTERED PLAYERS.";
   }else if(!$("roda").hidden){
-
-    $("status").textContent =
-      "DRAG OR SCROLL TO SELECT PLAYER.";
-
+    $("status").textContent = "DRAG OR SCROLL TO SELECT PLAYER.";
   }else if(!cocok.length){
-
-    $("status").textContent =
-      "PLAYER NOT FOUND.";
-
+    $("status").textContent = "PLAYER NOT FOUND.";
   }else{
-
     $("status").textContent = "";
-
   }
-
 }
 
 /* WELCOME */
 
 $("welcome").onclick = () => {
-
   $("welcome").hidden = true;
-
   $("kunci").hidden = false;
-
   $("sandi").focus();
-
 };
 
 /* LOGIN */
 
 $("kunci").onsubmit = e => {
-
   e.preventDefault();
 
   if($("sandi").value === KATA_SANDI){
-
     $("kunci").hidden = true;
-
     $("utama").hidden = false;
-
     $("cari").focus();
-
   }else{
-
-    $("salah").textContent =
-      "ACCESS DENIED: INVALID PASSCODE.";
-
+    $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE.";
     $("sandi").value = "";
-
     $("sandi").focus();
-
   }
-
 };
 
 /* SEARCH EVENT */
@@ -1498,9 +1247,7 @@ $("cari").oninput = tampilkan;
 /* LOAD GOOGLE SHEETS */
 
 async function muatDatabase(){
-
   try{
-
     const response = await fetch(SHEET_URL);
 
     if(!response.ok){
@@ -1508,30 +1255,22 @@ async function muatDatabase(){
     }
 
     const teks = await response.text();
-
     const baris = bacaCSV(teks);
 
     const posisi = baris.findIndex(b =>
-      b.some(x =>
-        x.trim().toUpperCase() === "NAME"
-      )
+      b.some(x => x.trim().toUpperCase() === "NAME")
     );
 
     if(posisi < 0){
       throw new Error("Kolom NAME ora ditemokake.");
     }
 
-    const kolom = baris[posisi].map(x =>
-      x.trim().toUpperCase()
-    );
+    const kolom = baris[posisi].map(x => x.trim().toUpperCase());
 
     data = baris.slice(posisi+1)
       .map(b =>
         Object.fromEntries(
-          kolom.map((k,i) => [
-            k,
-            (b[i] || "").trim()
-          ])
+          kolom.map((k,i) => [k,(b[i] || "").trim()])
         )
       )
       .filter(s => s.NAME);
@@ -1539,23 +1278,18 @@ async function muatDatabase(){
     keadaan = "siap";
 
     $("stat-total").textContent = data.length;
-
     $("stat-db").textContent = "LIVE DATA";
 
     tampilkan();
 
   }catch(err){
-
     console.error("DATABASE ERROR:",err);
 
     keadaan = "gagal";
-
     $("stat-db").textContent = "OFFLINE";
 
     tampilkan();
-
   }
-
 }
 
 /* INITIALIZE */
@@ -1563,6 +1297,5 @@ async function muatDatabase(){
 muatDatabase();
 
 </script>
-
 </body>
 </html>
