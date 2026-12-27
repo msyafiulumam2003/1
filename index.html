@@ -31,7 +31,10 @@
   dialog{width:min(420px,88vw);max-height:85vh;padding:22px;box-sizing:border-box;text-align:left;
     background:#081433f5;color:#dff4ff;border:1px solid #6fe0ff;box-shadow:0 0 28px #2aa8ff88}
   dialog::backdrop{background:#02040bcc}
-  h3{margin:0;padding-bottom:10px;text-align:center;border-bottom:1px solid #6fe0ff66}
+  h3{margin:0;min-height:56px;padding:0 64px 10px 0;display:flex;align-items:center;border-bottom:1px solid #6fe0ff66}
+  #rank{position:absolute;top:18px;right:22px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+    font-size:2rem;font-weight:700;color:var(--warna);border:2px solid var(--warna);
+    box-shadow:0 0 14px var(--warna),inset 0 0 10px var(--warna);text-shadow:0 0 10px var(--warna)}
   .label{display:flex;justify-content:space-between;margin-top:14px}
   .bar{height:10px;margin-top:5px;background:#ffffff18;border:1px solid #6fe0ff55}
   .bar i{display:block;height:100%;width:0;transition:width .9s;
@@ -62,6 +65,7 @@
   </main>
 
   <dialog id="jendela">
+    <div id="rank"></div>
     <h3 id="judul"></h3>
     <div id="detail"></div>
     <button id="tutup">Tutup</button>
@@ -96,19 +100,37 @@
     return el;
   }
 
+  // [batas nilai minimal, huruf rank, warna]
+  const RANK = [
+    [90, "S", "#ffd54a"],
+    [80, "A", "#5dff9b"],
+    [60, "B", "#6fe0ff"],
+    [40, "C", "#c79bff"],
+    [20, "D", "#ff9f4a"],
+    [0,  "E", "#ff6b6b"]
+  ];
+
   function bukaStatus(s) {
     $("judul").textContent = "STATUS: " + s.NAME;
     const detail = $("detail");
     detail.innerHTML = "";
+    let total = 0;
 
     ["READING", "SPEAKING", "LISTENING", "WRITING"].forEach(kol => {
       const nilai = Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
+      total += nilai;
       const label = buat("div", "", detail, "label");
       buat("span", kol, label);
       buat("span", nilai + "%", label);
       const isi = buat("i", "", buat("div", "", detail, "bar"));
       setTimeout(() => isi.style.width = nilai + "%", 100);
     });
+
+    const rataRata = total / 4;
+    const [, huruf, warna] = RANK.find(([batas]) => rataRata >= batas);
+    $("rank").textContent = huruf;
+    $("rank").style.setProperty("--warna", warna);
+    $("rank").title = "Rata-rata: " + rataRata;
 
     [["Strength", s.STRENGHT || s.STRENGTH], ["Weakness", s.WEAKNESS]].forEach(([judul, isi]) => {
       const p = buat("p", "", detail);
