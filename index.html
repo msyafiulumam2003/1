@@ -398,9 +398,133 @@ dialog::backdrop{
     inset 0 0 25px #8b001122;
 }
 
-/* ==================================
-   EXTREME TV SIGNAL GLITCH OVERLAY
-================================== */
+/* =================================
+   GLOBAL GLITCH - ALL WEB PAGES
+================================= */
+
+body::before,
+body::after,
+#jendela::before,
+#jendela::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:99999;
+}
+
+/* RANDOM SCANLINES */
+
+body::before,
+#jendela::before{
+  background:
+    linear-gradient(
+      transparent 0%,
+      transparent 15%,
+      rgba(255,0,30,.24) 15.2%,
+      rgba(255,40,60,.08) 15.5%,
+      transparent 16%
+    ),
+    linear-gradient(
+      transparent 0%,
+      transparent 48%,
+      rgba(255,0,30,.20) 48.2%,
+      rgba(255,30,50,.08) 48.5%,
+      transparent 49%
+    ),
+    linear-gradient(
+      transparent 0%,
+      transparent 79%,
+      rgba(255,0,30,.23) 79.2%,
+      transparent 80%
+    );
+
+  opacity:0;
+  animation:global-signal 5s infinite steps(1);
+}
+
+/* RANDOM HORIZONTAL SIGNAL */
+
+body::after,
+#jendela::after{
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255,0,30,.20) 30%,
+      transparent 45%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 10%,
+      rgba(255,50,65,.18) 35%,
+      transparent 60%
+    );
+
+  background-repeat:no-repeat;
+  background-size:100% 4px,100% 2px;
+  opacity:0;
+
+  animation:signal-tear 7s infinite steps(1);
+}
+
+/* GLOBAL GLITCH TIMING */
+
+@keyframes global-signal{
+
+  0%,12%,14%,35%,37%,60%,62%,100%{
+    opacity:0;
+  }
+
+  13%{
+    opacity:.7;
+    background-position:0 0,0 0,0 0;
+  }
+
+  36%{
+    opacity:.5;
+    background-position:0 30%,0 50%,0 90%;
+  }
+
+  61%{
+    opacity:.8;
+    background-position:0 70%,0 20%,0 40%;
+  }
+}
+
+/* SIGNAL TEARING */
+
+@keyframes signal-tear{
+
+  0%,19%,21%,48%,50%,76%,78%,100%{
+    opacity:0;
+    transform:translateX(0);
+  }
+
+  20%{
+    opacity:.8;
+    transform:translateX(-12px);
+    background-position:0 12%,0 80%;
+  }
+
+  49%{
+    opacity:.65;
+    transform:translateX(15px);
+    background-position:0 65%,0 25%;
+  }
+
+  77%{
+    opacity:.9;
+    transform:translateX(-8px);
+    background-position:0 40%,0 55%;
+  }
+}
+
+/* =================================
+   CRITICAL ERROR TV GLITCH
+================================= */
 
 #glitch-overlay{
   position:absolute;
@@ -447,7 +571,7 @@ dialog::backdrop{
   animation:tv-overlay 3s infinite;
 }
 
-/* STATIC TV NOISE */
+/* STATIC NOISE */
 
 #glitch-overlay::before{
   content:"";
@@ -500,7 +624,6 @@ dialog::backdrop{
     );
 
   opacity:.8;
-
   animation:tv-lines .18s steps(3) infinite;
 }
 
@@ -509,17 +632,11 @@ dialog::backdrop{
 .error-content{
   position:relative;
   z-index:5;
-
   width:100%;
   padding:15px;
-
   text-align:center;
   font-family:'Orbitron',sans-serif;
-
-  text-shadow:
-    0 0 10px red,
-    0 0 25px #ff001e;
-
+  text-shadow:0 0 10px red,0 0 25px #ff001e;
   animation:error-shake 3s infinite;
 }
 
@@ -579,7 +696,7 @@ dialog::backdrop{
   font-size:clamp(6px,1.5vw,9px);
 }
 
-/* OVERLAY FLASH */
+/* ERROR FLASH */
 
 @keyframes tv-overlay{
   0%,78%,100%{
@@ -604,7 +721,7 @@ dialog::backdrop{
   }
 }
 
-/* TV NOISE MOVEMENT */
+/* TV NOISE */
 
 @keyframes tv-noise{
   0%{transform:translate(0,0)}
@@ -615,8 +732,6 @@ dialog::backdrop{
   100%{transform:translate(-3%,-5%)}
 }
 
-/* BROKEN HORIZONTAL LINES */
-
 @keyframes tv-lines{
   0%{transform:translateY(-35%)}
   25%{transform:translateY(15%)}
@@ -625,7 +740,7 @@ dialog::backdrop{
   100%{transform:translateY(-20%)}
 }
 
-/* WHOLE STATUS WINDOW SHAKES AND BLURS */
+/* STATUS WINDOW SHAKE */
 
 #jendela[open]{
   animation:screen-shake 3s infinite;
@@ -673,8 +788,6 @@ dialog::backdrop{
   }
 }
 
-/* ERROR TEXT DISTORTION */
-
 @keyframes error-shake{
   0%,78%,100%{
     transform:translateX(0);
@@ -691,20 +804,12 @@ dialog::backdrop{
     filter:drop-shadow(-8px 0 cyan);
   }
 
-  85%{
-    transform:translateX(-7px);
-  }
-
-  88%{
-    transform:translateX(7px);
-  }
-
-  92%{
-    transform:translateX(0);
-  }
+  85%{transform:translateX(-7px)}
+  88%{transform:translateX(7px)}
+  92%{transform:translateX(0)}
 }
 
-/* STATUS HEADER */
+/* STATUS CONTENT */
 
 .win-top{
   display:flex;
@@ -759,8 +864,6 @@ h3{
   font:.7rem 'Orbitron';
 }
 
-/* RANK */
-
 .kotakrank{
   display:flex;
   flex-direction:column;
@@ -810,8 +913,6 @@ h3{
   box-shadow:0 0 9px red;
 }
 
-/* STRENGTH / WEAKNESS */
-
 .notes-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -834,8 +935,6 @@ p.info b{
   color:#ff5262;
   font:.65rem 'Orbitron';
 }
-
-/* CLOSE */
 
 #tutup{
   width:100%;
@@ -867,6 +966,18 @@ p.info b{
 
   .db-controls{
     flex-wrap:wrap;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce){
+  body::before,
+  body::after,
+  #jendela::before,
+  #jendela::after{
+    animation:none;
+    opacity:0;
   }
 }
 </style>
@@ -920,8 +1031,6 @@ p.info b{
       <p class="subtitle">PLAYER INFORMATION NETWORK</p>
     </section>
 
-    <!-- STATS -->
-
     <section class="stats-grid">
 
       <div class="stat-card">
@@ -940,8 +1049,6 @@ p.info b{
       </div>
 
     </section>
-
-    <!-- DATABASE -->
 
     <section class="db-panel">
 
@@ -967,8 +1074,6 @@ p.info b{
         </div>
       </div>
 
-      <!-- TABLE -->
-
       <div id="wadah-tabel" class="table-wrap">
 
         <table>
@@ -990,8 +1095,6 @@ p.info b{
 
       </div>
 
-      <!-- 3D WHEEL -->
-
       <div id="roda" hidden>
         <div id="drum"></div>
       </div>
@@ -1006,8 +1109,6 @@ p.info b{
 <!-- STATUS WINDOW -->
 
 <dialog id="jendela">
-
-  <!-- TV GLITCH OVERLAY -->
 
   <div id="glitch-overlay">
 
@@ -1036,8 +1137,6 @@ p.info b{
     </div>
 
   </div>
-
-  <!-- NORMAL STATUS CONTENT -->
 
   <div id="kartu">
 
