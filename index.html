@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -61,18 +60,14 @@ button:hover{
   background:#073052;
 }
 
-input{
-  padding:11px 14px;
-}
+input{padding:11px 14px}
 
 input:focus{
   border-color:var(--cyan);
   box-shadow:0 0 12px #00cfff44;
 }
 
-/* ==================================
-   GLOBAL TV SIGNAL GLITCH
-================================== */
+/* GLOBAL TV SIGNAL GLITCH */
 
 body::before,
 body::after{
@@ -87,44 +82,17 @@ body::after{
 
 body::before{
   background:
-    linear-gradient(
-      transparent 0%,
-      transparent 15%,
-      #00cfff30 15.2%,
-      #00aaff10 15.5%,
-      transparent 16%
-    ),
-    linear-gradient(
-      transparent 0%,
-      transparent 48%,
-      #00cfff35 48.2%,
-      #00aaff12 48.5%,
-      transparent 49%
-    ),
-    linear-gradient(
-      transparent 0%,
-      transparent 79%,
-      #00cfff30 79.2%,
-      transparent 80%
-    );
+    linear-gradient(transparent 0%,transparent 15%,#00cfff30 15.2%,#00aaff10 15.5%,transparent 16%),
+    linear-gradient(transparent 0%,transparent 48%,#00cfff35 48.2%,#00aaff12 48.5%,transparent 49%),
+    linear-gradient(transparent 0%,transparent 79%,#00cfff30 79.2%,transparent 80%);
   opacity:0;
   animation:global-signal 6s infinite steps(1);
 }
 
 body::after{
   background:
-    linear-gradient(
-      90deg,
-      transparent,
-      #00cfff30 30%,
-      transparent 45%
-    ),
-    linear-gradient(
-      90deg,
-      transparent 10%,
-      #00aaff30 35%,
-      transparent 60%
-    );
+    linear-gradient(90deg,transparent,#00cfff30 30%,transparent 45%),
+    linear-gradient(90deg,transparent 10%,#00aaff30 35%,transparent 60%);
   background-repeat:no-repeat;
   background-size:100% 4px,100% 2px;
   opacity:0;
@@ -139,30 +107,13 @@ body::after{
 }
 
 @keyframes signal-tear{
-  0%,19%,21%,48%,50%,76%,78%,100%{
-    opacity:0;
-    transform:translateX(0);
-  }
-  20%{
-    opacity:.9;
-    transform:translateX(-12px);
-    background-position:0 12%,0 80%;
-  }
-  49%{
-    opacity:.7;
-    transform:translateX(15px);
-    background-position:0 65%,0 25%;
-  }
-  77%{
-    opacity:.9;
-    transform:translateX(-8px);
-    background-position:0 40%,0 55%;
-  }
+  0%,19%,21%,48%,50%,76%,78%,100%{opacity:0;transform:translateX(0)}
+  20%{opacity:.9;transform:translateX(-12px);background-position:0 12%,0 80%}
+  49%{opacity:.7;transform:translateX(15px);background-position:0 65%,0 25%}
+  77%{opacity:.9;transform:translateX(-8px);background-position:0 40%,0 55%}
 }
 
-/* ==================================
-   WELCOME
-================================== */
+/* WELCOME */
 
 #welcome{
   display:flex;
@@ -182,10 +133,7 @@ body::after{
 #welcome strong{
   font:900 clamp(2rem,8vw,4.5rem) 'Orbitron';
   color:white;
-  text-shadow:
-    0 0 10px #00cfff,
-    0 0 30px #008cff,
-    0 0 60px #0066ff;
+  text-shadow:0 0 10px #00cfff,0 0 30px #008cff,0 0 60px #0066ff;
   animation:welcome-glow 2s infinite;
 }
 
@@ -199,9 +147,7 @@ body::after{
   50%{text-shadow:0 0 30px #00cfff,0 0 70px #007bff}
 }
 
-/* ==================================
-   LOGIN
-================================== */
+/* LOGIN */
 
 #kunci{
   display:flex;
@@ -234,9 +180,7 @@ body::after{
   margin:0;
 }
 
-/* ==================================
-   TOP BAR
-================================== */
+/* TOP BAR */
 
 .topbar{
   display:flex;
@@ -270,13 +214,9 @@ body::after{
   animation:dot-pulse 1.5s infinite;
 }
 
-@keyframes dot-pulse{
-  50%{opacity:.3}
-}
+@keyframes dot-pulse{50%{opacity:.3}}
 
-/* ==================================
-   MAIN
-================================== */
+/* MAIN */
 
 .container{
   max-width:1180px;
@@ -314,9 +254,7 @@ h1{
   letter-spacing:.2em;
 }
 
-/* ==================================
-   STATS
-================================== */
+/* STATS */
 
 .stats-grid{
   display:grid;
@@ -344,9 +282,7 @@ h1{
   text-shadow:0 0 15px #00aaff;
 }
 
-/* ==================================
-   DATABASE
-================================== */
+/* DATABASE */
 
 .db-panel{
   background:#041426;
@@ -379,9 +315,7 @@ h1{
   gap:10px;
 }
 
-#cari{
-  width:min(300px,100%);
-}
+#cari{width:min(300px,100%)}
 
 .table-wrap{
   width:100%;
@@ -409,13 +343,8 @@ td{
   font-weight:600;
 }
 
-tbody tr{
-  cursor:pointer;
-}
-
-tbody tr:hover{
-  background:#00aaff12;
-}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#00aaff12}
 
 .td-no{
   color:#5596b8;
@@ -449,9 +378,7 @@ tbody tr:hover{
   letter-spacing:.1em;
 }
 
-/* ==================================
-   3D WHEEL
-================================== */
+/* 3D WHEEL */
 
 #roda{
   width:min(380px,100%);
@@ -488,9 +415,7 @@ tbody tr:hover{
   transition:transform .25s,opacity .25s,filter .25s;
 }
 
-/* ==================================
-   STATUS WINDOW
-================================== */
+/* STATUS WINDOW */
 
 dialog{
   position:fixed;
@@ -514,69 +439,66 @@ dialog::backdrop{
   max-height:calc(94vh - 16px);
   overflow:auto;
   padding:22px;
-
   background:
-    repeating-linear-gradient(
-      0deg,
-      #00cfff08 0 1px,
-      transparent 1px 5px
-    ),
+    repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 5px),
     linear-gradient(135deg,#061b30,#020b19,#082b49);
-
   border:1px solid #20cfff;
-
-  box-shadow:
-    0 0 20px #00aaff55,
-    0 0 50px #007bff33,
-    inset 0 0 35px #008cff22;
+  box-shadow:0 0 20px #00aaff55,0 0 50px #007bff33,inset 0 0 35px #008cff22;
 }
 
-/* ==================================
-   HOLOGRAM OPENING ANIMATION
-================================== */
+/* HOLOGRAM OPENING ANIMATION */
 
-#jendela[open]{
-  animation:none;
-}
+#jendela[open]{animation:none}
 
-#kartu{
-  clip-path:inset(49.5% 50% 49.5% 50%);
-}
+#kartu{clip-path:inset(49.5% 50% 49.5% 50%)}
 
 #jendela.membuka #kartu{
-  animation:system-materialize 850ms cubic-bezier(.16,1,.3,1) forwards;
+  animation:
+    system-materialize 850ms cubic-bezier(.16,1,.3,1) forwards,
+    status-glitch-jitter 850ms steps(1,end) forwards;
+}
+
+/* DIGITAL GLITCH / HERET-HERET */
+
+@keyframes status-glitch-jitter{
+  0%{
+    transform:translateX(0) skewX(0);
+    filter:brightness(4) drop-shadow(0 0 18px #00cfff);
+  }
+  7%{transform:translateX(-7px) skewX(-2deg)}
+  11%{transform:translateX(6px) skewX(2deg)}
+  17%{transform:translateX(-4px) scaleX(1.015)}
+  22%{transform:translateX(5px) skewX(-1deg)}
+  31%{transform:translateX(-3px)}
+  38%{transform:translateX(4px) skewX(1.5deg)}
+  46%{transform:translateX(-2px) scaleX(.995)}
+  54%{transform:translateX(3px)}
+  63%{transform:translateX(-2px) skewX(-.5deg)}
+  72%{transform:translateX(1px)}
+  84%{transform:translateX(-1px)}
+  100%{
+    transform:translateX(0) skewX(0);
+    filter:brightness(1) drop-shadow(0 0 0 transparent);
+  }
 }
 
 @keyframes system-materialize{
-
-  /* START AT CENTER */
-
   0%{
     clip-path:inset(49.5% 50% 49.5% 50%);
     opacity:0;
     filter:brightness(4);
   }
-
-  /* HORIZONTAL LINE */
-
   25%{
     clip-path:inset(49% 0 49% 0);
     opacity:1;
     filter:brightness(3);
   }
-
-  /* OPEN VERTICALLY */
-
   60%{
     clip-path:inset(0 0 0 0);
     opacity:1;
     filter:brightness(2);
   }
-
-  80%{
-    filter:brightness(1.5);
-  }
-
+  80%{filter:brightness(1.5)}
   100%{
     clip-path:inset(0 0 0 0);
     opacity:1;
@@ -593,10 +515,7 @@ dialog::backdrop{
   width:100%;
   height:2px;
   background:white;
-  box-shadow:
-    0 0 10px #00cfff,
-    0 0 25px #00cfff,
-    0 0 50px #008cff;
+  box-shadow:0 0 10px #00cfff,0 0 25px #00cfff,0 0 50px #008cff;
   z-index:20;
   pointer-events:none;
   opacity:0;
@@ -607,24 +526,10 @@ dialog::backdrop{
 }
 
 @keyframes beam-flash{
-  0%{
-    opacity:1;
-    height:3px;
-    transform:scaleX(0);
-  }
-  25%{
-    opacity:1;
-    height:3px;
-    transform:scaleX(1);
-  }
-  55%{
-    opacity:.7;
-    height:100%;
-  }
-  100%{
-    opacity:0;
-    height:100%;
-  }
+  0%{opacity:1;height:3px;transform:scaleX(0)}
+  25%{opacity:1;height:3px;transform:scaleX(1)}
+  55%{opacity:.7;height:100%}
+  100%{opacity:0;height:100%}
 }
 
 /* HOLOGRAM SCANNER */
@@ -635,13 +540,7 @@ dialog::backdrop{
   inset:0;
   pointer-events:none;
   z-index:10;
-  background:linear-gradient(
-    transparent,
-    #00cfff16 48%,
-    #8beaff55 50%,
-    #00cfff16 52%,
-    transparent
-  );
+  background:linear-gradient(transparent,#00cfff16 48%,#8beaff55 50%,#00cfff16 52%,transparent);
   background-size:100% 200%;
   animation:hologram-scan 3s linear infinite;
 }
@@ -651,9 +550,7 @@ dialog::backdrop{
   to{background-position:0 200%}
 }
 
-/* ==================================
-   CRITICAL ERROR GLITCH
-================================== */
+/* CRITICAL ERROR GLITCH */
 
 #glitch-overlay{
   position:absolute;
@@ -664,28 +561,12 @@ dialog::backdrop{
   justify-content:center;
   overflow:hidden;
   pointer-events:none;
-
   background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 3px,
-      #00cfff35 4px,
-      transparent 5px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #00aaff12 0,
-      transparent 3px,
-      #00cfff25 5px
-    ),
+    repeating-linear-gradient(0deg,transparent 0 3px,#00cfff35 4px,transparent 5px),
+    repeating-linear-gradient(90deg,#00aaff12 0,transparent 3px,#00cfff25 5px),
     linear-gradient(135deg,#00142b,#004577,#020b1a);
-
   border:2px solid #16d9ff;
-
-  box-shadow:
-    inset 0 0 55px #008cff99,
-    0 0 35px #00aaff;
-
+  box-shadow:inset 0 0 55px #008cff99,0 0 35px #00aaff;
   opacity:0;
   visibility:hidden;
 }
@@ -752,56 +633,18 @@ dialog::backdrop{
 }
 
 @keyframes critical-flash{
-
-  0%,100%{
-    opacity:0;
-    visibility:hidden;
-  }
-
-  5%{
-    opacity:1;
-    visibility:visible;
-  }
-
-  8%{
-    opacity:.4;
-  }
-
-  10%{
-    opacity:1;
-  }
-
-  14%{
-    opacity:.7;
-  }
-
-  17%{
-    opacity:1;
-  }
-
-  23%{
-    opacity:.8;
-  }
-
-  30%{
-    opacity:1;
-  }
-
-  45%{
-    opacity:.85;
-  }
-
-  60%{
-    opacity:1;
-  }
-
-  75%{
-    opacity:.5;
-  }
-
-  85%{
-    opacity:0;
-  }
+  0%,100%{opacity:0;visibility:hidden}
+  5%{opacity:1;visibility:visible}
+  8%{opacity:.4}
+  10%{opacity:1}
+  14%{opacity:.7}
+  17%{opacity:1}
+  23%{opacity:.8}
+  30%{opacity:1}
+  45%{opacity:.85}
+  60%{opacity:1}
+  75%{opacity:.5}
+  85%{opacity:0}
 }
 
 /* TV DISTORTION */
@@ -810,17 +653,8 @@ dialog::backdrop{
   position:absolute;
   inset:-50%;
   background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 2px,
-      #00cfff55 3px,
-      transparent 5px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #00aaff22 0 2px,
-      transparent 4px
-    );
+    repeating-linear-gradient(0deg,transparent 0 2px,#00cfff55 3px,transparent 5px),
+    repeating-linear-gradient(90deg,#00aaff22 0 2px,transparent 4px);
   opacity:.8;
   mix-blend-mode:screen;
   animation:tv-noise .12s steps(2) infinite;
@@ -852,9 +686,7 @@ dialog::backdrop{
   100%{top:80%;transform:translateX(8%)}
 }
 
-/* ==================================
-   STATUS CONTENT
-================================== */
+/* STATUS CONTENT */
 
 .win-top{
   display:flex;
@@ -1031,7 +863,6 @@ p.info b{
 
 <form id="kunci" hidden>
   <h2>SYSTEM AUTHENTICATION</h2>
-
   <input
     id="sandi"
     type="password"
@@ -1039,9 +870,7 @@ p.info b{
     autocomplete="off"
     required
   >
-
   <p id="salah"></p>
-
   <button type="submit">ACCESS SYSTEM</button>
 </form>
 
@@ -1051,7 +880,6 @@ p.info b{
 
   <header class="topbar">
     <div class="badge-sys">SYSTEM INTERFACE</div>
-
     <div class="status-online">
       <span class="dot"></span>SYSTEM ONLINE
     </div>
@@ -1061,12 +889,8 @@ p.info b{
 
     <section class="hero">
       <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
-
       <h1>THE SECRET</h1>
-
-      <p class="subtitle">
-        PLAYER INFORMATION NETWORK
-      </p>
+      <p class="subtitle">PLAYER INFORMATION NETWORK</p>
     </section>
 
     <section class="stats-grid">
@@ -1127,7 +951,6 @@ p.info b{
               <th>WEAKNESS</th>
             </tr>
           </thead>
-
           <tbody id="daftar"></tbody>
         </table>
 
@@ -1176,7 +999,6 @@ p.info b{
       </div>
 
     </div>
-
   </div>
 
   <div id="kartu">
@@ -1191,7 +1013,6 @@ p.info b{
     <h3>STATUS WINDOW</h3>
 
     <div class="kepala">
-
       <div>
         <div id="nama"></div>
         <div id="kelas"></div>
@@ -1201,7 +1022,6 @@ p.info b{
         <span>RANK</span>
         <div id="rank"></div>
       </div>
-
     </div>
 
     <div id="detail"></div>
@@ -1217,18 +1037,11 @@ p.info b{
 <script>
 "use strict";
 
-/* ==================================
-   CONFIGURATION
-================================== */
+/* CONFIGURATION */
 
 const KATA_SANDI = "12345";
 
-/*
-GANTI URL IKI YEN URL GOOGLE SHEETS
-ASLIMU BEDA.
-
-Gunakake URL CSV / Published to web.
-*/
+/* GOOGLE SHEETS */
 
 const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
@@ -1243,9 +1056,7 @@ let awalPutar = 0;
 let digeser = false;
 let terakhir = 0;
 
-/* ==================================
-   CSV PARSER
-================================== */
+/* CSV PARSER */
 
 function bacaCSV(teks){
 
@@ -1286,9 +1097,7 @@ function bacaCSV(teks){
   return hasil;
 }
 
-/* ==================================
-   ELEMENT CREATOR
-================================== */
+/* ELEMENT CREATOR */
 
 function buat(tag,teks,induk,kelas=""){
 
@@ -1303,9 +1112,7 @@ function buat(tag,teks,induk,kelas=""){
   return el;
 }
 
-/* ==================================
-   RANK SYSTEM
-================================== */
+/* RANK SYSTEM */
 
 const RANK = [
   [90,"S","#ffd54a"],
@@ -1316,9 +1123,7 @@ const RANK = [
   [0,"E","#ff6b6b"]
 ];
 
-/* ==================================
-   OPEN STATUS WINDOW
-================================== */
+/* OPEN STATUS WINDOW */
 
 function bukaStatus(s){
 
@@ -1405,9 +1210,7 @@ function bukaStatus(s){
 
 }
 
-/* ==================================
-   CLOSE STATUS WINDOW
-================================== */
+/* CLOSE STATUS WINDOW */
 
 $("tutup").onclick = () => {
 
@@ -1417,9 +1220,7 @@ $("tutup").onclick = () => {
 
 };
 
-/* ==================================
-   3D WHEEL
-================================== */
+/* 3D WHEEL */
 
 const sisi = [0,1,2,3,4,5].map(() =>
   buat("button","",$("drum"),"wajah")
@@ -1470,9 +1271,7 @@ function gambarRoda(){
 
 }
 
-/* ==================================
-   WHEEL DRAG
-================================== */
+/* WHEEL DRAG */
 
 $("roda").onpointerdown = e => {
 
@@ -1523,9 +1322,7 @@ $("roda").onpointercancel = () => {
 
 };
 
-/* ==================================
-   WHEEL SCROLL
-================================== */
+/* WHEEL SCROLL */
 
 $("roda").addEventListener("wheel",e => {
 
@@ -1542,9 +1339,7 @@ $("roda").addEventListener("wheel",e => {
 
 },{passive:false});
 
-/* ==================================
-   TABLE / WHEEL SWITCH
-================================== */
+/* TABLE / WHEEL SWITCH */
 
 $("profil").onclick = () => {
 
@@ -1563,9 +1358,7 @@ $("profil").onclick = () => {
 
 };
 
-/* ==================================
-   SEARCH & TABLE
-================================== */
+/* SEARCH & TABLE */
 
 function tampilkan(){
 
@@ -1659,9 +1452,7 @@ function tampilkan(){
 
 }
 
-/* ==================================
-   WELCOME
-================================== */
+/* WELCOME */
 
 $("welcome").onclick = () => {
 
@@ -1673,9 +1464,7 @@ $("welcome").onclick = () => {
 
 };
 
-/* ==================================
-   LOGIN
-================================== */
+/* LOGIN */
 
 $("kunci").onsubmit = e => {
 
@@ -1702,15 +1491,11 @@ $("kunci").onsubmit = e => {
 
 };
 
-/* ==================================
-   SEARCH EVENT
-================================== */
+/* SEARCH EVENT */
 
 $("cari").oninput = tampilkan;
 
-/* ==================================
-   LOAD GOOGLE SHEETS
-================================== */
+/* LOAD GOOGLE SHEETS */
 
 async function muatDatabase(){
 
@@ -1773,9 +1558,7 @@ async function muatDatabase(){
 
 }
 
-/* ==================================
-   INITIALIZE
-================================== */
+/* INITIALIZE */
 
 muatDatabase();
 
