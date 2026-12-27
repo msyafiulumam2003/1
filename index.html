@@ -22,28 +22,50 @@
   #welcome strong{font-size:clamp(2.2rem,11vw,5rem);text-shadow:0 0 24px #3fc3ff;animation:nyala 2.4s ease-in-out infinite}
   #welcome span{font-weight:400;color:#6fe0ff}
   @keyframes nyala{50%{text-shadow:0 0 44px #3fc3ff,0 0 12px #fff}}
-  @media (prefers-reduced-motion:reduce){#welcome strong{animation:none}}
 
   #kunci{display:flex;flex-direction:column;gap:12px;width:min(420px,100%);margin:20vh auto 0}
   #cari,#sandi{width:min(420px,100%);box-sizing:border-box;padding:14px;text-align:center}
   #daftar{display:flex;flex-direction:column;gap:10px;width:min(420px,100%);margin:16px auto}
 
-  dialog{width:min(420px,88vw);max-height:85vh;padding:22px;box-sizing:border-box;text-align:left;
-    background:#081433f5;color:#dff4ff;border:1px solid #6fe0ff;box-shadow:0 0 28px #2aa8ff88}
-  dialog::backdrop{background:#02040bcc}
-  h3{margin:0;min-height:72px;padding:0 64px 10px 0;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #6fe0ff66}
-  h3 small{margin-top:4px;font-size:.9rem;font-weight:400;color:#6fe0ff}
-  #kotakrank{position:absolute;top:14px;right:22px;display:flex;flex-direction:column;align-items:center;gap:4px}
-  #kotakrank span{font-size:.8rem;font-weight:700;letter-spacing:.15em;color:#6fe0ff}
-  #rank{width:52px;height:52px;display:flex;align-items:center;justify-content:center;
-    font-size:2rem;font-weight:700;color:var(--warna);border:2px solid var(--warna);
-    box-shadow:0 0 14px var(--warna),inset 0 0 10px var(--warna);text-shadow:0 0 10px var(--warna)}
-  .label{display:flex;justify-content:space-between;margin-top:14px}
-  .bar{height:10px;margin-top:5px;background:#ffffff18;border:1px solid #6fe0ff55}
-  .bar i{display:block;height:100%;width:0;transition:width .9s;
-    background:linear-gradient(90deg,#2563eb,#6fe0ff);box-shadow:0 0 8px #6fe0ff}
-  p b{display:block;color:#6fe0ff}
-  #tutup{width:100%}
+  /* ===== JENDELA STATUS ===== */
+  dialog{width:min(490px,98vw);max-width:none;max-height:96vh;padding:48px 30px 24px;box-sizing:border-box;
+    background:none;border:0;overflow:hidden;color:var(--teks)}
+  dialog::backdrop{background:#02040bdd}
+  #api{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #kartu{position:relative;max-height:calc(96vh - 76px);box-sizing:border-box;overflow:auto;padding:20px;text-align:left;
+    background:var(--bg);border:4px solid var(--tepi);border-radius:6px;box-shadow:0 0 22px var(--tepi)}
+  h3{margin:0 0 16px;padding-bottom:10px;text-align:center;font-size:1.4rem;letter-spacing:.15em;border-bottom:2px solid var(--aksen)}
+  .kepala{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+  #kelas{margin-top:6px;font-weight:400}
+  .kotakrank{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;letter-spacing:.15em}
+  #rank{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:2rem;letter-spacing:0;
+    color:var(--aksen);border:3px solid var(--aksen);background:#00000022}
+  .label{display:flex;justify-content:space-between;margin-top:14px;font-weight:700}
+  .bar{height:10px;margin-top:5px;background:#00000066;border:1px solid var(--aksen)}
+  .bar i{display:block;height:100%;width:0;transition:width .9s;background:var(--aksen)}
+  p b{display:block;color:var(--aksen)}
+  #tutup{width:100%;color:var(--teks);background:#00000022;border:2px solid var(--aksen);box-shadow:none}
+
+  /* ===== WARNA TIAP RANK ===== */
+  /* E: kayu retak */
+  dialog[data-rank="E"]{--teks:#fff0dc;--aksen:#e8b27a;--tepi:#2b1a0b;
+    --bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23120802' stroke-opacity='.8' stroke-width='2' vector-effect='non-scaling-stroke' d='M0 18L14 22L19 31L33 34L38 45M19 31L15 42M100 8L84 17L88 27L74 36L77 48L68 55M74 36L63 34M0 76L17 70L24 79L39 74M24 79L22 92L28 100M100 68L87 72L81 84L69 87L65 100M87 72L90 60M52 0L48 9L55 16L51 24'/%3E%3C/svg%3E") center/100% 100%,
+      repeating-linear-gradient(91deg,#4d321c 0 14px,#3a2414 14px 17px,#553922 17px 38px,#2e1c0f 38px 40px)}
+  /* D: kayu rapi */
+  dialog[data-rank="D"]{--teks:#fff6e8;--aksen:#ffd9a0;--tepi:#8a5a2b;
+    --bg:repeating-linear-gradient(90deg,#7a4e27 0 22px,#6d4421 22px 44px,#5a371a 44px 46px)}
+  /* C: perunggu */
+  dialog[data-rank="C"]{--teks:#fff3e4;--aksen:#ffdcb5;--tepi:#d08a4e;
+    --bg:linear-gradient(135deg,#5a3216,#a8652f 30%,#7a451f 50%,#b9743a 72%,#4f2b12)}
+  /* B: perak */
+  dialog[data-rank="B"]{--teks:#12171d;--aksen:#27394d;--tepi:#e8eef4;
+    --bg:linear-gradient(135deg,#8f979f,#f4f7fa 28%,#aab2ba 50%,#eef2f6 72%,#868e97)}
+  /* A: emas */
+  dialog[data-rank="A"]{--teks:#2b1b00;--aksen:#553500;--tepi:#ffd700;
+    --bg:linear-gradient(135deg,#b8860b,#fff0a0 28%,#d4a017 50%,#ffe878 72%,#a87908)}
+  /* S: merah berapi */
+  dialog[data-rank="S"]{--teks:#fff5ee;--aksen:#ffd54a;--tepi:#ff3b1f;
+    --bg:linear-gradient(160deg,#3d0003,#a30f12 45%,#5c0006 75%,#2a0002)}
 </style>
 </head>
 <body>
@@ -68,13 +90,22 @@
   </main>
 
   <dialog id="jendela">
-    <div id="kotakrank">
-      <span>RANK</span>
-      <div id="rank"></div>
+    <canvas id="api"></canvas>
+    <div id="kartu">
+      <h3>STATUS WINDOW</h3>
+      <div class="kepala">
+        <div>
+          <div id="nama"></div>
+          <div id="kelas"></div>
+        </div>
+        <div class="kotakrank">
+          <span>RANK</span>
+          <div id="rank"></div>
+        </div>
+      </div>
+      <div id="detail"></div>
+      <button id="tutup">Tutup</button>
     </div>
-    <h3 id="judul"></h3>
-    <div id="detail"></div>
-    <button id="tutup">Tutup</button>
   </dialog>
 
 <script>
@@ -106,19 +137,59 @@
     return el;
   }
 
-  // [batas nilai minimal, huruf rank, warna]
-  const RANK = [
-    [90, "S", "#ffd54a"],
-    [80, "A", "#5dff9b"],
-    [60, "B", "#6fe0ff"],
-    [40, "C", "#c79bff"],
-    [20, "D", "#ff9f4a"],
-    [0,  "E", "#ff6b6b"]
-  ];
+  // ===== ANIMASI API (khusus rank S) =====
+  let gerak = 0;
+
+  function matikanApi() {
+    cancelAnimationFrame(gerak);
+    const kanvas = $("api");
+    kanvas.getContext("2d").clearRect(0, 0, kanvas.width, kanvas.height);
+  }
+
+  function nyalakanApi() {
+    const kanvas = $("api"), g = kanvas.getContext("2d"), kartu = $("kartu");
+    kanvas.width = kanvas.clientWidth;
+    kanvas.height = kanvas.clientHeight;
+    const x = kartu.offsetLeft, y = kartu.offsetTop, l = kartu.offsetWidth, t = kartu.offsetHeight;
+    let percikan = [];
+
+    function lukis() {
+      // munculkan lidah api baru di sekeliling kartu
+      for (let i = 0; i < 9; i++) {
+        let px, py, p = Math.random() * 2 * (l + t);
+        const jarak = Math.random() * 8;
+        if (p < l) { px = x + p; py = y - jarak; }
+        else if (p < l + t) { px = x + l + jarak; py = y + p - l; }
+        else if (p < 2 * l + t) { px = x + p - l - t; py = y + t + jarak; }
+        else { px = x - jarak; py = y + p - 2 * l - t; }
+        percikan.push({ x: px, y: py, vx: Math.random() - .5, vy: -.4 - Math.random() * 1.2, r: 7 + Math.random() * 11, umur: 1 });
+      }
+
+      g.clearRect(0, 0, kanvas.width, kanvas.height);
+      g.globalCompositeOperation = "lighter";
+      percikan = percikan.filter(a => a.umur > 0);
+      percikan.forEach(a => {
+        a.x += a.vx + Math.sin(a.y / 8) * .5;
+        a.y += a.vy;
+        a.umur -= .025;
+        if (a.umur <= 0) return;
+        const hijau = Math.round(200 * a.umur * a.umur);
+        g.fillStyle = "rgba(255," + hijau + ",0," + a.umur * .45 + ")";
+        g.beginPath();
+        g.arc(a.x, a.y, a.r * a.umur, 0, Math.PI * 2);
+        g.fill();
+      });
+      gerak = requestAnimationFrame(lukis);
+    }
+    lukis();
+  }
+
+  // [batas nilai minimal, huruf rank]
+  const RANK = [[90, "S"], [80, "A"], [60, "B"], [40, "C"], [20, "D"], [0, "E"]];
 
   function bukaStatus(s) {
-    $("judul").textContent = "STATUS: " + s.NAME;
-    buat("small", "Class: " + (s.CLASS || "-"), $("judul"));
+    $("nama").textContent = "Name: " + s.NAME;
+    $("kelas").textContent = "Class: " + (s.CLASS || "-");
     const detail = $("detail");
     detail.innerHTML = "";
     let total = 0;
@@ -133,11 +204,9 @@
       setTimeout(() => isi.style.width = nilai + "%", 100);
     });
 
-    const rataRata = total / 4;
-    const [, huruf, warna] = RANK.find(([batas]) => rataRata >= batas);
+    const huruf = RANK.find(([batas]) => total / 4 >= batas)[1];
     $("rank").textContent = huruf;
-    $("rank").style.setProperty("--warna", warna);
-    $("rank").title = "Rata-rata: " + rataRata;
+    $("jendela").dataset.rank = huruf;
 
     [["Strength", s.STRENGHT || s.STRENGTH], ["Weakness", s.WEAKNESS]].forEach(([judul, isi]) => {
       const p = buat("p", "", detail);
@@ -146,6 +215,9 @@
     });
 
     $("jendela").showModal();
+    $("kartu").scrollTop = 0;
+    matikanApi();
+    if (huruf === "S") nyalakanApi();
   }
 
   function tampilkan() {
@@ -182,6 +254,7 @@
 
   $("cari").oninput = tampilkan;
   $("tutup").onclick = () => $("jendela").close();
+  $("jendela").onclose = matikanApi;
 
   fetch(linkSheet)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
