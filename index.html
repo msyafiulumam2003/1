@@ -1218,4 +1218,467 @@ function animasikan(arah, durasi) {
   };
 
   const penuh = "calc(100% - 16px)";
-  const e =
+  const e = "ease-in-out";
+
+  /* titik, garis horizontal, lalu melebar vertikal */
+  const garis = $("garis").animate([
+    { offset: 0,   width: "0px",  height: "0px",  borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
+    { offset: .15, width: "12px", height: "12px", borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
+    { offset: .25, width: "12px", height: "12px", borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
+    { offset: .5,  width: penuh,  height: "4px",  borderRadius: "0%",  background: "#fff", opacity: 1, easing: e },
+    { offset: .55, width: penuh,  height: "10%",  borderRadius: "0%",  background: "transparent", opacity: 1, easing: e },
+    { offset: .9,  width: penuh,  height: penuh,  borderRadius: "0%",  background: "transparent", opacity: 1 },
+    { offset: 1,   width: penuh,  height: penuh,  borderRadius: "0%",  background: "transparent", opacity: 0 }
+  ], opsi);
+
+  /* isi jendela terbuka mengikuti garis */
+  const kartu = $("kartu").animate([
+    { offset: 0,   clipPath: "inset(50% 0% 50% 0%)", opacity: 0 },
+    { offset: .5,  clipPath: "inset(50% 0% 50% 0%)", opacity: 0, easing: e },
+    { offset: .55, clipPath: "inset(45% 0% 45% 0%)", opacity: 1, easing: e },
+    { offset: .9,  clipPath: "inset(0% 0% 0% 0%)",   opacity: 1 },
+    { offset: 1,   clipPath: "inset(0% 0% 0% 0%)",   opacity: 1 }
+  ], opsi);
+
+  animasi = [garis, kartu];
+
+  return kartu;
+}
+
+/* ==================================
+   CLOSE WINDOW (kebalikan buka)
+================================== */
+
+function tutupStatus() {
+
+  if (sedangMenutup || !$("jendela").open) return;
+
+  sedangMenutup = true;
+
+  animasikan("reverse", DURASI_TUTUP).onfinish = () => {
+    $("jendela").close();
+  };
+}
+
+$("tutup").onclick = tutupStatus;
+
+/* tombol Esc */
+$("jendela").addEventListener("cancel", e => {
+
+  e.preventDefault();
+
+  tutupStatus();
+
+});
+
+$("jendela").addEventListener("close", () => {
+
+  animasi.forEach(a => a.cancel());
+
+  $("jendela").classList.remove("membuka");
+
+  sedangMenutup = false;
+
+});
+
+/* ==================================
+   RANK SYSTEM
+================================== */
+
+const RANK = [
+  [90,"S","#ffd54a"],
+  [80,"A","#5dff9b"],
+  [60,"B","#38c6ff"],
+  [40,"C","#c79bff"],
+  [20,"D","#ff9f4a"],
+  [0,"E","#ff6b6b"]
+];
+
+/* ==================================
+   OPEN STATUS WINDOW
+================================== */
+
+function bukaStatus(s) {
+
+  $("nama").textContent =
+    "Name: " + (s.NAME || "-");
+
+  $("kelas").textContent =
+    "Class: " + (s.CLASS || "-");
+
+  const detail = $("detail");
+
+  detail.innerHTML = "";
+
+  const kemampuan = [
+    "READING",
+    "SPEAKING",
+    "LISTENING",
+    "WRITING"
+  ];
+
+  let total = 0;
+
+  kemampuan.forEach(kol => {
+
+    const nilai = Math.min(
+      100,
+      Math.max(0, parseFloat(s[kol]) || 0)
+    );
+
+    total += nilai;
+
+    const label = buat("div","",detail,"label");
+
+    buat("span",kol,label);
+    buat("span",nilai+"%",label);
+
+    const bar = buat("div","",detail,"bar");
+
+    const isi = buat("i","",bar);
+
+    setTimeout(() => {
+      isi.style.width = nilai+"%";
+    }, DURASI_BUKA);
+
+  });
+
+  const hasilRank =
+    RANK.find(([batas]) => total / 4 >= batas);
+
+  const [, huruf, warna] = hasilRank || RANK[5];
+
+  $("rank").textContent = huruf;
+  $("rank").style.setProperty("--warna", warna);
+
+  const grid = buat("div","",detail,"notes-grid");
+
+  [
+    ["STRENGTH", s.STRENGTH || s.STRENGHT],
+    ["WEAKNESS", s.WEAKNESS]
+  ].forEach(([judul, isi]) => {
+
+    const p = buat("p","",grid,"info");
+
+    buat("b",judul,p);
+
+    p.append(isi || "-");
+
+  });
+
+  /* RESTART ANIMATION */
+
+  const dialog = $("jendela");
+
+  sedangMenutup = false;
+
+  dialog.classList.remove("membuka");
+
+  if (!dialog.open) {
+    dialog.showModal();
+  }
+
+  void $("kartu").offsetWidth;
+
+  dialog.classList.add("membuka");
+
+  $("kartu").scrollTop = 0;
+
+  animasikan("normal", DURASI_BUKA);
+}
+
+/* ==================================
+   3D WHEEL
+================================== */
+
+const sisi = [0,1,2,3,4,5].map(() =>
+  buat("button","",$("drum"),"wajah")
+);
+
+function gambarRoda() {
+
+  const n = data.length;
+
+  sisi.forEach((el, k) => {
+
+    el.hidden = !n;
+
+    if (!n) return;
+
+    const d = ((k - putar + 3) % 6 + 6) % 6 - 3;
+
+    const urutan = Math.round(putar + d);
+
+    const santri =
+      data[((urutan % n) + n) % n];
+
+    const jauh = Math.abs(d);
+
+    el.textContent = santri.NAME;
+
+    el.style.transform =
+      "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
+
+    el.style.opacity =
+      Math.max(0, 1 - jauh * .6);
+
+    el.style.filter =
+      "blur(" + Math.min(jauh, 1.5) * 1.8 + "px)";
+
+    el.style.pointerEvents =
+      jauh < 1.5 ? "auto" : "none";
+
+    el.onclick = () => {
+      if (!digeser) bukaStatus(santri);
+    };
+
+  });
+}
+
+/* WHEEL DRAG */
+
+$("roda").onpointerdown = e => {
+
+  awalY = e.clientY;
+  awalPutar = putar;
+  digeser = false;
+
+};
+
+$("roda").onpointermove = e => {
+
+  if (awalY === null) return;
+
+  const jarak = e.clientY - awalY;
+
+  if (Math.abs(jarak) > 8 && !digeser) {
+
+    digeser = true;
+
+    $("roda").setPointerCapture(e.pointerId);
+  }
+
+  if (digeser) {
+    putar = awalPutar - jarak / 60;
+    gambarRoda();
+  }
+
+};
+
+$("roda").onpointerup =
+$("roda").onpointercancel = () => {
+
+  awalY = null;
+
+  putar = Math.round(putar);
+
+  gambarRoda();
+
+  setTimeout(() => {
+    digeser = false;
+  }, 100);
+
+};
+
+/* WHEEL SCROLL */
+
+$("roda").addEventListener("wheel", e => {
+
+  e.preventDefault();
+
+  if (!e.deltaY || Date.now() - terakhir < 150) return;
+
+  terakhir = Date.now();
+
+  putar =
+    Math.round(putar) + Math.sign(e.deltaY);
+
+  gambarRoda();
+
+}, { passive: false });
+
+/* SWITCH TABLE / WHEEL */
+
+$("profil").onclick = () => {
+
+  const buka = $("roda").hidden;
+
+  $("roda").hidden = !buka;
+
+  $("cari").hidden = buka;
+
+  $("wadah-tabel").hidden = buka;
+
+  $("profil").textContent =
+    buka ? "TABLE VIEW" : "3D WHEEL";
+
+  tampilkan();
+};
+
+/* ==================================
+   TABLE AND SEARCH
+================================== */
+
+function tampilkan() {
+
+  const kata =
+    $("cari").value.trim().toLowerCase();
+
+  const cocok = kata
+    ? data.filter(s =>
+        (s.NAME || "").toLowerCase().includes(kata) ||
+        (s.CLASS || "").toLowerCase().includes(kata)
+      )
+    : data;
+
+  $("daftar").innerHTML = "";
+
+  cocok.forEach((s, idx) => {
+
+    const tr = buat("tr","",$("daftar"));
+
+    buat("td",String(idx+1).padStart(2,"0"),tr,"td-no");
+
+    buat(
+      "td",
+      s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME,
+      tr,
+      "td-name"
+    );
+
+    buat("td",(s.READING || "0")+"%",tr,"td-stat");
+    buat("td",(s.SPEAKING || "0")+"%",tr,"td-stat");
+    buat("td",(s.LISTENING || "0")+"%",tr,"td-stat");
+    buat("td",(s.WRITING || "0")+"%",tr,"td-stat");
+
+    buat("td",s.STRENGTH || s.STRENGHT || "-",tr,"td-note");
+    buat("td",s.WEAKNESS || "-",tr,"td-note");
+
+    tr.onclick = () => bukaStatus(s);
+
+  });
+
+  gambarRoda();
+
+  if (keadaan === "memuat") {
+    $("status").textContent = "SYNCING DATABASE...";
+  } else if (keadaan === "gagal") {
+    $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
+  } else if (!data.length) {
+    $("status").textContent = "NO REGISTERED PLAYERS.";
+  } else if (!$("roda").hidden) {
+    $("status").textContent = "DRAG OR SCROLL TO SELECT PLAYER.";
+  } else if (!cocok.length) {
+    $("status").textContent = "PLAYER NOT FOUND.";
+  } else {
+    $("status").textContent = "";
+  }
+}
+
+/* ==================================
+   WELCOME AND LOGIN
+================================== */
+
+$("welcome").onclick = () => {
+
+  $("welcome").hidden = true;
+
+  $("kunci").hidden = false;
+
+  $("sandi").focus();
+
+};
+
+$("kunci").onsubmit = e => {
+
+  e.preventDefault();
+
+  if ($("sandi").value === KATA_SANDI) {
+
+    $("kunci").hidden = true;
+
+    $("utama").hidden = false;
+
+    $("cari").focus();
+
+  } else {
+
+    $("salah").textContent =
+      "ACCESS DENIED: INVALID PASSCODE.";
+
+    $("sandi").value = "";
+
+    $("sandi").focus();
+
+  }
+};
+
+/* SEARCH */
+
+$("cari").oninput = tampilkan;
+
+/* ==================================
+   GOOGLE SHEETS
+================================== */
+
+async function muatDatabase() {
+
+  try {
+
+    const response = await fetch(SHEET_URL);
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const teks = await response.text();
+
+    const baris = bacaCSV(teks);
+
+    const posisi = baris.findIndex(b =>
+      b.some(x => x.trim().toUpperCase() === "NAME")
+    );
+
+    if (posisi < 0) {
+      throw new Error("Kolom NAME tidak ditemukan.");
+    }
+
+    const kolom = baris[posisi].map(x =>
+      x.trim().toUpperCase()
+    );
+
+    data = baris.slice(posisi + 1)
+      .map(b =>
+        Object.fromEntries(
+          kolom.map((k, i) => [k, (b[i] || "").trim()])
+        )
+      )
+      .filter(s => s.NAME);
+
+    keadaan = "siap";
+
+    $("stat-total").textContent = data.length;
+    $("stat-db").textContent = "LIVE DATA";
+
+    tampilkan();
+
+  } catch (err) {
+
+    console.error("DATABASE ERROR:", err);
+
+    keadaan = "gagal";
+
+    $("stat-db").textContent = "OFFLINE";
+
+    tampilkan();
+
+  }
+}
+
+/* INITIALIZE */
+
+muatDatabase();
+
+</script>
+</body>
+</html>
