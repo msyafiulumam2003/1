@@ -4,123 +4,612 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THE SECRET - Elbaar Academy</title>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;padding:32px 16px;min-height:100vh;box-sizing:border-box;text-align:center;
-    background:radial-gradient(circle at 50% 0,#14275c,#050814 70%) fixed;color:#dff4ff;font-family:'Chakra Petch',sans-serif}
-  [hidden]{display:none!important}
-  h1{margin:0;font-size:clamp(2.4rem,12vw,5rem);letter-spacing:.12em;text-shadow:0 0 24px #3fc3ff}
-  h2{margin:0 0 24px;font-weight:400;color:#6fe0ff}
-  button,input{font:700 1rem 'Chakra Petch',sans-serif;color:#dff4ff;background:#081433;
-    border:1px solid #6fe0ff;box-shadow:inset 0 0 14px #2aa8ff55}
-  button{padding:12px 18px;cursor:pointer}
-  button:hover,button:focus-visible,input:focus{box-shadow:0 0 18px #2aa8ff}
+  :root {
+    --bg: #050b14;
+    --panel: #081322cc;
+    --border: #1b3b5c;
+    --cyan: #38c6ff;
+    --cyan-bright: #9be7ff;
+    --text: #e2f4ff;
+    --muted: #6889a8;
+  }
 
-  #welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
-    width:100%;min-height:calc(100vh - 64px);background:none;border:0;box-shadow:none}
-  #welcome:hover,#welcome:focus-visible{box-shadow:none}
-  #welcome strong{font-size:clamp(2.2rem,11vw,5rem);text-shadow:0 0 24px #3fc3ff;animation:nyala 2.4s ease-in-out infinite}
-  #welcome span{font-weight:400;color:#6fe0ff}
-  @keyframes nyala{50%{text-shadow:0 0 44px #3fc3ff,0 0 12px #fff}}
+  * { box-sizing: border-box; }
 
-  #kunci{display:flex;flex-direction:column;gap:12px;width:min(420px,100%);margin:20vh auto 0}
-  #cari,#sandi{width:min(420px,100%);box-sizing:border-box;padding:14px;text-align:center}
-  #daftar{display:flex;flex-direction:column;gap:10px;width:min(420px,100%);margin:16px auto}
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 50% 18%, #0e2a4d 0%, transparent 55%),
+      linear-gradient(rgba(56, 198, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 198, 255, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+  }
 
-  /* ===== TOMBOL PROFIL ===== */
-  #profil{display:block;width:64px;height:64px;margin:0 auto 18px;padding:10px;
-    border-radius:12px;transition:.25s}
-  #profil svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 6px #3fc3ff)}
-  #profil:hover svg{filter:drop-shadow(0 0 12px #dff4ff)}
+  [hidden] { display: none !important; }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #040911e6;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+  .badge-sys {
+    background: #0d2b49;
+    border: 1px solid #2b689c;
+    color: var(--cyan-bright);
+    padding: 4px 10px;
+  }
+  .status-online {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cyan-bright);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2ef29b;
+    box-shadow: 0 0 8px #2ef29b;
+  }
+
+  /* ===== BUTTON & INPUT ===== */
+  button, input {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    background: #071220;
+    border: 1px solid var(--border);
+    outline: none;
+    transition: 0.2s;
+  }
+  button { padding: 10px 18px; cursor: pointer; letter-spacing: 0.08em; }
+  button:hover, button:focus-visible, input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 198, 255, 0.35);
+  }
+
+  /* ===== WELCOME SCREEN ===== */
+  #welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 100vh;
+    background: none;
+    border: 0;
+    text-align: center;
+  }
+  #welcome:hover { box-shadow: none; }
+  #welcome strong {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 8vw, 4.2rem);
+    letter-spacing: 0.1em;
+    color: #fff;
+    text-shadow: 0 0 24px var(--cyan);
+    animation: nyala 2.4s ease-in-out infinite;
+  }
+  #welcome span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.25em;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+  @keyframes nyala {
+    50% { text-shadow: 0 0 40px var(--cyan), 0 0 12px #fff; }
+  }
+
+  /* ===== PASSWORD FORM ===== */
+  #kunci {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(400px, 90%);
+    margin: 22vh auto 0;
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  #kunci h2 {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--cyan-bright);
+  }
+  #sandi { padding: 12px; text-align: center; font-family: 'Orbitron', sans-serif; letter-spacing: 0.2em; }
+  #salah { margin: 0; color: #ff6b6b; font-size: 0.95rem; }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+  }
+
+  /* ===== HERO HEADER ===== */
+  .hero {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .sub-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    margin-bottom: 12px;
+    background: #0b243f;
+    border: 1px solid #235785;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--cyan-bright);
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    text-shadow: 0 0 22px rgba(56, 198, 255, 0.75);
+  }
+  .subtitle {
+    margin: 10px 0 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.28em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ===== 3 STAT CARDS ===== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 720px) {
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+  .stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    position: relative;
+  }
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 10px; height: 10px;
+    border-top: 2px solid var(--cyan);
+    border-left: 2px solid var(--cyan);
+  }
+  .stat-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(56, 198, 255, 0.45);
+  }
+
+  /* ===== DATABASE SECTION ===== */
+  .db-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+  }
+  .db-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .db-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.14em;
+    color: #fff;
+  }
+  .db-title span { color: var(--cyan); font-size: 0.8rem; }
+  .db-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  #cari {
+    width: min(300px, 100%);
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    background: #050c17;
+  }
+  #cari::placeholder { color: var(--muted); font-weight: 500; }
+  #profil {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--cyan-bright);
+  }
+  #profil svg { width: 18px; height: 18px; }
+
+  /* ===== TABLE LIST ===== */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th {
+    padding: 14px 16px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+    border-bottom: 1px solid var(--border);
+    background: #06101e;
+    white-space: nowrap;
+  }
+  td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #11263d;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  tbody tr {
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  tbody tr:hover {
+    background: rgba(56, 198, 255, 0.1);
+  }
+  .td-no {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .td-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.88rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+  .td-stat {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: var(--cyan-bright);
+  }
+  .td-note {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #a9c7e2;
+  }
+  #status {
+    padding: 20px;
+    margin: 0;
+    text-align: center;
+    color: var(--muted);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
 
   /* ===== ROL NAMA SEGI ENAM ===== */
-  #roda{width:min(360px,100%);height:250px;margin:0 auto;position:relative;perspective:600px;
-    touch-action:none;user-select:none;overflow:hidden}
-  #drum{position:absolute;left:0;right:0;top:90px;height:70px;transform-style:preserve-3d;transform:translateZ(-61px)}
-  .wajah{position:absolute;inset:0;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
-    font-size:1.3rem;backface-visibility:hidden;transition:transform .25s,opacity .25s,filter .25s}
+  #roda {
+    width: min(380px, 100%);
+    height: 250px;
+    margin: 20px auto;
+    position: relative;
+    perspective: 600px;
+    touch-action: none;
+    user-select: none;
+    overflow: hidden;
+  }
+  #drum {
+    position: absolute;
+    left: 0; right: 0; top: 90px;
+    height: 70px;
+    transform-style: preserve-3d;
+    transform: translateZ(-61px);
+  }
+  .wajah {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    background: #091a30;
+    border: 1px solid var(--cyan);
+    backface-visibility: hidden;
+    transition: transform .25s, opacity .25s, filter .25s;
+  }
 
-  /* ===== JENDELA STATUS GAYA SISTEM ===== */
-  dialog{width:min(440px,94vw);max-height:94vh;padding:10px;box-sizing:border-box;overflow:hidden;
-    background:none;border:0;color:#eaf8ff}
-  dialog::backdrop{background:#01030acc}
-  #kartu{max-height:calc(94vh - 20px);box-sizing:border-box;overflow:auto;padding:22px 20px;text-align:left;
-    border:1px solid #bfefff;box-shadow:0 0 22px #2aa8ff,inset 0 0 40px #2aa8ff55;
+  /* ===== JENDELA STATUS GAYA SISTEM (GLITCH 3 DETIK) ===== */
+  dialog {
+    width: min(450px, 94vw);
+    max-height: 94vh;
+    padding: 10px;
+    overflow: hidden;
+    background: none;
+    border: 0;
+    color: #eaf8ff;
+  }
+  dialog::backdrop { background: #01040ad9; }
+  #kartu {
+    max-height: calc(94vh - 20px);
+    overflow: auto;
+    padding: 24px 22px;
+    text-align: left;
+    border: 1px solid #8ce0ff;
+    box-shadow: 0 0 24px rgba(56, 198, 255, 0.5), inset 0 0 40px rgba(56, 198, 255, 0.2);
     background:
-      linear-gradient(#bfefff,#bfefff) 14px 8px/calc(100% - 28px) 1px no-repeat,
-      linear-gradient(#bfefff,#bfefff) 14px calc(100% - 8px)/calc(100% - 28px) 1px no-repeat,
-      repeating-linear-gradient(0deg,#7fd4ff12 0 1px,transparent 1px 4px),
-      radial-gradient(ellipse at 50% 0,#1d5fa8ee,#0a2348f2 55%,#050d22f7);
-    text-shadow:0 0 8px #6fd0ff;animation:glitch 2s infinite}
-  h3{width:max-content;max-width:100%;margin:6px auto 20px;padding:8px 34px;font-weight:400;font-size:1.3rem;
-    letter-spacing:.2em;border:1px solid #dff6ff;box-shadow:0 0 12px #6fd0ff,inset 0 0 12px #6fd0ff55}
-  .kepala{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;
-    padding-bottom:14px;border-bottom:1px solid #bfefff88}
-  #kelas{margin-top:6px;font-weight:400}
-  .kotakrank{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;letter-spacing:.15em}
-  #rank{width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:2.1rem;letter-spacing:0;
-    color:var(--warna);border:2px solid var(--warna);text-shadow:0 0 10px var(--warna);
-    box-shadow:0 0 14px var(--warna),inset 0 0 10px var(--warna)}
-  .label{display:flex;justify-content:space-between;margin-top:16px;font-weight:700}
-  .bar{height:11px;margin-top:6px;padding:2px;border:1px solid #bfefff;border-radius:8px;box-shadow:0 0 8px #2aa8ff}
-  .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width .9s;
-    background:linear-gradient(90deg,#2a8cff,#9fe8ff,#fff);box-shadow:0 0 10px #6fe0ff;animation:glitchbar 2s infinite}
-  p.info{padding:10px 12px;border:1px solid #bfefff55;background:#7fd4ff0d}
-  p.info b{display:block;color:#8fe3ff}
-  #tutup{width:100%;background:#7fd4ff14;border-color:#dff6ff}
-  dialog::after{content:"";position:absolute;inset:10px;pointer-events:none;opacity:0;
-    background:linear-gradient(transparent 18%,#6fe0ff66 18% 20%,transparent 20% 47%,#ff3fd455 47% 48%,
-      transparent 48% 72%,#bfefff55 72% 76%,transparent 76%);animation:garis 2s infinite}
+      linear-gradient(#8ce0ff, #8ce0ff) 14px 8px/calc(100% - 28px) 1px no-repeat,
+      linear-gradient(#8ce0ff, #8ce0ff) 14px calc(100% - 8px)/calc(100% - 28px) 1px no-repeat,
+      repeating-linear-gradient(0deg, rgba(127, 212, 255, 0.05) 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at 50% 0, #123b6ef2, #071933f7 60%, #040d1cfa);
+    text-shadow: 0 0 8px rgba(111, 208, 255, 0.6);
+    animation: glitch 3s infinite;
+  }
+  h3 {
+    width: max-content;
+    max-width: 100%;
+    margin: 4px auto 20px;
+    padding: 8px 28px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.22em;
+    border: 1px solid #dff6ff;
+    box-shadow: 0 0 12px #38c6ff, inset 0 0 12px #38c6ff44;
+  }
+  .kepala {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #8ce0ff55;
+  }
+  #nama {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  #kelas {
+    margin-top: 6px;
+    font-size: 1rem;
+    color: var(--cyan-bright);
+  }
+  .kotakrank {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+  #rank {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.9rem;
+    letter-spacing: 0;
+    color: var(--warna);
+    border: 2px solid var(--warna);
+    text-shadow: 0 0 10px var(--warna);
+    box-shadow: 0 0 14px var(--warna), inset 0 0 10px var(--warna);
+  }
+  .label {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+  .bar {
+    height: 10px;
+    margin-top: 6px;
+    padding: 2px;
+    border: 1px solid #8ce0ff;
+    box-shadow: 0 0 8px rgba(56, 198, 255, 0.4);
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width .9s;
+    background: linear-gradient(90deg, #1d7ce8, #6fe0ff, #ffffff);
+    box-shadow: 0 0 10px #6fe0ff;
+    animation: glitchbar 3s infinite;
+  }
+  p.info {
+    padding: 10px 12px;
+    border: 1px solid #8ce0ff44;
+    background: rgba(56, 198, 255, 0.06);
+    font-size: 1rem;
+  }
+  p.info b {
+    display: block;
+    margin-bottom: 2px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+  }
+  #tutup {
+    width: 100%;
+    margin-top: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    background: rgba(56, 198, 255, 0.12);
+    border-color: #dff6ff;
+  }
+  dialog::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(transparent 18%, #6fe0ff66 18% 20%, transparent 20% 47%, #ff3fd455 47% 48%,
+      transparent 48% 72%, #bfefff55 72% 76%, transparent 76%);
+    animation: garis 3s infinite;
+  }
 
-  /* ===== GLITCH TIAP 2 DETIK ===== */
-  @keyframes glitch{
-    0%,86%,100%{transform:none;filter:none;text-shadow:0 0 8px #6fd0ff}
-    88%{transform:translateX(-5px) skewX(2deg);text-shadow:4px 0 #ff2fb0,-4px 0 #00f0ff}
-    91%{transform:translateX(4px);filter:brightness(1.6) hue-rotate(25deg);text-shadow:-5px 0 #ff2fb0,5px 0 #00f0ff}
-    94%{transform:translateX(-2px) skewX(-1deg);text-shadow:2px 0 #ff2fb0,-2px 0 #00f0ff}
+  /* ===== GLITCH TIAP 3 DETIK ===== */
+  @keyframes glitch {
+    0%, 90%, 100% { transform: none; filter: none; text-shadow: 0 0 8px #6fd0ff; }
+    92% { transform: translateX(-5px) skewX(2deg); text-shadow: 4px 0 #ff2fb0, -4px 0 #00f0ff; }
+    94% { transform: translateX(4px); filter: brightness(1.5) hue-rotate(25deg); text-shadow: -5px 0 #ff2fb0, 5px 0 #00f0ff; }
+    97% { transform: translateX(-2px) skewX(-1deg); text-shadow: 2px 0 #ff2fb0, -2px 0 #00f0ff; }
   }
-  @keyframes glitchbar{
-    0%,86%,100%{transform:none;clip-path:none}
-    89%{transform:translateX(8px);clip-path:inset(0 0 55% 0)}
-    92%{transform:translateX(-6px);clip-path:inset(45% 0 0 0)}
-    95%{transform:translateX(3px);clip-path:none}
+  @keyframes glitchbar {
+    0%, 90%, 100% { transform: none; clip-path: none; }
+    92% { transform: translateX(8px); clip-path: inset(0 0 55% 0); }
+    95% { transform: translateX(-6px); clip-path: inset(45% 0 0 0); }
+    98% { transform: translateX(3px); clip-path: none; }
   }
-  @keyframes garis{
-    0%,86%,100%{opacity:0;transform:none}
-    88%{opacity:1;transform:translateX(-10px)}
-    91%{opacity:1;transform:translate(10px,14px)}
-    94%{opacity:.6;transform:translate(-4px,-10px)}
+  @keyframes garis {
+    0%, 90%, 100% { opacity: 0; transform: none; }
+    92% { opacity: 1; transform: translateX(-10px); }
+    94% { opacity: 1; transform: translate(10px, 14px); }
+    97% { opacity: .6; transform: translate(-4px, -10px); }
   }
 </style>
 </head>
 <body>
+
   <button id="welcome">
     <strong>Welcome, Savior</strong>
-    <span>Tekan untuk masuk</span>
+    <span>[ Tekan untuk masuk sistem ]</span>
   </button>
 
   <form id="kunci" hidden>
-    <h2>Masukkan kata sandi</h2>
-    <input id="sandi" type="password" inputmode="numeric" aria-label="Kata sandi" required>
+    <h2>SYSTEM AUTHENTICATION</h2>
+    <input id="sandi" type="password" inputmode="numeric" placeholder="•••••" aria-label="Kata sandi" required>
     <p id="salah"></p>
-    <button>Masuk</button>
+    <button>ACCESS DATABASE</button>
   </form>
 
-  <main id="utama" hidden>
-    <h1>THE SECRET</h1>
-    <h2>Elbaar Academy</h2>
-    <button id="profil" aria-label="Daftar nama player">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#6fe0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="15,3 33,3 45,15 45,33 33,45 15,45 3,33 3,15" fill="#2aa8ff1a"/>
-        <circle cx="24" cy="18" r="6.5" fill="#6fe0ff33"/>
-        <path d="M11 39c2.5-7 7.5-10 13-10s10.5 3 13 10" fill="#6fe0ff33"/>
-      </svg>
-    </button>
-    <input id="cari" type="search" placeholder="Cari nama santri..." aria-label="Cari nama santri" autocomplete="off">
-    <p id="status">Memuat data...</p>
-    <div id="daftar"></div>
-    <div id="roda" hidden><div id="drum"></div></div>
-  </main>
+  <div id="utama" hidden>
+    <header class="topbar">
+      <div class="badge-sys">SYSTEM INTERFACE</div>
+      <div class="status-online"><span class="dot"></span> SYSTEM ONLINE</div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
+        <h1>THE SECRET</h1>
+        <p class="subtitle">Hunter Information Network</p>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">REGISTERED PLAYERS</div>
+          <div class="stat-value" id="stat-total">!</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">DATABASE STATUS</div>
+          <div class="stat-value" id="stat-db">SYNCING</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">SYNC INTERVAL</div>
+          <div class="stat-value">60 SEC</div>
+        </div>
+      </section>
+
+      <section class="db-panel">
+        <div class="db-toolbar">
+          <div class="db-title"><span>▶</span> PLAYER DATABASE</div>
+          <div class="db-controls">
+            <input id="cari" type="search" placeholder="Search player name or class..." aria-label="Cari nama santri" autocomplete="off">
+            <button id="profil" type="button" title="Mode Rol 3D">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="15,3 33,3 45,15 45,33 33,45 15,45 3,33 3,15"/>
+                <circle cx="24" cy="18" r="6"/>
+                <path d="M11 39c2.5-7 7.5-10 13-10s10.5 3 13 10"/>
+              </svg>
+              3D WHEEL
+            </button>
+          </div>
+        </div>
+
+        <div id="wadah-tabel" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NO</th>
+                <th>PLAYER NAME</th>
+                <th>READING</th>
+                <th>SPEAKING</th>
+                <th>LISTENING</th>
+                <th>WRITING</th>
+                <th>STRENGTH</th>
+                <th>WEAKNESS</th>
+              </tr>
+            </thead>
+            <tbody id="daftar"></tbody>
+          </table>
+        </div>
+
+        <div id="roda" hidden><div id="drum"></div></div>
+        <p id="status">Memuat data...</p>
+      </section>
+    </main>
+  </div>
 
   <dialog id="jendela">
     <div id="kartu">
@@ -136,7 +625,7 @@
         </div>
       </div>
       <div id="detail"></div>
-      <button id="tutup">Tutup</button>
+      <button id="tutup">CLOSE WINDOW</button>
     </div>
   </dialog>
 
@@ -164,7 +653,7 @@
   function buat(tag, teks, induk, kelas = "") {
     const el = document.createElement(tag);
     el.textContent = teks;
-    el.className = kelas;
+    if (kelas) el.className = kelas;
     induk.appendChild(el);
     return el;
   }
@@ -173,7 +662,7 @@
   const RANK = [
     [90, "S", "#ffd54a"],
     [80, "A", "#5dff9b"],
-    [60, "B", "#6fe0ff"],
+    [60, "B", "#38c6ff"],
     [40, "C", "#c79bff"],
     [20, "D", "#ff9f4a"],
     [0,  "E", "#ff6b6b"]
@@ -200,7 +689,7 @@
     $("rank").textContent = huruf;
     $("rank").style.setProperty("--warna", warna);
 
-    [["Strength", s.STRENGHT || s.STRENGTH], ["Weakness", s.WEAKNESS]].forEach(([judul, isi]) => {
+    [["STRENGTH", s.STRENGHT || s.STRENGTH], ["WEAKNESS", s.WEAKNESS]].forEach(([judul, isi]) => {
       const p = buat("p", "", detail, "info");
       buat("b", judul, p);
       p.append(isi || "-");
@@ -263,25 +752,41 @@
     const buka = $("roda").hidden;
     $("roda").hidden = !buka;
     $("cari").hidden = buka;
-    $("daftar").hidden = buka;
+    $("wadah-tabel").hidden = buka;
+    $("profil").lastChild.textContent = buka ? " TABLE VIEW" : " 3D WHEEL";
     tampilkan();
   };
 
-  // ===== PENCARIAN =====
+  // ===== PENCARIAN & TABEL =====
   function tampilkan() {
     const kata = $("cari").value.trim().toLowerCase();
-    const cocok = kata ? data.filter(s => s.NAME.toLowerCase().includes(kata)) : [];
+    const cocok = kata
+      ? data.filter(s => s.NAME.toLowerCase().includes(kata) || (s.CLASS || "").toLowerCase().includes(kata))
+      : data;
+
     $("daftar").innerHTML = "";
-    cocok.forEach(s => buat("button", s.CLASS ? s.NAME + " (" + s.CLASS + ")" : s.NAME, $("daftar")).onclick = () => bukaStatus(s));
+    cocok.forEach((s, idx) => {
+      const tr = buat("tr", "", $("daftar"));
+      buat("td", String(idx + 1).padStart(2, "0"), tr, "td-no");
+      buat("td", s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME, tr, "td-name");
+      buat("td", (s.READING || "0") + "%", tr, "td-stat");
+      buat("td", (s.SPEAKING || "0") + "%", tr, "td-stat");
+      buat("td", (s.LISTENING || "0") + "%", tr, "td-stat");
+      buat("td", (s.WRITING || "0") + "%", tr, "td-stat");
+      buat("td", s.STRENGHT || s.STRENGTH || "-", tr, "td-note");
+      buat("td", s.WEAKNESS || "-", tr, "td-note");
+      tr.onclick = () => bukaStatus(s);
+    });
+
     gambarRoda();
 
+    $("status").hidden = keadaan === "siap" && $("roda").hidden && cocok.length > 0;
     $("status").textContent =
-      keadaan === "memuat" ? "Memuat data..." :
-      keadaan === "gagal" ? "Gagal membaca Sheet. Coba muat ulang halaman." :
-      !data.length ? "Data masih kosong." :
-      !$("roda").hidden ? "Geser atau scroll, lalu tekan nama." :
-      !kata ? "Ketik nama santri." :
-      cocok.length ? "Tekan nama santri." : "Nama tidak ditemukan.";
+      keadaan === "memuat" ? "SYNCING DATABASE..." :
+      keadaan === "gagal" ? "CONNECTION ERROR. RELOAD PAGE." :
+      !data.length ? "NO REGISTERED PLAYERS." :
+      !$("roda").hidden ? "DRAG OR SCROLL WHEEL, THEN SELECT PLAYER." :
+      !cocok.length ? "PLAYER NOT FOUND." : "";
   }
 
   $("welcome").onclick = () => {
@@ -297,7 +802,7 @@
       $("utama").hidden = false;
       $("cari").focus();
     } else {
-      $("salah").textContent = "Kata sandi salah.";
+      $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE.";
       $("sandi").value = "";
     }
   };
@@ -315,9 +820,15 @@
         .map(b => Object.fromEntries(kolom.map((k, i) => [k, (b[i] || "").trim()])))
         .filter(s => s.NAME);
       keadaan = "siap";
+      $("stat-total").textContent = data.length;
+      $("stat-db").textContent = "LIVE DATA";
       tampilkan();
     })
-    .catch(() => { keadaan = "gagal"; tampilkan(); });
+    .catch(() => {
+      keadaan = "gagal";
+      $("stat-db").textContent = "OFFLINE";
+      tampilkan();
+    });
 </script>
 </body>
 </html>
