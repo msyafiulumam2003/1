@@ -15,6 +15,7 @@
   --border:#79101b;
   --muted:#b34b55;
 }
+
 *{box-sizing:border-box}
 
 body{
@@ -187,6 +188,8 @@ h1{
   letter-spacing:.2em;
 }
 
+/* STATS */
+
 .stats-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -352,7 +355,9 @@ tbody tr:hover{background:#ff142815}
   transition:transform .25s,opacity .25s,filter .25s;
 }
 
-/* STATUS WINDOW */
+/* =================================
+   STATUS WINDOW
+================================= */
 
 dialog{
   width:min(460px,94vw);
@@ -369,10 +374,11 @@ dialog::backdrop{
   backdrop-filter:blur(4px);
 }
 
-/* GLITCH SHADOW */
+/* STATUS CARD */
 
 #kartu{
   position:relative;
+  isolation:isolate;
   max-height:calc(94vh - 16px);
   overflow:auto;
   padding:22px;
@@ -393,52 +399,135 @@ dialog::backdrop{
     inset 0 0 25px #8b001122;
 }
 
-/* Efek glitch hanya ketika dibuka */
+/* =================================
+   CRITICAL ERROR SHADOW
+   TULISAN DI BELAKANG STATUS WINDOW
+================================= */
+
+#kartu::before{
+  content:"CRITICAL ERROR";
+
+  position:absolute;
+  top:38%;
+  left:50%;
+
+  width:100%;
+  text-align:center;
+  white-space:nowrap;
+
+  transform:translate(-50%,-50%);
+
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(1.5rem,7vw,2.8rem);
+  font-weight:900;
+  letter-spacing:.04em;
+
+  color:#ff1428;
+  opacity:0;
+
+  pointer-events:none;
+  z-index:0;
+
+  text-shadow:
+    3px 0 #ff001e,
+    -3px 0 #ff5264,
+    0 0 15px red,
+    0 0 35px red;
+
+  animation:critical-shadow 3s infinite;
+}
+
+/* GLITCH BERULANG SETIAP 3 DETIK */
 
 #jendela[open] #kartu{
-  animation:status-glitch .65s ease-out;
+  animation:card-glitch 3s infinite;
 }
 
-@keyframes status-glitch{
-  0%{
+/* ANIMASI TULISAN CRITICAL ERROR */
+
+@keyframes critical-shadow{
+
+  0%,84%,100%{
     opacity:0;
-    transform:translateX(-12px) scale(.97);
-    filter:drop-shadow(8px 0 red)
-           drop-shadow(-8px 0 #ff5264);
-    box-shadow:10px 0 25px red,-10px 0 25px #ff5264;
+    clip-path:inset(50% 0 50% 0);
+    transform:translate(-50%,-50%);
   }
 
-  15%{
-    opacity:1;
-    transform:translateX(8px);
+  85%{
+    opacity:.18;
+    transform:translate(calc(-50% - 5px),-50%);
+    clip-path:inset(10% 0 65% 0);
   }
 
-  30%{
-    transform:translateX(-6px);
-    filter:drop-shadow(-5px 0 red);
+  87%{
+    opacity:.42;
+    transform:translate(calc(-50% + 5px),-50%);
+    clip-path:inset(35% 0 35% 0);
   }
 
-  45%{
-    transform:translateX(4px);
+  89%{
+    opacity:.18;
+    transform:translate(-50%,-50%);
+    clip-path:inset(65% 0 10% 0);
   }
 
-  65%{
-    transform:translateX(-2px);
-    box-shadow:0 0 30px #ff142899;
+  91%{
+    opacity:.35;
+    clip-path:inset(0 0 0 0);
   }
 
-  100%{
-    opacity:1;
-    transform:translateX(0) scale(1);
-    filter:none;
-    box-shadow:
-      0 0 15px #ff001e33,
-      0 0 35px #ff001e22,
-      inset 0 0 25px #8b001122;
+  94%{
+    opacity:.12;
+    transform:translate(calc(-50% - 3px),-50%);
+  }
+
+  96%{
+    opacity:0;
   }
 }
 
-/* STATUS CONTENT */
+/* ANIMASI DISTORSI KARTU */
+
+@keyframes card-glitch{
+
+  0%,84%,100%{
+    transform:translateX(0);
+    filter:none;
+  }
+
+  85%{
+    transform:translateX(-3px);
+    filter:drop-shadow(4px 0 red);
+  }
+
+  87%{
+    transform:translateX(3px);
+    filter:drop-shadow(-4px 0 #ff5264);
+  }
+
+  89%{
+    transform:translateX(-2px);
+  }
+
+  91%{
+    transform:translateX(1px);
+    filter:brightness(1.2);
+  }
+
+  94%{
+    transform:translateX(0);
+    filter:none;
+  }
+}
+
+/* CONTENT DI ATAS BAYANGAN */
+
+#kartu > *{
+  position:relative;
+  z-index:1;
+}
+
+/* STATUS HEADER */
 
 .win-top{
   display:flex;
@@ -470,6 +559,8 @@ h3{
   color:white;
 }
 
+/* PLAYER INFORMATION */
+
 .kepala{
   display:flex;
   justify-content:space-between;
@@ -490,6 +581,8 @@ h3{
   color:#ff7581;
   font:.7rem 'Orbitron';
 }
+
+/* RANK */
 
 .kotakrank{
   display:flex;
@@ -512,6 +605,8 @@ h3{
   border:1.5px solid var(--warna);
   box-shadow:0 0 12px var(--warna);
 }
+
+/* SKILLS */
 
 .label{
   display:flex;
@@ -538,6 +633,8 @@ h3{
   box-shadow:0 0 9px red;
 }
 
+/* STRENGTH / WEAKNESS */
+
 .notes-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -561,6 +658,8 @@ p.info b{
   font:.65rem 'Orbitron';
 }
 
+/* CLOSE */
+
 #tutup{
   width:100%;
   margin-top:16px;
@@ -576,13 +675,22 @@ p.info b{
   box-shadow:0 0 18px red;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:720px){
-  .stats-grid{grid-template-columns:1fr}
+  .stats-grid{
+    grid-template-columns:1fr;
+  }
 }
 
 @media(max-width:460px){
-  .notes-grid{grid-template-columns:1fr}
-  .db-controls{flex-wrap:wrap}
+  .notes-grid{
+    grid-template-columns:1fr;
+  }
+
+  .db-controls{
+    flex-wrap:wrap;
+  }
 }
 </style>
 </head>
@@ -600,12 +708,18 @@ p.info b{
 
 <form id="kunci" hidden>
   <h2>SYSTEM AUTHENTICATION</h2>
-  <input id="sandi" type="password"
+
+  <input
+    id="sandi"
+    type="password"
     inputmode="numeric"
     placeholder="•••••"
     aria-label="Kata sandi"
-    required>
+    required
+  >
+
   <p id="salah"></p>
+
   <button type="submit">ACCESS DATABASE</button>
 </form>
 
@@ -615,6 +729,7 @@ p.info b{
 
   <header class="topbar">
     <div class="badge-sys">SYSTEM INTERFACE</div>
+
     <div class="status-online">
       <span class="dot"></span>SYSTEM ONLINE
     </div>
@@ -627,6 +742,8 @@ p.info b{
       <h1>THE SECRET</h1>
       <p class="subtitle">PLAYER INFORMATION NETWORK</p>
     </section>
+
+    <!-- STATS -->
 
     <section class="stats-grid">
 
@@ -647,6 +764,8 @@ p.info b{
 
     </section>
 
+    <!-- DATABASE -->
+
     <section class="db-panel">
 
       <div class="db-toolbar">
@@ -656,16 +775,25 @@ p.info b{
         </div>
 
         <div class="db-controls">
-          <input id="cari" type="search"
+
+          <input
+            id="cari"
+            type="search"
             placeholder="Search player name or class..."
-            autocomplete="off">
+            autocomplete="off"
+          >
 
-          <button id="profil" type="button">3D WHEEL</button>
+          <button id="profil" type="button">
+            3D WHEEL
+          </button>
+
         </div>
-
       </div>
 
+      <!-- TABLE -->
+
       <div id="wadah-tabel" class="table-wrap">
+
         <table>
           <thead>
             <tr>
@@ -679,9 +807,13 @@ p.info b{
               <th>WEAKNESS</th>
             </tr>
           </thead>
+
           <tbody id="daftar"></tbody>
         </table>
+
       </div>
+
+      <!-- 3D WHEEL -->
 
       <div id="roda" hidden>
         <div id="drum"></div>
@@ -708,6 +840,7 @@ p.info b{
     <h3>STATUS WINDOW</h3>
 
     <div class="kepala">
+
       <div>
         <div id="nama"></div>
         <div id="kelas"></div>
@@ -717,6 +850,7 @@ p.info b{
         <span>RANK</span>
         <div id="rank"></div>
       </div>
+
     </div>
 
     <div id="detail"></div>
@@ -732,7 +866,9 @@ p.info b{
 <script>
 "use strict";
 
-/* CONFIGURATION */
+/* =================================
+   CONFIGURATION
+================================= */
 
 const KATA_SANDI = "12345";
 
@@ -744,7 +880,9 @@ const $ = id => document.getElementById(id);
 let data = [];
 let keadaan = "memuat";
 
-/* CSV READER */
+/* =================================
+   CSV READER
+================================= */
 
 function bacaCSV(teks){
 
@@ -776,29 +914,35 @@ function bacaCSV(teks){
     }else if(c !== "\r"){
 
       if(baris.length === 0) baris.push("");
+
       baris[baris.length-1] += c;
 
     }
-
   }
 
   return hasil;
 }
 
-/* ELEMENT CREATOR */
+/* =================================
+   ELEMENT CREATOR
+================================= */
 
 function buat(tag,teks,induk,kelas=""){
 
   const el = document.createElement(tag);
+
   el.textContent = teks;
 
   if(kelas) el.className = kelas;
+
   if(induk) induk.appendChild(el);
 
   return el;
 }
 
-/* RANK */
+/* =================================
+   RANK SYSTEM
+================================= */
 
 const RANK = [
   [90,"S","#ffd54a"],
@@ -809,14 +953,19 @@ const RANK = [
   [0,"E","#ff6b6b"]
 ];
 
-/* STATUS WINDOW */
+/* =================================
+   STATUS WINDOW
+================================= */
 
 function bukaStatus(s){
 
   $("nama").textContent = "Name: " + s.NAME;
-  $("kelas").textContent = "Class: " + (s.CLASS || "-");
+
+  $("kelas").textContent =
+    "Class: " + (s.CLASS || "-");
 
   const detail = $("detail");
+
   detail.innerHTML = "";
 
   let total = 0;
@@ -833,13 +982,14 @@ function bukaStatus(s){
     const label = buat("div","",detail,"label");
 
     buat("span",kol,label);
-    buat("span",nilai + "%",label);
+    buat("span",nilai+"%",label);
 
     const bar = buat("div","",detail,"bar");
+
     const isi = buat("i","",bar);
 
     setTimeout(() => {
-      isi.style.width = nilai + "%";
+      isi.style.width = nilai+"%";
     },100);
 
   });
@@ -848,6 +998,7 @@ function bukaStatus(s){
     RANK.find(([batas]) => total/4 >= batas);
 
   $("rank").textContent = huruf;
+
   $("rank").style.setProperty("--warna",warna);
 
   const grid = buat("div","",detail,"notes-grid");
@@ -860,15 +1011,19 @@ function bukaStatus(s){
     const p = buat("p","",grid,"info");
 
     buat("b",judul,p);
+
     p.append(isi || "-");
 
   });
 
   $("jendela").showModal();
+
   $("kartu").scrollTop = 0;
 }
 
-/* 3D WHEEL */
+/* =================================
+   3D WHEEL
+================================= */
 
 let putar = 0;
 let awalY = null;
@@ -891,6 +1046,7 @@ function gambarRoda(){
     if(!n) return;
 
     const d = ((k-putar+3)%6+6)%6-3;
+
     const urutan = Math.round(putar+d);
 
     const santri = data[
@@ -904,13 +1060,14 @@ function gambarRoda(){
     el.style.transform =
       "rotateX("+(-d*60)+"deg) translateZ(61px)";
 
-    el.style.opacity = Math.max(0,1-jauh*.6);
+    el.style.opacity =
+      Math.max(0,1-jauh*.6);
 
     el.style.filter =
       "blur("+Math.min(jauh,1.5)*1.8+"px)";
 
     el.style.pointerEvents =
-      jauh < 1.5 ? "auto" : "none";
+      jauh<1.5 ? "auto" : "none";
 
     el.onclick = () => {
       if(!digeser) bukaStatus(santri);
@@ -920,10 +1077,14 @@ function gambarRoda(){
 
 }
 
+/* WHEEL DRAG */
+
 $("roda").onpointerdown = e => {
 
   awalY = e.clientY;
+
   awalPutar = putar;
+
   digeser = false;
 
 };
@@ -935,13 +1096,19 @@ $("roda").onpointermove = e => {
   const jarak = e.clientY-awalY;
 
   if(Math.abs(jarak)>8 && !digeser){
+
     digeser = true;
+
     $("roda").setPointerCapture(e.pointerId);
+
   }
 
   if(digeser){
+
     putar = awalPutar-jarak/60;
+
     gambarRoda();
+
   }
 
 };
@@ -950,10 +1117,14 @@ $("roda").onpointerup =
 $("roda").onpointercancel = () => {
 
   awalY = null;
+
   putar = Math.round(putar);
+
   gambarRoda();
 
 };
+
+/* WHEEL SCROLL */
 
 $("roda").addEventListener("wheel",e => {
 
@@ -962,20 +1133,26 @@ $("roda").addEventListener("wheel",e => {
   if(!e.deltaY || Date.now()-terakhir<150) return;
 
   terakhir = Date.now();
-  putar = Math.round(putar)+Math.sign(e.deltaY);
+
+  putar =
+    Math.round(putar)+Math.sign(e.deltaY);
 
   gambarRoda();
 
 },{passive:false});
 
-/* TABLE / WHEEL SWITCH */
+/* =================================
+   TABLE / WHEEL SWITCH
+================================= */
 
 $("profil").onclick = () => {
 
   const buka = $("roda").hidden;
 
   $("roda").hidden = !buka;
+
   $("cari").hidden = buka;
+
   $("wadah-tabel").hidden = buka;
 
   $("profil").textContent =
@@ -985,11 +1162,14 @@ $("profil").onclick = () => {
 
 };
 
-/* TABLE & SEARCH */
+/* =================================
+   TABLE & SEARCH
+================================= */
 
 function tampilkan(){
 
-  const kata = $("cari").value.trim().toLowerCase();
+  const kata =
+    $("cari").value.trim().toLowerCase();
 
   const cocok = kata
     ? data.filter(s =>
@@ -1004,11 +1184,18 @@ function tampilkan(){
 
     const tr = buat("tr","",$("daftar"));
 
-    buat("td",String(idx+1).padStart(2,"0"),tr,"td-no");
+    buat(
+      "td",
+      String(idx+1).padStart(2,"0"),
+      tr,
+      "td-no"
+    );
 
-    buat("td",
+    buat(
+      "td",
       s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME,
-      tr,"td-name"
+      tr,
+      "td-name"
     );
 
     buat("td",(s.READING || "0")+"%",tr,"td-stat");
@@ -1016,8 +1203,19 @@ function tampilkan(){
     buat("td",(s.LISTENING || "0")+"%",tr,"td-stat");
     buat("td",(s.WRITING || "0")+"%",tr,"td-stat");
 
-    buat("td",s.STRENGHT || s.STRENGTH || "-",tr,"td-note");
-    buat("td",s.WEAKNESS || "-",tr,"td-note");
+    buat(
+      "td",
+      s.STRENGHT || s.STRENGTH || "-",
+      tr,
+      "td-note"
+    );
+
+    buat(
+      "td",
+      s.WEAKNESS || "-",
+      tr,
+      "td-note"
+    );
 
     tr.onclick = () => bukaStatus(s);
 
@@ -1045,12 +1243,16 @@ function tampilkan(){
 
 }
 
-/* LOGIN */
+/* =================================
+   WELCOME & LOGIN
+================================= */
 
 $("welcome").onclick = () => {
 
   $("welcome").hidden = true;
+
   $("kunci").hidden = false;
+
   $("sandi").focus();
 
 };
@@ -1062,7 +1264,9 @@ $("kunci").onsubmit = e => {
   if($("sandi").value === KATA_SANDI){
 
     $("kunci").hidden = true;
+
     $("utama").hidden = false;
+
     $("cari").focus();
 
   }else{
@@ -1071,21 +1275,28 @@ $("kunci").onsubmit = e => {
       "ACCESS DENIED: INVALID PASSCODE.";
 
     $("sandi").value = "";
+
     $("sandi").focus();
 
   }
 
 };
 
-/* BUTTONS */
+/* =================================
+   BUTTON EVENTS
+================================= */
 
 $("cari").oninput = tampilkan;
 
 $("tutup").onclick = () => {
+
   $("jendela").close();
+
 };
 
-/* GOOGLE SHEETS */
+/* =================================
+   GOOGLE SHEETS DATABASE
+================================= */
 
 async function muatDatabase(){
 
@@ -1098,10 +1309,13 @@ async function muatDatabase(){
     }
 
     const teks = await response.text();
+
     const baris = bacaCSV(teks);
 
     const posisi = baris.findIndex(b =>
-      b.some(x => x.trim().toUpperCase()==="NAME")
+      b.some(x =>
+        x.trim().toUpperCase()==="NAME"
+      )
     );
 
     if(posisi<0){
@@ -1126,6 +1340,7 @@ async function muatDatabase(){
     keadaan = "siap";
 
     $("stat-total").textContent = data.length;
+
     $("stat-db").textContent = "LIVE DATA";
 
     tampilkan();
@@ -1135,6 +1350,7 @@ async function muatDatabase(){
     console.error("DATABASE ERROR:",err);
 
     keadaan = "gagal";
+
     $("stat-db").textContent = "OFFLINE";
 
     tampilkan();
@@ -1143,8 +1359,11 @@ async function muatDatabase(){
 
 }
 
+/* START */
+
 muatDatabase();
 
 </script>
+
 </body>
 </html>
