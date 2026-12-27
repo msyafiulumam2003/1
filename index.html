@@ -3,12 +3,13 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THE SECRET - Elbaar Academy</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --bg:#050205;
   --panel:#100309;
   --border:#79101b;
@@ -20,8 +21,7 @@
 *{box-sizing:border-box}
 body{
   margin:0;min-height:100vh;color:var(--text);
-  font-family:'Rajdhani',sans-serif;
-  background:#050205;
+  font-family:'Rajdhani',sans-serif;background:#050205;
   background-image:
     radial-gradient(circle at 50% 15%,#35000b 0%,transparent 55%),
     linear-gradient(rgba(255,0,25,.045) 1px,transparent 1px),
@@ -29,32 +29,25 @@ body{
   background-size:100% 100%,40px 40px,40px 40px;
 }
 [hidden]{display:none!important}
+
 button,input{
   font-family:inherit;font-size:1rem;font-weight:700;
   color:var(--text);background:#160308;
   border:1px solid var(--border);outline:none;
 }
-button{padding:10px 18px;cursor:pointer;letter-spacing:.08em}
+button{
+  padding:10px 18px;cursor:pointer;letter-spacing:.08em;
+}
 button:hover,input:focus{
   border-color:var(--red);
   box-shadow:0 0 15px #ff142855;
 }
-.topbar{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:12px 24px;background:#090205;
-  border-bottom:1px solid var(--border);
-  font: .75rem 'Orbitron',sans-serif;letter-spacing:.14em;
-}
-.badge-sys{background:#350009;border:1px solid var(--red);padding:5px 10px;color:#ff9aa4}
-.status-online{color:#ff6874}
-.dot{
-  display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:#ff1428;box-shadow:0 0 10px red;margin-right:7px;
-}
+
+/* WELCOME */
 #welcome{
   display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:20px;width:100%;min-height:100vh;
-  background:none;border:0;text-align:center;
+  justify-content:center;gap:20px;width:100%;
+  min-height:100vh;background:none;border:0;text-align:center;
 }
 #welcome strong{
   font:900 clamp(2rem,8vw,4.2rem) 'Orbitron',sans-serif;
@@ -62,27 +55,57 @@ button:hover,input:focus{
   animation:nyala 2s infinite;
 }
 #welcome span{
-  color:var(--red);font: .85rem 'Orbitron',sans-serif;
+  color:var(--red);font:.85rem 'Orbitron',sans-serif;
   letter-spacing:.2em;
 }
 @keyframes nyala{
   50%{text-shadow:0 0 40px red,0 0 15px white}
 }
+
+/* LOGIN */
 #kunci{
   display:flex;flex-direction:column;gap:14px;
   width:min(400px,90%);margin:22vh auto 0;
-  padding:28px;background:#100309;border:1px solid var(--red);
-  text-align:center;box-shadow:0 0 25px #ff001e44;
+  padding:28px;background:#100309;
+  border:1px solid var(--red);text-align:center;
+  box-shadow:0 0 25px #ff001e44;
 }
-#kunci h2{font:1.1rem 'Orbitron';color:var(--bright)}
-#sandi{padding:12px;text-align:center;letter-spacing:.2em}
-#salah{color:#ff5264}
+#kunci h2{
+  margin:0;color:var(--bright);
+  font:1.1rem 'Orbitron',sans-serif;
+}
+#sandi{
+  padding:12px;text-align:center;
+  letter-spacing:.2em;font-family:'Orbitron',sans-serif;
+}
+#salah{color:#ff5264;margin:0}
+
+/* TOP BAR */
+.topbar{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:12px 24px;
+  background:#090205;border-bottom:1px solid var(--border);
+  font:.75rem 'Orbitron',sans-serif;letter-spacing:.14em;
+}
+.badge-sys{
+  background:#350009;border:1px solid var(--red);
+  padding:5px 10px;color:#ff9aa4;
+}
+.status-online{color:#ff6874}
+.dot{
+  display:inline-block;width:8px;height:8px;
+  border-radius:50%;background:#ff1428;
+  box-shadow:0 0 10px red;margin-right:7px;
+}
+
+/* MAIN */
 .container{max-width:1180px;margin:auto;padding:36px 20px 60px}
 .hero{text-align:center;margin-bottom:36px}
 .sub-badge{
   display:inline-block;padding:5px 14px;margin-bottom:12px;
   background:#350009;border:1px solid var(--red);
-  font: .72rem 'Orbitron';letter-spacing:.2em;color:#ff9aa4;
+  font:.72rem 'Orbitron',sans-serif;
+  letter-spacing:.2em;color:#ff9aa4;
 }
 h1{
   margin:0;font:900 clamp(2.1rem,6vw,3.6rem) 'Orbitron';
@@ -100,8 +123,16 @@ h1{
   background:#100309;border:1px solid var(--border);
   padding:20px 24px;
 }
-.stat-label{font:.7rem 'Orbitron';color:var(--muted);margin-bottom:10px}
-.stat-value{font:700 1.5rem 'Orbitron';color:var(--red);text-shadow:0 0 12px red}
+.stat-label{
+  font:.7rem 'Orbitron';color:var(--muted);
+  margin-bottom:10px;
+}
+.stat-value{
+  font:700 1.5rem 'Orbitron';color:var(--red);
+  text-shadow:0 0 12px red;
+}
+
+/* DATABASE */
 .db-panel{background:#100309;border:1px solid var(--border)}
 .db-toolbar{
   display:flex;flex-wrap:wrap;justify-content:space-between;
@@ -110,35 +141,48 @@ h1{
 }
 .db-title{font:.85rem 'Orbitron';color:white;letter-spacing:.12em}
 .db-title span{color:var(--red)}
-.db-controls{display:flex;gap:10px;flex:1;justify-content:flex-end}
+.db-controls{
+  display:flex;gap:10px;flex:1;
+  justify-content:flex-end;
+}
 #cari{width:min(300px,100%);padding:10px 14px}
 #profil{color:var(--bright);font:.7rem 'Orbitron'}
 .table-wrap{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;text-align:left}
 th{
-  padding:14px 16px;background:#21040a;
-  color:var(--red);font:.7rem 'Orbitron';
-  border-bottom:1px solid var(--border);white-space:nowrap;
+  padding:14px 16px;background:#21040a;color:var(--red);
+  font:.7rem 'Orbitron';border-bottom:1px solid var(--border);
+  white-space:nowrap;
 }
-td{padding:13px 16px;border-bottom:1px solid #351019;font-weight:600}
+td{
+  padding:13px 16px;border-bottom:1px solid #351019;
+  font-weight:600;
+}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:#ff142815}
 .td-no{color:var(--muted);font-family:'Orbitron'}
 .td-name{color:white;font-family:'Orbitron';font-size:.85rem}
 .td-stat{color:#ff8790;font-family:'Orbitron';font-size:.8rem}
-.td-note{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-note{
+  max-width:200px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
 #status{
   padding:20px;text-align:center;color:var(--muted);
   font:.75rem 'Orbitron';letter-spacing:.1em;
 }
+
+/* 3D WHEEL */
 #roda{
-  width:min(380px,100%);height:250px;margin:20px auto;
-  position:relative;perspective:600px;touch-action:none;
+  width:min(380px,100%);height:250px;
+  margin:20px auto;position:relative;
+  perspective:600px;touch-action:none;
   user-select:none;overflow:hidden;
 }
 #drum{
-  position:absolute;left:0;right:0;top:90px;height:70px;
-  transform-style:preserve-3d;transform:translateZ(-61px);
+  position:absolute;left:0;right:0;top:90px;
+  height:70px;transform-style:preserve-3d;
+  transform:translateZ(-61px);
 }
 .wajah{
   position:absolute;inset:0;width:100%;overflow:hidden;
@@ -148,13 +192,15 @@ tbody tr:hover{background:#ff142815}
   transition:transform .25s,opacity .25s,filter .25s;
 }
 
-/* ===== CRITICAL ERROR WINDOW ===== */
+/* STATUS WINDOW */
 dialog{
   width:min(460px,94vw);max-height:94vh;
   padding:8px;overflow:hidden;background:none;
   border:0;color:var(--text);
 }
-dialog::backdrop{background:#020000ed;backdrop-filter:blur(3px)}
+dialog::backdrop{
+  background:#020000ed;backdrop-filter:blur(3px);
+}
 #kartu{
   position:relative;max-height:calc(94vh - 16px);
   overflow:auto;padding:22px;
@@ -172,7 +218,8 @@ dialog::backdrop{background:#020000ed;backdrop-filter:blur(3px)}
 }
 #kartu::before{
   top:-22px;margin-left:-22px;margin-bottom:-14px;
-  border-top:2px solid var(--red);border-left:2px solid var(--red);
+  border-top:2px solid var(--red);
+  border-left:2px solid var(--red);
 }
 #kartu::after{
   bottom:-24px;margin-left:auto;margin-right:-22px;
@@ -192,8 +239,7 @@ dialog::backdrop{background:#020000ed;backdrop-filter:blur(3px)}
   position:absolute;top:10px;right:16px;
   padding:3px 9px;font:900 .6rem 'Orbitron';
   color:white;background:#a00016;
-  border:1px solid #ff5264;
-  box-shadow:0 0 12px red;
+  border:1px solid #ff5264;box-shadow:0 0 12px red;
   opacity:0;animation:crit-pulse 2.8s infinite;
 }
 @keyframes crit-pulse{
@@ -205,11 +251,19 @@ dialog::backdrop{background:#020000ed;backdrop-filter:blur(3px)}
 }
 @keyframes crit-box{
   0%,89%,100%{transform:none;clip-path:none}
-  90%{transform:translateX(-7px);clip-path:inset(10% 0 65% 0);border-color:red}
+  90%{
+    transform:translateX(-7px);
+    clip-path:inset(10% 0 65% 0);border-color:red;
+  }
   91%{transform:translateX(7px);clip-path:inset(55% 0 20% 0)}
-  92%{transform:translateX(-4px);filter:brightness(1.8);clip-path:inset(35% 0 45% 0)}
+  92%{
+    transform:translateX(-4px);
+    filter:brightness(1.8);clip-path:inset(35% 0 45% 0);
+  }
   94%{transform:none;clip-path:none}
 }
+
+/* RED HUD */
 .error-hud{
   position:relative;margin:-22px -22px 18px;
   padding:18px 12px 13px;overflow:hidden;
@@ -270,9 +324,10 @@ dialog::backdrop{background:#020000ed;backdrop-filter:blur(3px)}
   background:#50000c38;
 }
 .win-top{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:14px;color:#ff6573;
-  font:.65rem 'Orbitron';letter-spacing:.16em;
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:14px;
+  color:#ff6573;font:.65rem 'Orbitron';
+  letter-spacing:.16em;
 }
 .win-top b{
   color:#ffb4bb;background:#3a0710;
@@ -285,26 +340,27 @@ h3{
   font:700 1rem 'Orbitron';letter-spacing:.2em;color:white;
 }
 .kepala{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:14px;padding:14px 16px;background:#10050a;
-  border:1px solid #64101c;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:14px;padding:14px 16px;
+  background:#10050a;border:1px solid #64101c;
 }
 #nama{font:700 1rem 'Orbitron';color:white}
 #kelas{margin-top:5px;color:#ff7581;font:.7rem 'Orbitron'}
 .kotakrank{
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  color:var(--muted);font:.65rem 'Orbitron';
+  display:flex;flex-direction:column;
+  align-items:center;gap:4px;color:var(--muted);
+  font:.65rem 'Orbitron';
 }
 #rank{
-  width:52px;height:52px;display:flex;align-items:center;
-  justify-content:center;font:900 1.8rem 'Orbitron';
-  color:var(--warna);background:#200309;
-  border:1.5px solid var(--warna);
+  width:52px;height:52px;display:flex;
+  align-items:center;justify-content:center;
+  font:900 1.8rem 'Orbitron';color:var(--warna);
+  background:#200309;border:1.5px solid var(--warna);
   box-shadow:0 0 12px var(--warna);
 }
 .label{
-  display:flex;justify-content:space-between;margin-top:15px;
-  color:#ff7581;font:.72rem 'Orbitron';
+  display:flex;justify-content:space-between;
+  margin-top:15px;color:#ff7581;font:.72rem 'Orbitron';
 }
 .bar{
   height:9px;margin-top:6px;padding:1px;
@@ -321,9 +377,8 @@ h3{
   gap:10px;margin-top:18px;
 }
 p.info{
-  margin:0;padding:11px 13px;
-  background:#10050a;border:1px solid #64101c;
-  font-size:.95rem;line-height:1.4;
+  margin:0;padding:11px 13px;background:#10050a;
+  border:1px solid #64101c;font-size:.95rem;line-height:1.4;
 }
 p.info b{
   display:block;margin-bottom:4px;
@@ -349,51 +404,70 @@ p.info b{
 
 <body>
 
+<!-- WELCOME -->
 <button id="welcome">
   <strong>Welcome, Savior</strong>
-  <span>[ Tekan untuk masuk sistem ]</span>
+  <span>[ TEKAN UNTUK MASUK SISTEM ]</span>
 </button>
 
+<!-- LOGIN -->
 <form id="kunci" hidden>
   <h2>SYSTEM AUTHENTICATION</h2>
-  <input id="sandi" type="password" inputmode="numeric" placeholder="•••••" aria-label="Kata sandi" required>
+  <input id="sandi" type="password" inputmode="numeric"
+    placeholder="•••••" aria-label="Kata sandi" required>
   <p id="salah"></p>
-  <button>ACCESS DATABASE</button>
+  <button type="submit">ACCESS DATABASE</button>
 </form>
 
+<!-- MAIN SYSTEM -->
 <div id="utama" hidden>
+
   <header class="topbar">
     <div class="badge-sys">SYSTEM INTERFACE</div>
-    <div class="status-online"><span class="dot"></span>SYSTEM ONLINE</div>
+    <div class="status-online">
+      <span class="dot"></span>SYSTEM ONLINE
+    </div>
   </header>
 
   <main class="container">
+
     <section class="hero">
       <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
       <h1>THE SECRET</h1>
-      <p class="subtitle">Player Information Network</p>
+      <p class="subtitle">PLAYER INFORMATION NETWORK</p>
     </section>
 
     <section class="stats-grid">
+
       <div class="stat-card">
         <div class="stat-label">REGISTERED PLAYERS</div>
         <div class="stat-value" id="stat-total">!</div>
       </div>
+
       <div class="stat-card">
         <div class="stat-label">DATABASE STATUS</div>
         <div class="stat-value" id="stat-db">SYNCING</div>
       </div>
+
       <div class="stat-card">
         <div class="stat-label">ACTIVE CYCLE</div>
         <div class="stat-value">YEAR 2027</div>
       </div>
+
     </section>
 
     <section class="db-panel">
+
       <div class="db-toolbar">
-        <div class="db-title"><span>▶</span> PLAYER DATABASE</div>
+        <div class="db-title">
+          <span>▶</span> PLAYER DATABASE
+        </div>
+
         <div class="db-controls">
-          <input id="cari" type="search" placeholder="Search player name or class..." autocomplete="off">
+          <input id="cari" type="search"
+            placeholder="Search player name or class..."
+            autocomplete="off">
+
           <button id="profil" type="button">3D WHEEL</button>
         </div>
       </div>
@@ -416,35 +490,52 @@ p.info b{
         </table>
       </div>
 
-      <div id="roda" hidden><div id="drum"></div></div>
-      <p id="status">Memuat data...</p>
+      <div id="roda" hidden>
+        <div id="drum"></div>
+      </div>
+
+      <p id="status">SYNCING DATABASE...</p>
+
     </section>
   </main>
 </div>
 
+<!-- STATUS WINDOW -->
 <dialog id="jendela">
+
   <div class="crit-overlay"></div>
+
   <div id="kartu">
+
     <div class="crit-tag">CRITICAL ERROR</div>
 
     <section class="error-hud">
-      <div class="error-system">SYSTEM LOCKDOWN IN PROGRESS</div>
+
+      <div class="error-system">
+        SYSTEM LOCKDOWN IN PROGRESS
+      </div>
 
       <svg class="error-symbol" viewBox="0 0 64 58" fill="none">
         <path d="M27.2 5.5a5.5 5.5 0 0 1 9.6 0l23 40A5.5 5.5 0 0 1 55 53.7H9a5.5 5.5 0 0 1-4.8-8.2l23-40Z"
-          stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M32 19v16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          stroke="currentColor" stroke-width="5"
+          stroke-linejoin="round"/>
+        <path d="M32 19v16" stroke="currentColor"
+          stroke-width="5" stroke-linecap="round"/>
         <circle cx="32" cy="43" r="2.8" fill="currentColor"/>
       </svg>
 
       <h2 class="error-title">CRITICAL ERROR</h2>
-      <p class="error-subtitle">SYSTEM FAILURE — PLAYER DATA DETECTED</p>
+
+      <p class="error-subtitle">
+        SYSTEM FAILURE — PLAYER DATA DETECTED
+      </p>
 
       <div class="error-meta">
         <span>SECURITY ALERT</span>
         <span>SYS://STATUS</span>
         <span>CODE 0xE-404</span>
       </div>
+
     </section>
 
     <div class="win-top">
@@ -459,6 +550,7 @@ p.info b{
         <div id="nama"></div>
         <div id="kelas"></div>
       </div>
+
       <div class="kotakrank">
         <span>RANK</span>
         <div id="rank"></div>
@@ -466,50 +558,79 @@ p.info b{
     </div>
 
     <div id="detail"></div>
-    <button id="tutup">CLOSE WINDOW</button>
+
+    <button id="tutup" type="button">CLOSE WINDOW</button>
+
   </div>
 </dialog>
 
 <script>
+"use strict";
+
+/* =================================
+   CONFIGURATION
+================================= */
+
 const KATA_SANDI = "12345";
 
-const linkSheet = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
+const linkSheet =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
 
 const $ = id => document.getElementById(id);
-let data = [], keadaan = "memuat";
+
+let data = [];
+let keadaan = "memuat";
+
+/* =================================
+   CSV READER
+================================= */
 
 function bacaCSV(teks) {
-  const hasil = [[""]];
+  const hasil = [[]];
   let kutip = false;
 
   for (let i = 0; i < teks.length; i++) {
-    const c = teks[i], baris = hasil[hasil.length - 1];
+    const c = teks[i];
+    const baris = hasil[hasil.length - 1];
 
     if (c === '"') {
       if (kutip && teks[i + 1] === '"') {
         baris[baris.length - 1] += '"';
         i++;
-      } else kutip = !kutip;
+      } else {
+        kutip = !kutip;
+      }
     } else if (c === "," && !kutip) {
       baris.push("");
     } else if (c === "\n" && !kutip) {
       hasil.push([""]);
     } else if (c !== "\r") {
+      if (baris.length === 0) baris.push("");
       baris[baris.length - 1] += c;
     }
   }
+
   return hasil;
 }
+
+/* =================================
+   HTML ELEMENT CREATOR
+================================= */
 
 function buat(tag, teks, induk, kelas = "") {
   const el = document.createElement(tag);
   el.textContent = teks;
+
   if (kelas) el.className = kelas;
-  induk.appendChild(el);
+
+  if (induk) induk.appendChild(el);
+
   return el;
 }
 
-/* ===== STATUS WINDOW ===== */
+/* =================================
+   RANK SYSTEM
+================================= */
 
 const RANK = [
   [90,"S","#ffd54a"],
@@ -520,78 +641,117 @@ const RANK = [
   [0,"E","#ff6b6b"]
 ];
 
+/* =================================
+   STATUS WINDOW
+================================= */
+
 function bukaStatus(s) {
+
   $("nama").textContent = "Name: " + s.NAME;
   $("kelas").textContent = "Class: " + (s.CLASS || "-");
 
   const detail = $("detail");
   detail.innerHTML = "";
+
   let total = 0;
 
   ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
-    const nilai = Math.min(100,Math.max(0,parseFloat(s[kol]) || 0));
+
+    const nilai = Math.min(
+      100,
+      Math.max(0, parseFloat(s[kol]) || 0)
+    );
+
     total += nilai;
 
-    const label = buat("div","","", "label");
-    buat("span",kol,label);
-    buat("span",nilai + "%",label);
+    const label = buat("div", "", detail, "label");
 
-    const bar = buat("div","","detail");
-    bar.className = "bar";
-    const isi = buat("i","",bar);
-    setTimeout(() => isi.style.width = nilai + "%",100);
-    detail.appendChild(label);
-    detail.appendChild(bar);
+    buat("span", kol, label);
+    buat("span", nilai + "%", label);
+
+    const bar = buat("div", "", detail, "bar");
+    const isi = buat("i", "", bar);
+
+    setTimeout(() => {
+      isi.style.width = nilai + "%";
+    }, 100);
+
   });
 
-  const [,huruf,warna] = RANK.find(([batas]) => total / 4 >= batas);
-  $("rank").textContent = huruf;
-  $("rank").style.setProperty("--warna",warna);
+  const [, huruf, warna] =
+    RANK.find(([batas]) => total / 4 >= batas);
 
-  const grid = buat("div","","detail","notes-grid");
+  $("rank").textContent = huruf;
+  $("rank").style.setProperty("--warna", warna);
+
+  const grid = buat("div", "", detail, "notes-grid");
 
   [
-    ["STRENGTH",s.STRENGHT || s.STRENGTH],
-    ["WEAKNESS",s.WEAKNESS]
-  ].forEach(([judul,isi]) => {
-    const p = buat("p","",grid,"info");
-    buat("b",judul,p);
+    ["STRENGTH", s.STRENGHT || s.STRENGTH],
+    ["WEAKNESS", s.WEAKNESS]
+  ].forEach(([judul, isi]) => {
+
+    const p = buat("p", "", grid, "info");
+
+    buat("b", judul, p);
     p.append(isi || "-");
+
   });
 
   $("jendela").showModal();
   $("kartu").scrollTop = 0;
 }
 
-/* ===== 3D NAME WHEEL ===== */
+/* =================================
+   3D WHEEL
+================================= */
 
-let putar = 0, awalY = null, awalPutar = 0;
-let digeser = false, terakhir = 0;
+let putar = 0;
+let awalY = null;
+let awalPutar = 0;
+let digeser = false;
+let terakhir = 0;
 
 const sisi = [0,1,2,3,4,5].map(() =>
-  buat("button","","","wajah")
+  buat("button", "", $("drum"), "wajah")
 );
 
 function gambarRoda() {
+
   const n = data.length;
 
-  sisi.forEach((el,k) => {
+  sisi.forEach((el, k) => {
+
     el.hidden = !n;
+
     if (!n) return;
 
     const d = ((k - putar + 3) % 6 + 6) % 6 - 3;
+
     const urutan = Math.round(putar + d);
-    const santri = data[((urutan % n) + n) % n];
+
+    const santri = data[
+      ((urutan % n) + n) % n
+    ];
+
     const jauh = Math.abs(d);
 
     el.textContent = santri.NAME;
-    el.style.transform = "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
-    el.style.opacity = Math.max(0,1 - jauh * .6);
-    el.style.filter = "blur(" + Math.min(jauh,1.5) * 1.8 + "px)";
+
+    el.style.transform =
+      "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
+
+    el.style.opacity = Math.max(0, 1 - jauh * .6);
+
+    el.style.filter =
+      "blur(" + Math.min(jauh,1.5) * 1.8 + "px)";
+
     el.style.pointerEvents = jauh < 1.5 ? "auto" : "none";
+
     el.onclick = () => {
       if (!digeser) bukaStatus(santri);
     };
+
   });
 }
 
@@ -602,6 +762,7 @@ $("roda").onpointerdown = e => {
 };
 
 $("roda").onpointermove = e => {
+
   if (awalY === null) return;
 
   const jarak = e.clientY - awalY;
@@ -615,136 +776,220 @@ $("roda").onpointermove = e => {
     putar = awalPutar - jarak / 60;
     gambarRoda();
   }
+
 };
 
-$("roda").onpointerup = $("roda").onpointercancel = () => {
+$("roda").onpointerup =
+$("roda").onpointercancel = () => {
+
   awalY = null;
   putar = Math.round(putar);
   gambarRoda();
+
 };
 
-$("roda").addEventListener("wheel",e => {
+$("roda").addEventListener("wheel", e => {
+
   e.preventDefault();
 
   if (!e.deltaY || Date.now() - terakhir < 150) return;
 
   terakhir = Date.now();
+
   putar = Math.round(putar) + Math.sign(e.deltaY);
+
   gambarRoda();
-},{passive:false});
+
+}, { passive:false });
+
+/* =================================
+   SWITCH TABLE / WHEEL
+================================= */
 
 $("profil").onclick = () => {
+
   const buka = $("roda").hidden;
 
   $("roda").hidden = !buka;
   $("cari").hidden = buka;
   $("wadah-tabel").hidden = buka;
-  $("profil").textContent = buka ? "TABLE VIEW" : "3D WHEEL";
+
+  $("profil").textContent =
+    buka ? "TABLE VIEW" : "3D WHEEL";
 
   tampilkan();
+
 };
 
-/* ===== SEARCH & TABLE ===== */
+/* =================================
+   DATABASE TABLE & SEARCH
+================================= */
 
 function tampilkan() {
+
   const kata = $("cari").value.trim().toLowerCase();
 
   const cocok = kata
     ? data.filter(s =>
-        s.NAME.toLowerCase().includes(kata) ||
+        (s.NAME || "").toLowerCase().includes(kata) ||
         (s.CLASS || "").toLowerCase().includes(kata)
       )
     : data;
 
   $("daftar").innerHTML = "";
 
-  cocok.forEach((s,idx) => {
-    const tr = buat("tr","",$("daftar"));
+  cocok.forEach((s, idx) => {
 
-    buat("td",String(idx + 1).padStart(2,"0"),tr,"td-no");
-    buat("td",s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME,tr,"td-name");
+    const tr = buat("tr", "", $("daftar"));
+
+    buat("td", String(idx + 1).padStart(2,"0"), tr, "td-no");
+
+    buat("td",
+      s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME,
+      tr,"td-name"
+    );
+
     buat("td",(s.READING || "0") + "%",tr,"td-stat");
     buat("td",(s.SPEAKING || "0") + "%",tr,"td-stat");
     buat("td",(s.LISTENING || "0") + "%",tr,"td-stat");
     buat("td",(s.WRITING || "0") + "%",tr,"td-stat");
+
     buat("td",s.STRENGHT || s.STRENGTH || "-",tr,"td-note");
     buat("td",s.WEAKNESS || "-",tr,"td-note");
 
     tr.onclick = () => bukaStatus(s);
+
   });
 
   gambarRoda();
 
   $("status").hidden =
-    keadaan === "siap" && $("roda").hidden && cocok.length > 0;
+    keadaan === "siap" &&
+    $("roda").hidden &&
+    cocok.length > 0;
 
   $("status").textContent =
-    keadaan === "memuat" ? "SYNCING DATABASE..." :
-    keadaan === "gagal" ? "CONNECTION ERROR. RELOAD PAGE." :
-    !data.length ? "NO REGISTERED PLAYERS." :
-    !$("roda").hidden ? "DRAG OR SCROLL WHEEL, THEN SELECT PLAYER." :
-    !cocok.length ? "PLAYER NOT FOUND." : "";
+    keadaan === "memuat"
+      ? "SYNCING DATABASE..."
+      : keadaan === "gagal"
+      ? "CONNECTION ERROR. RELOAD PAGE."
+      : !data.length
+      ? "NO REGISTERED PLAYERS."
+      : !$("roda").hidden
+      ? "DRAG OR SCROLL WHEEL, THEN SELECT PLAYER."
+      : !cocok.length
+      ? "PLAYER NOT FOUND."
+      : "";
+
 }
 
-/* ===== LOGIN ===== */
+/* =================================
+   WELCOME & LOGIN
+================================= */
 
 $("welcome").onclick = () => {
+
   $("welcome").hidden = true;
   $("kunci").hidden = false;
   $("sandi").focus();
+
 };
 
 $("kunci").onsubmit = e => {
+
   e.preventDefault();
 
   if ($("sandi").value === KATA_SANDI) {
+
     $("kunci").hidden = true;
     $("utama").hidden = false;
     $("cari").focus();
+
   } else {
-    $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE.";
+
+    $("salah").textContent =
+      "ACCESS DENIED: INVALID PASSCODE.";
+
     $("sandi").value = "";
+    $("sandi").focus();
+
   }
+
 };
 
+/* =================================
+   BUTTON EVENTS
+================================= */
+
 $("cari").oninput = tampilkan;
-$("tutup").onclick = () => $("jendela").close();
 
-/* ===== GOOGLE SHEETS DATABASE ===== */
+$("tutup").onclick = () => {
+  $("jendela").close();
+};
 
-fetch(linkSheet)
-  .then(r => {
-    if (!r.ok) throw new Error(r.status);
-    return r.text();
-  })
-  .then(teks => {
+/* =================================
+   GOOGLE SHEETS CONNECTION
+================================= */
+
+async function muatDatabase() {
+
+  try {
+
+    const response = await fetch(linkSheet);
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const teks = await response.text();
     const baris = bacaCSV(teks);
 
     const posisi = baris.findIndex(b =>
       b.some(x => x.trim().toUpperCase() === "NAME")
     );
 
-    if (posisi < 0) throw new Error("Kolom NAME tidak ditemukan");
+    if (posisi < 0) {
+      throw new Error("Kolom NAME tidak ditemukan");
+    }
 
-    const kolom = baris[posisi].map(x => x.trim().toUpperCase());
+    const kolom = baris[posisi].map(x =>
+      x.trim().toUpperCase()
+    );
 
     data = baris.slice(posisi + 1)
-      .map(b => Object.fromEntries(
-        kolom.map((k,i) => [k,(b[i] || "").trim()])
-      ))
+      .map(b =>
+        Object.fromEntries(
+          kolom.map((k,i) => [
+            k,
+            (b[i] || "").trim()
+          ])
+        )
+      )
       .filter(s => s.NAME);
 
     keadaan = "siap";
+
     $("stat-total").textContent = data.length;
     $("stat-db").textContent = "LIVE DATA";
+
     tampilkan();
-  })
-  .catch(err => {
-    console.error(err);
+
+  } catch (err) {
+
+    console.error("DATABASE ERROR:", err);
+
     keadaan = "gagal";
+
     $("stat-db").textContent = "OFFLINE";
+
     tampilkan();
-  });
+
+  }
+
+}
+
+muatDatabase();
+
 </script>
 </body>
 </html>
