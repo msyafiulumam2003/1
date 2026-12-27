@@ -821,7 +821,7 @@ const KATA_SANDI = "12345";
 const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
 
-// Upload file MP3 kamu sejajar dengan file HTML ini dengan nama persis seperti di bawah
+// File MP3 Solo Leveling sejajar dengan HTML ini
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
 
 const DURASI_BUKA = 900;
@@ -840,32 +840,33 @@ let terakhir = 0;
 let animasi = [];
 let sedangMenutup = false;
 let rodaStepTerakhir = 0;
+let lastTypeSfx = 0;
 
-/* SOLO LEVELING SYSTEM SOUND ENGINE + CUSTOM CLIP */
+/* SOLO LEVELING SYSTEM SOUND ENGINE (ALL SFX USING MP3 + FALLBACK) */
 
 let audioCtx = null;
 let audioOut = null;
 let sfxAktif = true;
 let mp3Ready = false;
 
-const systemNotifyAudio = new Audio(SYSTEM_NOTIFY_SRC);
-systemNotifyAudio.preload = "auto";
-systemNotifyAudio.volume = 0.95;
+const masterNotifyAudio = new Audio(SYSTEM_NOTIFY_SRC);
+masterNotifyAudio.preload = "auto";
+masterNotifyAudio.volume = 0.95;
 
 function updateSfxLabel() {
   if (!sfxAktif) {
     $("btn-sfx").textContent = "SFX: OFF";
     return;
   }
-  $("btn-sfx").textContent = mp3Ready ? "SFX: MP3" : "SFX: SYNTH";
+  $("btn-sfx").textContent = mp3Ready ? "SFX: MP3 ALL" : "SFX: SYNTH";
 }
 
-systemNotifyAudio.addEventListener("canplaythrough", () => {
+masterNotifyAudio.addEventListener("canplaythrough", () => {
   mp3Ready = true;
   updateSfxLabel();
 });
 
-systemNotifyAudio.addEventListener("error", () => {
+masterNotifyAudio.addEventListener("error", () => {
   mp3Ready = false;
   updateSfxLabel();
 });
@@ -934,114 +935,121 @@ function subPulse(freq = 68, dur = 0.55, peak = 0.45, delay = 0) {
   });
 }
 
-const SFX = {
+const FALLBACK_SFX = {
   boot() {
     subPulse(72, 0.7, 0.5, 0);
     tone({ freq: 440, endFreq: 880, type: "sine", dur: 0.28, gainPeak: 0.24, filterFreq: 5500, delay: 0.02 });
-    tone({ freq: 1318.5, type: "triangle", dur: 0.55, gainPeak: 0.16, filterFreq: 7500, delay: 0.12 });
-    tone({ freq: 1760, type: "sine", dur: 0.65, gainPeak: 0.12, filterFreq: 8500, delay: 0.19 });
   },
-
   access() {
     subPulse(82, 0.45, 0.32, 0);
     [880, 1174.66, 1760].forEach((f, i) => {
-      tone({
-        freq: f,
-        type: "sine",
-        dur: 0.42 - i * 0.05,
-        gainPeak: 0.28 - i * 0.04,
-        filterFreq: 7500,
-        delay: i * 0.085,
-        attack: 0.006
-      });
-      tone({
-        freq: f * 2,
-        type: "triangle",
-        dur: 0.22,
-        gainPeak: 0.08,
-        filterFreq: 9000,
-        delay: i * 0.085 + 0.01,
-        attack: 0.004
-      });
+      tone({ freq: f, type: "sine", dur: 0.35, gainPeak: 0.24, filterFreq: 7500, delay: i * 0.08 });
     });
   },
-
   error() {
     subPulse(65, 0.35, 0.35, 0);
-    tone({ freq: 311.13, endFreq: 277.18, type: "triangle", dur: 0.22, gainPeak: 0.3, filterFreq: 1800, delay: 0 });
-    tone({ freq: 277.18, endFreq: 207.65, type: "triangle", dur: 0.28, gainPeak: 0.28, filterFreq: 1500, delay: 0.15 });
+    tone({ freq: 311.13, endFreq: 207.65, type: "triangle", dur: 0.28, gainPeak: 0.3, filterFreq: 1800 });
   },
-
   click() {
     tone({ freq: 1650, endFreq: 980, type: "sine", dur: 0.07, gainPeak: 0.22, filterFreq: 6800, attack: 0.003 });
-    tone({ freq: 3100, type: "triangle", dur: 0.045, gainPeak: 0.09, filterFreq: 8500, delay: 0.005, attack: 0.002 });
   },
-
   tick() {
     tone({ freq: 1420, endFreq: 760, type: "sine", dur: 0.045, gainPeak: 0.15, filterFreq: 5500, attack: 0.002 });
   },
-
   window(buka = true) {
     if (buka) {
       subPulse(64, 0.55, 0.45, 0);
-      tone({ freq: 520, endFreq: 1560, type: "sine", dur: 0.32, gainPeak: 0.22, filterFreq: 6500, attack: 0.01 });
-      tone({ freq: 1567.98, type: "sine", dur: 0.55, gainPeak: 0.18, filterFreq: 8500, delay: 0.14, attack: 0.008 });
-      tone({ freq: 2349.32, type: "triangle", dur: 0.4, gainPeak: 0.08, filterFreq: 9500, delay: 0.18, attack: 0.005 });
+      tone({ freq: 520, endFreq: 1560, type: "sine", dur: 0.32, gainPeak: 0.22, filterFreq: 6500 });
     } else {
-      tone({ freq: 1240, endFreq: 380, type: "sine", dur: 0.28, gainPeak: 0.18, filterFreq: 4200, attack: 0.008 });
-      subPulse(58, 0.32, 0.25, 0.04);
+      tone({ freq: 1240, endFreq: 380, type: "sine", dur: 0.28, gainPeak: 0.18, filterFreq: 4200 });
     }
   },
-
-  glitch() {
-    const ctx = getAudio();
-    if (!ctx || !audioCtx || audioCtx.state !== "running") return;
-    tone({ freq: 2480, endFreq: 1860, type: "sine", dur: 0.08, gainPeak: 0.08, filterFreq: 7000, attack: 0.004 });
-    const dur = 0.07;
-    const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
-    const ch = buf.getChannelData(0);
-    for (let i = 0; i < ch.length; i++) {
-      ch[i] = (Math.random() * 2 - 1) * Math.sin((i / ch.length) * Math.PI);
-    }
-    const src = ctx.createBufferSource();
-    const hp = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-    src.buffer = buf;
-    hp.type = "highpass";
-    hp.frequency.value = 2800;
-    gain.gain.value = 0.06;
-    src.connect(hp);
-    hp.connect(gain);
-    gain.connect(audioOut);
-    src.start();
+  type() {
+    tone({ freq: 1920, endFreq: 1280, type: "sine", dur: 0.035, gainPeak: 0.1, filterFreq: 7500, attack: 0.002 });
   }
 };
 
-function playSystemNotify() {
+function playSoloClip({ rate = 1, volume = 0.95, maxMs = 0, fallback } = {}) {
   if (!sfxAktif) return;
-  systemNotifyAudio.currentTime = 0;
-  const p = systemNotifyAudio.play();
+  const clip = new Audio(SYSTEM_NOTIFY_SRC);
+  clip.preload = "auto";
+  clip.playbackRate = rate;
+  clip.volume = Math.min(1, Math.max(0, volume));
+
+  let timer = null;
+  if (maxMs > 0) {
+    timer = setTimeout(() => {
+      clip.pause();
+      clip.currentTime = 0;
+    }, maxMs);
+  }
+
+  clip.addEventListener("canplaythrough", () => {
+    mp3Ready = true;
+    updateSfxLabel();
+  }, { once: true });
+
+  clip.addEventListener("ended", () => {
+    if (timer) clearTimeout(timer);
+  }, { once: true });
+
+  const p = clip.play();
   if (p && p.catch) {
     p.catch(() => {
+      if (timer) clearTimeout(timer);
       mp3Ready = false;
       updateSfxLabel();
-      SFX.window(true);
+      if (typeof fallback === "function") fallback();
     });
   }
 }
+
+const SFX = {
+  boot() {
+    playSoloClip({ rate: 0.96, volume: 0.95, fallback: FALLBACK_SFX.boot });
+  },
+  access() {
+    playSoloClip({ rate: 1.06, volume: 1.0, fallback: FALLBACK_SFX.access });
+  },
+  error() {
+    playSoloClip({ rate: 0.78, volume: 0.9, maxMs: 650, fallback: FALLBACK_SFX.error });
+  },
+  click() {
+    playSoloClip({ rate: 1.24, volume: 0.65, maxMs: 320, fallback: FALLBACK_SFX.click });
+  },
+  tick() {
+    playSoloClip({ rate: 1.38, volume: 0.45, maxMs: 180, fallback: FALLBACK_SFX.tick });
+  },
+  window(buka = true) {
+    if (buka) {
+      playSoloClip({ rate: 1.0, volume: 0.98, fallback: () => FALLBACK_SFX.window(true) });
+    } else {
+      playSoloClip({ rate: 0.86, volume: 0.75, maxMs: 520, fallback: () => FALLBACK_SFX.window(false) });
+    }
+  },
+  type() {
+    const now = Date.now();
+    if (now - lastTypeSfx < 65) return;
+    lastTypeSfx = now;
+    playSoloClip({ rate: 1.5, volume: 0.32, maxMs: 110, fallback: FALLBACK_SFX.type });
+  },
+  glitch() {
+    if (!$("utama").hidden && document.visibilityState === "visible") {
+      playSoloClip({ rate: 1.18, volume: 0.25, maxMs: 220 });
+    }
+  }
+};
 
 $("btn-test-sfx").onclick = () => {
   if (!sfxAktif) {
     sfxAktif = true;
     updateSfxLabel();
   }
-  playSystemNotify();
+  SFX.window(true);
 };
 
 setInterval(() => {
-  if (!$("utama").hidden && document.visibilityState === "visible") {
-    SFX.glitch();
-  }
+  SFX.glitch();
 }, 7000);
 
 $("btn-sfx").onclick = () => {
@@ -1050,15 +1058,23 @@ $("btn-sfx").onclick = () => {
   if (sfxAktif) SFX.click();
 };
 
+/* SUARA NGETIK DI INPUT */
+
+["sandi", "cari"].forEach(id => {
+  $(id).addEventListener("keydown", e => {
+    if (e.key.length === 1 || e.key === "Backspace") {
+      SFX.type();
+    }
+  });
+});
+
 /* CSV PARSER */
 
 function bacaCSV(teks) {
-
   const hasil = [[""]];
   let kutip = false;
 
   for (let i = 0; i < teks.length; i++) {
-
     const c = teks[i];
     const baris = hasil[hasil.length - 1];
 
@@ -1084,22 +1100,16 @@ function bacaCSV(teks) {
 /* ELEMENT CREATOR */
 
 function buat(tag, teks, induk, kelas = "") {
-
   const el = document.createElement(tag);
-
   el.textContent = teks;
-
   if (kelas) el.className = kelas;
-
   if (induk) induk.appendChild(el);
-
   return el;
 }
 
 /* ANIMASI JENDELA */
 
 function animasikan(arah, durasi) {
-
   animasi.forEach(a => a.cancel());
 
   const opsi = {
@@ -1130,14 +1140,12 @@ function animasikan(arah, durasi) {
   ], opsi);
 
   animasi = [garis, kartu];
-
   return kartu;
 }
 
 /* CLOSE WINDOW */
 
 function tutupStatus() {
-
   if (sedangMenutup || !$("jendela").open) return;
 
   sedangMenutup = true;
@@ -1174,45 +1182,33 @@ const RANK = [
 /* OPEN STATUS WINDOW */
 
 function bukaStatus(s) {
-
-  playSystemNotify();
+  SFX.window(true);
 
   $("nama").textContent = "Name: " + (s.NAME || "-");
   $("kelas").textContent = "Class: " + (s.CLASS || "-");
 
   const detail = $("detail");
-
   detail.innerHTML = "";
 
   let total = 0;
 
   ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
-
-    const nilai = Math.min(
-      100,
-      Math.max(0, parseFloat(s[kol]) || 0)
-    );
-
+    const nilai = Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
     total += nilai;
 
     const label = buat("div","",detail,"label");
-
     buat("span",kol,label);
     buat("span",nilai+"%",label);
 
     const bar = buat("div","",detail,"bar");
-
     const isi = buat("i","",bar);
 
     setTimeout(() => {
       isi.style.width = nilai+"%";
     }, DURASI_BUKA);
-
   });
 
-  const hasilRank =
-    RANK.find(([batas]) => total / 4 >= batas);
-
+  const hasilRank = RANK.find(([batas]) => total / 4 >= batas);
   const [, huruf, warna] = hasilRank || RANK[5];
 
   $("rank").textContent = huruf;
@@ -1224,17 +1220,12 @@ function bukaStatus(s) {
     ["STRENGTH", s.STRENGTH || s.STRENGHT],
     ["WEAKNESS", s.WEAKNESS]
   ].forEach(([judul, isi]) => {
-
     const p = buat("p","",grid,"info");
-
     buat("b",judul,p);
-
     p.append(isi || "-");
-
   });
 
   const dialog = $("jendela");
-
   sedangMenutup = false;
 
   if (!dialog.open) {
@@ -1242,7 +1233,6 @@ function bukaStatus(s) {
   }
 
   $("kartu").scrollTop = 0;
-
   animasikan("normal", DURASI_BUKA);
 }
 
@@ -1253,9 +1243,7 @@ const sisi = [0,1,2,3,4,5].map(() =>
 );
 
 function gambarRoda() {
-
   const n = data.length;
-
   const stepSekarang = Math.round(putar);
   if (n && stepSekarang !== rodaStepTerakhir) {
     rodaStepTerakhir = stepSekarang;
@@ -1263,36 +1251,23 @@ function gambarRoda() {
   }
 
   sisi.forEach((el, k) => {
-
     el.hidden = !n;
-
     if (!n) return;
 
     const d = ((k - putar + 3) % 6 + 6) % 6 - 3;
-
     const urutan = Math.round(putar + d);
-
     const santri = data[((urutan % n) + n) % n];
-
     const jauh = Math.abs(d);
 
     el.textContent = santri.NAME;
-
-    el.style.transform =
-      "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
-
+    el.style.transform = "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
     el.style.opacity = Math.max(0, 1 - jauh * .6);
-
-    el.style.filter =
-      "blur(" + Math.min(jauh, 1.5) * 1.8 + "px)";
-
-    el.style.pointerEvents =
-      jauh < 1.5 ? "auto" : "none";
+    el.style.filter = "blur(" + Math.min(jauh, 1.5) * 1.8 + "px)";
+    el.style.pointerEvents = jauh < 1.5 ? "auto" : "none";
 
     el.onclick = () => {
       if (!digeser) bukaStatus(santri);
     };
-
   });
 }
 
@@ -1303,74 +1278,48 @@ $("roda").onpointerdown = e => {
 };
 
 $("roda").onpointermove = e => {
-
   if (awalY === null) return;
-
   const jarak = e.clientY - awalY;
-
   if (Math.abs(jarak) > 8 && !digeser) {
     digeser = true;
     $("roda").setPointerCapture(e.pointerId);
   }
-
   if (digeser) {
     putar = awalPutar - jarak / 60;
     gambarRoda();
   }
-
 };
 
 $("roda").onpointerup =
 $("roda").onpointercancel = () => {
-
   awalY = null;
-
   putar = Math.round(putar);
-
   gambarRoda();
-
-  setTimeout(() => {
-    digeser = false;
-  }, 100);
-
+  setTimeout(() => { digeser = false; }, 100);
 };
 
 $("roda").addEventListener("wheel", e => {
-
   e.preventDefault();
-
   if (!e.deltaY || Date.now() - terakhir < 150) return;
-
   terakhir = Date.now();
-
   putar = Math.round(putar) + Math.sign(e.deltaY);
-
   gambarRoda();
-
 }, { passive: false });
 
 $("profil").onclick = () => {
-
   SFX.click();
-
   const buka = $("roda").hidden;
-
   $("roda").hidden = !buka;
   $("cari").hidden = buka;
   $("wadah-tabel").hidden = buka;
-
-  $("profil").textContent =
-    buka ? "TABLE VIEW" : "3D WHEEL";
-
+  $("profil").textContent = buka ? "TABLE VIEW" : "3D WHEEL";
   tampilkan();
 };
 
 /* TABLE AND SEARCH */
 
 function tampilkan() {
-
   const kata = $("cari").value.trim().toLowerCase();
-
   const cocok = kata
     ? data.filter(s =>
         (s.NAME || "").toLowerCase().includes(kata) ||
@@ -1381,28 +1330,16 @@ function tampilkan() {
   $("daftar").innerHTML = "";
 
   cocok.forEach((s, idx) => {
-
     const tr = buat("tr","",$("daftar"));
-
     buat("td",String(idx+1).padStart(2,"0"),tr,"td-no");
-
-    buat(
-      "td",
-      s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME,
-      tr,
-      "td-name"
-    );
-
+    buat("td", s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME, tr, "td-name");
     buat("td",(s.READING || "0")+"%",tr,"td-stat");
     buat("td",(s.SPEAKING || "0")+"%",tr,"td-stat");
     buat("td",(s.LISTENING || "0")+"%",tr,"td-stat");
     buat("td",(s.WRITING || "0")+"%",tr,"td-stat");
-
     buat("td",s.STRENGTH || s.STRENGHT || "-",tr,"td-note");
     buat("td",s.WEAKNESS || "-",tr,"td-note");
-
     tr.onclick = () => bukaStatus(s);
-
   });
 
   gambarRoda();
@@ -1432,23 +1369,17 @@ $("welcome").onclick = () => {
 };
 
 $("kunci").onsubmit = e => {
-
   e.preventDefault();
-
   if ($("sandi").value === KATA_SANDI) {
-
-    playSystemNotify();
+    SFX.access();
     $("kunci").hidden = true;
     $("utama").hidden = false;
     $("cari").focus();
-
   } else {
-
     SFX.error();
     $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE.";
     $("sandi").value = "";
     $("sandi").focus();
-
   }
 };
 
@@ -1457,54 +1388,27 @@ $("cari").oninput = tampilkan;
 /* GOOGLE SHEETS */
 
 async function muatDatabase() {
-
   try {
-
     const response = await fetch(SHEET_URL);
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
+    if (!response.ok) throw new Error("HTTP " + response.status);
     const teks = await response.text();
-
     const baris = bacaCSV(teks);
-
-    const posisi = baris.findIndex(b =>
-      b.some(x => x.trim().toUpperCase() === "NAME")
-    );
-
-    if (posisi < 0) {
-      throw new Error("Kolom NAME tidak ditemukan.");
-    }
-
-    const kolom = baris[posisi].map(x =>
-      x.trim().toUpperCase()
-    );
+    const posisi = baris.findIndex(b => b.some(x => x.trim().toUpperCase() === "NAME"));
+    if (posisi < 0) throw new Error("Kolom NAME tidak ditemukan.");
+    const kolom = baris[posisi].map(x => x.trim().toUpperCase());
 
     data = baris.slice(posisi + 1)
-      .map(b =>
-        Object.fromEntries(
-          kolom.map((k, i) => [k, (b[i] || "").trim()])
-        )
-      )
+      .map(b => Object.fromEntries(kolom.map((k, i) => [k, (b[i] || "").trim()])))
       .filter(s => s.NAME);
 
     keadaan = "siap";
-
     $("stat-total").textContent = data.length;
     $("stat-db").textContent = "LIVE DATA";
-
   } catch (err) {
-
     console.error("DATABASE ERROR:", err);
-
     keadaan = "gagal";
-
     $("stat-db").textContent = "OFFLINE";
-
   }
-
   tampilkan();
 }
 
