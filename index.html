@@ -369,7 +369,7 @@
     transition: transform .25s, opacity .25s, filter .25s;
   }
 
-  /* ===== STATUS WINDOW (BERSIH, TAJAM, TANPA GLITCH TEKS/BLUR) ===== */
+  /* ===== STATUS WINDOW (GLITCH 1 JENDELA TIAP 3 DETIK, TANPA BLUR) ===== */
   dialog {
     width: min(460px, 94vw);
     max-height: 94vh;
@@ -396,6 +396,7 @@
     background-size: 28px 28px;
     border: 1px solid var(--border);
     box-shadow: 0 0 26px rgba(56, 198, 255, 0.25), inset 0 0 28px rgba(14, 42, 77, 0.65);
+    animation: glitch-window 3s infinite;
   }
   #kartu::before,
   #kartu::after {
@@ -523,7 +524,6 @@
     transition: width .85s ease;
     background: linear-gradient(90deg, #1665b8, var(--cyan), var(--cyan-bright));
     box-shadow: 0 0 8px rgba(56, 198, 255, 0.5);
-    animation: glitchbar 3s infinite;
   }
   .notes-grid {
     display: grid;
@@ -566,11 +566,28 @@
     border-color: var(--cyan);
   }
 
-  /* ===== BAR GLITCH TIPIS TIAP 3 DETIK ===== */
-  @keyframes glitchbar {
-    0%, 92%, 100% { transform: none; clip-path: none; }
-    94% { transform: translateX(6px); clip-path: inset(0 0 50% 0); }
-    97% { transform: translateX(-5px); clip-path: inset(50% 0 0 0); }
+  /* ===== GLITCH 1 JENDELA TIAP 3 DETIK ===== */
+  @keyframes glitch-window {
+    0%, 91%, 100% {
+      transform: none;
+      border-color: var(--border);
+      box-shadow: 0 0 26px rgba(56, 198, 255, 0.25), inset 0 0 28px rgba(14, 42, 77, 0.65);
+    }
+    93% {
+      transform: translateX(-6px);
+      border-color: var(--cyan);
+      box-shadow: 4px 0 0 rgba(255, 47, 176, 0.55), -4px 0 0 rgba(0, 240, 255, 0.65);
+    }
+    95% {
+      transform: translate(5px, -2px);
+      border-color: var(--cyan-bright);
+      box-shadow: -5px 0 0 rgba(255, 47, 176, 0.55), 5px 0 0 rgba(0, 240, 255, 0.65);
+    }
+    97% {
+      transform: translateX(-2px);
+      border-color: var(--border);
+      box-shadow: 2px 0 0 rgba(255, 47, 176, 0.35), -2px 0 0 rgba(0, 240, 255, 0.35);
+    }
   }
 </style>
 </head>
