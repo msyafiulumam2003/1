@@ -28,8 +28,10 @@
   #daftar{display:flex;flex-direction:column;gap:10px;width:min(420px,100%);margin:16px auto}
 
   /* ===== TOMBOL PROFIL ===== */
-  #profil{display:block;width:64px;height:64px;margin:0 auto 18px;padding:6px}
-  #profil svg{display:block;width:100%;height:100%}
+  #profil{display:block;width:64px;height:64px;margin:0 auto 18px;padding:10px;
+    border-radius:12px;transition:.25s}
+  #profil svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 6px #3fc3ff)}
+  #profil:hover svg{filter:drop-shadow(0 0 12px #dff4ff)}
 
   /* ===== ROL NAMA SEGI ENAM ===== */
   #roda{width:min(360px,100%);height:250px;margin:0 auto;position:relative;perspective:600px;
@@ -108,10 +110,10 @@
     <h1>THE SECRET</h1>
     <h2>Elbaar Academy</h2>
     <button id="profil" aria-label="Daftar nama player">
-      <svg viewBox="0 0 48 48">
-        <circle cx="24" cy="24" r="24" fill="#cfd8dc"/>
-        <circle cx="24" cy="18" r="9" fill="#fff"/>
-        <path d="M7 41c3-9 10-12 17-12s14 3 17 12a24 24 0 0 1-34 0z" fill="#fff"/>
+      <svg viewBox="0 0 48 48" fill="none" stroke="#6fe0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="15,3 33,3 45,15 45,33 33,45 15,45 3,33 3,15" fill="#2aa8ff1a"/>
+        <circle cx="24" cy="18" r="6.5" fill="#6fe0ff33"/>
+        <path d="M11 39c2.5-7 7.5-10 13-10s10.5 3 13 10" fill="#6fe0ff33"/>
       </svg>
     </button>
     <input id="cari" type="search" placeholder="Cari nama santri..." aria-label="Cari nama santri" autocomplete="off">
@@ -217,7 +219,7 @@
     sisi.forEach((el, k) => {
       el.hidden = !n;
       if (!n) return;
-      const d = ((k - putar + 3) % 6 + 6) % 6 - 3;       // jarak dari tengah
+      const d = ((k - putar + 3) % 6 + 6) % 6 - 3;
       const urutan = Math.round(putar + d);
       const santri = data[((urutan % n) + n) % n];
       const jauh = Math.abs(d);
