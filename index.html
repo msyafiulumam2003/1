@@ -38,7 +38,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font:inherit;
   color:var(--light);
   background:#04182b;
@@ -55,18 +56,25 @@ button {
   transition:.2s;
 }
 
-button:hover,
+button:hover:not(:disabled),
 button:focus-visible {
   border-color:var(--cyan);
   box-shadow:0 0 18px #00cfff77;
   background:#073052;
 }
 
-input {
-  padding:11px 14px;
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
 }
 
-input:focus {
+input,
+select {
+  padding:10px 12px;
+}
+
+input:focus,
+select:focus {
   border-color:var(--cyan);
   box-shadow:0 0 12px #00cfff44;
 }
@@ -337,10 +345,11 @@ h1 {
   flex:1;
   justify-content:flex-end;
   gap:10px;
+  flex-wrap:wrap;
 }
 
 #cari {
-  width:min(300px,100%);
+  width:min(260px,100%);
 }
 
 .table-wrap {
@@ -402,46 +411,171 @@ tbody tr:hover {
 }
 
 #status {
-  padding:20px;
+  padding:14px 20px 22px;
   text-align:center;
   color:#64b9dc;
   font:.7rem 'Orbitron';
 }
 
-/* 3D WHEEL */
+/* SPIN WHEEL GAME */
 
-#roda {
-  width:min(380px,100%);
-  height:250px;
-  margin:20px auto;
+#spin-panel {
+  padding:24px 20px 10px;
+}
+
+.spin-filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+  padding:14px;
+  background:#031222;
+  border:1px solid #095b87;
+}
+
+.spin-filter-group {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+
+.spin-filter-group label {
+  font:.65rem 'Orbitron';
+  color:#7edfff;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.spin-meta {
+  font:.68rem 'Orbitron';
+  color:var(--cyan);
+}
+
+.spin-stage {
+  display:grid;
+  grid-template-columns:minmax(260px,440px) 1fr;
+  gap:24px;
+  align-items:center;
+}
+
+.wheel-box {
   position:relative;
-  perspective:600px;
-  touch-action:none;
-  user-select:none;
-  overflow:hidden;
-}
-
-#drum {
-  position:absolute;
-  left:0;
-  right:0;
-  top:90px;
-  height:70px;
-  transform-style:preserve-3d;
-  transform:translateZ(-61px);
-}
-
-.wajah {
-  position:absolute;
-  inset:0;
   width:100%;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-  font:1rem 'Orbitron';
-  background:#062440;
+  aspect-ratio:1 / 1;
+  max-width:420px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.wheel-pointer {
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:10;
+  width:0;
+  height:0;
+  border-left:16px solid transparent;
+  border-right:16px solid transparent;
+  border-top:30px solid #ffdf6b;
+  filter:drop-shadow(0 0 12px #00cfff);
+}
+
+#wheel-canvas {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  box-shadow:0 0 28px #00aaff55, inset 0 0 25px #000814;
+}
+
+.spin-side {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.spin-winner {
+  padding:18px;
+  background:linear-gradient(135deg,#07233f,#031222);
   border:1px solid var(--blue);
-  backface-visibility:hidden;
+  box-shadow:0 0 20px #00aaff26;
+}
+
+.spin-winner-label {
+  font:.65rem 'Orbitron';
+  color:#75a9c8;
+  letter-spacing:.14em;
+}
+
+.spin-winner-name {
+  margin-top:6px;
+  font:900 clamp(1.2rem,3vw,1.9rem) 'Orbitron';
+  color:white;
+  text-shadow:0 0 16px #00cfff;
+}
+
+.spin-winner-sub {
+  margin-top:4px;
+  font:.72rem 'Orbitron';
+  color:var(--cyan);
+}
+
+.spin-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+#btn-spin {
+  flex:1 1 160px;
+  padding:13px 18px;
+  background:#07365e;
+  border-color:var(--cyan);
+  color:white;
+  font-size:.8rem;
+}
+
+.removed-box {
+  padding:14px;
+  background:#03101e;
+  border:1px solid #123e5c;
+}
+
+.removed-title {
+  font:.65rem 'Orbitron';
+  color:#8cc8e6;
+  margin-bottom:10px;
+}
+
+.removed-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  max-height:140px;
+  overflow:auto;
+}
+
+.removed-chip {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px;
+  font:.68rem 'Orbitron';
+  background:#092038;
+  border:1px solid #2b6f96;
+  color:#b6ecff;
+}
+
+.removed-chip button {
+  padding:2px 6px;
+  font-size:.6rem;
+  border-color:#3aa6dc;
 }
 
 /* STATUS DIALOG */
@@ -657,6 +791,12 @@ h3 {
 
 /* MOBILE */
 
+@media(max-width:860px) {
+  .spin-stage {
+    grid-template-columns:1fr;
+  }
+}
+
 @media(max-width:720px) {
   .stats-grid {
     grid-template-columns:1fr;
@@ -747,7 +887,7 @@ h3 {
         </div>
         <div class="db-controls">
           <input id="cari" type="search" placeholder="Search player...">
-          <button id="profil" type="button">3D WHEEL</button>
+          <button id="profil" type="button">SPIN WHEEL</button>
         </div>
       </div>
 
@@ -769,8 +909,57 @@ h3 {
         </table>
       </div>
 
-      <div id="roda" hidden>
-        <div id="drum"></div>
+      <div id="spin-panel" hidden>
+        <div class="spin-filters">
+          <div class="spin-filter-group">
+            <label>
+              CLASS
+              <select id="filter-class">
+                <option value="">ALL CLASS</option>
+              </select>
+            </label>
+            <label>
+              RANK
+              <select id="filter-rank">
+                <option value="">ALL RANK</option>
+                <option value="S">RANK S</option>
+                <option value="A">RANK A</option>
+                <option value="B">RANK B</option>
+                <option value="C">RANK C</option>
+                <option value="D">RANK D</option>
+                <option value="E">RANK E</option>
+              </select>
+            </label>
+          </div>
+          <div class="spin-meta" id="spin-count">POOL: 0 | REMOVED: 0</div>
+        </div>
+
+        <div class="spin-stage">
+          <div class="wheel-box">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheel-canvas" width="440" height="440"></canvas>
+          </div>
+
+          <div class="spin-side">
+            <div class="spin-winner">
+              <div class="spin-winner-label">SELECTED TARGET</div>
+              <div class="spin-winner-name" id="spin-winner-name">READY TO SPIN</div>
+              <div class="spin-winner-sub" id="spin-winner-sub">Filter class/rank then press SPIN</div>
+            </div>
+
+            <div class="spin-actions">
+              <button id="btn-spin" type="button">SPIN WHEEL</button>
+              <button id="btn-inspect-winner" type="button" disabled>OPEN STATUS</button>
+              <button id="btn-remove-winner" type="button" disabled>ELIMINATE</button>
+              <button id="btn-restore-all" type="button">RESTORE ALL</button>
+            </div>
+
+            <div class="removed-box">
+              <div class="removed-title">ELIMINATED / REMOVED FROM SPIN</div>
+              <div class="removed-list" id="removed-list"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <p id="status">SYNCING DATABASE...</p>
@@ -821,7 +1010,6 @@ const KATA_SANDI = "12345";
 const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
 
-// File MP3 Solo Leveling sejajar dengan HTML ini
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
 
 const DURASI_BUKA = 900;
@@ -832,15 +1020,17 @@ const $ = id => document.getElementById(id);
 
 let data = [];
 let keadaan = "memuat";
-let putar = 0;
-let awalY = null;
-let awalPutar = 0;
-let digeser = false;
-let terakhir = 0;
 let animasi = [];
 let sedangMenutup = false;
-let rodaStepTerakhir = 0;
 let lastTypeSfx = 0;
+
+/* SPIN GAME STATE */
+
+const removedIds = new Set();
+let wheelAngle = 0;
+let spinning = false;
+let lastWinner = null;
+let lastTickSegment = -1;
 
 /* SOLO LEVELING SYSTEM SOUND ENGINE (ALL SFX USING MP3 + FALLBACK) */
 
@@ -1058,8 +1248,6 @@ $("btn-sfx").onclick = () => {
   if (sfxAktif) SFX.click();
 };
 
-/* SUARA NGETIK DI INPUT */
-
 ["sandi", "cari"].forEach(id => {
   $(id).addEventListener("keydown", e => {
     if (e.key.length === 1 || e.key === "Backspace") {
@@ -1107,6 +1295,28 @@ function buat(tag, teks, induk, kelas = "") {
   return el;
 }
 
+/* RANK SYSTEM */
+
+const RANK = [
+  [90,"S","#ffd54a"],
+  [80,"A","#5dff9b"],
+  [60,"B","#38c6ff"],
+  [40,"C","#c79bff"],
+  [20,"D","#ff9f4a"],
+  [0,"E","#ff6b6b"]
+];
+
+function getRankInfo(s) {
+  let total = 0;
+  ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
+    const nilai = Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
+    total += nilai;
+  });
+  const avg = total / 4;
+  const [, huruf, warna] = RANK.find(([batas]) => avg >= batas) || RANK[5];
+  return { avg, rank: huruf, color: warna };
+}
+
 /* ANIMASI JENDELA */
 
 function animasikan(arah, durasi) {
@@ -1143,8 +1353,6 @@ function animasikan(arah, durasi) {
   return kartu;
 }
 
-/* CLOSE WINDOW */
-
 function tutupStatus() {
   if (sedangMenutup || !$("jendela").open) return;
 
@@ -1168,19 +1376,6 @@ $("jendela").addEventListener("close", () => {
   sedangMenutup = false;
 });
 
-/* RANK SYSTEM */
-
-const RANK = [
-  [90,"S","#ffd54a"],
-  [80,"A","#5dff9b"],
-  [60,"B","#38c6ff"],
-  [40,"C","#c79bff"],
-  [20,"D","#ff9f4a"],
-  [0,"E","#ff6b6b"]
-];
-
-/* OPEN STATUS WINDOW */
-
 function bukaStatus(s) {
   SFX.window(true);
 
@@ -1190,11 +1385,8 @@ function bukaStatus(s) {
   const detail = $("detail");
   detail.innerHTML = "";
 
-  let total = 0;
-
   ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
     const nilai = Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
-    total += nilai;
 
     const label = buat("div","",detail,"label");
     buat("span",kol,label);
@@ -1208,11 +1400,9 @@ function bukaStatus(s) {
     }, DURASI_BUKA);
   });
 
-  const hasilRank = RANK.find(([batas]) => total / 4 >= batas);
-  const [, huruf, warna] = hasilRank || RANK[5];
-
-  $("rank").textContent = huruf;
-  $("rank").style.setProperty("--warna", warna);
+  const info = getRankInfo(s);
+  $("rank").textContent = info.rank;
+  $("rank").style.setProperty("--warna", info.color);
 
   const grid = buat("div","",detail,"notes-grid");
 
@@ -1236,83 +1426,227 @@ function bukaStatus(s) {
   animasikan("normal", DURASI_BUKA);
 }
 
-/* 3D WHEEL */
+/* SPIN WHEEL FILTER & POOL */
 
-const sisi = [0,1,2,3,4,5].map(() =>
-  buat("button","",$("drum"),"wajah")
-);
-
-function gambarRoda() {
-  const n = data.length;
-  const stepSekarang = Math.round(putar);
-  if (n && stepSekarang !== rodaStepTerakhir) {
-    rodaStepTerakhir = stepSekarang;
-    SFX.tick();
-  }
-
-  sisi.forEach((el, k) => {
-    el.hidden = !n;
-    if (!n) return;
-
-    const d = ((k - putar + 3) % 6 + 6) % 6 - 3;
-    const urutan = Math.round(putar + d);
-    const santri = data[((urutan % n) + n) % n];
-    const jauh = Math.abs(d);
-
-    el.textContent = santri.NAME;
-    el.style.transform = "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
-    el.style.opacity = Math.max(0, 1 - jauh * .6);
-    el.style.filter = "blur(" + Math.min(jauh, 1.5) * 1.8 + "px)";
-    el.style.pointerEvents = jauh < 1.5 ? "auto" : "none";
-
-    el.onclick = () => {
-      if (!digeser) bukaStatus(santri);
-    };
+function isiFilterClass() {
+  const select = $("filter-class");
+  const current = select.value;
+  const classes = [...new Set(data.map(s => (s.CLASS || "").trim()).filter(Boolean))].sort();
+  select.innerHTML = '<option value="">ALL CLASS</option>';
+  classes.forEach(cls => {
+    const opt = document.createElement("option");
+    opt.value = cls;
+    opt.textContent = cls;
+    select.appendChild(opt);
   });
+  if (classes.includes(current)) select.value = current;
 }
 
-$("roda").onpointerdown = e => {
-  awalY = e.clientY;
-  awalPutar = putar;
-  digeser = false;
-};
+function getFilteredPool() {
+  const cls = $("filter-class").value;
+  const rnk = $("filter-rank").value;
+  const filtered = data.filter(s => {
+    const okClass = !cls || (s.CLASS || "").trim() === cls;
+    const okRank = !rnk || getRankInfo(s).rank === rnk;
+    return okClass && okRank;
+  });
+  const active = filtered.filter(s => !removedIds.has(s._id));
+  const removed = filtered.filter(s => removedIds.has(s._id));
+  return { filtered, active, removed };
+}
 
-$("roda").onpointermove = e => {
-  if (awalY === null) return;
-  const jarak = e.clientY - awalY;
-  if (Math.abs(jarak) > 8 && !digeser) {
-    digeser = true;
-    $("roda").setPointerCapture(e.pointerId);
+function gambarWheel() {
+  const canvas = $("wheel-canvas");
+  const ctx = canvas.getContext("2d");
+  const { active } = getFilteredPool();
+  const w = canvas.width;
+  const h = canvas.height;
+  const cx = w / 2;
+  const cy = h / 2;
+  const radius = w / 2 - 8;
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (!active.length) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = "#04182b";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#087db7";
+    ctx.stroke();
+
+    ctx.fillStyle = "#7edfff";
+    ctx.font = "700 18px Orbitron, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("NO PLAYERS IN POOL", cx, cy);
+    return;
   }
-  if (digeser) {
-    putar = awalPutar - jarak / 60;
-    gambarRoda();
+
+  const n = active.length;
+  const arc = (Math.PI * 2) / n;
+  const palette = ["#073861", "#052644", "#09487a", "#041e36"];
+
+  for (let i = 0; i < n; i++) {
+    const start = wheelAngle + i * arc;
+    const end = start + arc;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, radius, start, end);
+    ctx.closePath();
+    ctx.fillStyle = palette[i % palette.length];
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#00cfff";
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#dffaff";
+    ctx.font = n > 14 ? "700 11px Rajdhani, sans-serif" : "700 14px Orbitron, sans-serif";
+    const label = String(active[i].NAME || "-").slice(0, 18);
+    ctx.fillText(label, radius - 14, 0);
+    ctx.restore();
   }
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+  ctx.fillStyle = "#031222";
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#8beaff";
+  ctx.stroke();
+
+  ctx.fillStyle = "#8beaff";
+  ctx.font = "900 11px Orbitron, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("SPIN", cx, cy);
+}
+
+function syncSpinUI() {
+  const { active, removed } = getFilteredPool();
+  $("spin-count").textContent = `POOL: ${active.length} | REMOVED: ${removed.length}`;
+  $("btn-spin").disabled = spinning || active.length === 0;
+  $("btn-restore-all").disabled = spinning || removed.length === 0;
+
+  const winnerStillActive = lastWinner && active.some(s => s._id === lastWinner._id);
+  $("btn-inspect-winner").disabled = spinning || !lastWinner;
+  $("btn-remove-winner").disabled = spinning || !winnerStillActive;
+
+  const list = $("removed-list");
+  list.innerHTML = "";
+  if (!removed.length) {
+    buat("span", "None", list, "spin-winner-sub");
+  } else {
+    removed.forEach(s => {
+      const chip = buat("div", "", list, "removed-chip");
+      buat("span", s.NAME, chip);
+      const btn = buat("button", "↩", chip);
+      btn.type = "button";
+      btn.title = "Restore player";
+      btn.onclick = () => {
+        SFX.click();
+        removedIds.delete(s._id);
+        renderSpinAll();
+      };
+    });
+  }
+
+  gambarWheel();
+}
+
+function renderSpinAll() {
+  isiFilterClass();
+  syncSpinUI();
+}
+
+function spinWheel() {
+  const { active } = getFilteredPool();
+  if (spinning || !active.length) return;
+
+  spinning = true;
+  syncSpinUI();
+  SFX.boot();
+
+  const n = active.length;
+  const arc = (Math.PI * 2) / n;
+  const extraSpins = 5 + Math.random() * 4;
+  const targetAngle = wheelAngle + extraSpins * Math.PI * 2 + Math.random() * Math.PI * 2;
+  const startAngle = wheelAngle;
+  const duration = 3600;
+  const startTime = performance.now();
+
+  function frame(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    wheelAngle = startAngle + (targetAngle - startAngle) * eased;
+
+    // Pointer berada di atas (-PI/2)
+    const pointerAngle = (Math.PI * 1.5 - wheelAngle) % (Math.PI * 2);
+    const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+    const idx = Math.floor(normalized / arc) % n;
+
+    if (idx !== lastTickSegment) {
+      lastTickSegment = idx;
+      SFX.tick();
+    }
+
+    gambarWheel();
+
+    if (t < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      spinning = false;
+      const chosen = active[idx];
+      lastWinner = chosen;
+      const info = getRankInfo(chosen);
+      $("spin-winner-name").textContent = chosen.NAME;
+      $("spin-winner-sub").textContent = `CLASS: ${chosen.CLASS || "-"} | RANK: ${info.rank} (${info.avg.toFixed(1)}%)`;
+      SFX.access();
+      syncSpinUI();
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
+$("filter-class").onchange = () => { SFX.click(); syncSpinUI(); };
+$("filter-rank").onchange = () => { SFX.click(); syncSpinUI(); };
+$("btn-spin").onclick = spinWheel;
+$("wheel-canvas").onclick = spinWheel;
+
+$("btn-inspect-winner").onclick = () => {
+  if (lastWinner) bukaStatus(lastWinner);
 };
 
-$("roda").onpointerup =
-$("roda").onpointercancel = () => {
-  awalY = null;
-  putar = Math.round(putar);
-  gambarRoda();
-  setTimeout(() => { digeser = false; }, 100);
+$("btn-remove-winner").onclick = () => {
+  if (!lastWinner) return;
+  SFX.click();
+  removedIds.add(lastWinner._id);
+  $("spin-winner-sub").textContent = `${lastWinner.NAME} eliminated from pool`;
+  syncSpinUI();
 };
 
-$("roda").addEventListener("wheel", e => {
-  e.preventDefault();
-  if (!e.deltaY || Date.now() - terakhir < 150) return;
-  terakhir = Date.now();
-  putar = Math.round(putar) + Math.sign(e.deltaY);
-  gambarRoda();
-}, { passive: false });
+$("btn-restore-all").onclick = () => {
+  SFX.click();
+  const { removed } = getFilteredPool();
+  removed.forEach(s => removedIds.delete(s._id));
+  syncSpinUI();
+};
 
 $("profil").onclick = () => {
   SFX.click();
-  const buka = $("roda").hidden;
-  $("roda").hidden = !buka;
+  const buka = $("spin-panel").hidden;
+  $("spin-panel").hidden = !buka;
   $("cari").hidden = buka;
   $("wadah-tabel").hidden = buka;
-  $("profil").textContent = buka ? "TABLE VIEW" : "3D WHEEL";
+  $("profil").textContent = buka ? "TABLE VIEW" : "SPIN WHEEL";
   tampilkan();
 };
 
@@ -1342,7 +1676,7 @@ function tampilkan() {
     tr.onclick = () => bukaStatus(s);
   });
 
-  gambarRoda();
+  renderSpinAll();
 
   if (keadaan === "memuat") {
     $("status").textContent = "SYNCING DATABASE...";
@@ -1350,8 +1684,8 @@ function tampilkan() {
     $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
   } else if (!data.length) {
     $("status").textContent = "NO REGISTERED PLAYERS.";
-  } else if (!$("roda").hidden) {
-    $("status").textContent = "DRAG OR SCROLL TO SELECT PLAYER.";
+  } else if (!$("spin-panel").hidden) {
+    $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   } else if (!cocok.length) {
     $("status").textContent = "PLAYER NOT FOUND.";
   } else {
@@ -1398,7 +1732,11 @@ async function muatDatabase() {
     const kolom = baris[posisi].map(x => x.trim().toUpperCase());
 
     data = baris.slice(posisi + 1)
-      .map(b => Object.fromEntries(kolom.map((k, i) => [k, (b[i] || "").trim()])))
+      .map((b, idx) => {
+        const obj = Object.fromEntries(kolom.map((k, i) => [k, (b[i] || "").trim()]));
+        obj._id = `${idx}__${obj.NAME || ""}__${obj.CLASS || ""}`;
+        return obj;
+      })
       .filter(s => s.NAME);
 
     keadaan = "siap";
