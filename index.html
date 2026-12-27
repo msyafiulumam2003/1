@@ -4,28 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THE SECRET - SOLO LEVELING</title>
+<title>THE SECRET | SOLO LEVELING SYSTEM</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --blue:#00cfff;
   --cyan:#8beaff;
   --light:#dffaff;
   --border:#087db7;
   --dark:#020814;
+  --panel:#06182b;
+  --muted:#5596b8;
 }
 
-* {
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
-[hidden] {
-  display:none !important;
-}
-
-body {
+body{
   margin:0;
   min-height:100vh;
   overflow-x:hidden;
@@ -39,7 +35,9 @@ body {
   background-size:100% 100%,40px 40px,40px 40px,auto;
 }
 
-button,input {
+[hidden]{display:none!important}
+
+button,input{
   font:inherit;
   color:var(--light);
   background:#04182b;
@@ -47,120 +45,165 @@ button,input {
   outline:none;
 }
 
-button {
+button{
   cursor:pointer;
-  padding:10px 16px;
+  padding:10px 17px;
   font-family:'Orbitron',sans-serif;
-  font-size:.7rem;
+  font-size:.72rem;
   letter-spacing:.08em;
   transition:.2s;
 }
 
-button:hover {
+button:hover{
+  color:white;
   border-color:var(--cyan);
-  box-shadow:0 0 18px #00cfff77;
+  box-shadow:0 0 18px #00cfff66;
   background:#073052;
 }
 
-input {
+input{
   padding:11px 14px;
 }
 
-input:focus {
+input:focus{
   border-color:var(--cyan);
   box-shadow:0 0 12px #00cfff44;
 }
 
-/* GLOBAL SIGNAL GLITCH */
+/* ==================================
+   GLOBAL TV SIGNAL GLITCH
+================================== */
 
-#global-glitch {
+body::before,
+body::after{
+  content:"";
   position:fixed;
   inset:0;
-  z-index:999;
+  width:100%;
+  height:100%;
   pointer-events:none;
-  overflow:hidden;
+  z-index:9999;
 }
 
-.signal-line {
-  position:absolute;
-  left:-10%;
-  width:120%;
-  height:2px;
+body::before{
+  background:
+    linear-gradient(
+      transparent 0%,
+      transparent 15%,
+      #00cfff30 15.2%,
+      #00aaff10 15.5%,
+      transparent 16%
+    ),
+    linear-gradient(
+      transparent 0%,
+      transparent 48%,
+      #00cfff35 48.2%,
+      #00aaff12 48.5%,
+      transparent 49%
+    ),
+    linear-gradient(
+      transparent 0%,
+      transparent 79%,
+      #00cfff30 79.2%,
+      transparent 80%
+    );
   opacity:0;
-  background:#00cfff;
-  box-shadow:0 0 12px #00cfff;
-  animation:signal-random 7s infinite steps(1);
+  animation:global-signal 6s infinite steps(1);
 }
 
-.signal-line:nth-child(1) {
-  top:15%;
-  animation-delay:0s;
+body::after{
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #00cfff30 30%,
+      transparent 45%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 10%,
+      #00aaff30 35%,
+      transparent 60%
+    );
+  background-repeat:no-repeat;
+  background-size:100% 4px,100% 2px;
+  opacity:0;
+  animation:signal-tear 7s infinite steps(1);
 }
 
-.signal-line:nth-child(2) {
-  top:48%;
-  animation-delay:2s;
+@keyframes global-signal{
+  0%,12%,14%,35%,37%,60%,62%,100%{opacity:0}
+  13%{opacity:.8;background-position:0 0,0 0,0 0}
+  36%{opacity:.6;background-position:0 30%,0 50%,0 90%}
+  61%{opacity:.8;background-position:0 70%,0 20%,0 40%}
 }
 
-.signal-line:nth-child(3) {
-  top:80%;
-  animation-delay:4s;
-}
-
-@keyframes signal-random {
-  0%,85%,100% {
+@keyframes signal-tear{
+  0%,19%,21%,48%,50%,76%,78%,100%{
     opacity:0;
     transform:translateX(0);
   }
-  86% {
-    opacity:.8;
-    transform:translateX(-20px);
+  20%{
+    opacity:.9;
+    transform:translateX(-12px);
+    background-position:0 12%,0 80%;
   }
-  88% {
-    opacity:.3;
+  49%{
+    opacity:.7;
     transform:translateX(15px);
+    background-position:0 65%,0 25%;
   }
-  90% {
+  77%{
     opacity:.9;
     transform:translateX(-8px);
-  }
-  92% {
-    opacity:0;
+    background-position:0 40%,0 55%;
   }
 }
 
-/* WELCOME */
+/* ==================================
+   WELCOME
+================================== */
 
-#welcome {
+#welcome{
   display:flex;
   flex-direction:column;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
   gap:22px;
   width:100%;
   min-height:100vh;
   background:transparent;
   border:0;
-  position:relative;
-  z-index:2;
   text-align:center;
+  position:relative;
+  z-index:1;
 }
 
-#welcome strong {
+#welcome strong{
   font:900 clamp(2rem,8vw,4.5rem) 'Orbitron';
   color:white;
-  text-shadow:0 0 15px #00cfff,0 0 45px #007bff;
+  text-shadow:
+    0 0 10px #00cfff,
+    0 0 30px #008cff,
+    0 0 60px #0066ff;
+  animation:welcome-glow 2s infinite;
 }
 
-#welcome span {
+#welcome span{
   color:var(--cyan);
   font:.75rem 'Orbitron';
-  letter-spacing:.2em;
+  letter-spacing:.25em;
 }
 
-/* LOGIN */
+@keyframes welcome-glow{
+  50%{text-shadow:0 0 30px #00cfff,0 0 70px #007bff}
+}
 
-#kunci {
+/* ==================================
+   LOGIN
+================================== */
+
+#kunci{
   display:flex;
   flex-direction:column;
   gap:15px;
@@ -172,75 +215,81 @@ input:focus {
   border:1px solid var(--blue);
   box-shadow:0 0 30px #008cff55;
   position:relative;
-  z-index:2;
+  z-index:1;
 }
 
-#kunci h2 {
+#kunci h2{
+  margin:0;
   font:700 1rem 'Orbitron';
   color:var(--cyan);
 }
 
-#sandi {
+#sandi{
   text-align:center;
   letter-spacing:.3em;
 }
 
-#salah {
+#salah{
   color:#ff5b79;
+  margin:0;
 }
 
-/* HEADER */
+/* ==================================
+   TOP BAR
+================================== */
 
-.topbar {
+.topbar{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:10px;
   padding:13px 22px;
   background:#03101e;
   border-bottom:1px solid var(--border);
   font:.7rem 'Orbitron';
+  letter-spacing:.12em;
 }
 
-.badge-sys {
-  padding:6px 10px;
+.badge-sys{
   background:#062c4d;
   border:1px solid var(--blue);
+  padding:6px 10px;
   color:var(--cyan);
 }
 
-.status-online {
-  color:#56eaff;
-}
+.status-online{color:#56eaff}
 
-.dot {
+.dot{
   display:inline-block;
   width:8px;
   height:8px;
-  margin-right:7px;
   border-radius:50%;
   background:var(--blue);
   box-shadow:0 0 12px var(--blue);
-  animation:pulse 1.5s infinite;
+  margin-right:7px;
+  animation:dot-pulse 1.5s infinite;
 }
 
-@keyframes pulse {
-  50% {opacity:.3}
+@keyframes dot-pulse{
+  50%{opacity:.3}
 }
 
-/* MAIN */
+/* ==================================
+   MAIN
+================================== */
 
-.container {
+.container{
   max-width:1180px;
   margin:auto;
   padding:38px 20px 60px;
 }
 
-.hero {
+.hero{
   text-align:center;
   margin-bottom:35px;
 }
 
-.sub-badge {
+.sub-badge{
   display:inline-block;
   padding:6px 14px;
   margin-bottom:15px;
@@ -251,7 +300,7 @@ input:focus {
   letter-spacing:.18em;
 }
 
-h1 {
+h1{
   margin:0;
   font:900 clamp(2rem,6vw,3.7rem) 'Orbitron';
   color:white;
@@ -259,48 +308,53 @@ h1 {
   text-shadow:0 0 20px #00aaff,0 0 45px #0066ff;
 }
 
-.subtitle {
+.subtitle{
   color:#6daed0;
   font:.75rem 'Orbitron';
   letter-spacing:.2em;
 }
 
-/* STATS */
+/* ==================================
+   STATS
+================================== */
 
-.stats-grid {
+.stats-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:16px;
   margin-bottom:28px;
 }
 
-.stat-card {
+.stat-card{
   background:linear-gradient(135deg,#082440,#041324);
   border:1px solid #096b9d;
   padding:20px;
+  box-shadow:inset 0 0 20px #008cff0a;
 }
 
-.stat-label {
+.stat-label{
   font:.65rem 'Orbitron';
   color:#75a9c8;
   margin-bottom:12px;
 }
 
-.stat-value {
+.stat-value{
   font:700 1.5rem 'Orbitron';
   color:var(--cyan);
   text-shadow:0 0 15px #00aaff;
 }
 
-/* DATABASE */
+/* ==================================
+   DATABASE
+================================== */
 
-.db-panel {
+.db-panel{
   background:#041426;
   border:1px solid #087db7;
   box-shadow:0 0 25px #007bff1a;
 }
 
-.db-toolbar {
+.db-toolbar{
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -310,38 +364,37 @@ h1 {
   border-bottom:1px solid var(--border);
 }
 
-.db-title {
+.db-title{
   font:.8rem 'Orbitron';
   color:white;
+  letter-spacing:.1em;
 }
 
-.db-title span {
-  color:var(--blue);
-}
+.db-title span{color:var(--blue)}
 
-.db-controls {
+.db-controls{
   display:flex;
   flex:1;
   justify-content:flex-end;
   gap:10px;
 }
 
-#cari {
+#cari{
   width:min(300px,100%);
 }
 
-.table-wrap {
+.table-wrap{
   width:100%;
   overflow-x:auto;
 }
 
-table {
+table{
   width:100%;
   border-collapse:collapse;
   text-align:left;
 }
 
-th {
+th{
   padding:14px 16px;
   background:#082644;
   color:#5edfff;
@@ -350,54 +403,57 @@ th {
   white-space:nowrap;
 }
 
-td {
+td{
   padding:13px 16px;
   border-bottom:1px solid #12324b;
   font-weight:600;
 }
 
-tbody tr {
+tbody tr{
   cursor:pointer;
 }
 
-tbody tr:hover {
+tbody tr:hover{
   background:#00aaff12;
 }
 
-.td-no {
+.td-no{
   color:#5596b8;
   font-family:'Orbitron';
 }
 
-.td-name {
+.td-name{
   color:white;
   font-family:'Orbitron';
   font-size:.8rem;
 }
 
-.td-stat {
+.td-stat{
   color:#55e2ff;
   font-family:'Orbitron';
   font-size:.8rem;
 }
 
-.td-note {
+.td-note{
   max-width:200px;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
 }
 
-#status {
+#status{
   padding:20px;
   text-align:center;
   color:#64b9dc;
   font:.7rem 'Orbitron';
+  letter-spacing:.1em;
 }
 
-/* 3D WHEEL */
+/* ==================================
+   3D WHEEL
+================================== */
 
-#roda {
+#roda{
   width:min(380px,100%);
   height:250px;
   margin:20px auto;
@@ -408,7 +464,7 @@ tbody tr:hover {
   overflow:hidden;
 }
 
-#drum {
+#drum{
   position:absolute;
   left:0;
   right:0;
@@ -418,7 +474,7 @@ tbody tr:hover {
   transform:translateZ(-61px);
 }
 
-.wajah {
+.wajah{
   position:absolute;
   inset:0;
   width:100%;
@@ -429,11 +485,15 @@ tbody tr:hover {
   background:#062440;
   border:1px solid var(--blue);
   backface-visibility:hidden;
+  transition:transform .25s,opacity .25s,filter .25s;
 }
 
-/* STATUS DIALOG */
+/* ==================================
+   STATUS WINDOW
+================================== */
 
-dialog {
+dialog{
+  position:fixed;
   width:min(460px,94vw);
   max-height:94vh;
   padding:8px;
@@ -443,17 +503,18 @@ dialog {
   color:var(--light);
 }
 
-dialog::backdrop {
+dialog::backdrop{
   background:#000814ed;
-  backdrop-filter:blur(6px);
+  backdrop-filter:blur(5px);
 }
 
-#kartu {
+#kartu{
   position:relative;
   isolation:isolate;
   max-height:calc(94vh - 16px);
   overflow:auto;
   padding:22px;
+
   background:
     repeating-linear-gradient(
       0deg,
@@ -461,76 +522,119 @@ dialog::backdrop {
       transparent 1px 5px
     ),
     linear-gradient(135deg,#061b30,#020b19,#082b49);
+
   border:1px solid #20cfff;
+
   box-shadow:
     0 0 20px #00aaff55,
     0 0 50px #007bff33,
     inset 0 0 35px #008cff22;
+}
+
+/* ==================================
+   HOLOGRAM OPENING ANIMATION
+================================== */
+
+#jendela[open]{
+  animation:none;
+}
+
+#kartu{
   clip-path:inset(49.5% 50% 49.5% 50%);
 }
 
-/* WINDOW OPEN */
-
-#jendela.membuka #kartu {
-  animation:window-open .85s cubic-bezier(.16,1,.3,1) forwards;
+#jendela.membuka #kartu{
+  animation:system-materialize 850ms cubic-bezier(.16,1,.3,1) forwards;
 }
 
-@keyframes window-open {
-  0% {
+@keyframes system-materialize{
+
+  /* START AT CENTER */
+
+  0%{
     clip-path:inset(49.5% 50% 49.5% 50%);
     opacity:0;
     filter:brightness(4);
   }
-  25% {
+
+  /* HORIZONTAL LINE */
+
+  25%{
     clip-path:inset(49% 0 49% 0);
     opacity:1;
     filter:brightness(3);
   }
-  60% {
+
+  /* OPEN VERTICALLY */
+
+  60%{
     clip-path:inset(0 0 0 0);
+    opacity:1;
     filter:brightness(2);
   }
-  100% {
+
+  80%{
+    filter:brightness(1.5);
+  }
+
+  100%{
     clip-path:inset(0 0 0 0);
     opacity:1;
     filter:brightness(1);
   }
 }
 
-/* HORIZONTAL BEAM */
+/* HORIZONTAL LIGHT BEAM */
 
-.beam {
+#kartu .beam{
   position:absolute;
   top:50%;
   left:0;
   width:100%;
   height:2px;
   background:white;
-  box-shadow:0 0 15px #00cfff,0 0 40px #008cff;
+  box-shadow:
+    0 0 10px #00cfff,
+    0 0 25px #00cfff,
+    0 0 50px #008cff;
   z-index:20;
   pointer-events:none;
   opacity:0;
 }
 
-#jendela.membuka .beam {
+#jendela.membuka #kartu .beam{
   animation:beam-flash .85s ease-out forwards;
 }
 
-@keyframes beam-flash {
-  0% {opacity:1;transform:scaleX(0)}
-  25% {opacity:1;transform:scaleX(1)}
-  55% {opacity:.7;height:100%}
-  100% {opacity:0;height:100%}
+@keyframes beam-flash{
+  0%{
+    opacity:1;
+    height:3px;
+    transform:scaleX(0);
+  }
+  25%{
+    opacity:1;
+    height:3px;
+    transform:scaleX(1);
+  }
+  55%{
+    opacity:.7;
+    height:100%;
+  }
+  100%{
+    opacity:0;
+    height:100%;
+  }
 }
 
-/* HOLOGRAM SCAN */
+/* HOLOGRAM SCANNER */
 
-#kartu::before {
+#kartu::before{
   content:"";
   position:absolute;
   inset:0;
-  z-index:5;
   pointer-events:none;
+  z-index:10;
   background:linear-gradient(
     transparent,
     #00cfff16 48%,
@@ -542,170 +646,55 @@ dialog::backdrop {
   animation:hologram-scan 3s linear infinite;
 }
 
-@keyframes hologram-scan {
-  from {background-position:0 -100%}
-  to {background-position:0 200%}
+@keyframes hologram-scan{
+  from{background-position:0 -100%}
+  to{background-position:0 200%}
 }
 
-/* =================================
-   FULL SCREEN CRITICAL ERROR
-================================= */
+/* ==================================
+   CRITICAL ERROR GLITCH
+================================== */
 
-#glitch-overlay {
+#glitch-overlay{
   position:absolute;
-  inset:0;
+  inset:8px;
   z-index:100;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
   pointer-events:none;
-  visibility:hidden;
-  opacity:0;
 
   background:
     repeating-linear-gradient(
       0deg,
-      transparent 0 2px,
-      #00dfff66 3px,
+      transparent 0 3px,
+      #00cfff35 4px,
       transparent 5px
     ),
     repeating-linear-gradient(
       90deg,
-      #00aaff22 0 2px,
-      transparent 4px
+      #00aaff12 0,
+      transparent 3px,
+      #00cfff25 5px
     ),
-    linear-gradient(135deg,#00152f,#005a9c,#020719);
+    linear-gradient(135deg,#00142b,#004577,#020b1a);
 
-  border:2px solid #39ddff;
+  border:2px solid #16d9ff;
 
   box-shadow:
-    inset 0 0 80px #008cff,
-    0 0 40px #00cfff;
+    inset 0 0 55px #008cff99,
+    0 0 35px #00aaff;
+
+  opacity:0;
+  visibility:hidden;
 }
 
-#jendela.membuka #glitch-overlay {
-  animation:full-tv-error 3s steps(1) forwards;
+#jendela.membuka #glitch-overlay{
+  animation:critical-flash 3s steps(1) forwards;
 }
 
-@keyframes full-tv-error {
-  0% {
-    visibility:visible;
-    opacity:1;
-  }
-
-  8% {
-    opacity:.4;
-    transform:translateX(-12px) skewX(-5deg);
-  }
-
-  15% {
-    opacity:1;
-    transform:translateX(10px) skewX(4deg);
-  }
-
-  25% {
-    opacity:.65;
-    transform:translateX(-7px);
-    filter:blur(3px);
-  }
-
-  35% {
-    opacity:1;
-    transform:translateX(8px);
-    filter:blur(0);
-  }
-
-  45% {
-    opacity:.45;
-    transform:translateX(-15px) scaleY(.96);
-  }
-
-  55% {
-    opacity:1;
-    transform:translateX(5px);
-  }
-
-  68% {
-    opacity:.6;
-    filter:blur(2px);
-  }
-
-  78% {
-    opacity:1;
-    filter:blur(0);
-  }
-
-  90% {
-    opacity:.75;
-    transform:translateX(-5px);
-  }
-
-  99% {
-    opacity:1;
-  }
-
-  100% {
-    visibility:hidden;
-    opacity:0;
-    transform:none;
-    filter:none;
-  }
-}
-
-/* TV NOISE */
-
-#glitch-overlay .noise {
-  position:absolute;
-  inset:-50%;
-  z-index:1;
-  pointer-events:none;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 2px,
-      #00dfff66 3px,
-      transparent 5px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #00aaff22 0 2px,
-      transparent 4px
-    );
-  animation:tv-noise .08s steps(2) infinite;
-}
-
-@keyframes tv-noise {
-  0% {transform:translate(0,0)}
-  25% {transform:translate(-5%,8%)}
-  50% {transform:translate(7%,-5%)}
-  75% {transform:translate(-8%,-3%)}
-  100% {transform:translate(4%,6%)}
-}
-
-/* TV TEAR LINES */
-
-#glitch-overlay .tear {
-  position:absolute;
-  left:-20%;
-  width:140%;
-  height:18px;
-  z-index:3;
-  background:#00dfff99;
-  box-shadow:0 0 25px #00cfff;
-  animation:tv-tear .15s steps(3) infinite;
-}
-
-@keyframes tv-tear {
-  0% {top:15%;transform:translateX(-8%)}
-  30% {top:60%;transform:translateX(8%)}
-  60% {top:35%;transform:translateX(-10%)}
-  100% {top:80%;transform:translateX(5%)}
-}
-
-/* ERROR CONTENT */
-
-.error-content {
+.error-content{
   position:relative;
   z-index:5;
   width:100%;
@@ -715,7 +704,7 @@ dialog::backdrop {
   text-shadow:0 0 10px #00cfff,0 0 25px #007bff;
 }
 
-.error-line {
+.error-line{
   color:#8beaff;
   font-size:clamp(8px,2vw,12px);
   letter-spacing:2px;
@@ -723,44 +712,37 @@ dialog::backdrop {
   margin-bottom:25px;
 }
 
-.warning-icon {
+.warning-icon{
   color:#20dfff;
   font-size:clamp(65px,17vw,105px);
   line-height:1.1;
   font-weight:900;
   text-shadow:0 0 10px #00aaff,0 0 35px #00cfff;
-  animation:warning-pulse .3s infinite alternate;
 }
 
-@keyframes warning-pulse {
-  from {opacity:.6;transform:scale(.95)}
-  to {opacity:1;transform:scale(1.05)}
-}
-
-.error-title {
+.error-title{
   margin-top:12px;
   color:#20dfff;
   font-size:clamp(20px,6vw,36px);
   font-weight:900;
   letter-spacing:1px;
-  text-shadow:0 0 15px #00cfff,0 0 30px #007bff;
 }
 
-.error-subtitle {
+.error-subtitle{
   margin-top:12px;
   color:white;
   font-size:clamp(8px,2vw,11px);
   letter-spacing:1px;
 }
 
-.error-footer {
+.error-footer{
   display:flex;
   justify-content:space-between;
   gap:5px;
   margin-top:35px;
 }
 
-.error-footer span {
+.error-footer span{
   flex:1;
   padding:7px 4px;
   color:#8beaff;
@@ -769,9 +751,112 @@ dialog::backdrop {
   font-size:clamp(6px,1.5vw,9px);
 }
 
-/* STATUS CONTENT */
+@keyframes critical-flash{
 
-.win-top {
+  0%,100%{
+    opacity:0;
+    visibility:hidden;
+  }
+
+  5%{
+    opacity:1;
+    visibility:visible;
+  }
+
+  8%{
+    opacity:.4;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  14%{
+    opacity:.7;
+  }
+
+  17%{
+    opacity:1;
+  }
+
+  23%{
+    opacity:.8;
+  }
+
+  30%{
+    opacity:1;
+  }
+
+  45%{
+    opacity:.85;
+  }
+
+  60%{
+    opacity:1;
+  }
+
+  75%{
+    opacity:.5;
+  }
+
+  85%{
+    opacity:0;
+  }
+}
+
+/* TV DISTORTION */
+
+#glitch-overlay .noise{
+  position:absolute;
+  inset:-50%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 2px,
+      #00cfff55 3px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #00aaff22 0 2px,
+      transparent 4px
+    );
+  opacity:.8;
+  mix-blend-mode:screen;
+  animation:tv-noise .12s steps(2) infinite;
+}
+
+#glitch-overlay .tear{
+  position:absolute;
+  left:-10%;
+  width:120%;
+  height:12px;
+  background:#20dfff88;
+  box-shadow:0 0 15px #00cfff;
+  animation:tv-tear .2s steps(3) infinite;
+}
+
+@keyframes tv-noise{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(-5%,8%)}
+  40%{transform:translate(4%,-6%)}
+  60%{transform:translate(-8%,3%)}
+  80%{transform:translate(6%,7%)}
+  100%{transform:translate(-3%,-5%)}
+}
+
+@keyframes tv-tear{
+  0%{top:15%;transform:translateX(-8%)}
+  30%{top:60%;transform:translateX(5%)}
+  60%{top:30%;transform:translateX(-5%)}
+  100%{top:80%;transform:translateX(8%)}
+}
+
+/* ==================================
+   STATUS CONTENT
+================================== */
+
+.win-top{
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -781,14 +866,15 @@ dialog::backdrop {
   letter-spacing:.16em;
 }
 
-.win-top b {
+.win-top b{
   color:#b4f5ff;
   background:#053454;
   border:1px solid #00bfff;
   padding:4px 8px;
 }
 
-h3 {
+h3{
+  width:100%;
   margin:0 0 18px;
   padding:12px;
   text-align:center;
@@ -801,7 +887,7 @@ h3 {
   text-shadow:0 0 12px #00cfff;
 }
 
-.kepala {
+.kepala{
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -811,18 +897,18 @@ h3 {
   border:1px solid #087db7;
 }
 
-#nama {
+#nama{
   font:700 1rem 'Orbitron';
   color:white;
 }
 
-#kelas {
+#kelas{
   margin-top:5px;
   color:#7edfff;
   font:.7rem 'Orbitron';
 }
 
-.kotakrank {
+.kotakrank{
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -831,7 +917,7 @@ h3 {
   font:.65rem 'Orbitron';
 }
 
-#rank {
+#rank{
   width:52px;
   height:52px;
   display:flex;
@@ -844,7 +930,7 @@ h3 {
   box-shadow:0 0 15px var(--warna);
 }
 
-.label {
+.label{
   display:flex;
   justify-content:space-between;
   margin-top:15px;
@@ -852,7 +938,7 @@ h3 {
   font:.72rem 'Orbitron';
 }
 
-.bar {
+.bar{
   height:9px;
   margin-top:6px;
   padding:1px;
@@ -860,7 +946,7 @@ h3 {
   border:1px solid #087db7;
 }
 
-.bar i {
+.bar i{
   display:block;
   height:100%;
   width:0;
@@ -869,14 +955,14 @@ h3 {
   box-shadow:0 0 12px #00bfff;
 }
 
-.notes-grid {
+.notes-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
   margin-top:18px;
 }
 
-.info {
+p.info{
   margin:0;
   padding:11px 13px;
   background:#04182b;
@@ -885,14 +971,14 @@ h3 {
   line-height:1.4;
 }
 
-.info b {
+p.info b{
   display:block;
   margin-bottom:4px;
   color:#50dfff;
   font:.65rem 'Orbitron';
 }
 
-#tutup {
+#tutup{
   width:100%;
   margin-top:16px;
   padding:12px;
@@ -902,43 +988,37 @@ h3 {
   font:.75rem 'Orbitron';
 }
 
-/* MOBILE */
-
-@media(max-width:720px) {
-  .stats-grid {
-    grid-template-columns:1fr;
-  }
+#tutup:hover{
+  background:#07517b;
+  box-shadow:0 0 18px #00cfff;
 }
 
-@media(max-width:460px) {
-  .notes-grid {
-    grid-template-columns:1fr;
-  }
+/* RESPONSIVE */
 
-  .db-controls {
-    flex-wrap:wrap;
-  }
+@media(max-width:720px){
+  .stats-grid{grid-template-columns:1fr}
+}
 
-  #cari {
-    width:100%;
-  }
+@media(max-width:460px){
+  .notes-grid{grid-template-columns:1fr}
+  .db-controls{flex-wrap:wrap}
+  #cari{width:100%}
+  .container{padding:25px 12px}
+}
 
-  .container {
-    padding:25px 12px;
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce){
+  body::before,
+  body::after{
+    animation:none;
+    opacity:0;
   }
 }
 </style>
 </head>
 
 <body>
-
-<!-- GLOBAL GLITCH LINES -->
-
-<div id="global-glitch">
-  <div class="signal-line"></div>
-  <div class="signal-line"></div>
-  <div class="signal-line"></div>
-</div>
 
 <!-- WELCOME -->
 
@@ -965,7 +1045,7 @@ h3 {
   <button type="submit">ACCESS SYSTEM</button>
 </form>
 
-<!-- MAIN -->
+<!-- MAIN SYSTEM -->
 
 <div id="utama" hidden>
 
@@ -981,8 +1061,12 @@ h3 {
 
     <section class="hero">
       <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
+
       <h1>THE SECRET</h1>
-      <p class="subtitle">PLAYER INFORMATION NETWORK</p>
+
+      <p class="subtitle">
+        PLAYER INFORMATION NETWORK
+      </p>
     </section>
 
     <section class="stats-grid">
@@ -1018,6 +1102,7 @@ h3 {
             id="cari"
             type="search"
             placeholder="Search player..."
+            autocomplete="off"
           >
 
           <button id="profil" type="button">
@@ -1025,7 +1110,6 @@ h3 {
           </button>
 
         </div>
-
       </div>
 
       <div id="wadah-tabel" class="table-wrap">
@@ -1064,40 +1148,38 @@ h3 {
 
 <dialog id="jendela">
 
-  <div id="kartu">
+  <div id="glitch-overlay">
 
-    <!-- GLITCH IS INSIDE STATUS WINDOW -->
+    <div class="noise"></div>
+    <div class="tear"></div>
 
-    <div id="glitch-overlay">
+    <div class="error-content">
 
-      <div class="noise"></div>
-      <div class="tear"></div>
+      <div class="error-line">
+        SYSTEM LOCKDOWN IN PROGRESS
+      </div>
 
-      <div class="error-content">
+      <div class="warning-icon">⚠</div>
 
-        <div class="error-line">
-          SYSTEM LOCKDOWN IN PROGRESS
-        </div>
+      <div class="error-title">
+        CRITICAL ERROR
+      </div>
 
-        <div class="warning-icon">⚠</div>
+      <div class="error-subtitle">
+        SYSTEM FAILURE — PLAYER DATA DETECTED
+      </div>
 
-        <div class="error-title">
-          CRITICAL ERROR
-        </div>
-
-        <div class="error-subtitle">
-          SYSTEM FAILURE — PLAYER DATA DETECTED
-        </div>
-
-        <div class="error-footer">
-          <span>SECURITY ALERT</span>
-          <span>SYS://STATUS</span>
-          <span>CODE 0xE-404</span>
-        </div>
-
+      <div class="error-footer">
+        <span>SECURITY ALERT</span>
+        <span>SYS://STATUS</span>
+        <span>CODE 0xE-404</span>
       </div>
 
     </div>
+
+  </div>
+
+  <div id="kartu">
 
     <div class="beam"></div>
 
@@ -1129,6 +1211,7 @@ h3 {
     </button>
 
   </div>
+
 </dialog>
 
 <script>
@@ -1141,13 +1224,14 @@ h3 {
 const KATA_SANDI = "12345";
 
 /*
-IMPORTANT:
-Tempel URL CSV Google Sheets asli sing wis
-digunakake ing versi webmu sadurunge.
+GANTI URL IKI YEN URL GOOGLE SHEETS
+ASLIMU BEDA.
+
+Gunakake URL CSV / Published to web.
 */
 
 const SHEET_URL =
-"PASTE_GOOGLE_SHEETS_CSV_URL_HERE";
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
 
 const $ = id => document.getElementById(id);
 
@@ -1159,49 +1243,54 @@ let awalPutar = 0;
 let digeser = false;
 let terakhir = 0;
 
-/* CSV PARSER */
+/* ==================================
+   CSV PARSER
+================================== */
 
-function bacaCSV(teks) {
+function bacaCSV(teks){
 
   const hasil = [[]];
   let kutip = false;
 
-  for(let i=0;i<teks.length;i++) {
+  for(let i=0;i<teks.length;i++){
 
     const c = teks[i];
     const baris = hasil[hasil.length-1];
 
-    if(c === '"') {
+    if(c === '"'){
 
-      if(kutip && teks[i+1] === '"') {
+      if(kutip && teks[i+1] === '"'){
         baris[baris.length-1] += '"';
         i++;
-      } else {
+      }else{
         kutip = !kutip;
       }
 
-    } else if(c === "," && !kutip) {
+    }else if(c === "," && !kutip){
 
       baris.push("");
 
-    } else if(c === "\n" && !kutip) {
+    }else if(c === "\n" && !kutip){
 
       hasil.push([""]);
 
-    } else if(c !== "\r") {
+    }else if(c !== "\r"){
 
       if(baris.length === 0) baris.push("");
 
       baris[baris.length-1] += c;
+
     }
   }
 
   return hasil;
 }
 
-/* ELEMENT CREATOR */
+/* ==================================
+   ELEMENT CREATOR
+================================== */
 
-function buat(tag,teks,induk,kelas="") {
+function buat(tag,teks,induk,kelas=""){
 
   const el = document.createElement(tag);
 
@@ -1214,7 +1303,9 @@ function buat(tag,teks,induk,kelas="") {
   return el;
 }
 
-/* RANK SYSTEM */
+/* ==================================
+   RANK SYSTEM
+================================== */
 
 const RANK = [
   [90,"S","#ffd54a"],
@@ -1229,7 +1320,7 @@ const RANK = [
    OPEN STATUS WINDOW
 ================================== */
 
-function bukaStatus(s) {
+function bukaStatus(s){
 
   $("nama").textContent =
     "Name: " + (s.NAME || "-");
@@ -1282,12 +1373,13 @@ function bukaStatus(s) {
   const [,huruf,warna] = hasilRank || RANK[5];
 
   $("rank").textContent = huruf;
+
   $("rank").style.setProperty("--warna",warna);
 
   const grid = buat("div","",detail,"notes-grid");
 
   [
-    ["STRENGTH",s.STRENGTH || s.STRENGHT],
+    ["STRENGTH",s.STRENGHT || s.STRENGTH],
     ["WEAKNESS",s.WEAKNESS]
   ].forEach(([judul,isi]) => {
 
@@ -1299,24 +1391,23 @@ function bukaStatus(s) {
 
   });
 
-  /* RESTART ANIMATION */
+  /* RESTART OPENING ANIMATION */
 
-  const dialog = $("jendela");
+  $("jendela").classList.remove("membuka");
 
-  dialog.classList.remove("membuka");
-
-  if(!dialog.open) {
-    dialog.showModal();
-  }
+  $("jendela").showModal();
 
   void $("kartu").offsetWidth;
 
-  dialog.classList.add("membuka");
+  $("jendela").classList.add("membuka");
 
   $("kartu").scrollTop = 0;
+
 }
 
-/* CLOSE WINDOW */
+/* ==================================
+   CLOSE STATUS WINDOW
+================================== */
 
 $("tutup").onclick = () => {
 
@@ -1334,7 +1425,7 @@ const sisi = [0,1,2,3,4,5].map(() =>
   buat("button","",$("drum"),"wajah")
 );
 
-function gambarRoda() {
+function gambarRoda(){
 
   const n = data.length;
 
@@ -1368,18 +1459,27 @@ function gambarRoda() {
       jauh<1.5 ? "auto" : "none";
 
     el.onclick = () => {
-      if(!digeser) bukaStatus(santri);
+
+      if(!digeser){
+        bukaStatus(santri);
+      }
+
     };
 
   });
+
 }
 
-/* WHEEL DRAG */
+/* ==================================
+   WHEEL DRAG
+================================== */
 
 $("roda").onpointerdown = e => {
 
   awalY = e.clientY;
+
   awalPutar = putar;
+
   digeser = false;
 
 };
@@ -1390,16 +1490,20 @@ $("roda").onpointermove = e => {
 
   const jarak = e.clientY-awalY;
 
-  if(Math.abs(jarak)>8 && !digeser) {
+  if(Math.abs(jarak)>8 && !digeser){
 
     digeser = true;
 
     $("roda").setPointerCapture(e.pointerId);
+
   }
 
-  if(digeser) {
+  if(digeser){
+
     putar = awalPutar-jarak/60;
+
     gambarRoda();
+
   }
 
 };
@@ -1419,7 +1523,9 @@ $("roda").onpointercancel = () => {
 
 };
 
-/* WHEEL SCROLL */
+/* ==================================
+   WHEEL SCROLL
+================================== */
 
 $("roda").addEventListener("wheel",e => {
 
@@ -1436,7 +1542,9 @@ $("roda").addEventListener("wheel",e => {
 
 },{passive:false});
 
-/* SWITCH TABLE / WHEEL */
+/* ==================================
+   TABLE / WHEEL SWITCH
+================================== */
 
 $("profil").onclick = () => {
 
@@ -1452,13 +1560,14 @@ $("profil").onclick = () => {
     buka ? "TABLE VIEW" : "3D WHEEL";
 
   tampilkan();
+
 };
 
 /* ==================================
-   TABLE AND SEARCH
+   SEARCH & TABLE
 ================================== */
 
-function tampilkan() {
+function tampilkan(){
 
   const kata =
     $("cari").value.trim().toLowerCase();
@@ -1476,11 +1585,18 @@ function tampilkan() {
 
     const tr = buat("tr","",$("daftar"));
 
-    buat("td",String(idx+1).padStart(2,"0"),tr,"td-no");
+    buat(
+      "td",
+      String(idx+1).padStart(2,"0"),
+      tr,
+      "td-no"
+    );
 
     buat(
       "td",
-      s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME,
+      s.CLASS
+        ? `${s.NAME} [${s.CLASS}]`
+        : s.NAME,
       tr,
       "td-name"
     );
@@ -1490,8 +1606,19 @@ function tampilkan() {
     buat("td",(s.LISTENING || "0")+"%",tr,"td-stat");
     buat("td",(s.WRITING || "0")+"%",tr,"td-stat");
 
-    buat("td",s.STRENGTH || s.STRENGHT || "-",tr,"td-note");
-    buat("td",s.WEAKNESS || "-",tr,"td-note");
+    buat(
+      "td",
+      s.STRENGHT || s.STRENGTH || "-",
+      tr,
+      "td-note"
+    );
+
+    buat(
+      "td",
+      s.WEAKNESS || "-",
+      tr,
+      "td-note"
+    );
 
     tr.onclick = () => bukaStatus(s);
 
@@ -1499,23 +1626,41 @@ function tampilkan() {
 
   gambarRoda();
 
-  if(keadaan === "memuat") {
-    $("status").textContent = "SYNCING DATABASE...";
-  } else if(keadaan === "gagal") {
-    $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  } else if(!data.length) {
-    $("status").textContent = "NO REGISTERED PLAYERS.";
-  } else if(!$("roda").hidden) {
-    $("status").textContent = "DRAG OR SCROLL TO SELECT PLAYER.";
-  } else if(!cocok.length) {
-    $("status").textContent = "PLAYER NOT FOUND.";
-  } else {
+  if(keadaan === "memuat"){
+
+    $("status").textContent =
+      "SYNCING DATABASE...";
+
+  }else if(keadaan === "gagal"){
+
+    $("status").textContent =
+      "CONNECTION ERROR. CHECK SHEET URL.";
+
+  }else if(!data.length){
+
+    $("status").textContent =
+      "NO REGISTERED PLAYERS.";
+
+  }else if(!$("roda").hidden){
+
+    $("status").textContent =
+      "DRAG OR SCROLL TO SELECT PLAYER.";
+
+  }else if(!cocok.length){
+
+    $("status").textContent =
+      "PLAYER NOT FOUND.";
+
+  }else{
+
     $("status").textContent = "";
+
   }
+
 }
 
 /* ==================================
-   WELCOME AND LOGIN
+   WELCOME
 ================================== */
 
 $("welcome").onclick = () => {
@@ -1528,11 +1673,15 @@ $("welcome").onclick = () => {
 
 };
 
+/* ==================================
+   LOGIN
+================================== */
+
 $("kunci").onsubmit = e => {
 
   e.preventDefault();
 
-  if($("sandi").value === KATA_SANDI) {
+  if($("sandi").value === KATA_SANDI){
 
     $("kunci").hidden = true;
 
@@ -1540,7 +1689,7 @@ $("kunci").onsubmit = e => {
 
     $("cari").focus();
 
-  } else {
+  }else{
 
     $("salah").textContent =
       "ACCESS DENIED: INVALID PASSCODE.";
@@ -1550,27 +1699,26 @@ $("kunci").onsubmit = e => {
     $("sandi").focus();
 
   }
+
 };
 
-/* SEARCH */
+/* ==================================
+   SEARCH EVENT
+================================== */
 
 $("cari").oninput = tampilkan;
 
 /* ==================================
-   GOOGLE SHEETS
+   LOAD GOOGLE SHEETS
 ================================== */
 
-async function muatDatabase() {
+async function muatDatabase(){
 
-  try {
-
-    if(SHEET_URL === "PASTE_GOOGLE_SHEETS_CSV_URL_HERE") {
-      throw new Error("Google Sheets URL durung diisi.");
-    }
+  try{
 
     const response = await fetch(SHEET_URL);
 
-    if(!response.ok) {
+    if(!response.ok){
       throw new Error("HTTP "+response.status);
     }
 
@@ -1579,10 +1727,12 @@ async function muatDatabase() {
     const baris = bacaCSV(teks);
 
     const posisi = baris.findIndex(b =>
-      b.some(x => x.trim().toUpperCase() === "NAME")
+      b.some(x =>
+        x.trim().toUpperCase() === "NAME"
+      )
     );
 
-    if(posisi < 0) {
+    if(posisi < 0){
       throw new Error("Kolom NAME ora ditemokake.");
     }
 
@@ -1593,7 +1743,10 @@ async function muatDatabase() {
     data = baris.slice(posisi+1)
       .map(b =>
         Object.fromEntries(
-          kolom.map((k,i) => [k,(b[i] || "").trim()])
+          kolom.map((k,i) => [
+            k,
+            (b[i] || "").trim()
+          ])
         )
       )
       .filter(s => s.NAME);
@@ -1601,11 +1754,12 @@ async function muatDatabase() {
     keadaan = "siap";
 
     $("stat-total").textContent = data.length;
+
     $("stat-db").textContent = "LIVE DATA";
 
     tampilkan();
 
-  } catch(err) {
+  }catch(err){
 
     console.error("DATABASE ERROR:",err);
 
@@ -1616,12 +1770,16 @@ async function muatDatabase() {
     tampilkan();
 
   }
+
 }
 
-/* INITIALIZE */
+/* ==================================
+   INITIALIZE
+================================== */
 
 muatDatabase();
 
 </script>
+
 </body>
 </html>
