@@ -818,6 +818,7 @@ const KATA_SANDI = "12345";
 const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
 
+// Simpan file hasil Download MP3 dari MyInstants ke repo sejajar dengan file HTML ini
 const SYSTEM_NOTIFY_SRC = "system-notify.mp3";
 
 const DURASI_BUKA = 900;
@@ -845,7 +846,7 @@ let sfxAktif = true;
 
 const systemNotifyAudio = new Audio(SYSTEM_NOTIFY_SRC);
 systemNotifyAudio.preload = "auto";
-systemNotifyAudio.volume = 0.9;
+systemNotifyAudio.volume = 0.95;
 
 function getAudio() {
   if (!sfxAktif) return null;
@@ -1401,7 +1402,7 @@ $("kunci").onsubmit = e => {
 
   if ($("sandi").value === KATA_SANDI) {
 
-    SFX.access();
+    playSystemNotify();
     $("kunci").hidden = true;
     $("utama").hidden = false;
     $("cari").focus();
