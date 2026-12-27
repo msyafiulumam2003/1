@@ -1,950 +1,750 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE SECRET - Elbaar Academy</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-  :root {
-    --bg: #050b14;
-    --panel: #081322cc;
-    --border: #1b3b5c;
-    --cyan: #38c6ff;
-    --cyan-bright: #9be7ff;
-    --text: #e2f4ff;
-    --muted: #6889a8;
-    --err: #ff1e2d;
-    --err-bright: #ff6b75;
-  }
+:root {
+  --bg:#050205;
+  --panel:#100309;
+  --border:#79101b;
+  --red:#ff1428;
+  --bright:#ff6874;
+  --text:#ffe5e7;
+  --muted:#b34b55;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  background:#050205;
+  background-image:
+    radial-gradient(circle at 50% 15%,#35000b 0%,transparent 55%),
+    linear-gradient(rgba(255,0,25,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,0,25,.045) 1px,transparent 1px);
+  background-size:100% 100%,40px 40px,40px 40px;
+}
+[hidden]{display:none!important}
+button,input{
+  font-family:inherit;font-size:1rem;font-weight:700;
+  color:var(--text);background:#160308;
+  border:1px solid var(--border);outline:none;
+}
+button{padding:10px 18px;cursor:pointer;letter-spacing:.08em}
+button:hover,input:focus{
+  border-color:var(--red);
+  box-shadow:0 0 15px #ff142855;
+}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 24px;background:#090205;
+  border-bottom:1px solid var(--border);
+  font: .75rem 'Orbitron',sans-serif;letter-spacing:.14em;
+}
+.badge-sys{background:#350009;border:1px solid var(--red);padding:5px 10px;color:#ff9aa4}
+.status-online{color:#ff6874}
+.dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#ff1428;box-shadow:0 0 10px red;margin-right:7px;
+}
+#welcome{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:20px;width:100%;min-height:100vh;
+  background:none;border:0;text-align:center;
+}
+#welcome strong{
+  font:900 clamp(2rem,8vw,4.2rem) 'Orbitron',sans-serif;
+  color:white;text-shadow:0 0 25px red;
+  animation:nyala 2s infinite;
+}
+#welcome span{
+  color:var(--red);font: .85rem 'Orbitron',sans-serif;
+  letter-spacing:.2em;
+}
+@keyframes nyala{
+  50%{text-shadow:0 0 40px red,0 0 15px white}
+}
+#kunci{
+  display:flex;flex-direction:column;gap:14px;
+  width:min(400px,90%);margin:22vh auto 0;
+  padding:28px;background:#100309;border:1px solid var(--red);
+  text-align:center;box-shadow:0 0 25px #ff001e44;
+}
+#kunci h2{font:1.1rem 'Orbitron';color:var(--bright)}
+#sandi{padding:12px;text-align:center;letter-spacing:.2em}
+#salah{color:#ff5264}
+.container{max-width:1180px;margin:auto;padding:36px 20px 60px}
+.hero{text-align:center;margin-bottom:36px}
+.sub-badge{
+  display:inline-block;padding:5px 14px;margin-bottom:12px;
+  background:#350009;border:1px solid var(--red);
+  font: .72rem 'Orbitron';letter-spacing:.2em;color:#ff9aa4;
+}
+h1{
+  margin:0;font:900 clamp(2.1rem,6vw,3.6rem) 'Orbitron';
+  color:white;text-shadow:0 0 22px red;letter-spacing:.14em;
+}
+.subtitle{
+  color:var(--muted);font:.8rem 'Orbitron';
+  letter-spacing:.2em;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-bottom:28px;
+}
+.stat-card{
+  background:#100309;border:1px solid var(--border);
+  padding:20px 24px;
+}
+.stat-label{font:.7rem 'Orbitron';color:var(--muted);margin-bottom:10px}
+.stat-value{font:700 1.5rem 'Orbitron';color:var(--red);text-shadow:0 0 12px red}
+.db-panel{background:#100309;border:1px solid var(--border)}
+.db-toolbar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;
+  align-items:center;gap:14px;padding:16px 20px;
+  border-bottom:1px solid var(--border);
+}
+.db-title{font:.85rem 'Orbitron';color:white;letter-spacing:.12em}
+.db-title span{color:var(--red)}
+.db-controls{display:flex;gap:10px;flex:1;justify-content:flex-end}
+#cari{width:min(300px,100%);padding:10px 14px}
+#profil{color:var(--bright);font:.7rem 'Orbitron'}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{
+  padding:14px 16px;background:#21040a;
+  color:var(--red);font:.7rem 'Orbitron';
+  border-bottom:1px solid var(--border);white-space:nowrap;
+}
+td{padding:13px 16px;border-bottom:1px solid #351019;font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#ff142815}
+.td-no{color:var(--muted);font-family:'Orbitron'}
+.td-name{color:white;font-family:'Orbitron';font-size:.85rem}
+.td-stat{color:#ff8790;font-family:'Orbitron';font-size:.8rem}
+.td-note{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{
+  padding:20px;text-align:center;color:var(--muted);
+  font:.75rem 'Orbitron';letter-spacing:.1em;
+}
+#roda{
+  width:min(380px,100%);height:250px;margin:20px auto;
+  position:relative;perspective:600px;touch-action:none;
+  user-select:none;overflow:hidden;
+}
+#drum{
+  position:absolute;left:0;right:0;top:90px;height:70px;
+  transform-style:preserve-3d;transform:translateZ(-61px);
+}
+.wajah{
+  position:absolute;inset:0;width:100%;overflow:hidden;
+  white-space:nowrap;text-overflow:ellipsis;
+  font:1rem 'Orbitron';background:#200309;
+  border:1px solid var(--red);backface-visibility:hidden;
+  transition:transform .25s,opacity .25s,filter .25s;
+}
 
-  * { box-sizing: border-box; }
+/* ===== CRITICAL ERROR WINDOW ===== */
+dialog{
+  width:min(460px,94vw);max-height:94vh;
+  padding:8px;overflow:hidden;background:none;
+  border:0;color:var(--text);
+}
+dialog::backdrop{background:#020000ed;backdrop-filter:blur(3px)}
+#kartu{
+  position:relative;max-height:calc(94vh - 16px);
+  overflow:auto;padding:22px;
+  background:#100205;
+  background-image:
+    repeating-linear-gradient(0deg,#ff001e0d 0 1px,transparent 1px 5px),
+    linear-gradient(90deg,#240008,#080103,#240008);
+  border:1px solid var(--red);
+  box-shadow:0 0 30px #ff001e66,inset 0 0 35px #8b001144;
+  animation:crit-box 2.8s steps(1,end) infinite;
+}
+#kartu::before,#kartu::after{
+  content:"";position:sticky;display:block;
+  width:14px;height:14px;pointer-events:none;
+}
+#kartu::before{
+  top:-22px;margin-left:-22px;margin-bottom:-14px;
+  border-top:2px solid var(--red);border-left:2px solid var(--red);
+}
+#kartu::after{
+  bottom:-24px;margin-left:auto;margin-right:-22px;
+  margin-top:-14px;border-bottom:2px solid var(--red);
+  border-right:2px solid var(--red);
+}
+.crit-overlay{
+  position:fixed;inset:0;pointer-events:none;
+  opacity:0;z-index:50;
+  background:repeating-linear-gradient(
+    0deg,#ff001e22 0 2px,transparent 2px 6px
+  );
+  box-shadow:inset 0 0 90px #ff001e66;
+  animation:crit-pulse 2.8s steps(1,end) infinite;
+}
+.crit-tag{
+  position:absolute;top:10px;right:16px;
+  padding:3px 9px;font:900 .6rem 'Orbitron';
+  color:white;background:#a00016;
+  border:1px solid #ff5264;
+  box-shadow:0 0 12px red;
+  opacity:0;animation:crit-pulse 2.8s infinite;
+}
+@keyframes crit-pulse{
+  0%,89%,100%{opacity:0}
+  90%{opacity:1}
+  91%{opacity:.2}
+  92%{opacity:1}
+  94%{opacity:0}
+}
+@keyframes crit-box{
+  0%,89%,100%{transform:none;clip-path:none}
+  90%{transform:translateX(-7px);clip-path:inset(10% 0 65% 0);border-color:red}
+  91%{transform:translateX(7px);clip-path:inset(55% 0 20% 0)}
+  92%{transform:translateX(-4px);filter:brightness(1.8);clip-path:inset(35% 0 45% 0)}
+  94%{transform:none;clip-path:none}
+}
+.error-hud{
+  position:relative;margin:-22px -22px 18px;
+  padding:18px 12px 13px;overflow:hidden;
+  text-align:center;border-bottom:1px solid #a00020;
+  background:
+    repeating-linear-gradient(0deg,#ff001e14 0 1px,transparent 1px 5px),
+    linear-gradient(#250008,#090205);
+}
+.error-hud::before,.error-hud::after{
+  content:"";position:absolute;top:8px;width:27%;height:9px;
+  background:repeating-linear-gradient(115deg,#ff2038 0 5px,#5d0712 5px 9px);
+}
+.error-hud::before{left:10px}
+.error-hud::after{right:10px}
+.error-system{
+  color:#ff5262;font:700 .58rem 'Orbitron';
+  letter-spacing:.2em;margin-bottom:12px;
+  text-shadow:0 0 8px red;
+}
+.error-symbol{
+  display:block;width:58px;height:52px;
+  margin:4px auto 5px;color:#ff1935;
+  filter:drop-shadow(0 0 9px red);
+  animation:warning-flicker 2.8s infinite;
+}
+@keyframes warning-flicker{
+  0%,89%,100%{opacity:1}
+  90%{opacity:.2}
+  91%{opacity:1}
+  93%{opacity:.4}
+  94%{opacity:1}
+}
+.error-title{
+  margin:0;color:#ff1e35;
+  font:900 clamp(1.5rem,7vw,2.35rem)/1.1 'Orbitron';
+  letter-spacing:.045em;
+  text-shadow:0 0 7px red,0 0 22px #ff001eaa;
+  animation:title-glitch 2.8s infinite;
+}
+@keyframes title-glitch{
+  0%,89%,100%{transform:none;opacity:1}
+  90%{transform:translateX(-4px);opacity:.3}
+  91%{transform:translateX(4px);opacity:1}
+  92%{opacity:.5}
+  93%{opacity:1}
+}
+.error-subtitle{
+  margin:7px 0 0;color:#f7cbd0;
+  font:700 .58rem 'Orbitron';letter-spacing:.12em;
+}
+.error-meta{
+  display:flex;justify-content:space-between;gap:8px;
+  margin-top:13px;color:#ff5262;
+  font:600 .52rem 'Orbitron';letter-spacing:.06em;
+}
+.error-meta span{
+  padding:5px 7px;border:1px solid #64101c;
+  background:#50000c38;
+}
+.win-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;color:#ff6573;
+  font:.65rem 'Orbitron';letter-spacing:.16em;
+}
+.win-top b{
+  color:#ffb4bb;background:#3a0710;
+  border:1px solid #a51a2b;padding:3px 8px;
+}
+h3{
+  width:100%;margin:0 0 18px;padding:10px;
+  text-align:center;background:#26050c;
+  border:1px solid #8e1423;border-left:3px solid var(--red);
+  font:700 1rem 'Orbitron';letter-spacing:.2em;color:white;
+}
+.kepala{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:14px;padding:14px 16px;background:#10050a;
+  border:1px solid #64101c;
+}
+#nama{font:700 1rem 'Orbitron';color:white}
+#kelas{margin-top:5px;color:#ff7581;font:.7rem 'Orbitron'}
+.kotakrank{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:var(--muted);font:.65rem 'Orbitron';
+}
+#rank{
+  width:52px;height:52px;display:flex;align-items:center;
+  justify-content:center;font:900 1.8rem 'Orbitron';
+  color:var(--warna);background:#200309;
+  border:1.5px solid var(--warna);
+  box-shadow:0 0 12px var(--warna);
+}
+.label{
+  display:flex;justify-content:space-between;margin-top:15px;
+  color:#ff7581;font:.72rem 'Orbitron';
+}
+.bar{
+  height:9px;margin-top:6px;padding:1px;
+  background:#090205;border:1px solid #64101c;
+}
+.bar i{
+  display:block;height:100%;width:0;
+  transition:width .85s ease;
+  background:linear-gradient(90deg,#8f071b,#ff2038,#ff9aa4);
+  box-shadow:0 0 9px red;
+}
+.notes-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin-top:18px;
+}
+p.info{
+  margin:0;padding:11px 13px;
+  background:#10050a;border:1px solid #64101c;
+  font-size:.95rem;line-height:1.4;
+}
+p.info b{
+  display:block;margin-bottom:4px;
+  color:#ff5262;font:.65rem 'Orbitron';
+}
+#tutup{
+  width:100%;margin-top:16px;padding:11px;
+  color:#ffc1c7;background:#250007;
+  border:1px solid #ff1428;font:.75rem 'Orbitron';
+}
+#tutup:hover{background:#65000d;box-shadow:0 0 18px red}
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    color: var(--text);
-    font-family: 'Rajdhani', sans-serif;
-    background-color: var(--bg);
-    background-image:
-      radial-gradient(circle at 50% 18%, #0e2a4d 0%, transparent 55%),
-      linear-gradient(rgba(56, 198, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 198, 255, 0.05) 1px, transparent 1px);
-    background-size: 100% 100%, 40px 40px, 40px 40px;
-    background-attachment: fixed;
-  }
-
-  [hidden] { display: none !important; }
-
-  /* ===== TOP BAR ===== */
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 24px;
-    border-bottom: 1px solid var(--border);
-    background: #040911e6;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-  }
-  .badge-sys {
-    background: #0d2b49;
-    border: 1px solid #2b689c;
-    color: var(--cyan-bright);
-    padding: 4px 10px;
-  }
-  .status-online {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--cyan-bright);
-  }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2ef29b;
-    box-shadow: 0 0 8px #2ef29b;
-  }
-
-  /* ===== BUTTON & INPUT ===== */
-  button, input {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--text);
-    background: #071220;
-    border: 1px solid var(--border);
-    outline: none;
-    transition: 0.2s;
-  }
-  button { padding: 10px 18px; cursor: pointer; letter-spacing: 0.08em; }
-  button:hover, button:focus-visible, input:focus {
-    border-color: var(--cyan);
-    box-shadow: 0 0 14px rgba(56, 198, 255, 0.35);
-  }
-
-  /* ===== WELCOME SCREEN ===== */
-  #welcome {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    width: 100%;
-    min-height: 100vh;
-    background: none;
-    border: 0;
-    text-align: center;
-  }
-  #welcome:hover { box-shadow: none; }
-  #welcome strong {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(2rem, 8vw, 4.2rem);
-    letter-spacing: 0.1em;
-    color: #fff;
-    text-shadow: 0 0 24px var(--cyan);
-    animation: nyala 2.4s ease-in-out infinite;
-  }
-  #welcome span {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.95rem;
-    letter-spacing: 0.25em;
-    color: var(--cyan);
-    text-transform: uppercase;
-  }
-  @keyframes nyala {
-    50% { text-shadow: 0 0 40px var(--cyan), 0 0 12px #fff; }
-  }
-
-  /* ===== PASSWORD FORM ===== */
-  #kunci {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: min(400px, 90%);
-    margin: 22vh auto 0;
-    padding: 28px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    text-align: center;
-  }
-  #kunci h2 {
-    margin: 0;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: 0.12em;
-    color: var(--cyan-bright);
-  }
-  #sandi { padding: 12px; text-align: center; font-family: 'Orbitron', sans-serif; letter-spacing: 0.2em; }
-  #salah { margin: 0; color: #ff6b6b; font-size: 0.95rem; }
-
-  /* ===== MAIN CONTAINER ===== */
-  .container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 36px 20px 60px;
-  }
-
-  /* ===== HERO HEADER ===== */
-  .hero {
-    text-align: center;
-    margin-bottom: 36px;
-  }
-  .sub-badge {
-    display: inline-block;
-    padding: 4px 14px;
-    margin-bottom: 12px;
-    background: #0b243f;
-    border: 1px solid #235785;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    color: var(--cyan-bright);
-  }
-  h1 {
-    margin: 0;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 900;
-    font-size: clamp(2.1rem, 6vw, 3.6rem);
-    letter-spacing: 0.14em;
-    color: #ffffff;
-    text-shadow: 0 0 22px rgba(56, 198, 255, 0.75);
-  }
-  .subtitle {
-    margin: 10px 0 0;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 0.28em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  /* ===== 3 STAT CARDS ===== */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 28px;
-  }
-  @media (max-width: 720px) {
-    .stats-grid { grid-template-columns: 1fr; }
-  }
-  .stat-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 20px 24px;
-    position: relative;
-  }
-  .stat-card::before {
-    content: "";
-    position: absolute;
-    top: -1px; left: -1px;
-    width: 10px; height: 10px;
-    border-top: 2px solid var(--cyan);
-    border-left: 2px solid var(--cyan);
-  }
-  .stat-label {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-  .stat-value {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: var(--cyan);
-    text-shadow: 0 0 12px rgba(56, 198, 255, 0.45);
-  }
-
-  /* ===== DATABASE SECTION ===== */
-  .db-panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-  }
-  .db-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-  }
-  .db-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.9rem;
-    letter-spacing: 0.14em;
-    color: #fff;
-  }
-  .db-title span { color: var(--cyan); font-size: 0.8rem; }
-  .db-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex: 1;
-    justify-content: flex-end;
-  }
-  #cari {
-    width: min(300px, 100%);
-    padding: 10px 14px;
-    font-size: 0.95rem;
-    background: #050c17;
-  }
-  #cari::placeholder { color: var(--muted); font-weight: 500; }
-  #profil {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 14px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    color: var(--cyan-bright);
-  }
-  #profil svg { width: 18px; height: 18px; }
-
-  /* ===== TABLE LIST ===== */
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-  }
-  th {
-    padding: 14px 16px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    color: var(--cyan);
-    border-bottom: 1px solid var(--border);
-    background: #06101e;
-    white-space: nowrap;
-  }
-  td {
-    padding: 13px 16px;
-    border-bottom: 1px solid #11263d;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text);
-  }
-  tbody tr {
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  tbody tr:hover {
-    background: rgba(56, 198, 255, 0.1);
-  }
-  .td-no {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .td-name {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.88rem;
-    color: #fff;
-    letter-spacing: 0.05em;
-  }
-  .td-stat {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.85rem;
-    color: var(--cyan-bright);
-  }
-  .td-note {
-    max-width: 200px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: #a9c7e2;
-  }
-  #status {
-    padding: 20px;
-    margin: 0;
-    text-align: center;
-    color: var(--muted);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-  }
-
-  /* ===== ROL NAMA SEGI ENAM ===== */
-  #roda {
-    width: min(380px, 100%);
-    height: 250px;
-    margin: 20px auto;
-    position: relative;
-    perspective: 600px;
-    touch-action: none;
-    user-select: none;
-    overflow: hidden;
-  }
-  #drum {
-    position: absolute;
-    left: 0; right: 0; top: 90px;
-    height: 70px;
-    transform-style: preserve-3d;
-    transform: translateZ(-61px);
-  }
-  .wajah {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.05rem;
-    letter-spacing: 0.08em;
-    background: #091a30;
-    border: 1px solid var(--cyan);
-    backface-visibility: hidden;
-    transition: transform .25s, opacity .25s, filter .25s;
-  }
-
-  /* ===== STATUS WINDOW + CRITICAL ERROR GLITCH (3 DETIK SEKALI) ===== */
-  dialog {
-    width: min(460px, 94vw);
-    max-height: 94vh;
-    padding: 8px;
-    overflow: hidden;
-    background: none;
-    border: 0;
-    color: var(--text);
-  }
-  dialog::backdrop {
-    background: #02060de6;
-    backdrop-filter: blur(2px);
-  }
-  #kartu {
-    position: relative;
-    max-height: calc(94vh - 16px);
-    overflow: auto;
-    padding: 22px 22px 24px;
-    text-align: left;
-    background-color: #06101df5;
-    background-image:
-      linear-gradient(rgba(56, 198, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 198, 255, 0.05) 1px, transparent 1px);
-    background-size: 28px 28px;
-    border: 1px solid var(--border);
-    box-shadow: 0 0 26px rgba(56, 198, 255, 0.25), inset 0 0 28px rgba(14, 42, 77, 0.65);
-    animation: crit-box 3s steps(1, end) infinite;
-  }
-  #kartu::before,
-  #kartu::after {
-    content: "";
-    position: sticky;
-    display: block;
-    width: 14px;
-    height: 14px;
-    pointer-events: none;
-    z-index: 2;
-  }
-  #kartu::before {
-    top: -22px;
-    margin-left: -22px;
-    margin-bottom: -14px;
-    border-top: 2px solid var(--cyan);
-    border-left: 2px solid var(--cyan);
-  }
-  #kartu::after {
-    bottom: -24px;
-    margin-left: auto;
-    margin-right: -22px;
-    margin-top: -14px;
-    border-bottom: 2px solid var(--cyan);
-    border-right: 2px solid var(--cyan);
-  }
-
-  /* Overlay scanline & bar merah saat critical error (muncul sebentar tiap 3 detik) */
-  .crit-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    z-index: 50;
-    background:
-      repeating-linear-gradient(0deg, rgba(255, 30, 45, 0.14) 0 2px, transparent 2px 6px),
-      linear-gradient(90deg, rgba(255, 30, 45, 0.12), transparent 35%, transparent 65%, rgba(255, 30, 45, 0.12));
-    box-shadow: inset 0 0 90px rgba(255, 20, 35, 0.45);
-    animation: crit-pulse 3s steps(1, end) infinite;
-  }
-  .crit-tag {
-    position: absolute;
-    top: 10px;
-    right: 16px;
-    padding: 3px 9px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 900;
-    letter-spacing: 0.16em;
-    color: #fff;
-    background: #9e0b16;
-    border: 1px solid var(--err-bright);
-    opacity: 0;
-    animation: crit-pulse 3s steps(1, end) infinite;
-  }
-
-  @keyframes crit-pulse {
-    0%, 91%, 100% { opacity: 0; }
-    92% { opacity: 1; }
-    93% { opacity: 0.25; }
-    94% { opacity: 1; }
-    95.5% { opacity: 0; }
-  }
-
-  @keyframes crit-box {
-    0%, 91%, 100% {
-      transform: none;
-      clip-path: none;
-      border-color: var(--border);
-      box-shadow: 0 0 26px rgba(56, 198, 255, 0.25), inset 0 0 28px rgba(14, 42, 77, 0.65);
-    }
-    92% {
-      transform: translateX(-7px);
-      clip-path: polygon(0 0, 100% 0, 100% 28%, 97% 28%, 97% 33%, 100% 33%, 100% 100%, 0 100%, 0 71%, 3% 71%, 3% 66%, 0 66%);
-      border-color: var(--err);
-      box-shadow: 0 0 28px rgba(255, 30, 45, 0.65), inset 0 0 36px rgba(180, 10, 25, 0.45);
-    }
-    93% {
-      transform: translateX(6px);
-      clip-path: none;
-      border-color: var(--err-bright);
-      box-shadow: 0 0 22px rgba(255, 30, 45, 0.45), inset 0 0 24px rgba(180, 10, 25, 0.3);
-    }
-    94% {
-      transform: translateX(-4px);
-      clip-path: polygon(0 0, 100% 0, 100% 56%, 96% 56%, 96% 62%, 100% 62%, 100% 100%, 0 100%);
-      border-color: var(--err);
-      box-shadow: 0 0 30px rgba(255, 30, 45, 0.7), inset 0 0 34px rgba(180, 10, 25, 0.4);
-    }
-    95.5% {
-      transform: none;
-      clip-path: none;
-    }
-  }
-
-  .win-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
-    color: var(--muted);
-  }
-  .win-top b {
-    color: var(--cyan-bright);
-    background: #0b243f;
-    border: 1px solid #235785;
-    padding: 2px 8px;
-    font-weight: 700;
-  }
-  h3 {
-    width: 100%;
-    margin: 0 0 18px;
-    padding: 10px 16px;
-    text-align: center;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.24em;
-    color: #fff;
-    background: #08182b;
-    border: 1px solid #265680;
-    border-left: 3px solid var(--cyan);
-  }
-  .kepala {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 16px;
-    background: #050e1a;
-    border: 1px solid var(--border);
-  }
-  #nama {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 0.06em;
-  }
-  #kelas {
-    margin-top: 5px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    color: var(--cyan);
-  }
-  .kotakrank {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.18em;
-    color: var(--muted);
-  }
-  #rank {
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 900;
-    font-size: 1.8rem;
-    color: var(--warna);
-    background: #061221;
-    border: 1.5px solid var(--warna);
-    box-shadow: 0 0 12px color-mix(in srgb, var(--warna) 45%, transparent);
-  }
-  .label {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 15px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    color: var(--cyan-bright);
-  }
-  .bar {
-    height: 9px;
-    margin-top: 6px;
-    padding: 1px;
-    background: #040b14;
-    border: 1px solid var(--border);
-  }
-  .bar i {
-    display: block;
-    height: 100%;
-    width: 0;
-    transition: width .85s ease;
-    background: linear-gradient(90deg, #1665b8, var(--cyan), var(--cyan-bright));
-    box-shadow: 0 0 8px rgba(56, 198, 255, 0.5);
-  }
-  .notes-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 18px;
-  }
-  @media (max-width: 460px) {
-    .notes-grid { grid-template-columns: 1fr; }
-  }
-  p.info {
-    margin: 0;
-    padding: 11px 13px;
-    background: #050e1a;
-    border: 1px solid var(--border);
-    font-size: 0.98rem;
-    line-height: 1.35;
-  }
-  p.info b {
-    display: block;
-    margin-bottom: 4px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    color: var(--cyan);
-  }
-  #tutup {
-    width: 100%;
-    margin-top: 16px;
-    padding: 11px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    color: var(--cyan-bright);
-    background: #08182b;
-    border: 1px solid #2b689c;
-  }
-  #tutup:hover {
-    background: #0d2b49;
-    border-color: var(--cyan);
-  }
+@media(max-width:720px){
+  .stats-grid{grid-template-columns:1fr}
+}
+@media(max-width:460px){
+  .notes-grid{grid-template-columns:1fr}
+  .error-meta{font-size:.42rem}
+  .db-controls{flex-wrap:wrap}
+}
 </style>
 </head>
+
 <body>
 
-  <button id="welcome">
-    <strong>Welcome, Savior</strong>
-    <span>[ Tekan untuk masuk sistem ]</span>
-  </button>
+<button id="welcome">
+  <strong>Welcome, Savior</strong>
+  <span>[ Tekan untuk masuk sistem ]</span>
+</button>
 
-  <form id="kunci" hidden>
-    <h2>SYSTEM AUTHENTICATION</h2>
-    <input id="sandi" type="password" inputmode="numeric" placeholder="•••••" aria-label="Kata sandi" required>
-    <p id="salah"></p>
-    <button>ACCESS DATABASE</button>
-  </form>
+<form id="kunci" hidden>
+  <h2>SYSTEM AUTHENTICATION</h2>
+  <input id="sandi" type="password" inputmode="numeric" placeholder="•••••" aria-label="Kata sandi" required>
+  <p id="salah"></p>
+  <button>ACCESS DATABASE</button>
+</form>
 
-  <div id="utama" hidden>
-    <header class="topbar">
-      <div class="badge-sys">SYSTEM INTERFACE</div>
-      <div class="status-online"><span class="dot"></span> SYSTEM ONLINE</div>
-    </header>
+<div id="utama" hidden>
+  <header class="topbar">
+    <div class="badge-sys">SYSTEM INTERFACE</div>
+    <div class="status-online"><span class="dot"></span>SYSTEM ONLINE</div>
+  </header>
 
-    <main class="container">
-      <section class="hero">
-        <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
-        <h1>THE SECRET</h1>
-        <p class="subtitle">Player Information Network</p>
-      </section>
+  <main class="container">
+    <section class="hero">
+      <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
+      <h1>THE SECRET</h1>
+      <p class="subtitle">Player Information Network</p>
+    </section>
 
-      <section class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">REGISTERED PLAYERS</div>
-          <div class="stat-value" id="stat-total">!</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">DATABASE STATUS</div>
-          <div class="stat-value" id="stat-db">SYNCING</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">ACTIVE CYCLE</div>
-          <div class="stat-value">YEAR 2027</div>
-        </div>
-      </section>
-
-      <section class="db-panel">
-        <div class="db-toolbar">
-          <div class="db-title"><span>▶</span> PLAYER DATABASE</div>
-          <div class="db-controls">
-            <input id="cari" type="search" placeholder="Search player name or class..." aria-label="Cari nama santri" autocomplete="off">
-            <button id="profil" type="button" title="Mode Rol 3D">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="15,3 33,3 45,15 45,33 33,45 15,45 3,33 3,15"/>
-                <circle cx="24" cy="18" r="6"/>
-                <path d="M11 39c2.5-7 7.5-10 13-10s10.5 3 13 10"/>
-              </svg>
-              3D WHEEL
-            </button>
-          </div>
-        </div>
-
-        <div id="wadah-tabel" class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>NO</th>
-                <th>PLAYER NAME</th>
-                <th>READING</th>
-                <th>SPEAKING</th>
-                <th>LISTENING</th>
-                <th>WRITING</th>
-                <th>STRENGTH</th>
-                <th>WEAKNESS</th>
-              </tr>
-            </thead>
-            <tbody id="daftar"></tbody>
-          </table>
-        </div>
-
-        <div id="roda" hidden><div id="drum"></div></div>
-        <p id="status">Memuat data...</p>
-      </section>
-    </main>
-  </div>
-
-  <dialog id="jendela">
-    <div class="crit-overlay" aria-hidden="true"></div>
-    <div id="kartu">
-      <div class="crit-tag" aria-hidden="true">CRITICAL ERROR</div>
-      <div class="win-top">
-        <span>PLAYER DOSSIER</span>
-        <b>ACTIVE</b>
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">REGISTERED PLAYERS</div>
+        <div class="stat-value" id="stat-total">!</div>
       </div>
-      <h3>STATUS WINDOW</h3>
-      <div class="kepala">
-        <div>
-          <div id="nama"></div>
-          <div id="kelas"></div>
-        </div>
-        <div class="kotakrank">
-          <span>RANK</span>
-          <div id="rank"></div>
+      <div class="stat-card">
+        <div class="stat-label">DATABASE STATUS</div>
+        <div class="stat-value" id="stat-db">SYNCING</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ACTIVE CYCLE</div>
+        <div class="stat-value">YEAR 2027</div>
+      </div>
+    </section>
+
+    <section class="db-panel">
+      <div class="db-toolbar">
+        <div class="db-title"><span>▶</span> PLAYER DATABASE</div>
+        <div class="db-controls">
+          <input id="cari" type="search" placeholder="Search player name or class..." autocomplete="off">
+          <button id="profil" type="button">3D WHEEL</button>
         </div>
       </div>
-      <div id="detail"></div>
-      <button id="tutup">CLOSE WINDOW</button>
+
+      <div id="wadah-tabel" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>NO</th>
+              <th>PLAYER NAME</th>
+              <th>READING</th>
+              <th>SPEAKING</th>
+              <th>LISTENING</th>
+              <th>WRITING</th>
+              <th>STRENGTH</th>
+              <th>WEAKNESS</th>
+            </tr>
+          </thead>
+          <tbody id="daftar"></tbody>
+        </table>
+      </div>
+
+      <div id="roda" hidden><div id="drum"></div></div>
+      <p id="status">Memuat data...</p>
+    </section>
+  </main>
+</div>
+
+<dialog id="jendela">
+  <div class="crit-overlay"></div>
+  <div id="kartu">
+    <div class="crit-tag">CRITICAL ERROR</div>
+
+    <section class="error-hud">
+      <div class="error-system">SYSTEM LOCKDOWN IN PROGRESS</div>
+
+      <svg class="error-symbol" viewBox="0 0 64 58" fill="none">
+        <path d="M27.2 5.5a5.5 5.5 0 0 1 9.6 0l23 40A5.5 5.5 0 0 1 55 53.7H9a5.5 5.5 0 0 1-4.8-8.2l23-40Z"
+          stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M32 19v16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="32" cy="43" r="2.8" fill="currentColor"/>
+      </svg>
+
+      <h2 class="error-title">CRITICAL ERROR</h2>
+      <p class="error-subtitle">SYSTEM FAILURE — PLAYER DATA DETECTED</p>
+
+      <div class="error-meta">
+        <span>SECURITY ALERT</span>
+        <span>SYS://STATUS</span>
+        <span>CODE 0xE-404</span>
+      </div>
+    </section>
+
+    <div class="win-top">
+      <span>PLAYER DOSSIER</span>
+      <b>ACTIVE</b>
     </div>
-  </dialog>
+
+    <h3>STATUS WINDOW</h3>
+
+    <div class="kepala">
+      <div>
+        <div id="nama"></div>
+        <div id="kelas"></div>
+      </div>
+      <div class="kotakrank">
+        <span>RANK</span>
+        <div id="rank"></div>
+      </div>
+    </div>
+
+    <div id="detail"></div>
+    <button id="tutup">CLOSE WINDOW</button>
+  </div>
+</dialog>
 
 <script>
-  const KATA_SANDI = "12345";
-  const linkSheet = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
-  const $ = id => document.getElementById(id);
-  let data = [], keadaan = "memuat";
+const KATA_SANDI = "12345";
 
-  function bacaCSV(teks) {
-    const hasil = [[""]];
-    let kutip = false;
-    for (let i = 0; i < teks.length; i++) {
-      const c = teks[i], baris = hasil[hasil.length - 1];
-      if (c === '"') {
-        if (kutip && teks[i + 1] === '"') { baris[baris.length - 1] += '"'; i++; }
-        else kutip = !kutip;
-      } else if (c === "," && !kutip) baris.push("");
-      else if (c === "\n" && !kutip) hasil.push([""]);
-      else if (c !== "\r") baris[baris.length - 1] += c;
+const linkSheet = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
+
+const $ = id => document.getElementById(id);
+let data = [], keadaan = "memuat";
+
+function bacaCSV(teks) {
+  const hasil = [[""]];
+  let kutip = false;
+
+  for (let i = 0; i < teks.length; i++) {
+    const c = teks[i], baris = hasil[hasil.length - 1];
+
+    if (c === '"') {
+      if (kutip && teks[i + 1] === '"') {
+        baris[baris.length - 1] += '"';
+        i++;
+      } else kutip = !kutip;
+    } else if (c === "," && !kutip) {
+      baris.push("");
+    } else if (c === "\n" && !kutip) {
+      hasil.push([""]);
+    } else if (c !== "\r") {
+      baris[baris.length - 1] += c;
     }
-    return hasil;
+  }
+  return hasil;
+}
+
+function buat(tag, teks, induk, kelas = "") {
+  const el = document.createElement(tag);
+  el.textContent = teks;
+  if (kelas) el.className = kelas;
+  induk.appendChild(el);
+  return el;
+}
+
+/* ===== STATUS WINDOW ===== */
+
+const RANK = [
+  [90,"S","#ffd54a"],
+  [80,"A","#5dff9b"],
+  [60,"B","#38c6ff"],
+  [40,"C","#c79bff"],
+  [20,"D","#ff9f4a"],
+  [0,"E","#ff6b6b"]
+];
+
+function bukaStatus(s) {
+  $("nama").textContent = "Name: " + s.NAME;
+  $("kelas").textContent = "Class: " + (s.CLASS || "-");
+
+  const detail = $("detail");
+  detail.innerHTML = "";
+  let total = 0;
+
+  ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
+    const nilai = Math.min(100,Math.max(0,parseFloat(s[kol]) || 0));
+    total += nilai;
+
+    const label = buat("div","","", "label");
+    buat("span",kol,label);
+    buat("span",nilai + "%",label);
+
+    const bar = buat("div","","detail");
+    bar.className = "bar";
+    const isi = buat("i","",bar);
+    setTimeout(() => isi.style.width = nilai + "%",100);
+    detail.appendChild(label);
+    detail.appendChild(bar);
+  });
+
+  const [,huruf,warna] = RANK.find(([batas]) => total / 4 >= batas);
+  $("rank").textContent = huruf;
+  $("rank").style.setProperty("--warna",warna);
+
+  const grid = buat("div","","detail","notes-grid");
+
+  [
+    ["STRENGTH",s.STRENGHT || s.STRENGTH],
+    ["WEAKNESS",s.WEAKNESS]
+  ].forEach(([judul,isi]) => {
+    const p = buat("p","",grid,"info");
+    buat("b",judul,p);
+    p.append(isi || "-");
+  });
+
+  $("jendela").showModal();
+  $("kartu").scrollTop = 0;
+}
+
+/* ===== 3D NAME WHEEL ===== */
+
+let putar = 0, awalY = null, awalPutar = 0;
+let digeser = false, terakhir = 0;
+
+const sisi = [0,1,2,3,4,5].map(() =>
+  buat("button","","","wajah")
+);
+
+function gambarRoda() {
+  const n = data.length;
+
+  sisi.forEach((el,k) => {
+    el.hidden = !n;
+    if (!n) return;
+
+    const d = ((k - putar + 3) % 6 + 6) % 6 - 3;
+    const urutan = Math.round(putar + d);
+    const santri = data[((urutan % n) + n) % n];
+    const jauh = Math.abs(d);
+
+    el.textContent = santri.NAME;
+    el.style.transform = "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
+    el.style.opacity = Math.max(0,1 - jauh * .6);
+    el.style.filter = "blur(" + Math.min(jauh,1.5) * 1.8 + "px)";
+    el.style.pointerEvents = jauh < 1.5 ? "auto" : "none";
+    el.onclick = () => {
+      if (!digeser) bukaStatus(santri);
+    };
+  });
+}
+
+$("roda").onpointerdown = e => {
+  awalY = e.clientY;
+  awalPutar = putar;
+  digeser = false;
+};
+
+$("roda").onpointermove = e => {
+  if (awalY === null) return;
+
+  const jarak = e.clientY - awalY;
+
+  if (Math.abs(jarak) > 8 && !digeser) {
+    digeser = true;
+    $("roda").setPointerCapture(e.pointerId);
   }
 
-  function buat(tag, teks, induk, kelas = "") {
-    const el = document.createElement(tag);
-    el.textContent = teks;
-    if (kelas) el.className = kelas;
-    induk.appendChild(el);
-    return el;
-  }
-
-  // ===== STATUS WINDOW =====
-  const RANK = [
-    [90, "S", "#ffd54a"],
-    [80, "A", "#5dff9b"],
-    [60, "B", "#38c6ff"],
-    [40, "C", "#c79bff"],
-    [20, "D", "#ff9f4a"],
-    [0,  "E", "#ff6b6b"]
-  ];
-
-  function bukaStatus(s) {
-    $("nama").textContent = "Name: " + s.NAME;
-    $("kelas").textContent = "Class: " + (s.CLASS || "-");
-    const detail = $("detail");
-    detail.innerHTML = "";
-    let total = 0;
-
-    ["READING", "SPEAKING", "LISTENING", "WRITING"].forEach(kol => {
-      const nilai = Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
-      total += nilai;
-      const label = buat("div", "", detail, "label");
-      buat("span", kol, label);
-      buat("span", nilai + "%", label);
-      const isi = buat("i", "", buat("div", "", detail, "bar"));
-      setTimeout(() => isi.style.width = nilai + "%", 100);
-    });
-
-    const [, huruf, warna] = RANK.find(([batas]) => total / 4 >= batas);
-    $("rank").textContent = huruf;
-    $("rank").style.setProperty("--warna", warna);
-
-    const grid = buat("div", "", detail, "notes-grid");
-    [["STRENGTH", s.STRENGHT || s.STRENGTH], ["WEAKNESS", s.WEAKNESS]].forEach(([judul, isi]) => {
-      const p = buat("p", "", grid, "info");
-      buat("b", judul, p);
-      p.append(isi || "-");
-    });
-
-    $("jendela").showModal();
-    $("kartu").scrollTop = 0;
-  }
-
-  // ===== ROL NAMA SEGI ENAM =====
-  let putar = 0, awalY = null, awalPutar = 0, digeser = false, terakhir = 0;
-  const sisi = [0, 1, 2, 3, 4, 5].map(() => buat("button", "", $("drum"), "wajah"));
-
-  function gambarRoda() {
-    const n = data.length;
-    sisi.forEach((el, k) => {
-      el.hidden = !n;
-      if (!n) return;
-      const d = ((k - putar + 3) % 6 + 6) % 6 - 3;
-      const urutan = Math.round(putar + d);
-      const santri = data[((urutan % n) + n) % n];
-      const jauh = Math.abs(d);
-      el.textContent = santri.NAME;
-      el.style.transform = "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
-      el.style.opacity = Math.max(0, 1 - jauh * .6);
-      el.style.filter = "blur(" + Math.min(jauh, 1.5) * 1.8 + "px)";
-      el.style.pointerEvents = jauh < 1.5 ? "auto" : "none";
-      el.onclick = () => { if (!digeser) bukaStatus(santri); };
-    });
-  }
-
-  $("roda").onpointerdown = e => {
-    awalY = e.clientY;
-    awalPutar = putar;
-    digeser = false;
-  };
-  $("roda").onpointermove = e => {
-    if (awalY === null) return;
-    const jarak = e.clientY - awalY;
-    if (Math.abs(jarak) > 8 && !digeser) {
-      digeser = true;
-      $("roda").setPointerCapture(e.pointerId);
-    }
-    if (digeser) { putar = awalPutar - jarak / 60; gambarRoda(); }
-  };
-  $("roda").onpointerup = $("roda").onpointercancel = () => {
-    awalY = null;
-    putar = Math.round(putar);
+  if (digeser) {
+    putar = awalPutar - jarak / 60;
     gambarRoda();
-  };
-  $("roda").addEventListener("wheel", e => {
-    e.preventDefault();
-    if (!e.deltaY || Date.now() - terakhir < 150) return;
-    terakhir = Date.now();
-    putar = Math.round(putar) + Math.sign(e.deltaY);
-    gambarRoda();
-  }, { passive: false });
+  }
+};
 
-  $("profil").onclick = () => {
-    const buka = $("roda").hidden;
-    $("roda").hidden = !buka;
-    $("cari").hidden = buka;
-    $("wadah-tabel").hidden = buka;
-    $("profil").lastChild.textContent = buka ? " TABLE VIEW" : " 3D WHEEL";
+$("roda").onpointerup = $("roda").onpointercancel = () => {
+  awalY = null;
+  putar = Math.round(putar);
+  gambarRoda();
+};
+
+$("roda").addEventListener("wheel",e => {
+  e.preventDefault();
+
+  if (!e.deltaY || Date.now() - terakhir < 150) return;
+
+  terakhir = Date.now();
+  putar = Math.round(putar) + Math.sign(e.deltaY);
+  gambarRoda();
+},{passive:false});
+
+$("profil").onclick = () => {
+  const buka = $("roda").hidden;
+
+  $("roda").hidden = !buka;
+  $("cari").hidden = buka;
+  $("wadah-tabel").hidden = buka;
+  $("profil").textContent = buka ? "TABLE VIEW" : "3D WHEEL";
+
+  tampilkan();
+};
+
+/* ===== SEARCH & TABLE ===== */
+
+function tampilkan() {
+  const kata = $("cari").value.trim().toLowerCase();
+
+  const cocok = kata
+    ? data.filter(s =>
+        s.NAME.toLowerCase().includes(kata) ||
+        (s.CLASS || "").toLowerCase().includes(kata)
+      )
+    : data;
+
+  $("daftar").innerHTML = "";
+
+  cocok.forEach((s,idx) => {
+    const tr = buat("tr","",$("daftar"));
+
+    buat("td",String(idx + 1).padStart(2,"0"),tr,"td-no");
+    buat("td",s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME,tr,"td-name");
+    buat("td",(s.READING || "0") + "%",tr,"td-stat");
+    buat("td",(s.SPEAKING || "0") + "%",tr,"td-stat");
+    buat("td",(s.LISTENING || "0") + "%",tr,"td-stat");
+    buat("td",(s.WRITING || "0") + "%",tr,"td-stat");
+    buat("td",s.STRENGHT || s.STRENGTH || "-",tr,"td-note");
+    buat("td",s.WEAKNESS || "-",tr,"td-note");
+
+    tr.onclick = () => bukaStatus(s);
+  });
+
+  gambarRoda();
+
+  $("status").hidden =
+    keadaan === "siap" && $("roda").hidden && cocok.length > 0;
+
+  $("status").textContent =
+    keadaan === "memuat" ? "SYNCING DATABASE..." :
+    keadaan === "gagal" ? "CONNECTION ERROR. RELOAD PAGE." :
+    !data.length ? "NO REGISTERED PLAYERS." :
+    !$("roda").hidden ? "DRAG OR SCROLL WHEEL, THEN SELECT PLAYER." :
+    !cocok.length ? "PLAYER NOT FOUND." : "";
+}
+
+/* ===== LOGIN ===== */
+
+$("welcome").onclick = () => {
+  $("welcome").hidden = true;
+  $("kunci").hidden = false;
+  $("sandi").focus();
+};
+
+$("kunci").onsubmit = e => {
+  e.preventDefault();
+
+  if ($("sandi").value === KATA_SANDI) {
+    $("kunci").hidden = true;
+    $("utama").hidden = false;
+    $("cari").focus();
+  } else {
+    $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE.";
+    $("sandi").value = "";
+  }
+};
+
+$("cari").oninput = tampilkan;
+$("tutup").onclick = () => $("jendela").close();
+
+/* ===== GOOGLE SHEETS DATABASE ===== */
+
+fetch(linkSheet)
+  .then(r => {
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  })
+  .then(teks => {
+    const baris = bacaCSV(teks);
+
+    const posisi = baris.findIndex(b =>
+      b.some(x => x.trim().toUpperCase() === "NAME")
+    );
+
+    if (posisi < 0) throw new Error("Kolom NAME tidak ditemukan");
+
+    const kolom = baris[posisi].map(x => x.trim().toUpperCase());
+
+    data = baris.slice(posisi + 1)
+      .map(b => Object.fromEntries(
+        kolom.map((k,i) => [k,(b[i] || "").trim()])
+      ))
+      .filter(s => s.NAME);
+
+    keadaan = "siap";
+    $("stat-total").textContent = data.length;
+    $("stat-db").textContent = "LIVE DATA";
     tampilkan();
-  };
-
-  // ===== PENCARIAN & TABEL =====
-  function tampilkan() {
-    const kata = $("cari").value.trim().toLowerCase();
-    const cocok = kata
-      ? data.filter(s => s.NAME.toLowerCase().includes(kata) || (s.CLASS || "").toLowerCase().includes(kata))
-      : data;
-
-    $("daftar").innerHTML = "";
-    cocok.forEach((s, idx) => {
-      const tr = buat("tr", "", $("daftar"));
-      buat("td", String(idx + 1).padStart(2, "0"), tr, "td-no");
-      buat("td", s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME, tr, "td-name");
-      buat("td", (s.READING || "0") + "%", tr, "td-stat");
-      buat("td", (s.SPEAKING || "0") + "%", tr, "td-stat");
-      buat("td", (s.LISTENING || "0") + "%", tr, "td-stat");
-      buat("td", (s.WRITING || "0") + "%", tr, "td-stat");
-      buat("td", s.STRENGHT || s.STRENGTH || "-", tr, "td-note");
-      buat("td", s.WEAKNESS || "-", tr, "td-note");
-      tr.onclick = () => bukaStatus(s);
-    });
-
-    gambarRoda();
-
-    $("status").hidden = keadaan === "siap" && $("roda").hidden && cocok.length > 0;
-    $("status").textContent =
-      keadaan === "memuat" ? "SYNCING DATABASE..." :
-      keadaan === "gagal" ? "CONNECTION ERROR. RELOAD PAGE." :
-      !data.length ? "NO REGISTERED PLAYERS." :
-      !$("roda").hidden ? "DRAG OR SCROLL WHEEL, THEN SELECT PLAYER." :
-      !cocok.length ? "PLAYER NOT FOUND." : "";
-  }
-
-  $("welcome").onclick = () => {
-    $("welcome").hidden = true;
-    $("kunci").hidden = false;
-    $("sandi").focus();
-  };
-
-  $("kunci").onsubmit = e => {
-    e.preventDefault();
-    if ($("sandi").value === KATA_SANDI) {
-      $("kunci").hidden = true;
-      $("utama").hidden = false;
-      $("cari").focus();
-    } else {
-      $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE.";
-      $("sandi").value = "";
-    }
-  };
-
-  $("cari").oninput = tampilkan;
-  $("tutup").onclick = () => $("jendela").close();
-
-  fetch(linkSheet)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(teks => {
-      const baris = bacaCSV(teks);
-      const posisi = baris.findIndex(b => b.some(x => x.trim().toUpperCase() === "NAME"));
-      const kolom = baris[posisi].map(x => x.trim().toUpperCase());
-      data = baris.slice(posisi + 1)
-        .map(b => Object.fromEntries(kolom.map((k, i) => [k, (b[i] || "").trim()])))
-        .filter(s => s.NAME);
-      keadaan = "siap";
-      $("stat-total").textContent = data.length;
-      $("stat-db").textContent = "LIVE DATA";
-      tampilkan();
-    })
-    .catch(() => {
-      keadaan = "gagal";
-      $("stat-db").textContent = "OFFLINE";
-      tampilkan();
-    });
+  })
+  .catch(err => {
+    console.error(err);
+    keadaan = "gagal";
+    $("stat-db").textContent = "OFFLINE";
+    tampilkan();
+  });
 </script>
 </body>
 </html>
