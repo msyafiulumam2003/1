@@ -28,44 +28,57 @@
   #daftar{display:flex;flex-direction:column;gap:10px;width:min(420px,100%);margin:16px auto}
 
   /* ===== JENDELA STATUS ===== */
-  dialog{width:min(490px,98vw);max-width:none;max-height:96vh;padding:48px 30px 24px;box-sizing:border-box;
+  dialog{width:min(500px,98vw);max-width:none;max-height:98vh;padding:60px 32px 30px;box-sizing:border-box;
     background:none;border:0;overflow:hidden;color:var(--teks)}
-  dialog::backdrop{background:#02040bdd}
-  #api{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  #kartu{position:relative;max-height:calc(96vh - 76px);box-sizing:border-box;overflow:auto;padding:20px;text-align:left;
+  dialog::backdrop{background:#02040bee}
+  #api{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  #kartu{position:relative;max-height:calc(98vh - 92px);box-sizing:border-box;overflow:auto;padding:20px;text-align:left;
     background:var(--bg);border:4px solid var(--tepi);border-radius:6px;box-shadow:0 0 22px var(--tepi)}
   h3{margin:0 0 16px;padding-bottom:10px;text-align:center;font-size:1.4rem;letter-spacing:.15em;border-bottom:2px solid var(--aksen)}
   .kepala{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
   #kelas{margin-top:6px;font-weight:400}
   .kotakrank{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;letter-spacing:.15em}
-  #rank{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:2rem;letter-spacing:0;
+  #rank{width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;letter-spacing:0;
     color:var(--aksen);border:3px solid var(--aksen);background:#00000022}
-  .label{display:flex;justify-content:space-between;margin-top:14px;font-weight:700}
+  .label{display:flex;justify-content:space-between;margin-top:16px;font-weight:700}
   .bar{height:10px;margin-top:5px;background:#00000066;border:1px solid var(--aksen)}
   .bar i{display:block;height:100%;width:0;transition:width .9s;background:var(--aksen)}
   p b{display:block;color:var(--aksen)}
   #tutup{width:100%;color:var(--teks);background:#00000022;border:2px solid var(--aksen);box-shadow:none}
 
   /* ===== WARNA TIAP RANK ===== */
-  /* E: kayu retak */
   dialog[data-rank="E"]{--teks:#fff0dc;--aksen:#e8b27a;--tepi:#2b1a0b;
     --bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23120802' stroke-opacity='.8' stroke-width='2' vector-effect='non-scaling-stroke' d='M0 18L14 22L19 31L33 34L38 45M19 31L15 42M100 8L84 17L88 27L74 36L77 48L68 55M74 36L63 34M0 76L17 70L24 79L39 74M24 79L22 92L28 100M100 68L87 72L81 84L69 87L65 100M87 72L90 60M52 0L48 9L55 16L51 24'/%3E%3C/svg%3E") center/100% 100%,
       repeating-linear-gradient(91deg,#4d321c 0 14px,#3a2414 14px 17px,#553922 17px 38px,#2e1c0f 38px 40px)}
-  /* D: kayu rapi */
   dialog[data-rank="D"]{--teks:#fff6e8;--aksen:#ffd9a0;--tepi:#8a5a2b;
     --bg:repeating-linear-gradient(90deg,#7a4e27 0 22px,#6d4421 22px 44px,#5a371a 44px 46px)}
-  /* C: perunggu */
   dialog[data-rank="C"]{--teks:#fff3e4;--aksen:#ffdcb5;--tepi:#d08a4e;
     --bg:linear-gradient(135deg,#5a3216,#a8652f 30%,#7a451f 50%,#b9743a 72%,#4f2b12)}
-  /* B: perak */
   dialog[data-rank="B"]{--teks:#12171d;--aksen:#27394d;--tepi:#e8eef4;
     --bg:linear-gradient(135deg,#8f979f,#f4f7fa 28%,#aab2ba 50%,#eef2f6 72%,#868e97)}
-  /* A: emas */
   dialog[data-rank="A"]{--teks:#2b1b00;--aksen:#553500;--tepi:#ffd700;
     --bg:linear-gradient(135deg,#b8860b,#fff0a0 28%,#d4a017 50%,#ffe878 72%,#a87908)}
-  /* S: merah berapi */
-  dialog[data-rank="S"]{--teks:#fff5ee;--aksen:#ffd54a;--tepi:#ff3b1f;
-    --bg:linear-gradient(160deg,#3d0003,#a30f12 45%,#5c0006 75%,#2a0002)}
+
+  /* ===== RANK S MEWAH ===== */
+  dialog[data-rank="S"]{--teks:#fff3e0;--aksen:#ffd76a;--tepi:#ffb52e}
+  dialog[data-rank="S"] #kartu{
+    background:radial-gradient(ellipse at 20% 100%,#ff6a00aa,transparent 55%),
+      radial-gradient(ellipse at 85% 75%,#ff2a0088,transparent 50%),
+      radial-gradient(ellipse at 50% 0,#c4101088,transparent 60%),
+      linear-gradient(135deg,#120000,#4a0306 35%,#1c0000 55%,#63070a 80%,#100000);
+    background-size:200% 200%;border:4px solid transparent;
+    border-image:linear-gradient(135deg,#fff3b0,#b8860b,#ffdf6b,#8a5a00,#fff3b0) 1;
+    box-shadow:0 0 30px #ff4d00,inset 0 0 40px #ff3b0066;animation:bara 5s ease-in-out infinite alternate}
+  @keyframes bara{to{background-position:100% 100%}}
+  dialog[data-rank="S"] h3{background:linear-gradient(#fff8d0,#ffd04a 50%,#b87a00);-webkit-background-clip:text;background-clip:text;
+    color:transparent;filter:drop-shadow(0 0 8px #ff5a00)}
+  dialog[data-rank="S"] #nama{font-size:1.15rem;text-shadow:0 0 10px #ff6a00}
+  dialog[data-rank="S"] #rank{color:#fff6c2;background:radial-gradient(circle,#ff7a00,#6b0000 75%);
+    text-shadow:0 0 8px #ffd000,0 -4px 14px #ff4500,0 0 24px #ff0000;box-shadow:0 0 20px #ff6a00}
+  dialog[data-rank="S"] .bar{height:12px;border-color:#ffd76a99}
+  dialog[data-rank="S"] .bar i{background:linear-gradient(90deg,#8b0000,#ff3b00,#ffb300,#fff2a0,#ff7b00,#8b0000);
+    background-size:200% 100%;animation:alir 1.8s linear infinite;box-shadow:0 0 12px #ff6a00}
+  @keyframes alir{to{background-position:-200% 0}}
 </style>
 </head>
 <body>
@@ -147,41 +160,100 @@
   }
 
   function nyalakanApi() {
-    const kanvas = $("api"), g = kanvas.getContext("2d"), kartu = $("kartu");
+    const kanvas = $("api"), g = kanvas.getContext("2d");
     kanvas.width = kanvas.clientWidth;
     kanvas.height = kanvas.clientHeight;
-    const x = kartu.offsetLeft, y = kartu.offsetTop, l = kartu.offsetWidth, t = kartu.offsetHeight;
-    let percikan = [];
+    let percikan = [], t = 0;
 
-    function lukis() {
-      // munculkan lidah api baru di sekeliling kartu
-      for (let i = 0; i < 9; i++) {
-        let px, py, p = Math.random() * 2 * (l + t);
-        const jarak = Math.random() * 8;
-        if (p < l) { px = x + p; py = y - jarak; }
-        else if (p < l + t) { px = x + l + jarak; py = y + p - l; }
-        else if (p < 2 * l + t) { px = x + p - l - t; py = y + t + jarak; }
-        else { px = x - jarak; py = y + p - 2 * l - t; }
-        percikan.push({ x: px, y: py, vx: Math.random() - .5, vy: -.4 - Math.random() * 1.2, r: 7 + Math.random() * 11, umur: 1 });
-      }
+    const warna = (bawah, atas) => {
+      const w = g.createLinearGradient(0, 0, 0, -1);
+      w.addColorStop(0, bawah);
+      w.addColorStop(1, atas);
+      return w;
+    };
+    const merah = warna("rgba(255,50,0,.6)", "rgba(160,0,0,0)");
+    const oranye = warna("rgba(255,140,0,.6)", "rgba(255,40,0,0)");
+    const kuning = warna("rgba(255,230,130,.6)", "rgba(255,150,0,0)");
 
+    // satu lidah api berujung runcing
+    function lidah(x, y, lebar, tinggi, condong, isi) {
+      g.save();
+      g.translate(x, y);
+      g.scale(lebar, tinggi);
+      g.fillStyle = isi;
+      g.beginPath();
+      g.moveTo(condong, -1);
+      g.bezierCurveTo(condong - .15, -.65, -.7, -.45, -.5, -.1);
+      g.bezierCurveTo(-.35, .15, .35, .15, .5, -.1);
+      g.bezierCurveTo(.7, -.45, condong + .25, -.6, condong, -1);
+      g.fill();
+      g.restore();
+    }
+
+    function kobaran(x, y, lebar, tinggi, i) {
+      const besar = .75 + .25 * Math.sin(t * 7 + i * 1.7) + .2 * Math.sin(t * 13 + i * 3.1);
+      const goyang = Math.sin(t * 5 + i * 2.3) * .4;
+      lidah(x, y, lebar, tinggi * besar, goyang, merah);
+      lidah(x, y, lebar * .65, tinggi * besar * .65, goyang * .7, oranye);
+      lidah(x, y, lebar * .35, tinggi * besar * .38, goyang * .4, kuning);
+    }
+
+    // posisi elemen di dalam kanvas
+    const posisi = el => {
+      const a = el.getBoundingClientRect(), k = kanvas.getBoundingClientRect();
+      return { x: a.left - k.left, y: a.top - k.top, l: a.width, t: a.height };
+    };
+
+    function lukis(waktu) {
+      t = waktu / 1000;
       g.clearRect(0, 0, kanvas.width, kanvas.height);
       g.globalCompositeOperation = "lighter";
-      percikan = percikan.filter(a => a.umur > 0);
-      percikan.forEach(a => {
-        a.x += a.vx + Math.sin(a.y / 8) * .5;
-        a.y += a.vy;
-        a.umur -= .025;
-        if (a.umur <= 0) return;
-        const hijau = Math.round(200 * a.umur * a.umur);
-        g.fillStyle = "rgba(255," + hijau + ",0," + a.umur * .45 + ")";
+      const k = posisi($("kartu"));
+
+      // sekeliling jendela
+      for (let x = 0, i = 0; x <= k.l; x += 15, i++) {
+        kobaran(k.x + x, k.y + 3, 30, 55, i);
+        kobaran(k.x + x, k.y + k.t + 8, 24, 24, i + 40);
+      }
+      for (let y = 10, i = 0; y <= k.t; y += 17, i++) {
+        kobaran(k.x - 5, k.y + y, 24, 42, i + 80);
+        kobaran(k.x + k.l + 5, k.y + y, 24, 42, i + 130);
+      }
+
+      // di atas bar dan sekitar huruf S (tidak keluar dari jendela)
+      g.save();
+      g.beginPath();
+      g.rect(k.x, k.y, k.l, k.t);
+      g.clip();
+      document.querySelectorAll(".bar i").forEach((bar, n) => {
+        const b = posisi(bar);
+        for (let x = 4, i = 0; x < b.l; x += 9, i++) kobaran(b.x + x, b.y + 3, 12, 17, i + n * 20);
+      });
+      const r = posisi($("rank"));
+      for (let x = 0, i = 0; x <= r.l; x += 9, i++) kobaran(r.x + x, r.y + 2, 17, 28, i + 200);
+      for (let y = 14, i = 0; y <= r.t; y += 11, i++) {
+        kobaran(r.x - 2, r.y + y, 13, 24, i + 220);
+        kobaran(r.x + r.l + 2, r.y + y, 13, 24, i + 240);
+      }
+      g.restore();
+
+      // percikan bara beterbangan
+      if (percikan.length < 70) percikan.push({ x: k.x + Math.random() * k.l, y: k.y + Math.random() * k.t,
+        v: .6 + Math.random() * 1.4, r: .8 + Math.random() * 1.8, umur: 1 });
+      percikan.forEach(p => {
+        p.y -= p.v;
+        p.x += Math.sin(t * 3 + p.y / 20) * .6;
+        p.umur -= .012;
+        g.fillStyle = "rgba(255,210,90," + Math.max(0, p.umur) + ")";
         g.beginPath();
-        g.arc(a.x, a.y, a.r * a.umur, 0, Math.PI * 2);
+        g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         g.fill();
       });
+      percikan = percikan.filter(p => p.umur > 0);
+
       gerak = requestAnimationFrame(lukis);
     }
-    lukis();
+    gerak = requestAnimationFrame(lukis);
   }
 
   // [batas nilai minimal, huruf rank]
