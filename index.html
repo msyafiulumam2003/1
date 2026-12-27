@@ -369,12 +369,12 @@
     transition: transform .25s, opacity .25s, filter .25s;
   }
 
-  /* ===== STATUS WINDOW (GLITCH 1 JENDELA TIAP 3 DETIK, TANPA BLUR) ===== */
+  /* ===== STATUS WINDOW ===== */
   dialog {
     width: min(460px, 94vw);
     max-height: 94vh;
-    padding: 8px;
-    overflow: hidden;
+    padding: 12px;
+    overflow: visible;
     background: none;
     border: 0;
     color: var(--text);
@@ -385,7 +385,7 @@
   }
   #kartu {
     position: relative;
-    max-height: calc(94vh - 16px);
+    max-height: calc(94vh - 24px);
     overflow: auto;
     padding: 22px 22px 24px;
     text-align: left;
@@ -396,7 +396,7 @@
     background-size: 28px 28px;
     border: 1px solid var(--border);
     box-shadow: 0 0 26px rgba(56, 198, 255, 0.25), inset 0 0 28px rgba(14, 42, 77, 0.65);
-    animation: glitch-window 3s infinite;
+    animation: asmoday-tear 3s infinite;
   }
   #kartu::before,
   #kartu::after {
@@ -423,6 +423,76 @@
     border-bottom: 2px solid var(--cyan);
     border-right: 2px solid var(--cyan);
   }
+
+  /* ===== LAPISAN RETAKAN RUANG ASMODAY (3 DETIK SEKALI) ===== */
+  .asmoday-fx {
+    position: absolute;
+    inset: -14px -18px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    animation: asmoday-flash 3s infinite;
+  }
+  .asmoday-fx svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 8px #ff1133) drop-shadow(0 0 18px #ff002b);
+  }
+  .asmoday-blocks {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(#ff163888, #ff163888) 8% 24% / 38px 16px no-repeat,
+      linear-gradient(#ff1638aa, #ff1638aa) 88% 36% / 22px 22px no-repeat,
+      linear-gradient(#ff002b66, #ff002b66) 14% 72% / 54px 10px no-repeat,
+      linear-gradient(#ff3b5c99, #ff3b5c99) 82% 78% / 26px 14px no-repeat,
+      repeating-linear-gradient(0deg, transparent 0 18px, rgba(255, 16, 48, 0.16) 18px 20px);
+  }
+
+  @keyframes asmoday-tear {
+    0%, 91%, 100% {
+      transform: none;
+      clip-path: none;
+      border-color: var(--border);
+    }
+    92% {
+      transform: translateX(-8px) skewX(-3deg);
+      clip-path: polygon(0 0, 100% 0, 100% 34%, 96% 36%, 100% 38%, 100% 100%, 0 100%, 0 64%, 4% 62%, 0 60%);
+      border-color: #ff1e42;
+      box-shadow: 0 0 28px rgba(255, 20, 55, 0.7), inset 0 0 24px rgba(255, 20, 55, 0.35);
+    }
+    94% {
+      transform: translateX(7px) skewX(2deg);
+      clip-path: polygon(0 0, 100% 0, 100% 62%, 95% 64%, 100% 66%, 100% 100%, 0 100%, 0 36%, 5% 34%, 0 32%);
+      border-color: #ff4d6d;
+    }
+    96% {
+      transform: translateX(-3px);
+      clip-path: none;
+      border-color: #ff1e42;
+    }
+  }
+
+  @keyframes asmoday-flash {
+    0%, 90.5%, 97.5%, 100% {
+      opacity: 0;
+      transform: scaleX(0.92);
+    }
+    92% {
+      opacity: 1;
+      transform: scaleX(1.04) translateY(-4px);
+    }
+    94% {
+      opacity: 0.95;
+      transform: scaleX(1.02) translateY(6px);
+    }
+    96% {
+      opacity: 0.45;
+      transform: scaleX(0.98);
+    }
+  }
+
   .win-top {
     display: flex;
     justify-content: space-between;
@@ -565,30 +635,6 @@
     background: #0d2b49;
     border-color: var(--cyan);
   }
-
-  /* ===== GLITCH 1 JENDELA TIAP 3 DETIK ===== */
-  @keyframes glitch-window {
-    0%, 91%, 100% {
-      transform: none;
-      border-color: var(--border);
-      box-shadow: 0 0 26px rgba(56, 198, 255, 0.25), inset 0 0 28px rgba(14, 42, 77, 0.65);
-    }
-    93% {
-      transform: translateX(-6px);
-      border-color: var(--cyan);
-      box-shadow: 4px 0 0 rgba(255, 47, 176, 0.55), -4px 0 0 rgba(0, 240, 255, 0.65);
-    }
-    95% {
-      transform: translate(5px, -2px);
-      border-color: var(--cyan-bright);
-      box-shadow: -5px 0 0 rgba(255, 47, 176, 0.55), 5px 0 0 rgba(0, 240, 255, 0.65);
-    }
-    97% {
-      transform: translateX(-2px);
-      border-color: var(--border);
-      box-shadow: 2px 0 0 rgba(255, 47, 176, 0.35), -2px 0 0 rgba(0, 240, 255, 0.35);
-    }
-  }
 </style>
 </head>
 <body>
@@ -692,6 +738,30 @@
       </div>
       <div id="detail"></div>
       <button id="tutup">CLOSE WINDOW</button>
+    </div>
+
+    <!-- EFEK RETAKAN RUANG MERAH ASMODAY -->
+    <div class="asmoday-fx" aria-hidden="true">
+      <div class="asmoday-blocks"></div>
+      <svg viewBox="0 0 400 500" preserveAspectRatio="none">
+        <!-- Garis retakan laser atas -->
+        <line x1="-20" y1="168" x2="420" y2="162" stroke="#ff173a" stroke-width="2.5"/>
+        <line x1="-20" y1="168" x2="420" y2="162" stroke="#ffffff" stroke-width="0.9"/>
+        <!-- Kilatan bintang 4 sudut kiri -->
+        <polygon points="88,125 91,163 140,166 91,169 88,207 85,169 36,166 85,163" fill="#ff1e42"/>
+        <polygon points="88,145 89.5,165 112,166 89.5,167 88,187 86.5,167 64,166 86.5,165" fill="#fff"/>
+        <!-- Kilatan lonjakan utama kanan -->
+        <polygon points="292,86 297,154 365,163 297,168 292,226 287,168 220,163 287,154" fill="#ff1133"/>
+        <polygon points="262,136 264,161 278,163 264,165 262,182 260,165 246,163 260,161" fill="#ff2a4b"/>
+        <polygon points="325,132 327,161 345,163 327,165 325,186 323,165 308,163 323,161" fill="#ff2a4b"/>
+        <polygon points="292,122 294,161 324,163 294,165 292,196 290,165 262,163 290,161" fill="#fff"/>
+
+        <!-- Garis retakan laser bawah -->
+        <line x1="-20" y1="342" x2="420" y2="348" stroke="#ff173a" stroke-width="2"/>
+        <line x1="-20" y1="342" x2="420" y2="348" stroke="#ffd6de" stroke-width="0.8"/>
+        <polygon points="134,308 136,342 175,344 136,346 134,380 132,346 92,344 132,342" fill="#ff1e42"/>
+        <polygon points="134,326 135,343 154,344 135,345 134,362 133,345 114,344 133,343" fill="#fff"/>
+      </svg>
     </div>
   </dialog>
 
