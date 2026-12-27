@@ -27,6 +27,17 @@
   #cari,#sandi{width:min(420px,100%);box-sizing:border-box;padding:14px;text-align:center}
   #daftar{display:flex;flex-direction:column;gap:10px;width:min(420px,100%);margin:16px auto}
 
+  /* ===== TOMBOL PROFIL ===== */
+  #profil{display:block;width:64px;height:64px;margin:0 auto 18px;padding:6px}
+  #profil svg{display:block;width:100%;height:100%}
+
+  /* ===== ROL NAMA SEGI ENAM ===== */
+  #roda{width:min(360px,100%);height:250px;margin:0 auto;position:relative;perspective:600px;
+    touch-action:none;user-select:none;overflow:hidden}
+  #drum{position:absolute;left:0;right:0;top:90px;height:70px;transform-style:preserve-3d;transform:translateZ(-61px)}
+  .wajah{position:absolute;inset:0;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+    font-size:1.3rem;backface-visibility:hidden;transition:transform .25s,opacity .25s,filter .25s}
+
   /* ===== JENDELA STATUS GAYA SISTEM ===== */
   dialog{width:min(440px,94vw);max-height:94vh;padding:10px;box-sizing:border-box;overflow:hidden;
     background:none;border:0;color:#eaf8ff}
@@ -52,11 +63,9 @@
   .bar{height:11px;margin-top:6px;padding:2px;border:1px solid #bfefff;border-radius:8px;box-shadow:0 0 8px #2aa8ff}
   .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width .9s;
     background:linear-gradient(90deg,#2a8cff,#9fe8ff,#fff);box-shadow:0 0 10px #6fe0ff;animation:glitchbar 2s infinite}
-  p{padding:10px 12px;border:1px solid #bfefff55;background:#7fd4ff0d}
-  p b{display:block;color:#8fe3ff}
+  p.info{padding:10px 12px;border:1px solid #bfefff55;background:#7fd4ff0d}
+  p.info b{display:block;color:#8fe3ff}
   #tutup{width:100%;background:#7fd4ff14;border-color:#dff6ff}
-
-  /* garis gangguan di latar */
   dialog::after{content:"";position:absolute;inset:10px;pointer-events:none;opacity:0;
     background:linear-gradient(transparent 18%,#6fe0ff66 18% 20%,transparent 20% 47%,#ff3fd455 47% 48%,
       transparent 48% 72%,#bfefff55 72% 76%,transparent 76%);animation:garis 2s infinite}
@@ -98,9 +107,17 @@
   <main id="utama" hidden>
     <h1>THE SECRET</h1>
     <h2>Elbaar Academy</h2>
+    <button id="profil" aria-label="Daftar nama player">
+      <svg viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="24" fill="#cfd8dc"/>
+        <circle cx="24" cy="18" r="9" fill="#fff"/>
+        <path d="M7 41c3-9 10-12 17-12s14 3 17 12a24 24 0 0 1-34 0z" fill="#fff"/>
+      </svg>
+    </button>
     <input id="cari" type="search" placeholder="Cari nama santri..." aria-label="Cari nama santri" autocomplete="off">
     <p id="status">Memuat data...</p>
     <div id="daftar"></div>
+    <div id="roda" hidden><div id="drum"></div></div>
   </main>
 
   <dialog id="jendela">
@@ -150,7 +167,7 @@
     return el;
   }
 
-  // [batas nilai minimal, huruf rank, warna]
+  // ===== STATUS WINDOW =====
   const RANK = [
     [90, "S", "#ffd54a"],
     [80, "A", "#5dff9b"],
@@ -182,7 +199,7 @@
     $("rank").style.setProperty("--warna", warna);
 
     [["Strength", s.STRENGHT || s.STRENGTH], ["Weakness", s.WEAKNESS]].forEach(([judul, isi]) => {
-      const p = buat("p", "", detail);
+      const p = buat("p", "", detail, "info");
       buat("b", judul, p);
       p.append(isi || "-");
     });
@@ -191,16 +208,76 @@
     $("kartu").scrollTop = 0;
   }
 
+  // ===== ROL NAMA SEGI ENAM =====
+  let putar = 0, awalY = null, awalPutar = 0, digeser = false, terakhir = 0;
+  const sisi = [0, 1, 2, 3, 4, 5].map(() => buat("button", "", $("drum"), "wajah"));
+
+  function gambarRoda() {
+    const n = data.length;
+    sisi.forEach((el, k) => {
+      el.hidden = !n;
+      if (!n) return;
+      const d = ((k - putar + 3) % 6 + 6) % 6 - 3;       // jarak dari tengah
+      const urutan = Math.round(putar + d);
+      const santri = data[((urutan % n) + n) % n];
+      const jauh = Math.abs(d);
+      el.textContent = santri.NAME;
+      el.style.transform = "rotateX(" + (-d * 60) + "deg) translateZ(61px)";
+      el.style.opacity = Math.max(0, 1 - jauh * .6);
+      el.style.filter = "blur(" + Math.min(jauh, 1.5) * 1.8 + "px)";
+      el.style.pointerEvents = jauh < 1.5 ? "auto" : "none";
+      el.onclick = () => { if (!digeser) bukaStatus(santri); };
+    });
+  }
+
+  $("roda").onpointerdown = e => {
+    awalY = e.clientY;
+    awalPutar = putar;
+    digeser = false;
+  };
+  $("roda").onpointermove = e => {
+    if (awalY === null) return;
+    const jarak = e.clientY - awalY;
+    if (Math.abs(jarak) > 8 && !digeser) {
+      digeser = true;
+      $("roda").setPointerCapture(e.pointerId);
+    }
+    if (digeser) { putar = awalPutar - jarak / 60; gambarRoda(); }
+  };
+  $("roda").onpointerup = $("roda").onpointercancel = () => {
+    awalY = null;
+    putar = Math.round(putar);
+    gambarRoda();
+  };
+  $("roda").addEventListener("wheel", e => {
+    e.preventDefault();
+    if (!e.deltaY || Date.now() - terakhir < 150) return;
+    terakhir = Date.now();
+    putar = Math.round(putar) + Math.sign(e.deltaY);
+    gambarRoda();
+  }, { passive: false });
+
+  $("profil").onclick = () => {
+    const buka = $("roda").hidden;
+    $("roda").hidden = !buka;
+    $("cari").hidden = buka;
+    $("daftar").hidden = buka;
+    tampilkan();
+  };
+
+  // ===== PENCARIAN =====
   function tampilkan() {
     const kata = $("cari").value.trim().toLowerCase();
     const cocok = kata ? data.filter(s => s.NAME.toLowerCase().includes(kata)) : [];
     $("daftar").innerHTML = "";
     cocok.forEach(s => buat("button", s.CLASS ? s.NAME + " (" + s.CLASS + ")" : s.NAME, $("daftar")).onclick = () => bukaStatus(s));
+    gambarRoda();
 
     $("status").textContent =
       keadaan === "memuat" ? "Memuat data..." :
       keadaan === "gagal" ? "Gagal membaca Sheet. Coba muat ulang halaman." :
       !data.length ? "Data masih kosong." :
+      !$("roda").hidden ? "Geser atau scroll, lalu tekan nama." :
       !kata ? "Ketik nama santri." :
       cocok.length ? "Tekan nama santri." : "Nama tidak ditemukan.";
   }
