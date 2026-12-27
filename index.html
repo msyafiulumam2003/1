@@ -13,6 +13,8 @@
   --cyan:#8beaff;
   --light:#dffaff;
   --border:#087db7;
+  --win:#5dff9b;
+  --lose:#ff4d6d;
 }
 
 * { box-sizing:border-box; }
@@ -112,13 +114,13 @@ input:focus, select:focus { border-color:var(--cyan); box-shadow:0 0 12px #00cff
 .dot { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--blue); box-shadow:0 0 12px var(--blue); animation:pulse 1.5s infinite; }
 @keyframes pulse { 50% { opacity:.3; } }
 
-.container { max-width:1180px; margin:auto; padding:38px 20px 60px; }
-.hero { text-align:center; margin-bottom:35px; }
+.container { max-width:1360px; margin:auto; padding:38px 18px 60px; }
+.hero { text-align:center; margin-bottom:32px; }
 .sub-badge { display:inline-block; padding:6px 14px; margin-bottom:15px; background:#052d50; border:1px solid var(--blue); color:var(--cyan); font:.7rem 'Orbitron'; letter-spacing:.18em; }
 h1 { margin:0; font:900 clamp(2rem,6vw,3.7rem) 'Orbitron'; color:white; letter-spacing:.13em; text-shadow:0 0 20px #00aaff,0 0 45px #0066ff; }
 .subtitle { color:#6daed0; font:.75rem 'Orbitron'; letter-spacing:.2em; }
 
-.stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px; }
+.stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:26px; }
 .stat-card { background:linear-gradient(135deg,#082440,#041324); border:1px solid #096b9d; padding:20px; }
 .stat-label { font:.65rem 'Orbitron'; color:#75a9c8; margin-bottom:12px; }
 .stat-value { font:700 1.5rem 'Orbitron'; color:var(--cyan); text-shadow:0 0 15px #00aaff; }
@@ -169,142 +171,212 @@ tbody tr:hover { background:#00aaff12; }
 .removed-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; font:.68rem 'Orbitron'; background:#092038; border:1px solid #2b6f96; color:#b6ecff; }
 .removed-chip button { padding:2px 6px; font-size:.6rem; border-color:#3aa6dc; }
 
-/* WORLD CUP STAGE */
-#worldcup-panel { padding:22px 20px 10px; }
-
-.wc-setup {
-  padding:16px; margin-bottom:18px; background:#031222; border:1px solid #0b5d8a;
-}
-.wc-manual-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px;
-  max-height:200px; overflow:auto; margin-top:12px;
-}
-.pick-item {
-  padding:8px 10px; background:#051c33; border:1px solid #134b70; font-size:.9rem; cursor:pointer;
-}
+/* WORLD CUP */
+#worldcup-panel { padding:20px 18px 10px; }
+.wc-setup { padding:16px; margin-bottom:18px; background:#031222; border:1px solid #0b5d8a; }
+.wc-manual-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px; max-height:190px; overflow:auto; margin-top:12px; }
+.pick-item { padding:8px 10px; background:#051c33; border:1px solid #134b70; font-size:.9rem; cursor:pointer; }
 .pick-item.selected { border-color:var(--cyan); background:#093357; box-shadow:0 0 10px #00cfff33; }
-
-.wc-squad-builder {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin-top:14px;
-}
-.squad-card {
-  padding:12px; background:#04182c; border:1px solid #155880;
-}
-.squad-head {
-  display:flex; justify-content:space-between; align-items:center; gap:8px;
-  font:.7rem 'Orbitron'; color:var(--cyan); margin-bottom:8px;
-}
+.wc-squad-builder { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-top:14px; }
+.squad-card { padding:12px; background:#04182c; border:1px solid #155880; }
+.squad-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font:.7rem 'Orbitron'; color:var(--cyan); margin-bottom:8px; }
 .squad-head button { padding:3px 7px; font-size:.58rem; }
 .squad-members { display:flex; flex-direction:column; gap:5px; }
-.squad-member {
-  display:flex; justify-content:space-between; align-items:center; gap:6px;
-  padding:5px 8px; background:#06233d; border:1px solid #1a6794; font-size:.86rem;
-}
+.squad-member { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 8px; background:#06233d; border:1px solid #1a6794; font-size:.86rem; }
 .squad-member button { padding:1px 6px; font-size:.6rem; }
 
-.wc-spotlight {
+/* ACTIVE MATCH BAR */
+.wc-match-hud {
+  display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center;
+  padding:16px; margin-bottom:18px;
+  background:linear-gradient(135deg,#072542,#03101e 55%,#072b4d);
+  border:1px solid var(--blue); box-shadow:0 0 24px #00aaff2a;
+}
+.hud-side { display:flex; flex-direction:column; gap:8px; }
+.hud-name { font:900 clamp(.95rem,2vw,1.25rem) 'Orbitron'; color:white; }
+.hud-meta { font:.68rem 'Orbitron'; color:var(--cyan); }
+.hud-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.hud-center { text-align:center; }
+.hud-round { font:.75rem 'Orbitron'; color:#ffd54a; letter-spacing:.12em; }
+.hud-vs { font:900 1.4rem 'Orbitron'; color:var(--cyan); margin:4px 0; }
+.hud-banner { grid-column:1 / -1; text-align:center; padding:10px; font:.78rem 'Orbitron'; color:#ffd54a; background:#051e36; border:1px solid #ffd54a; }
+
+/* MIRROR BRACKET BOARD */
+.bracket-shell {
   position:relative;
-  padding:22px;
-  margin-bottom:20px;
-  background:linear-gradient(135deg,#072542,#03101e 60%,#072b4d);
-  border:1px solid var(--blue);
-  box-shadow:0 0 28px #00aaff2a;
+  overflow-x:auto;
+  padding:20px 14px;
+  background:
+    radial-gradient(circle at 50% 50%, #09355e55 0%, #020b17 72%),
+    repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,#00cfff08 0 1px,transparent 1px 28px);
+  border:1px solid #0e6394;
 }
 
-.wc-stage-tag {
-  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
-  font:.72rem 'Orbitron'; color:#ffd54a; margin-bottom:14px; letter-spacing:.12em;
-}
-
-.wc-arena {
+.bracket-mirror {
   display:grid;
-  grid-template-columns:1fr auto 1fr;
+  grid-template-columns:minmax(500px,1fr) 150px minmax(500px,1fr);
+  gap:14px;
+  align-items:stretch;
+  min-width:1180px;
+}
+
+.bracket-half {
+  display:flex;
   gap:16px;
   align-items:stretch;
 }
+.bracket-half.right { flex-direction:row-reverse; }
 
-.wc-vs {
-  display:flex; align-items:center; justify-content:center;
-  font:900 1.4rem 'Orbitron';
-  color:var(--cyan);
-  text-shadow:0 0 14px #00cfff;
-  padding:0 6px;
+.bracket-round {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  gap:10px;
 }
 
-.wc-fighter {
-  position:relative;
-  display:flex; flex-direction:column; justify-content:space-between;
-  padding:18px;
-  background:#04182c;
-  border:1.5px solid #186491;
-  transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease, border-color .3s ease;
-}
-
-.wc-fighter.advance-anim {
-  transform:translateY(-10px) scale(1.04);
-  border-color:#5dff9b;
-  background:#09382a;
-  box-shadow:0 0 28px #5dff9b66;
-}
-
-.wc-fighter.eliminated-anim {
-  opacity:.42;
-  transform:scale(.96);
-  border-color:#ff4d6d;
-  background:#280814;
-}
-
-.wc-fighter.eliminated-anim::after {
-  content:"✕ GUGUR";
-  position:absolute;
-  top:10px; right:10px;
-  padding:3px 8px;
-  font:.65rem 'Orbitron';
-  color:#ff8fa3;
-  background:#4a0c1e;
-  border:1px solid #ff4d6d;
-}
-
-.wc-fighter.advance-anim::before {
-  content:"▲ MAJU";
-  position:absolute;
-  top:10px; right:10px;
-  padding:3px 8px;
-  font:.65rem 'Orbitron';
-  color:#b8ffd2;
-  background:#0b4d38;
-  border:1px solid #5dff9b;
-}
-
-.wc-fighter-name { font:900 clamp(1rem,2.4vw,1.4rem) 'Orbitron'; color:white; padding-right:76px; }
-.wc-fighter-meta { margin-top:4px; font:.7rem 'Orbitron'; color:var(--cyan); }
-.wc-roster { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-.roster-pill {
-  display:inline-flex; align-items:center; gap:5px;
-  padding:4px 8px; background:#031222; border:1px solid #1b6996; font-size:.82rem;
-}
-.roster-pill button { padding:1px 6px; font-size:.58rem; }
-
-.wc-banner {
-  margin-top:16px;
-  padding:12px 16px;
+.round-title {
   text-align:center;
-  font:.85rem 'Orbitron';
-  color:#ffd54a;
-  background:#06233d;
-  border:1px solid #ffd54a;
-  letter-spacing:.08em;
+  font:.62rem 'Orbitron';
+  color:#7edfff;
+  letter-spacing:.12em;
+  margin-bottom:6px;
+  padding:4px 6px;
+  background:#041a30;
+  border:1px solid #0d547c;
 }
 
-.wc-controls { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.match-pair {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:6px;
+  border-radius:4px;
+}
 
-.wc-list-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.wc-box { padding:14px; background:#03101e; border:1px solid #0f4d73; }
-.wc-box-title { font:.72rem 'Orbitron'; color:var(--cyan); margin-bottom:10px; }
-.wc-chips { display:flex; flex-wrap:wrap; gap:8px; }
-.wc-chip { padding:6px 10px; font:.68rem 'Orbitron'; border:1px solid #1e6691; background:#051e36; }
-.wc-chip.out { border-color:#ff4d6d; background:#280814; color:#ff9fb0; text-decoration:line-through; }
-.wc-chip.qualified { border-color:#5dff9b; background:#083326; color:#b8ffd2; }
+/* Connector lines */
+.bracket-half.left .match-pair::after {
+  content:"";
+  position:absolute;
+  top:22%; bottom:22%; right:-12px;
+  width:12px;
+  border-top:2px solid #1d6f9e;
+  border-right:2px solid #1d6f9e;
+  border-bottom:2px solid #1d6f9e;
+  pointer-events:none;
+}
+.bracket-half.right .match-pair::after {
+  content:"";
+  position:absolute;
+  top:22%; bottom:22%; left:-12px;
+  width:12px;
+  border-top:2px solid #1d6f9e;
+  border-left:2px solid #1d6f9e;
+  border-bottom:2px solid #1d6f9e;
+  pointer-events:none;
+}
+
+.match-pair.has-winner::after {
+  border-color:var(--win);
+  box-shadow:0 0 12px #5dff9b99, inset 0 0 8px #5dff9b55;
+  animation:line-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes line-pulse {
+  0%,100% { filter:drop-shadow(0 0 4px #5dff9b); }
+  50% { filter:drop-shadow(0 0 14px #8beaff); }
+}
+
+.slot-card {
+  position:relative;
+  padding:7px 9px;
+  background:#04192e;
+  border:1.5px solid #17608a;
+  cursor:pointer;
+  transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease, border-color .3s ease, box-shadow .3s ease, filter .3s ease;
+}
+.slot-card:hover { border-color:var(--cyan); }
+.slot-card.active-match {
+  border-color:#ffd54a;
+  box-shadow:0 0 14px #ffd54a66;
+}
+.slot-card.winner {
+  border-color:var(--win);
+  background:linear-gradient(90deg,#083629,#0b5642);
+  box-shadow:0 0 18px #5dff9b88;
+  animation:advance-left .55s cubic-bezier(.22,1,.36,1) both;
+}
+.bracket-half.right .slot-card.winner {
+  animation:advance-right .55s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes advance-left {
+  0% { transform:translateX(-14px) scale(.96); }
+  65% { transform:translateX(8px) scale(1.04); }
+  100% { transform:translateX(0) scale(1); }
+}
+@keyframes advance-right {
+  0% { transform:translateX(14px) scale(.96); }
+  65% { transform:translateX(-8px) scale(1.04); }
+  100% { transform:translateX(0) scale(1); }
+}
+
+.slot-card.loser {
+  opacity:.32;
+  filter:grayscale(.85) brightness(.65);
+  border-color:var(--lose);
+  background:#230712;
+  transform:scale(.96);
+}
+.slot-card.loser::after {
+  content:"✕";
+  position:absolute;
+  top:4px; right:7px;
+  font:900 .85rem 'Orbitron';
+  color:#ff7b93;
+  text-shadow:0 0 8px #ff4d6d;
+}
+
+.slot-name { font:700 .72rem 'Orbitron'; color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:18px; }
+.slot-sub { font:.66rem 'Rajdhani'; color:#86d8f7; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* CENTER TROPHY / FINAL */
+.bracket-center {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  padding:12px 8px;
+}
+.trophy-badge {
+  width:100%;
+  text-align:center;
+  padding:12px 8px;
+  background:linear-gradient(180deg,#2c2105,#111d2d);
+  border:1.5px solid #ffd54a;
+  box-shadow:0 0 22px #ffd54a44;
+  font:900 .85rem 'Orbitron';
+  color:#ffd54a;
+}
+.final-slot {
+  width:100%;
+  min-height:66px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.champion-box {
+  width:100%;
+  text-align:center;
+  padding:12px 8px;
+  background:#073729;
+  border:1.5px solid var(--win);
+  box-shadow:0 0 24px #5dff9b66;
+  font:900 .74rem 'Orbitron';
+  color:#b8ffd2;
+}
 
 /* STATUS DIALOG */
 dialog { width:min(460px,94vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
@@ -340,10 +412,7 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 .info b { display:block; margin-bottom:4px; color:#50dfff; font:.65rem 'Orbitron'; }
 #tutup { width:100%; margin-top:16px; padding:12px; color:#b8f1ff; background:#052744; border:1px solid #20caff; font:.75rem 'Orbitron'; }
 
-@media(max-width:860px) {
-  .spin-stage, .wc-arena, .wc-list-grid { grid-template-columns:1fr; }
-  .wc-vs { text-align:center; }
-}
+@media(max-width:860px) { .spin-stage, .wc-match-hud { grid-template-columns:1fr; } }
 @media(max-width:720px) { .stats-grid { grid-template-columns:1fr; } }
 @media(max-width:460px) { .notes-grid { grid-template-columns:1fr; } .db-controls { flex-wrap:wrap; } #cari { width:100%; } .container { padding:25px 12px; } }
 </style>
@@ -482,14 +551,14 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
               </select>
             </label>
             <label id="wc-team-size-wrap" hidden>UKURAN TIM
-              <input id="wc-team-size" type="number" min="2" max="20" value="5" style="width:74px;text-align:center;">
+              <input id="wc-team-size" type="number" min="2" max="20" value="5" style="width:70px;text-align:center;">
               <span id="wc-team-size-label" style="margin-left:4px;color:#ffd54a;">5v5</span>
             </label>
             <button id="wc-mode-auto" type="button" class="active-mode">ACAK</button>
             <button id="wc-mode-manual" type="button">MANUAL</button>
           </div>
           <div class="spin-filter-group">
-            <button id="wc-start" type="button">MULAI TURNAMEN</button>
+            <button id="wc-start" type="button">MULAI BRACKET</button>
             <button id="wc-undo" type="button" disabled>UNDO</button>
             <button id="wc-reset" type="button">RESET</button>
           </div>
@@ -508,57 +577,32 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
           <div id="wc-squad-builder" class="wc-squad-builder" hidden></div>
         </div>
 
-        <div id="wc-spotlight" class="wc-spotlight" hidden>
-          <div class="wc-stage-tag">
-            <span id="wc-phase-label">BABAK 32 BESAR</span>
-            <span id="wc-match-counter">MATCH 1 / 16</span>
-          </div>
-
-          <div class="wc-arena">
-            <div id="wc-card-1" class="wc-fighter">
-              <div>
-                <div class="wc-fighter-name" id="wc-name-1">-</div>
-                <div class="wc-fighter-meta" id="wc-meta-1">-</div>
-                <div class="wc-roster" id="wc-roster-1"></div>
-              </div>
-              <div class="wc-controls">
-                <button id="wc-win-1" type="button">MENANGKAN (MAJU)</button>
-                <button id="wc-status-1" type="button">STATUS</button>
-              </div>
-            </div>
-
-            <div class="wc-vs">VS</div>
-
-            <div id="wc-card-2" class="wc-fighter">
-              <div>
-                <div class="wc-fighter-name" id="wc-name-2">-</div>
-                <div class="wc-fighter-meta" id="wc-meta-2">-</div>
-                <div class="wc-roster" id="wc-roster-2"></div>
-              </div>
-              <div class="wc-controls">
-                <button id="wc-win-2" type="button">MENANGKAN (MAJU)</button>
-                <button id="wc-status-2" type="button">STATUS</button>
-              </div>
+        <div id="wc-hud" class="wc-match-hud" hidden>
+          <div class="hud-side">
+            <div class="hud-name" id="hud-name-1">-</div>
+            <div class="hud-meta" id="hud-meta-1">-</div>
+            <div class="hud-actions">
+              <button id="hud-win-1" type="button">MENANGKAN ▲</button>
+              <button id="hud-spin" type="button">SPIN MATCH</button>
             </div>
           </div>
-
-          <div id="wc-banner" class="wc-banner">MENUNGGU HASIL PERTANDINGAN...</div>
-
-          <div class="wc-controls">
-            <button id="wc-spin-match" type="button">SPIN PEMENANG</button>
-            <button id="wc-next-match" type="button" disabled>LANJUT PERTANDINGAN ▶</button>
+          <div class="hud-center">
+            <div class="hud-round" id="hud-round">ROUND 1</div>
+            <div class="hud-vs">VS</div>
+            <div class="hud-meta" id="hud-progress">0 / 0</div>
           </div>
+          <div class="hud-side" style="align-items:flex-end;text-align:right;">
+            <div class="hud-name" id="hud-name-2">-</div>
+            <div class="hud-meta" id="hud-meta-2">-</div>
+            <div class="hud-actions">
+              <button id="hud-win-2" type="button">MENANGKAN ▲</button>
+            </div>
+          </div>
+          <div class="hud-banner" id="hud-banner">PILIH MATCH DI BRACKET ATAU KLIK MENANGKAN</div>
         </div>
 
-        <div class="wc-list-grid">
-          <div class="wc-box">
-            <div class="wc-box-title">MAJU KE BABAK BERIKUTNYA</div>
-            <div id="wc-qualified-list" class="wc-chips"></div>
-          </div>
-          <div class="wc-box">
-            <div class="wc-box-title">GUGUR (✕)</div>
-            <div id="wc-eliminated-list" class="wc-chips"></div>
-          </div>
+        <div class="bracket-shell" id="bracket-shell" hidden>
+          <div class="bracket-mirror" id="bracket-mirror"></div>
         </div>
       </div>
 
@@ -596,22 +640,17 @@ let data = [], keadaan = "memuat", animasi = [], sedangMenutup = false, lastType
 const removedIds = new Set();
 let wheelAngle = 0, spinning = false, lastWinner = null, lastTickSegment = -1;
 
-/* WORLD CUP STATE (SOLO & TIM) */
-let wcMode = "auto"; // "auto" | "manual"
-let wcFormat = "solo"; // "solo" | "team"
+/* WORLD CUP BRACKET STATE */
+let wcMode = "auto";
+let wcFormat = "solo";
 const wcManualIds = new Set();
 let wcSquads = [];
 let wcActiveSquadIdx = 0;
 
-let wcQueue = [];
-let wcCurrentPair = [];
-let wcQualified = [];
-let wcEliminated = [];
-let wcPhaseCount = 0;
-let wcChampionId = null;
-let wcMatchResolved = false;
-let wcBusy = false;
+let wcBracket = null; // { rounds: [ [ { id, slots:[entryId|null, entryId|null], winner:0|1|null, side:'left'|'right' } ] ], champion: entryId|null }
+let wcSelectedMatch = null; // { r, m }
 let wcHistory = [];
+let wcBusy = false;
 
 /* SFX ENGINE */
 let audioCtx = null, audioOut = null, sfxAktif = true, mp3Ready = false;
@@ -832,7 +871,7 @@ $("btn-inspect-winner").onclick = () => { if (lastWinner) bukaStatus(lastWinner)
 $("btn-remove-winner").onclick = () => { if (!lastWinner) return; SFX.click(); removedIds.add(lastWinner._id); $("spin-winner-sub").textContent = `${lastWinner.NAME} eliminated from pool`; syncSpinUI(); };
 $("btn-restore-all").onclick = () => { SFX.click(); getFilteredPool().removed.forEach(s => removedIds.delete(s._id)); syncSpinUI(); };
 
-/* WORLD CUP LOGIC (SOLO & CUSTOM TIM) */
+/* WORLD CUP MIRROR BRACKET */
 function getCustomTeamSize() {
   const raw = parseInt($("wc-team-size").value, 10);
   const size = Number.isFinite(raw) ? Math.min(20, Math.max(2, raw)) : 5;
@@ -840,96 +879,101 @@ function getCustomTeamSize() {
   $("wc-team-size-label").textContent = `${size}v${size}`;
   return size;
 }
-
 $("wc-team-size").oninput = () => {
   const raw = parseInt($("wc-team-size").value, 10);
   if (Number.isFinite(raw)) {
-    const clamped = Math.min(20, Math.max(2, raw));
-    $("wc-team-size-label").textContent = `${clamped}v${clamped}`;
+    const c = Math.min(20, Math.max(2, raw));
+    $("wc-team-size-label").textContent = `${c}v${c}`;
   }
 };
 
-function phaseName(count) {
-  if (count <= 2) return "FINAL";
-  if (count <= 4) return "SEMI-FINAL";
-  if (count <= 8) return "BABAK 8 BESAR";
-  if (count <= 16) return "BABAK 16 BESAR";
-  return `BABAK ${count} BESAR`;
-}
-
 function getSquad(id) { return wcSquads.find(q => q.id === id) || null; }
-
-function getEntryLabel(id) {
-  if (wcFormat === "team") {
-    const sq = getSquad(id);
-    return sq ? sq.name : "-";
-  }
-  const p = getPlayer(id);
-  return p ? p.NAME : "-";
+function getEntryTitle(id) {
+  if (!id) return "TBD";
+  if (id === "__BYE__") return "BYE";
+  if (wcFormat === "team") return getSquad(id)?.name || "TIM";
+  return getPlayer(id)?.NAME || "-";
 }
-
-function getEntryMeta(id) {
+function getEntrySub(id) {
+  if (!id || id === "__BYE__") return "";
   if (wcFormat === "team") {
-    const sq = getSquad(id);
-    if (!sq) return "";
-    const members = sq.members.map(getPlayer).filter(Boolean);
-    const avgs = members.map(m => getRankInfo(m).avg);
+    const sq = getSquad(id); if (!sq) return "";
+    const avgs = sq.members.map(getPlayer).filter(Boolean).map(p => getRankInfo(p).avg);
     const avg = avgs.length ? (avgs.reduce((a,b)=>a+b,0)/avgs.length).toFixed(0) : "0";
-    return `${members.length} PEMAIN · AVG ${avg}%`;
+    return `${sq.members.length}p · ${avg}%`;
   }
-  const p = getPlayer(id);
-  if (!p) return "";
+  const p = getPlayer(id); if (!p) return "";
   const info = getRankInfo(p);
-  return `${p.CLASS||"-"} · RANK ${info.rank} (${info.avg.toFixed(0)}%)`;
+  return `${p.CLASS||"-"} · ${info.rank}`;
 }
-
 function ensureDefaultSquads() {
   if (!wcSquads.length) {
-    wcSquads = [
-      { id: "SQ-1", name: "TIM 1", members: [] },
-      { id: "SQ-2", name: "TIM 2", members: [] }
-    ];
+    wcSquads = [{ id:"SQ-1", name:"TIM 1", members:[] }, { id:"SQ-2", name:"TIM 2", members:[] }];
     wcActiveSquadIdx = 0;
   }
 }
-
 function buildAutoSquads(pool, size) {
-  const shuffled = shuffle(pool);
-  const squads = [];
-  for (let i = 0; i < shuffled.length; i += size) {
-    const chunk = shuffled.slice(i, i + size);
-    if (chunk.length) {
-      squads.push({
-        id: `SQ-${squads.length + 1}`,
-        name: `TIM ${squads.length + 1}`,
-        members: chunk.map(p => p._id)
-      });
-    }
-  }
+  const sh = shuffle(pool), squads = [];
+  for (let i=0;i<sh.length;i+=size) squads.push({ id:`SQ-${squads.length+1}`, name:`TIM ${squads.length+1}`, members:sh.slice(i,i+size).map(p=>p._id) });
   return squads;
 }
 
-function saveWcHistory() {
-  wcHistory.push(JSON.stringify({
-    wcFormat, wcSquads, wcQueue, wcCurrentPair, wcQualified, wcEliminated, wcPhaseCount, wcChampionId, wcMatchResolved
-  }));
-  if (wcHistory.length > 40) wcHistory.shift();
+function createBracketFromEntries(entries) {
+  let size = 2;
+  while (size < entries.length) size *= 2;
+  const padded = entries.slice();
+  while (padded.length < size) padded.push("__BYE__");
+
+  const rounds = [];
+  let count = size / 2;
+  let r = 0;
+  while (count >= 1) {
+    const matches = [];
+    for (let m=0;m<count;m++) {
+      const side = count === 1 ? "final" : (m < count / 2 ? "left" : "right");
+      matches.push({ slots:[null, null], winner:null, side });
+    }
+    if (r === 0) {
+      for (let m=0;m<count;m++) {
+        matches[m].slots = [padded[m*2], padded[m*2+1]];
+        if (padded[m*2+1] === "__BYE__" && padded[m*2] !== "__BYE__") matches[m].winner = 0;
+        else if (padded[m*2] === "__BYE__" && padded[m*2+1] !== "__BYE__") matches[m].winner = 1;
+      }
+    }
+    rounds.push(matches);
+    count = Math.floor(count / 2);
+    r++;
+  }
+
+  const bracket = { rounds, champion:null };
+  // Propagate initial BYEs
+  for (let ri=0;ri<rounds.length-1;ri++) {
+    rounds[ri].forEach((match, mi) => {
+      if (match.winner !== null) {
+        const nextM = rounds[ri+1][Math.floor(mi/2)];
+        nextM.slots[mi % 2] = match.slots[match.winner];
+      }
+    });
+  }
+  return bracket;
 }
 
-function renderRosterButtons(containerId, entryId) {
-  const wrap = $(containerId); wrap.innerHTML = "";
-  if (wcFormat !== "team") return;
-  const sq = getSquad(entryId);
-  if (!sq) return;
-  sq.members.forEach(pid => {
-    const p = getPlayer(pid);
-    if (!p) return;
-    const pill = buat("div", "", wrap, "roster-pill");
-    buat("span", `${p.NAME} [${getRankInfo(p).rank}]`, pill);
-    const btn = buat("button", "STATUS", pill);
-    btn.type = "button";
-    btn.onclick = () => bukaStatus(p);
-  });
+function findNextPlayableMatch() {
+  if (!wcBracket) return null;
+  for (let r=0;r<wcBracket.rounds.length;r++) {
+    for (let m=0;m<wcBracket.rounds[r].length;m++) {
+      const mt = wcBracket.rounds[r][m];
+      if (mt.winner === null && mt.slots[0] && mt.slots[1] && mt.slots[0] !== "__BYE__" && mt.slots[1] !== "__BYE__") {
+        return { r, m };
+      }
+    }
+  }
+  return null;
+}
+
+function saveWcHistory() {
+  wcHistory.push(JSON.stringify({ wcFormat, wcSquads, wcBracket, wcSelectedMatch }));
+  if (wcHistory.length > 50) wcHistory.shift();
 }
 
 function renderWcManualGrid() {
@@ -940,7 +984,7 @@ function renderWcManualGrid() {
   $("wc-auto-fill-squads").hidden = !isTeam;
   $("wc-squad-builder").hidden = !isTeam;
 
-  const assignedSet = new Set(wcSquads.flatMap(q => q.members));
+  const assigned = new Set(wcSquads.flatMap(q => q.members));
   const grid = $("wc-manual-grid"); grid.innerHTML = "";
   $("wc-pick-meta").textContent = isTeam
     ? `PILIH MANUAL: ${wcManualIds.size} PEMAIN · TIM AKTIF: ${wcSquads[wcActiveSquadIdx]?.name || "TIM 1"}`
@@ -948,9 +992,9 @@ function renderWcManualGrid() {
 
   filtered.forEach(s => {
     const sel = wcManualIds.has(s._id);
-    const inSquad = isTeam && assignedSet.has(s._id);
-    const item = buat("div", `${s.NAME} [${getRankInfo(s).rank}]${inSquad ? " ✓" : ""}`, grid, "pick-item" + (sel ? " selected" : ""));
-    item.onclick = () => { SFX.click(); sel ? wcManualIds.delete(s._id) : wcManualIds.add(s._id); renderWcManualGrid(); };
+    const inSq = isTeam && assigned.has(s._id);
+    const el = buat("div", `${s.NAME} [${getRankInfo(s).rank}]${inSq ? " ✓" : ""}`, grid, "pick-item" + (sel ? " selected" : ""));
+    el.onclick = () => { SFX.click(); sel ? wcManualIds.delete(s._id) : wcManualIds.add(s._id); renderWcManualGrid(); };
   });
 
   if (isTeam) {
@@ -961,14 +1005,12 @@ function renderWcManualGrid() {
       card.style.borderColor = idx === wcActiveSquadIdx ? "#ffd54a" : "#155880";
       const head = buat("div", "", card, "squad-head");
       buat("span", `${sq.name} (${sq.members.length})`, head);
-      const pickAct = buat("button", idx === wcActiveSquadIdx ? "AKTIF" : "PILIH", head);
-      pickAct.type = "button";
-      pickAct.onclick = () => { SFX.click(); wcActiveSquadIdx = idx; renderWcManualGrid(); };
-
-      const memWrap = buat("div", "", card, "squad-members");
+      const b = buat("button", idx === wcActiveSquadIdx ? "AKTIF" : "PILIH", head);
+      b.type = "button"; b.onclick = () => { SFX.click(); wcActiveSquadIdx = idx; renderWcManualGrid(); };
+      const mw = buat("div", "", card, "squad-members");
       sq.members.forEach(pid => {
         const p = getPlayer(pid); if (!p) return;
-        const row = buat("div", "", memWrap, "squad-member");
+        const row = buat("div", "", mw, "squad-member");
         buat("span", p.NAME, row);
         const rm = buat("button", "✕", row); rm.type = "button";
         rm.onclick = () => { SFX.click(); sq.members = sq.members.filter(x => x !== pid); renderWcManualGrid(); };
@@ -977,18 +1019,7 @@ function renderWcManualGrid() {
   }
 }
 
-function prepareNextWcMatch() {
-  wcMatchResolved = false;
-  if (wcQueue.length >= 2) { wcCurrentPair = [wcQueue.shift(), wcQueue.shift()]; return; }
-  if (wcQueue.length === 1) wcQualified.push(wcQueue.shift());
-  if (wcQualified.length === 1 && wcQueue.length === 0) { wcChampionId = wcQualified[0]; wcCurrentPair = []; return; }
-  if (wcQualified.length >= 2) {
-    wcQueue = wcQualified.slice(); wcQualified = []; wcPhaseCount = wcQueue.length;
-    wcCurrentPair = [wcQueue.shift(), wcQueue.shift()];
-  } else wcCurrentPair = [];
-}
-
-function renderWorldCup() {
+function renderBracket() {
   const isTeam = wcFormat === "team";
   $("wc-team-size-wrap").hidden = !isTeam;
   getCustomTeamSize();
@@ -998,171 +1029,208 @@ function renderWorldCup() {
   $("wc-undo").disabled = !wcHistory.length || wcBusy;
   if (wcMode === "manual") renderWcManualGrid();
 
-  const hasTournament = wcCurrentPair.length === 2 || !!wcChampionId;
-  $("wc-spotlight").hidden = !hasTournament;
+  const shell = $("bracket-shell"), hud = $("wc-hud");
+  if (!wcBracket) { shell.hidden = true; hud.hidden = true; return; }
+  shell.hidden = false; hud.hidden = false;
 
-  if (wcChampionId) {
-    $("wc-phase-label").textContent = "JUARA PIALA DUNIA";
-    $("wc-match-counter").textContent = "COMPLETED";
-    $("wc-name-1").textContent = getEntryLabel(wcChampionId);
-    $("wc-meta-1").textContent = `CHAMPION · ${getEntryMeta(wcChampionId)}`;
-    renderRosterButtons("wc-roster-1", wcChampionId);
-    $("wc-roster-2").innerHTML = "";
-    $("wc-card-1").className = "wc-fighter advance-anim";
-    $("wc-card-2").className = "wc-fighter";
-    $("wc-name-2").textContent = "-";
-    $("wc-meta-2").textContent = "TURNAMEN SELESAI";
-    $("wc-win-1").disabled = true; $("wc-win-2").disabled = true; $("wc-spin-match").disabled = true; $("wc-next-match").disabled = true;
-    $("wc-banner").textContent = `🏆 ${getEntryLabel(wcChampionId)} JUARA!`;
-  } else if (wcCurrentPair.length === 2) {
-    const [id1, id2] = wcCurrentPair;
-    const totalMatches = Math.max(1, Math.ceil(wcPhaseCount / 2));
-    const currentMatchNo = Math.min(totalMatches, totalMatches - Math.ceil(wcQueue.length / 2));
-
-    $("wc-phase-label").textContent = phaseName(wcPhaseCount);
-    $("wc-match-counter").textContent = `MATCH ${currentMatchNo} / ${totalMatches}`;
-    $("wc-name-1").textContent = getEntryLabel(id1); $("wc-meta-1").textContent = getEntryMeta(id1);
-    $("wc-name-2").textContent = getEntryLabel(id2); $("wc-meta-2").textContent = getEntryMeta(id2);
-    renderRosterButtons("wc-roster-1", id1);
-    renderRosterButtons("wc-roster-2", id2);
-
-    $("wc-card-1").className = "wc-fighter"; $("wc-card-2").className = "wc-fighter";
-    $("wc-win-1").disabled = wcMatchResolved || wcBusy;
-    $("wc-win-2").disabled = wcMatchResolved || wcBusy;
-    $("wc-spin-match").disabled = wcMatchResolved || wcBusy;
-    $("wc-next-match").disabled = !wcMatchResolved || wcBusy;
-    $("wc-status-1").disabled = isTeam;
-    $("wc-status-2").disabled = isTeam;
-    if (!isTeam) {
-      $("wc-status-1").onclick = () => bukaStatus(getPlayer(id1));
-      $("wc-status-2").onclick = () => bukaStatus(getPlayer(id2));
-    }
-    if (!wcMatchResolved) $("wc-banner").textContent = `PERTANDINGAN ${phaseName(wcPhaseCount)}: ${getEntryLabel(id1)} VS ${getEntryLabel(id2)}`;
+  if (!wcSelectedMatch || wcBracket.rounds[wcSelectedMatch.r]?.[wcSelectedMatch.m]?.winner !== null) {
+    wcSelectedMatch = findNextPlayableMatch();
   }
 
-  const qWrap = $("wc-qualified-list"); qWrap.innerHTML = "";
-  wcQualified.forEach(id => buat("span", `▲ ${getEntryLabel(id)}`, qWrap, "wc-chip qualified"));
+  const totalMatches = wcBracket.rounds.reduce((acc, rd) => acc + rd.length, 0);
+  const doneMatches = wcBracket.rounds.reduce((acc, rd) => acc + rd.filter(mt => mt.winner !== null).length, 0);
 
-  const eWrap = $("wc-eliminated-list"); eWrap.innerHTML = "";
-  wcEliminated.forEach(id => buat("span", `✕ ${getEntryLabel(id)}`, eWrap, "wc-chip out"));
+  if (wcBracket.champion) {
+    $("hud-round").textContent = "JUARA PIALA DUNIA";
+    $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
+    $("hud-name-1").textContent = "🏆 " + getEntryTitle(wcBracket.champion);
+    $("hud-meta-1").textContent = getEntrySub(wcBracket.champion);
+    $("hud-name-2").textContent = "-";
+    $("hud-meta-2").textContent = "COMPLETED";
+    $("hud-win-1").disabled = true; $("hud-win-2").disabled = true; $("hud-spin").disabled = true;
+    $("hud-banner").textContent = `🏆 ${getEntryTitle(wcBracket.champion)} JUARA BRACKET!`;
+  } else if (wcSelectedMatch) {
+    const mt = wcBracket.rounds[wcSelectedMatch.r][wcSelectedMatch.m];
+    const [id1, id2] = mt.slots;
+    $("hud-round").textContent = `ROUND ${wcSelectedMatch.r + 1} · MATCH ${wcSelectedMatch.m + 1}`;
+    $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
+    $("hud-name-1").textContent = getEntryTitle(id1);
+    $("hud-meta-1").textContent = getEntrySub(id1);
+    $("hud-name-2").textContent = getEntryTitle(id2);
+    $("hud-meta-2").textContent = getEntrySub(id2);
+    $("hud-win-1").disabled = wcBusy || !id1 || !id2;
+    $("hud-win-2").disabled = wcBusy || !id1 || !id2;
+    $("hud-spin").disabled = wcBusy || !id1 || !id2;
+    $("hud-banner").textContent = `PERTANDINGAN AKTIF: ${getEntryTitle(id1)} VS ${getEntryTitle(id2)}`;
+  }
+
+  // Build mirror DOM
+  const mirror = $("bracket-mirror"); mirror.innerHTML = "";
+  const rounds = wcBracket.rounds;
+  const finalRoundIdx = rounds.length - 1;
+  const sideRoundsCount = Math.max(0, finalRoundIdx);
+
+  const leftHalf = buat("div", "", mirror, "bracket-half left");
+  const rightHalf = buat("div", "", mirror, "bracket-half right");
+
+  for (let r=0;r<sideRoundsCount;r++) {
+    const rd = rounds[r];
+    const halfCount = Math.max(1, Math.floor(rd.length / 2));
+
+    const lCol = buat("div", "", leftHalf, "bracket-round");
+    buat("div", `R${r+1}`, lCol, "round-title");
+    for (let m=0;m<halfCount;m++) lCol.appendChild(buildMatchPairEl(r, m, rd[m]));
+
+    const rCol = buat("div", "", rightHalf, "bracket-round");
+    buat("div", `R${r+1}`, rCol, "round-title");
+    for (let m=halfCount;m<rd.length;m++) rCol.appendChild(buildMatchPairEl(r, m, rd[m]));
+  }
+
+  const center = buat("div", "", mirror, "bracket-center");
+  buat("div", "🏆 FINAL", center, "trophy-badge");
+  const finalMatch = rounds[finalRoundIdx][0];
+  center.appendChild(buildSlotEl(finalRoundIdx, 0, 0, finalMatch.slots[0], finalMatch.winner === 0, finalMatch.winner === 1, true));
+  center.appendChild(buildSlotEl(finalRoundIdx, 0, 1, finalMatch.slots[1], finalMatch.winner === 1, finalMatch.winner === 0, true));
+  if (wcBracket.champion) {
+    buat("div", `CHAMPION: ${getEntryTitle(wcBracket.champion)}`, center, "champion-box");
+  }
 }
 
-function resolveWcMatch(winnerSlot) {
-  if (wcBusy || wcMatchResolved || wcCurrentPair.length !== 2) return;
+function buildSlotEl(r, m, slotIdx, entryId, isWin, isLose, isFinal=false) {
+  const isActive = wcSelectedMatch && wcSelectedMatch.r === r && wcSelectedMatch.m === m && wcBracket.rounds[r][m].winner === null;
+  const cls = ["slot-card"];
+  if (isFinal) cls.push("final-slot");
+  if (isActive) cls.push("active-match");
+  if (isWin) cls.push("winner");
+  if (isLose) cls.push("loser");
+
+  const el = buat("div", "", null, cls.join(" "));
+  buat("div", getEntryTitle(entryId), el, "slot-name");
+  buat("div", getEntrySub(entryId) || " ", el, "slot-sub");
+
+  el.onclick = () => {
+    if (wcFormat === "solo" && entryId && entryId !== "__BYE__") {
+      const p = getPlayer(entryId);
+      if (p) { bukaStatus(p); return; }
+    }
+    const mt = wcBracket.rounds[r][m];
+    if (mt.winner === null && mt.slots[0] && mt.slots[1] && mt.slots[0] !== "__BYE__" && mt.slots[1] !== "__BYE__") {
+      SFX.click(); wcSelectedMatch = { r, m }; renderBracket();
+    }
+  };
+  return el;
+}
+
+function buildMatchPairEl(r, m, mt) {
+  const pair = buat("div", "", null, "match-pair" + (mt.winner !== null ? " has-winner" : ""));
+  pair.appendChild(buildSlotEl(r, m, 0, mt.slots[0], mt.winner === 0, mt.winner === 1));
+  pair.appendChild(buildSlotEl(r, m, 1, mt.slots[1], mt.winner === 1, mt.winner === 0));
+  return pair;
+}
+
+function winBracketSlot(slotIdx) {
+  if (wcBusy || !wcBracket || !wcSelectedMatch) return;
+  const { r, m } = wcSelectedMatch;
+  const mt = wcBracket.rounds[r][m];
+  if (mt.winner !== null || !mt.slots[0] || !mt.slots[1]) return;
+
   saveWcHistory();
-  const winId = wcCurrentPair[winnerSlot === 1 ? 0 : 1];
-  const loseId = wcCurrentPair[winnerSlot === 1 ? 1 : 0];
-  wcQualified.push(winId); wcEliminated.push(loseId); wcMatchResolved = true;
+  mt.winner = slotIdx;
+  const winnerId = mt.slots[slotIdx];
+  const loserId = mt.slots[slotIdx === 0 ? 1 : 0];
 
-  $("wc-card-1").classList.toggle("advance-anim", winnerSlot === 1);
-  $("wc-card-1").classList.toggle("eliminated-anim", winnerSlot !== 1);
-  $("wc-card-2").classList.toggle("advance-anim", winnerSlot === 2);
-  $("wc-card-2").classList.toggle("eliminated-anim", winnerSlot !== 2);
+  if (r + 1 < wcBracket.rounds.length) {
+    wcBracket.rounds[r+1][Math.floor(m/2)].slots[m % 2] = winnerId;
+  } else {
+    wcBracket.champion = winnerId;
+  }
 
-  const nextLabel = wcQualified.length === 1 && wcQueue.length === 0 ? "FINAL / JUARA" : phaseName(Math.max(2, wcQualified.length));
-  $("wc-banner").textContent = `${getEntryLabel(winId)} MENANG — MAJU KE ${nextLabel}! (${getEntryLabel(loseId)} ✕ GUGUR)`;
-  $("wc-win-1").disabled = true; $("wc-win-2").disabled = true; $("wc-spin-match").disabled = true;
-  $("wc-next-match").disabled = false; $("wc-undo").disabled = false;
+  wcSelectedMatch = findNextPlayableMatch();
+  $("hud-banner").textContent = `▲ ${getEntryTitle(winnerId)} MAJU! (${getEntryTitle(loserId)} ✕ GUGUR)`;
   SFX.access();
+  renderBracket();
 }
 
-function spinWcMatch() {
-  if (wcBusy || wcMatchResolved || wcCurrentPair.length !== 2) return;
+function spinBracketMatch() {
+  if (wcBusy || !wcBracket || !wcSelectedMatch) return;
   wcBusy = true; SFX.boot();
   let ticks = 0;
   const timer = setInterval(() => {
-    const slot = (ticks % 2) + 1;
-    $("wc-card-1").style.borderColor = slot === 1 ? "#ffd54a" : "#186491";
-    $("wc-card-2").style.borderColor = slot === 2 ? "#ffd54a" : "#186491";
     SFX.tick(); ticks++;
     if (ticks >= 10) {
       clearInterval(timer);
-      $("wc-card-1").style.borderColor = ""; $("wc-card-2").style.borderColor = "";
-      wcBusy = false; resolveWcMatch(Math.random() < 0.5 ? 1 : 2);
+      wcBusy = false;
+      winBracketSlot(Math.random() < 0.5 ? 0 : 1);
     }
   }, 115);
 }
 
+/* EVENTS */
 $("wc-class").onchange = () => { SFX.click(); renderWcManualGrid(); };
 $("wc-rank").onchange = () => { SFX.click(); renderWcManualGrid(); };
-$("wc-format").onchange = () => { SFX.click(); wcFormat = $("wc-format").value; renderWorldCup(); };
-$("wc-mode-auto").onclick = () => { SFX.click(); wcMode = "auto"; renderWorldCup(); };
-$("wc-mode-manual").onclick = () => { SFX.click(); wcMode = "manual"; ensureDefaultSquads(); renderWorldCup(); };
+$("wc-format").onchange = () => { SFX.click(); wcFormat = $("wc-format").value; renderBracket(); };
+$("wc-mode-auto").onclick = () => { SFX.click(); wcMode = "auto"; renderBracket(); };
+$("wc-mode-manual").onclick = () => { SFX.click(); wcMode = "manual"; ensureDefaultSquads(); renderBracket(); };
 $("wc-pick-all").onclick = () => { SFX.click(); filterBy("wc-class","wc-rank").forEach(s => wcManualIds.add(s._id)); renderWcManualGrid(); };
 $("wc-clear-pick").onclick = () => { SFX.click(); wcManualIds.clear(); renderWcManualGrid(); };
 
 $("wc-add-squad").onclick = () => {
-  SFX.click();
-  const n = wcSquads.length + 1;
-  wcSquads.push({ id: `SQ-${n}-${Date.now().toString().slice(-3)}`, name: `TIM ${n}`, members: [] });
-  wcActiveSquadIdx = wcSquads.length - 1;
-  renderWcManualGrid();
+  SFX.click(); const n = wcSquads.length + 1;
+  wcSquads.push({ id:`SQ-${n}-${Date.now().toString().slice(-3)}`, name:`TIM ${n}`, members:[] });
+  wcActiveSquadIdx = wcSquads.length - 1; renderWcManualGrid();
 };
-
 $("wc-assign-selected").onclick = () => {
-  SFX.click();
-  ensureDefaultSquads();
+  SFX.click(); ensureDefaultSquads();
   const sq = wcSquads[wcActiveSquadIdx];
   const existing = new Set(wcSquads.flatMap(q => q.members));
   wcManualIds.forEach(id => { if (!existing.has(id)) sq.members.push(id); });
-  wcManualIds.clear();
-  renderWcManualGrid();
+  wcManualIds.clear(); renderWcManualGrid();
 };
-
 $("wc-auto-fill-squads").onclick = () => {
-  SFX.click();
-  const size = getCustomTeamSize();
-  const pool = wcManualIds.size ? data.filter(s => wcManualIds.has(s._id)) : filterBy("wc-class", "wc-rank");
-  wcSquads = buildAutoSquads(pool, size);
-  wcActiveSquadIdx = 0;
-  renderWcManualGrid();
+  SFX.click(); const size = getCustomTeamSize();
+  const pool = wcManualIds.size ? data.filter(s => wcManualIds.has(s._id)) : filterBy("wc-class","wc-rank");
+  wcSquads = buildAutoSquads(pool, size); wcActiveSquadIdx = 0; renderWcManualGrid();
 };
 
 $("wc-start").onclick = () => {
   if (wcBusy) return;
   const size = getCustomTeamSize();
-  let queueIds = [];
-
+  let entries = [];
   if (wcFormat === "team") {
     if (wcMode === "manual") {
-      const validSquads = wcSquads.filter(q => q.members.length > 0);
-      if (validSquads.length < 2) { SFX.error(); $("status").textContent = "BUAT MINIMAL 2 TIM BERANGGOTA."; return; }
-      queueIds = validSquads.map(q => q.id);
+      const valid = wcSquads.filter(q => q.members.length > 0);
+      if (valid.length < 2) { SFX.error(); $("status").textContent = "BUAT MINIMAL 2 TIM BERANGGOTA."; return; }
+      entries = valid.map(q => q.id);
     } else {
-      const pool = filterBy("wc-class", "wc-rank");
+      const pool = filterBy("wc-class","wc-rank");
       wcSquads = buildAutoSquads(pool, size);
       if (wcSquads.length < 2) { SFX.error(); $("status").textContent = "PEMAIN KURANG UNTUK MEMBUAT MINIMAL 2 TIM."; return; }
-      queueIds = wcSquads.map(q => q.id);
+      entries = wcSquads.map(q => q.id);
     }
   } else {
-    const pool = wcMode === "manual" ? data.filter(s => wcManualIds.has(s._id)) : shuffle(filterBy("wc-class", "wc-rank"));
-    if (pool.length < 2) { SFX.error(); $("status").textContent = "MINIMAL 2 PEMAIN UNTUK MULAI PIALA DUNIA."; return; }
-    queueIds = pool.map(s => s._id);
+    const pool = wcMode === "manual" ? data.filter(s => wcManualIds.has(s._id)) : shuffle(filterBy("wc-class","wc-rank"));
+    if (pool.length < 2) { SFX.error(); $("status").textContent = "MINIMAL 2 PEMAIN UNTUK MULAI BRACKET."; return; }
+    entries = pool.map(s => s._id);
   }
-
-  wcHistory = []; wcQualified = []; wcEliminated = []; wcChampionId = null;
-  wcQueue = queueIds.slice(); wcPhaseCount = wcQueue.length;
-  prepareNextWcMatch();
-  $("status").textContent = ""; SFX.access(); renderWorldCup();
+  wcHistory = [];
+  wcBracket = createBracketFromEntries(entries);
+  wcSelectedMatch = findNextPlayableMatch();
+  $("status").textContent = ""; SFX.access(); renderBracket();
 };
 
-$("wc-win-1").onclick = () => resolveWcMatch(1);
-$("wc-win-2").onclick = () => resolveWcMatch(2);
-$("wc-spin-match").onclick = spinWcMatch;
-$("wc-next-match").onclick = () => { if (wcBusy || !wcMatchResolved) return; saveWcHistory(); SFX.click(); prepareNextWcMatch(); renderWorldCup(); };
+$("hud-win-1").onclick = () => winBracketSlot(0);
+$("hud-win-2").onclick = () => winBracketSlot(1);
+$("hud-spin").onclick = spinBracketMatch;
+
 $("wc-undo").onclick = () => {
   if (!wcHistory.length || wcBusy) return; SFX.click();
   const snap = JSON.parse(wcHistory.pop());
-  wcFormat = snap.wcFormat; wcSquads = snap.wcSquads; wcQueue = snap.wcQueue; wcCurrentPair = snap.wcCurrentPair;
-  wcQualified = snap.wcQualified; wcEliminated = snap.wcEliminated; wcPhaseCount = snap.wcPhaseCount;
-  wcChampionId = snap.wcChampionId; wcMatchResolved = snap.wcMatchResolved;
-  $("wc-format").value = wcFormat;
-  renderWorldCup();
+  wcFormat = snap.wcFormat; wcSquads = snap.wcSquads; wcBracket = snap.wcBracket; wcSelectedMatch = snap.wcSelectedMatch;
+  $("wc-format").value = wcFormat; renderBracket();
 };
 $("wc-reset").onclick = () => {
   if (wcBusy) return; SFX.click();
-  wcSquads = []; wcQueue = []; wcCurrentPair = []; wcQualified = []; wcEliminated = [];
-  wcChampionId = null; wcMatchResolved = false; wcHistory = []; renderWorldCup();
+  wcBracket = null; wcSelectedMatch = null; wcHistory = []; renderBracket();
 };
 
 /* VIEW SWITCHER & TABLE */
@@ -1195,13 +1263,13 @@ function tampilkan() {
     tr.onclick = () => bukaStatus(s);
   });
   isiSelectKelas("filter-class"); isiSelectKelas("wc-class");
-  syncSpinUI(); renderWorldCup();
+  syncSpinUI(); renderBracket();
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
-  else if (activeView === "wc") $("status").textContent = "PILIH SOLO/TIM, ATUR UKURAN (5v5/6v6), MULAI TURNAMEN, LALU MENANGKAN ATAU SPIN TIAP MATCH.";
+  else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
   else if (!cocok.length) $("status").textContent = "PLAYER NOT FOUND.";
   else $("status").textContent = "";
 }
