@@ -201,13 +201,15 @@ input:focus {
 .topbar-right {
   display:flex;
   align-items:center;
-  gap:14px;
+  gap:10px;
+  flex-wrap:wrap;
 }
 
-#btn-sfx {
+#btn-sfx,
+#btn-test-sfx {
   padding:5px 10px;
   font-size:.62rem;
-  letter-spacing:.1em;
+  letter-spacing:.08em;
 }
 
 .badge-sys {
@@ -706,7 +708,8 @@ h3 {
   <header class="topbar">
     <div class="badge-sys">SYSTEM INTERFACE</div>
     <div class="topbar-right">
-      <button id="btn-sfx" type="button">SFX: ON</button>
+      <button id="btn-test-sfx" type="button">TEST SFX</button>
+      <button id="btn-sfx" type="button">SFX: CHECK</button>
       <div class="status-online">
         <span class="dot"></span>SYSTEM ONLINE
       </div>
@@ -818,8 +821,8 @@ const KATA_SANDI = "12345";
 const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
 
-// Simpan file hasil Download MP3 dari MyInstants ke repo sejajar dengan file HTML ini
-const SYSTEM_NOTIFY_SRC = "system-notify.mp3";
+// Simpan file hasil Download MP3 dari MyInstants sejajar dengan file HTML ini
+const SYSTEM_NOTIFY_SRC = "./system-notify.mp3";
 
 const DURASI_BUKA = 900;
 const DURASI_TUTUP = 700;
@@ -843,10 +846,29 @@ let rodaStepTerakhir = 0;
 let audioCtx = null;
 let audioOut = null;
 let sfxAktif = true;
+let mp3Ready = false;
 
 const systemNotifyAudio = new Audio(SYSTEM_NOTIFY_SRC);
 systemNotifyAudio.preload = "auto";
 systemNotifyAudio.volume = 0.95;
+
+function updateSfxLabel() {
+  if (!sfxAktif) {
+    $("btn-sfx").textContent = "SFX: OFF";
+    return;
+  }
+  $("btn-sfx").textContent = mp3Ready ? "SFX: MP3" : "SFX: SYNTH";
+}
+
+systemNotifyAudio.addEventListener("canplaythrough", () => {
+  mp3Ready = true;
+  updateSfxLabel();
+});
+
+systemNotifyAudio.addEventListener("error", () => {
+  mp3Ready = false;
+  updateSfxLabel();
+});
 
 function getAudio() {
   if (!sfxAktif) return null;
@@ -998,10 +1020,23 @@ const SFX = {
 function playSystemNotify() {
   if (!sfxAktif) return;
   systemNotifyAudio.currentTime = 0;
-  systemNotifyAudio.play().catch(() => {
-    SFX.window(true);
-  });
+  const p = systemNotifyAudio.play();
+  if (p && p.catch) {
+    p.catch(() => {
+      mp3Ready = false;
+      updateSfxLabel();
+      SFX.window(true);
+    });
+  }
 }
+
+$("btn-test-sfx").onclick = () => {
+  if (!sfxAktif) {
+    sfxAktif = true;
+    updateSfxLabel();
+  }
+  playSystemNotify();
+};
 
 setInterval(() => {
   if (!$("utama").hidden && document.visibilityState === "visible") {
@@ -1011,7 +1046,7 @@ setInterval(() => {
 
 $("btn-sfx").onclick = () => {
   sfxAktif = !sfxAktif;
-  $("btn-sfx").textContent = sfxAktif ? "SFX: ON" : "SFX: OFF";
+  updateSfxLabel();
   if (sfxAktif) SFX.click();
 };
 
@@ -1473,6 +1508,7 @@ async function muatDatabase() {
   tampilkan();
 }
 
+updateSfxLabel();
 muatDatabase();
 </script>
 </body>
