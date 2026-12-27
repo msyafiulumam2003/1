@@ -198,6 +198,18 @@ input:focus {
   font:.7rem 'Orbitron';
 }
 
+.topbar-right {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+#btn-sfx {
+  padding:5px 10px;
+  font-size:.62rem;
+  letter-spacing:.1em;
+}
+
 .badge-sys {
   padding:6px 10px;
   background:#062c4d;
@@ -693,8 +705,11 @@ h3 {
 
   <header class="topbar">
     <div class="badge-sys">SYSTEM INTERFACE</div>
-    <div class="status-online">
-      <span class="dot"></span>SYSTEM ONLINE
+    <div class="topbar-right">
+      <button id="btn-sfx" type="button">SFX: ON</button>
+      <div class="status-online">
+        <span class="dot"></span>SYSTEM ONLINE
+      </div>
     </div>
   </header>
 
@@ -817,6 +832,179 @@ let digeser = false;
 let terakhir = 0;
 let animasi = [];
 let sedangMenutup = false;
+let rodaStepTerakhir = 0;
+
+/* SYSTEM SOUND ENGINE (WEB AUDIO API) */
+
+let audioCtx = null;
+let sfxAktif = true;
+
+function getAudio() {
+  if (!sfxAktif) return null;
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+const SFX = {
+  // 1. Suara Boot saat Welcome disentuh
+  boot() {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(160, now);
+    osc.frequency.exponentialRampToValueAtTime(640, now + 0.35);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.08, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.45);
+  },
+
+  // 2. Suara Access Granted saat password benar
+  access() {
+    const ctx = getAudio();
+    if (!ctx) return;
+    [523.25, 659.25, 1046.5].forEach((freq, i) => {
+      const now = ctx.currentTime + i * 0.075;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    });
+  },
+
+  // 3. Suara Access Denied saat password salah
+  error() {
+    const ctx = getAudio();
+    if (!ctx) return;
+    [150, 115].forEach((freq, i) => {
+      const now = ctx.currentTime + i * 0.13;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    });
+  },
+
+  // 4. Suara Klik Tombol UI
+  click() {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(980, now);
+    osc.frequency.exponentialRampToValueAtTime(480, now + 0.055);
+    gain.gain.setValueAtTime(0.055, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.06);
+  },
+
+  // 5. Suara Tick saat roda 3D berputar antar nama
+  tick() {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(720, now);
+    osc.frequency.exponentialRampToValueAtTime(280, now + 0.03);
+    gain.gain.setValueAtTime(0.035, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.035);
+  },
+
+  // 6. Suara Hologram Status Window (Buka / Tutup)
+  window(buka = true) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    if (buka) {
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.32);
+    } else {
+      osc.frequency.setValueAtTime(760, now);
+      osc.frequency.exponentialRampToValueAtTime(190, now + 0.28);
+    }
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.065, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.35);
+  },
+
+  // 7. Suara Static Glitch tipis sesuai animasi garis sinyal
+  glitch() {
+    const ctx = getAudio();
+    if (!ctx || !audioCtx || audioCtx.state !== "running") return;
+    const dur = 0.09;
+    const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) {
+      ch[i] = (Math.random() * 2 - 1) * Math.sin((i / ch.length) * Math.PI);
+    }
+    const src = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+    src.buffer = buf;
+    filter.type = "bandpass";
+    filter.frequency.value = 1800;
+    gain.gain.value = 0.02;
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  }
+};
+
+// Sinkronkan suara glitch tipis setiap 7 detik setelah user berinteraksi
+setInterval(() => {
+  if (!$("utama").hidden && document.visibilityState === "visible") {
+    SFX.glitch();
+  }
+}, 7000);
+
+$("btn-sfx").onclick = () => {
+  sfxAktif = !sfxAktif;
+  $("btn-sfx").textContent = sfxAktif ? "SFX: ON" : "SFX: OFF";
+  if (sfxAktif) SFX.click();
+};
 
 /* CSV PARSER */
 
@@ -909,6 +1097,7 @@ function tutupStatus() {
   if (sedangMenutup || !$("jendela").open) return;
 
   sedangMenutup = true;
+  SFX.window(false);
 
   animasikan("reverse", DURASI_TUTUP).onfinish = () => {
     $("jendela").close();
@@ -941,6 +1130,8 @@ const RANK = [
 /* OPEN STATUS WINDOW */
 
 function bukaStatus(s) {
+
+  SFX.window(true);
 
   $("nama").textContent = "Name: " + (s.NAME || "-");
   $("kelas").textContent = "Class: " + (s.CLASS || "-");
@@ -1020,6 +1211,12 @@ const sisi = [0,1,2,3,4,5].map(() =>
 function gambarRoda() {
 
   const n = data.length;
+
+  const stepSekarang = Math.round(putar);
+  if (n && stepSekarang !== rodaStepTerakhir) {
+    rodaStepTerakhir = stepSekarang;
+    SFX.tick();
+  }
 
   sisi.forEach((el, k) => {
 
@@ -1110,6 +1307,8 @@ $("roda").addEventListener("wheel", e => {
 
 $("profil").onclick = () => {
 
+  SFX.click();
+
   const buka = $("roda").hidden;
 
   $("roda").hidden = !buka;
@@ -1182,6 +1381,7 @@ function tampilkan() {
 /* WELCOME AND LOGIN */
 
 $("welcome").onclick = () => {
+  SFX.boot();
   $("welcome").hidden = true;
   $("kunci").hidden = false;
   $("sandi").focus();
@@ -1193,12 +1393,14 @@ $("kunci").onsubmit = e => {
 
   if ($("sandi").value === KATA_SANDI) {
 
+    SFX.access();
     $("kunci").hidden = true;
     $("utama").hidden = false;
     $("cari").focus();
 
   } else {
 
+    SFX.error();
     $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE.";
     $("sandi").value = "";
     $("sandi").focus();
