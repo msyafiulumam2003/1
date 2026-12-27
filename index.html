@@ -68,6 +68,13 @@ button:disabled {
   cursor:not-allowed;
 }
 
+button.active-mode {
+  background:#083d69;
+  border-color:var(--cyan);
+  color:white;
+  box-shadow:0 0 14px #00cfff55;
+}
+
 input,
 select {
   padding:10px 12px;
@@ -100,38 +107,15 @@ select:focus {
   animation:signal-random 7s infinite steps(1);
 }
 
-.signal-line:nth-child(1) {
-  top:15%;
-  animation-delay:0s;
-}
-
-.signal-line:nth-child(2) {
-  top:48%;
-  animation-delay:2s;
-}
-
-.signal-line:nth-child(3) {
-  top:80%;
-  animation-delay:4s;
-}
+.signal-line:nth-child(1) { top:15%; animation-delay:0s; }
+.signal-line:nth-child(2) { top:48%; animation-delay:2s; }
+.signal-line:nth-child(3) { top:80%; animation-delay:4s; }
 
 @keyframes signal-random {
-  0%,85%,92%,100% {
-    opacity:0;
-    transform:translateX(0);
-  }
-  86% {
-    opacity:.8;
-    transform:translateX(-20px);
-  }
-  88% {
-    opacity:.3;
-    transform:translateX(15px);
-  }
-  90% {
-    opacity:.9;
-    transform:translateX(-8px);
-  }
+  0%,85%,92%,100% { opacity:0; transform:translateX(0); }
+  86% { opacity:.8; transform:translateX(-20px); }
+  88% { opacity:.3; transform:translateX(15px); }
+  90% { opacity:.9; transform:translateX(-8px); }
 }
 
 /* WELCOME */
@@ -243,9 +227,7 @@ select:focus {
 }
 
 @keyframes pulse {
-  50% {
-    opacity:.3;
-  }
+  50% { opacity:.3; }
 }
 
 /* MAIN */
@@ -344,12 +326,12 @@ h1 {
   display:flex;
   flex:1;
   justify-content:flex-end;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
 }
 
 #cari {
-  width:min(260px,100%);
+  width:min(230px,100%);
 }
 
 .table-wrap {
@@ -386,29 +368,10 @@ tbody tr:hover {
   background:#00aaff12;
 }
 
-.td-no {
-  color:#5596b8;
-  font-family:'Orbitron';
-}
-
-.td-name {
-  color:white;
-  font-family:'Orbitron';
-  font-size:.8rem;
-}
-
-.td-stat {
-  color:#55e2ff;
-  font-family:'Orbitron';
-  font-size:.8rem;
-}
-
-.td-note {
-  max-width:200px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
+.td-no { color:#5596b8; font-family:'Orbitron'; }
+.td-name { color:white; font-family:'Orbitron'; font-size:.8rem; }
+.td-stat { color:#55e2ff; font-family:'Orbitron'; font-size:.8rem; }
+.td-note { max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
 #status {
   padding:14px 20px 22px;
@@ -423,13 +386,14 @@ tbody tr:hover {
   padding:24px 20px 10px;
 }
 
-.spin-filters {
+.spin-filters,
+.arcade-bar {
   display:flex;
   flex-wrap:wrap;
   gap:10px;
   align-items:center;
   justify-content:space-between;
-  margin-bottom:20px;
+  margin-bottom:18px;
   padding:14px;
   background:#031222;
   border:1px solid #095b87;
@@ -578,6 +542,137 @@ tbody tr:hover {
   border-color:#3aa6dc;
 }
 
+/* ARCADE MODE */
+
+#arcade-panel {
+  padding:22px 20px 10px;
+}
+
+.arcade-setup {
+  padding:16px;
+  margin-bottom:18px;
+  background:#031222;
+  border:1px solid #0b5d8a;
+}
+
+.arcade-manual-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:8px;
+  max-height:240px;
+  overflow:auto;
+  margin-top:12px;
+  padding-right:4px;
+}
+
+.pick-item {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  background:#051c33;
+  border:1px solid #134b70;
+  font-size:.9rem;
+  cursor:pointer;
+}
+
+.pick-item.selected {
+  border-color:var(--cyan);
+  background:#093357;
+  box-shadow:0 0 10px #00cfff33;
+}
+
+.arcade-rounds {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:16px;
+}
+
+.round-col {
+  padding:14px;
+  background:#03101e;
+  border:1px solid #0f4d73;
+}
+
+.round-title {
+  font:.75rem 'Orbitron';
+  color:var(--cyan);
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1px solid #114566;
+}
+
+.match-card {
+  padding:12px;
+  margin-bottom:12px;
+  background:#051b31;
+  border:1px solid #155880;
+}
+
+.match-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font:.62rem 'Orbitron';
+  color:#84c8e8;
+  margin-bottom:8px;
+}
+
+.fighter-btn {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:9px 11px;
+  margin-bottom:6px;
+  text-align:left;
+  background:#041526;
+}
+
+.fighter-btn.winner {
+  border-color:#5dff9b;
+  background:#09382a;
+  color:#b8ffd2;
+}
+
+.fighter-btn.loser {
+  opacity:.48;
+}
+
+.fighter-btn.pulse-pick {
+  border-color:#ffd54a;
+  box-shadow:0 0 16px #ffd54a88;
+}
+
+.match-actions {
+  display:flex;
+  gap:8px;
+  margin-top:6px;
+}
+
+.match-actions button {
+  flex:1;
+  padding:6px 8px;
+  font-size:.6rem;
+}
+
+.champion-banner {
+  padding:18px;
+  margin-bottom:16px;
+  text-align:center;
+  background:linear-gradient(135deg,#09355c,#04182c);
+  border:1px solid #ffd54a;
+  box-shadow:0 0 24px #ffd54a33;
+}
+
+.champion-banner strong {
+  display:block;
+  font:900 clamp(1.2rem,3vw,2rem) 'Orbitron';
+  color:#ffd54a;
+  margin-top:6px;
+}
+
 /* STATUS DIALOG */
 
 dialog {
@@ -648,12 +743,8 @@ dialog::backdrop {
 }
 
 @keyframes hologram-scan {
-  from {
-    background-position:0 -100%;
-  }
-  to {
-    background-position:0 200%;
-  }
+  from { background-position:0 -100%; }
+  to { background-position:0 200%; }
 }
 
 /* STATUS CONTENT */
@@ -698,16 +789,8 @@ h3 {
   border:1px solid var(--border);
 }
 
-#nama {
-  font:700 1rem 'Orbitron';
-  color:white;
-}
-
-#kelas {
-  margin-top:5px;
-  color:#7edfff;
-  font:.7rem 'Orbitron';
-}
+#nama { font:700 1rem 'Orbitron'; color:white; }
+#kelas { margin-top:5px; color:#7edfff; font:.7rem 'Orbitron'; }
 
 .kotakrank {
   display:flex;
@@ -792,33 +875,18 @@ h3 {
 /* MOBILE */
 
 @media(max-width:860px) {
-  .spin-stage {
-    grid-template-columns:1fr;
-  }
+  .spin-stage { grid-template-columns:1fr; }
 }
 
 @media(max-width:720px) {
-  .stats-grid {
-    grid-template-columns:1fr;
-  }
+  .stats-grid { grid-template-columns:1fr; }
 }
 
 @media(max-width:460px) {
-  .notes-grid {
-    grid-template-columns:1fr;
-  }
-
-  .db-controls {
-    flex-wrap:wrap;
-  }
-
-  #cari {
-    width:100%;
-  }
-
-  .container {
-    padding:25px 12px;
-  }
+  .notes-grid { grid-template-columns:1fr; }
+  .db-controls { flex-wrap:wrap; }
+  #cari { width:100%; }
+  .container { padding:25px 12px; }
 }
 </style>
 </head>
@@ -887,7 +955,9 @@ h3 {
         </div>
         <div class="db-controls">
           <input id="cari" type="search" placeholder="Search player...">
-          <button id="profil" type="button">SPIN WHEEL</button>
+          <button id="mode-table" type="button" class="active-mode">TABLE VIEW</button>
+          <button id="mode-spin" type="button">SPIN WHEEL</button>
+          <button id="mode-arcade" type="button">ARCADE MODE</button>
         </div>
       </div>
 
@@ -962,6 +1032,55 @@ h3 {
         </div>
       </div>
 
+      <div id="arcade-panel" hidden>
+        <div class="arcade-bar">
+          <div class="spin-filter-group">
+            <label>
+              CLASS
+              <select id="arcade-class">
+                <option value="">ALL CLASS</option>
+              </select>
+            </label>
+            <label>
+              RANK
+              <select id="arcade-rank">
+                <option value="">ALL RANK</option>
+                <option value="S">RANK S</option>
+                <option value="A">RANK A</option>
+                <option value="B">RANK B</option>
+                <option value="C">RANK C</option>
+                <option value="D">RANK D</option>
+                <option value="E">RANK E</option>
+              </select>
+            </label>
+            <button id="arcade-mode-auto" type="button" class="active-mode">AUTO BRACKET</button>
+            <button id="arcade-mode-manual" type="button">MANUAL PICK</button>
+          </div>
+          <div class="spin-filter-group">
+            <button id="arcade-start" type="button">START QUALIFIERS</button>
+            <button id="arcade-undo" type="button" disabled>UNDO LAST</button>
+            <button id="arcade-reset" type="button">RESET</button>
+          </div>
+        </div>
+
+        <div id="arcade-setup" class="arcade-setup" hidden>
+          <div class="spin-meta" id="arcade-pick-meta">MANUAL PICK: 0 SELECTED (MIN 2)</div>
+          <div class="spin-actions" style="margin-top:10px;">
+            <button id="arcade-pick-all" type="button">SELECT FILTERED</button>
+            <button id="arcade-clear-pick" type="button">CLEAR PICK</button>
+          </div>
+          <div id="arcade-manual-grid" class="arcade-manual-grid"></div>
+        </div>
+
+        <div id="arcade-champion" class="champion-banner" hidden>
+          <div class="spin-winner-label">ARCADE CHAMPION</div>
+          <strong id="arcade-champion-name">-</strong>
+          <div class="spin-winner-sub" id="arcade-champion-sub"></div>
+        </div>
+
+        <div id="arcade-rounds" class="arcade-rounds"></div>
+      </div>
+
       <p id="status">SYNCING DATABASE...</p>
 
     </section>
@@ -970,18 +1089,13 @@ h3 {
 </div>
 
 <dialog id="jendela">
-
   <div id="garis"></div>
-
   <div id="kartu">
-
     <div class="win-top">
       <span>PLAYER DOSSIER</span>
       <b>ACTIVE</b>
     </div>
-
     <h3>STATUS WINDOW</h3>
-
     <div class="kepala">
       <div>
         <div id="nama"></div>
@@ -992,11 +1106,8 @@ h3 {
         <div id="rank"></div>
       </div>
     </div>
-
     <div id="detail"></div>
-
     <button id="tutup" type="button">CLOSE WINDOW</button>
-
   </div>
 </dialog>
 
@@ -1023,6 +1134,7 @@ let keadaan = "memuat";
 let animasi = [];
 let sedangMenutup = false;
 let lastTypeSfx = 0;
+let activeView = "table";
 
 /* SPIN GAME STATE */
 
@@ -1031,6 +1143,14 @@ let wheelAngle = 0;
 let spinning = false;
 let lastWinner = null;
 let lastTickSegment = -1;
+
+/* ARCADE MODE STATE */
+
+let arcadeSetupMode = "auto"; // "auto" | "manual"
+const manualSelectedIds = new Set();
+let arcadeRounds = []; // Array of rounds: Array of matches { id, p1, p2, winnerId, bye }
+let arcadeHistory = []; // Snapshots for UNDO LAST
+let arcadeBusy = false;
 
 /* SOLO LEVELING SYSTEM SOUND ENGINE (ALL SFX USING MP3 + FALLBACK) */
 
@@ -1078,9 +1198,7 @@ function getAudio() {
       audioOut = comp;
     }
   }
-  if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume();
-  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
   return audioCtx;
 }
 
@@ -1088,75 +1206,30 @@ function tone({ freq, endFreq, type = "sine", dur = 0.35, gainPeak = 0.35, filte
   const ctx = getAudio();
   if (!ctx) return;
   const start = ctx.currentTime + delay;
-  const osc = ctx.createOscillator();
-  const filter = ctx.createBiquadFilter();
-  const gain = ctx.createGain();
-
+  const osc = ctx.createOscillator(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
   osc.type = type;
   osc.frequency.setValueAtTime(freq, start);
   if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
-
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(filterFreq, start);
-  filter.Q.setValueAtTime(1.2, start);
-
+  filter.type = "lowpass"; filter.frequency.setValueAtTime(filterFreq, start); filter.Q.setValueAtTime(1.2, start);
   gain.gain.setValueAtTime(0.0001, start);
   gain.gain.linearRampToValueAtTime(gainPeak, start + attack);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(audioOut);
-
-  osc.start(start);
-  osc.stop(start + dur + 0.02);
+  osc.connect(filter); filter.connect(gain); gain.connect(audioOut);
+  osc.start(start); osc.stop(start + dur + 0.02);
 }
 
 function subPulse(freq = 68, dur = 0.55, peak = 0.45, delay = 0) {
-  tone({
-    freq,
-    endFreq: freq * 0.62,
-    type: "sine",
-    dur,
-    gainPeak: peak,
-    filterFreq: 240,
-    delay,
-    attack: 0.015
-  });
+  tone({ freq, endFreq: freq * 0.62, type: "sine", dur, gainPeak: peak, filterFreq: 240, delay, attack: 0.015 });
 }
 
 const FALLBACK_SFX = {
-  boot() {
-    subPulse(72, 0.7, 0.5, 0);
-    tone({ freq: 440, endFreq: 880, type: "sine", dur: 0.28, gainPeak: 0.24, filterFreq: 5500, delay: 0.02 });
-  },
-  access() {
-    subPulse(82, 0.45, 0.32, 0);
-    [880, 1174.66, 1760].forEach((f, i) => {
-      tone({ freq: f, type: "sine", dur: 0.35, gainPeak: 0.24, filterFreq: 7500, delay: i * 0.08 });
-    });
-  },
-  error() {
-    subPulse(65, 0.35, 0.35, 0);
-    tone({ freq: 311.13, endFreq: 207.65, type: "triangle", dur: 0.28, gainPeak: 0.3, filterFreq: 1800 });
-  },
-  click() {
-    tone({ freq: 1650, endFreq: 980, type: "sine", dur: 0.07, gainPeak: 0.22, filterFreq: 6800, attack: 0.003 });
-  },
-  tick() {
-    tone({ freq: 1420, endFreq: 760, type: "sine", dur: 0.045, gainPeak: 0.15, filterFreq: 5500, attack: 0.002 });
-  },
-  window(buka = true) {
-    if (buka) {
-      subPulse(64, 0.55, 0.45, 0);
-      tone({ freq: 520, endFreq: 1560, type: "sine", dur: 0.32, gainPeak: 0.22, filterFreq: 6500 });
-    } else {
-      tone({ freq: 1240, endFreq: 380, type: "sine", dur: 0.28, gainPeak: 0.18, filterFreq: 4200 });
-    }
-  },
-  type() {
-    tone({ freq: 1920, endFreq: 1280, type: "sine", dur: 0.035, gainPeak: 0.1, filterFreq: 7500, attack: 0.002 });
-  }
+  boot() { subPulse(72, 0.7, 0.5, 0); tone({ freq: 440, endFreq: 880, type: "sine", dur: 0.28, gainPeak: 0.24, filterFreq: 5500, delay: 0.02 }); },
+  access() { subPulse(82, 0.45, 0.32, 0); [880, 1174.66, 1760].forEach((f, i) => tone({ freq: f, type: "sine", dur: 0.35, gainPeak: 0.24, filterFreq: 7500, delay: i * 0.08 })); },
+  error() { subPulse(65, 0.35, 0.35, 0); tone({ freq: 311.13, endFreq: 207.65, type: "triangle", dur: 0.28, gainPeak: 0.3, filterFreq: 1800 }); },
+  click() { tone({ freq: 1650, endFreq: 980, type: "sine", dur: 0.07, gainPeak: 0.22, filterFreq: 6800, attack: 0.003 }); },
+  tick() { tone({ freq: 1420, endFreq: 760, type: "sine", dur: 0.045, gainPeak: 0.15, filterFreq: 5500, attack: 0.002 }); },
+  window(buka = true) { tone(buka ? { freq: 520, endFreq: 1560, type: "sine", dur: 0.32, gainPeak: 0.22, filterFreq: 6500 } : { freq: 1240, endFreq: 380, type: "sine", dur: 0.28, gainPeak: 0.18, filterFreq: 4200 }); },
+  type() { tone({ freq: 1920, endFreq: 1280, type: "sine", dur: 0.035, gainPeak: 0.1, filterFreq: 7500, attack: 0.002 }); }
 };
 
 function playSoloClip({ rate = 1, volume = 0.95, maxMs = 0, fallback } = {}) {
@@ -1168,20 +1241,10 @@ function playSoloClip({ rate = 1, volume = 0.95, maxMs = 0, fallback } = {}) {
 
   let timer = null;
   if (maxMs > 0) {
-    timer = setTimeout(() => {
-      clip.pause();
-      clip.currentTime = 0;
-    }, maxMs);
+    timer = setTimeout(() => { clip.pause(); clip.currentTime = 0; }, maxMs);
   }
-
-  clip.addEventListener("canplaythrough", () => {
-    mp3Ready = true;
-    updateSfxLabel();
-  }, { once: true });
-
-  clip.addEventListener("ended", () => {
-    if (timer) clearTimeout(timer);
-  }, { once: true });
+  clip.addEventListener("canplaythrough", () => { mp3Ready = true; updateSfxLabel(); }, { once: true });
+  clip.addEventListener("ended", () => { if (timer) clearTimeout(timer); }, { once: true });
 
   const p = clip.play();
   if (p && p.catch) {
@@ -1195,27 +1258,16 @@ function playSoloClip({ rate = 1, volume = 0.95, maxMs = 0, fallback } = {}) {
 }
 
 const SFX = {
-  boot() {
-    playSoloClip({ rate: 0.96, volume: 0.95, fallback: FALLBACK_SFX.boot });
-  },
-  access() {
-    playSoloClip({ rate: 1.06, volume: 1.0, fallback: FALLBACK_SFX.access });
-  },
-  error() {
-    playSoloClip({ rate: 0.78, volume: 0.9, maxMs: 650, fallback: FALLBACK_SFX.error });
-  },
-  click() {
-    playSoloClip({ rate: 1.24, volume: 0.65, maxMs: 320, fallback: FALLBACK_SFX.click });
-  },
-  tick() {
-    playSoloClip({ rate: 1.38, volume: 0.45, maxMs: 180, fallback: FALLBACK_SFX.tick });
-  },
+  boot() { playSoloClip({ rate: 0.96, volume: 0.95, fallback: FALLBACK_SFX.boot }); },
+  access() { playSoloClip({ rate: 1.06, volume: 1.0, fallback: FALLBACK_SFX.access }); },
+  error() { playSoloClip({ rate: 0.78, volume: 0.9, maxMs: 650, fallback: FALLBACK_SFX.error }); },
+  click() { playSoloClip({ rate: 1.24, volume: 0.65, maxMs: 320, fallback: FALLBACK_SFX.click }); },
+  tick() { playSoloClip({ rate: 1.38, volume: 0.45, maxMs: 180, fallback: FALLBACK_SFX.tick }); },
   window(buka = true) {
-    if (buka) {
-      playSoloClip({ rate: 1.0, volume: 0.98, fallback: () => FALLBACK_SFX.window(true) });
-    } else {
-      playSoloClip({ rate: 0.86, volume: 0.75, maxMs: 520, fallback: () => FALLBACK_SFX.window(false) });
-    }
+    playSoloClip(buka
+      ? { rate: 1.0, volume: 0.98, fallback: () => FALLBACK_SFX.window(true) }
+      : { rate: 0.86, volume: 0.75, maxMs: 520, fallback: () => FALLBACK_SFX.window(false) }
+    );
   },
   type() {
     const now = Date.now();
@@ -1231,16 +1283,11 @@ const SFX = {
 };
 
 $("btn-test-sfx").onclick = () => {
-  if (!sfxAktif) {
-    sfxAktif = true;
-    updateSfxLabel();
-  }
+  if (!sfxAktif) { sfxAktif = true; updateSfxLabel(); }
   SFX.window(true);
 };
 
-setInterval(() => {
-  SFX.glitch();
-}, 7000);
+setInterval(() => { SFX.glitch(); }, 7000);
 
 $("btn-sfx").onclick = () => {
   sfxAktif = !sfxAktif;
@@ -1250,42 +1297,23 @@ $("btn-sfx").onclick = () => {
 
 ["sandi", "cari"].forEach(id => {
   $(id).addEventListener("keydown", e => {
-    if (e.key.length === 1 || e.key === "Backspace") {
-      SFX.type();
-    }
+    if (e.key.length === 1 || e.key === "Backspace") SFX.type();
   });
 });
 
-/* CSV PARSER */
+/* CSV & HELPERS */
 
 function bacaCSV(teks) {
-  const hasil = [[""]];
-  let kutip = false;
-
+  const hasil = [[""]]; let kutip = false;
   for (let i = 0; i < teks.length; i++) {
-    const c = teks[i];
-    const baris = hasil[hasil.length - 1];
-
-    if (c === '"') {
-      if (kutip && teks[i + 1] === '"') {
-        baris[baris.length - 1] += '"';
-        i++;
-      } else {
-        kutip = !kutip;
-      }
-    } else if (c === "," && !kutip) {
-      baris.push("");
-    } else if (c === "\n" && !kutip) {
-      hasil.push([""]);
-    } else if (c !== "\r") {
-      baris[baris.length - 1] += c;
-    }
+    const c = teks[i], baris = hasil[hasil.length - 1];
+    if (c === '"') { if (kutip && teks[i + 1] === '"') { baris[baris.length - 1] += '"'; i++; } else kutip = !kutip; }
+    else if (c === "," && !kutip) baris.push("");
+    else if (c === "\n" && !kutip) hasil.push([""]);
+    else if (c !== "\r") baris[baris.length - 1] += c;
   }
-
   return hasil;
 }
-
-/* ELEMENT CREATOR */
 
 function buat(tag, teks, induk, kelas = "") {
   const el = document.createElement(tag);
@@ -1295,238 +1323,158 @@ function buat(tag, teks, induk, kelas = "") {
   return el;
 }
 
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 /* RANK SYSTEM */
 
-const RANK = [
-  [90,"S","#ffd54a"],
-  [80,"A","#5dff9b"],
-  [60,"B","#38c6ff"],
-  [40,"C","#c79bff"],
-  [20,"D","#ff9f4a"],
-  [0,"E","#ff6b6b"]
-];
+const RANK = [[90,"S","#ffd54a"],[80,"A","#5dff9b"],[60,"B","#38c6ff"],[40,"C","#c79bff"],[20,"D","#ff9f4a"],[0,"E","#ff6b6b"]];
 
 function getRankInfo(s) {
   let total = 0;
   ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
-    const nilai = Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
-    total += nilai;
+    total += Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
   });
   const avg = total / 4;
   const [, huruf, warna] = RANK.find(([batas]) => avg >= batas) || RANK[5];
   return { avg, rank: huruf, color: warna };
 }
 
-/* ANIMASI JENDELA */
+/* STATUS WINDOW */
 
 function animasikan(arah, durasi) {
   animasi.forEach(a => a.cancel());
-
-  const opsi = {
-    duration: durasi,
-    direction: arah,
-    fill: "both"
-  };
-
-  const penuh = "calc(100% - 16px)";
-  const e = "ease-in-out";
-
+  const opsi = { duration: durasi, direction: arah, fill: "both" };
+  const penuh = "calc(100% - 16px)", e = "ease-in-out";
   const garis = $("garis").animate([
-    { offset: 0,   width: "0px",  height: "0px",  borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
+    { offset: 0, width: "0px", height: "0px", borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
     { offset: .15, width: "12px", height: "12px", borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
     { offset: .25, width: "12px", height: "12px", borderRadius: "50%", background: "#fff", opacity: 1, easing: e },
-    { offset: .5,  width: penuh,  height: "4px",  borderRadius: "0%",  background: "#fff", opacity: 1, easing: e },
-    { offset: .55, width: penuh,  height: "10%",  borderRadius: "0%",  background: "transparent", opacity: 1, easing: e },
-    { offset: .9,  width: penuh,  height: penuh,  borderRadius: "0%",  background: "transparent", opacity: 1 },
-    { offset: 1,   width: penuh,  height: penuh,  borderRadius: "0%",  background: "transparent", opacity: 0 }
+    { offset: .5, width: penuh, height: "4px", borderRadius: "0%", background: "#fff", opacity: 1, easing: e },
+    { offset: .55, width: penuh, height: "10%", borderRadius: "0%", background: "transparent", opacity: 1, easing: e },
+    { offset: .9, width: penuh, height: penuh, borderRadius: "0%", background: "transparent", opacity: 1 },
+    { offset: 1, width: penuh, height: penuh, borderRadius: "0%", background: "transparent", opacity: 0 }
   ], opsi);
-
   const kartu = $("kartu").animate([
-    { offset: 0,   clipPath: "inset(50% 0% 50% 0%)", opacity: 0 },
-    { offset: .5,  clipPath: "inset(50% 0% 50% 0%)", opacity: 0, easing: e },
+    { offset: 0, clipPath: "inset(50% 0% 50% 0%)", opacity: 0 },
+    { offset: .5, clipPath: "inset(50% 0% 50% 0%)", opacity: 0, easing: e },
     { offset: .55, clipPath: "inset(45% 0% 45% 0%)", opacity: 1, easing: e },
-    { offset: .9,  clipPath: "inset(0% 0% 0% 0%)",   opacity: 1 },
-    { offset: 1,   clipPath: "inset(0% 0% 0% 0%)",   opacity: 1 }
+    { offset: .9, clipPath: "inset(0% 0% 0% 0%)", opacity: 1 },
+    { offset: 1, clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
   ], opsi);
-
   animasi = [garis, kartu];
   return kartu;
 }
 
 function tutupStatus() {
   if (sedangMenutup || !$("jendela").open) return;
-
-  sedangMenutup = true;
-  SFX.window(false);
-
-  animasikan("reverse", DURASI_TUTUP).onfinish = () => {
-    $("jendela").close();
-  };
+  sedangMenutup = true; SFX.window(false);
+  animasikan("reverse", DURASI_TUTUP).onfinish = () => $("jendela").close();
 }
 
 $("tutup").onclick = tutupStatus;
-
-$("jendela").addEventListener("cancel", e => {
-  e.preventDefault();
-  tutupStatus();
-});
-
-$("jendela").addEventListener("close", () => {
-  animasi.forEach(a => a.cancel());
-  sedangMenutup = false;
-});
+$("jendela").addEventListener("cancel", e => { e.preventDefault(); tutupStatus(); });
+$("jendela").addEventListener("close", () => { animasi.forEach(a => a.cancel()); sedangMenutup = false; });
 
 function bukaStatus(s) {
+  if (!s) return;
   SFX.window(true);
-
   $("nama").textContent = "Name: " + (s.NAME || "-");
   $("kelas").textContent = "Class: " + (s.CLASS || "-");
-
-  const detail = $("detail");
-  detail.innerHTML = "";
-
+  const detail = $("detail"); detail.innerHTML = "";
   ["READING","SPEAKING","LISTENING","WRITING"].forEach(kol => {
     const nilai = Math.min(100, Math.max(0, parseFloat(s[kol]) || 0));
-
     const label = buat("div","",detail,"label");
-    buat("span",kol,label);
-    buat("span",nilai+"%",label);
-
+    buat("span",kol,label); buat("span",nilai+"%",label);
     const bar = buat("div","",detail,"bar");
     const isi = buat("i","",bar);
-
-    setTimeout(() => {
-      isi.style.width = nilai+"%";
-    }, DURASI_BUKA);
+    setTimeout(() => { isi.style.width = nilai+"%"; }, DURASI_BUKA);
   });
-
   const info = getRankInfo(s);
-  $("rank").textContent = info.rank;
-  $("rank").style.setProperty("--warna", info.color);
-
+  $("rank").textContent = info.rank; $("rank").style.setProperty("--warna", info.color);
   const grid = buat("div","",detail,"notes-grid");
-
-  [
-    ["STRENGTH", s.STRENGTH || s.STRENGHT],
-    ["WEAKNESS", s.WEAKNESS]
-  ].forEach(([judul, isi]) => {
-    const p = buat("p","",grid,"info");
-    buat("b",judul,p);
-    p.append(isi || "-");
+  [["STRENGTH", s.STRENGTH || s.STRENGHT], ["WEAKNESS", s.WEAKNESS]].forEach(([judul, isi]) => {
+    const p = buat("p","",grid,"info"); buat("b",judul,p); p.append(isi || "-");
   });
-
-  const dialog = $("jendela");
-  sedangMenutup = false;
-
-  if (!dialog.open) {
-    dialog.showModal();
-  }
-
+  const dialog = $("jendela"); sedangMenutup = false;
+  if (!dialog.open) dialog.showModal();
   $("kartu").scrollTop = 0;
   animasikan("normal", DURASI_BUKA);
 }
 
-/* SPIN WHEEL FILTER & POOL */
+/* FILTER HELPERS */
 
-function isiFilterClass() {
-  const select = $("filter-class");
+function isiSelectKelas(selectId) {
+  const select = $(selectId);
   const current = select.value;
   const classes = [...new Set(data.map(s => (s.CLASS || "").trim()).filter(Boolean))].sort();
   select.innerHTML = '<option value="">ALL CLASS</option>';
   classes.forEach(cls => {
     const opt = document.createElement("option");
-    opt.value = cls;
-    opt.textContent = cls;
+    opt.value = cls; opt.textContent = cls;
     select.appendChild(opt);
   });
   if (classes.includes(current)) select.value = current;
 }
 
-function getFilteredPool() {
-  const cls = $("filter-class").value;
-  const rnk = $("filter-rank").value;
-  const filtered = data.filter(s => {
+function filterDataBySelect(classId, rankId) {
+  const cls = $(classId).value;
+  const rnk = $(rankId).value;
+  return data.filter(s => {
     const okClass = !cls || (s.CLASS || "").trim() === cls;
     const okRank = !rnk || getRankInfo(s).rank === rnk;
     return okClass && okRank;
   });
-  const active = filtered.filter(s => !removedIds.has(s._id));
-  const removed = filtered.filter(s => removedIds.has(s._id));
-  return { filtered, active, removed };
+}
+
+/* SPIN WHEEL */
+
+function getFilteredPool() {
+  const filtered = filterDataBySelect("filter-class", "filter-rank");
+  return {
+    filtered,
+    active: filtered.filter(s => !removedIds.has(s._id)),
+    removed: filtered.filter(s => removedIds.has(s._id))
+  };
 }
 
 function gambarWheel() {
-  const canvas = $("wheel-canvas");
-  const ctx = canvas.getContext("2d");
+  const canvas = $("wheel-canvas"), ctx = canvas.getContext("2d");
   const { active } = getFilteredPool();
-  const w = canvas.width;
-  const h = canvas.height;
-  const cx = w / 2;
-  const cy = h / 2;
-  const radius = w / 2 - 8;
-
+  const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, radius = w / 2 - 8;
   ctx.clearRect(0, 0, w, h);
 
   if (!active.length) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.fillStyle = "#04182b";
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "#087db7";
-    ctx.stroke();
-
-    ctx.fillStyle = "#7edfff";
-    ctx.font = "700 18px Orbitron, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = "#04182b"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#087db7"; ctx.stroke();
+    ctx.fillStyle = "#7edfff"; ctx.font = "700 18px Orbitron, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText("NO PLAYERS IN POOL", cx, cy);
     return;
   }
 
-  const n = active.length;
-  const arc = (Math.PI * 2) / n;
+  const n = active.length, arc = (Math.PI * 2) / n;
   const palette = ["#073861", "#052644", "#09487a", "#041e36"];
-
   for (let i = 0; i < n; i++) {
-    const start = wheelAngle + i * arc;
-    const end = start + arc;
-
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, radius, start, end);
-    ctx.closePath();
-    ctx.fillStyle = palette[i % palette.length];
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#00cfff";
-    ctx.stroke();
-
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(start + arc / 2);
-    ctx.textAlign = "right";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#dffaff";
+    const start = wheelAngle + i * arc, end = start + arc;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, start, end); ctx.closePath();
+    ctx.fillStyle = palette[i % palette.length]; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#00cfff"; ctx.stroke();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
+    ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = "#dffaff";
     ctx.font = n > 14 ? "700 11px Rajdhani, sans-serif" : "700 14px Orbitron, sans-serif";
-    const label = String(active[i].NAME || "-").slice(0, 18);
-    ctx.fillText(label, radius - 14, 0);
+    ctx.fillText(String(active[i].NAME || "-").slice(0, 18), radius - 14, 0);
     ctx.restore();
   }
-
-  ctx.beginPath();
-  ctx.arc(cx, cy, 34, 0, Math.PI * 2);
-  ctx.fillStyle = "#031222";
-  ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "#8beaff";
-  ctx.stroke();
-
-  ctx.fillStyle = "#8beaff";
-  ctx.font = "900 11px Orbitron, sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("SPIN", cx, cy);
+  ctx.beginPath(); ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+  ctx.fillStyle = "#031222"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#8beaff"; ctx.stroke();
+  ctx.fillStyle = "#8beaff"; ctx.font = "900 11px Orbitron, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("SPIN", cx, cy);
 }
 
 function syncSpinUI() {
@@ -1534,13 +1482,11 @@ function syncSpinUI() {
   $("spin-count").textContent = `POOL: ${active.length} | REMOVED: ${removed.length}`;
   $("btn-spin").disabled = spinning || active.length === 0;
   $("btn-restore-all").disabled = spinning || removed.length === 0;
-
   const winnerStillActive = lastWinner && active.some(s => s._id === lastWinner._id);
   $("btn-inspect-winner").disabled = spinning || !lastWinner;
   $("btn-remove-winner").disabled = spinning || !winnerStillActive;
 
-  const list = $("removed-list");
-  list.innerHTML = "";
+  const list = $("removed-list"); list.innerHTML = "";
   if (!removed.length) {
     buat("span", "None", list, "spin-winner-sub");
   } else {
@@ -1549,70 +1495,40 @@ function syncSpinUI() {
       buat("span", s.NAME, chip);
       const btn = buat("button", "↩", chip);
       btn.type = "button";
-      btn.title = "Restore player";
-      btn.onclick = () => {
-        SFX.click();
-        removedIds.delete(s._id);
-        renderSpinAll();
-      };
+      btn.onclick = () => { SFX.click(); removedIds.delete(s._id); syncSpinUI(); };
     });
   }
-
   gambarWheel();
-}
-
-function renderSpinAll() {
-  isiFilterClass();
-  syncSpinUI();
 }
 
 function spinWheel() {
   const { active } = getFilteredPool();
   if (spinning || !active.length) return;
+  spinning = true; syncSpinUI(); SFX.boot();
 
-  spinning = true;
-  syncSpinUI();
-  SFX.boot();
-
-  const n = active.length;
-  const arc = (Math.PI * 2) / n;
-  const extraSpins = 5 + Math.random() * 4;
-  const targetAngle = wheelAngle + extraSpins * Math.PI * 2 + Math.random() * Math.PI * 2;
+  const n = active.length, arc = (Math.PI * 2) / n;
   const startAngle = wheelAngle;
-  const duration = 3600;
-  const startTime = performance.now();
+  const targetAngle = wheelAngle + (5 + Math.random() * 4) * Math.PI * 2 + Math.random() * Math.PI * 2;
+  const duration = 3600, startTime = performance.now();
 
   function frame(now) {
     const t = Math.min(1, (now - startTime) / duration);
-    const eased = 1 - Math.pow(1 - t, 3);
-    wheelAngle = startAngle + (targetAngle - startAngle) * eased;
-
-    // Pointer berada di atas (-PI/2)
-    const pointerAngle = (Math.PI * 1.5 - wheelAngle) % (Math.PI * 2);
-    const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
-    const idx = Math.floor(normalized / arc) % n;
-
-    if (idx !== lastTickSegment) {
-      lastTickSegment = idx;
-      SFX.tick();
-    }
-
+    wheelAngle = startAngle + (targetAngle - startAngle) * (1 - Math.pow(1 - t, 3));
+    const pointerAngle = ((Math.PI * 1.5 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const idx = Math.floor(pointerAngle / arc) % n;
+    if (idx !== lastTickSegment) { lastTickSegment = idx; SFX.tick(); }
     gambarWheel();
-
-    if (t < 1) {
-      requestAnimationFrame(frame);
-    } else {
+    if (t < 1) requestAnimationFrame(frame);
+    else {
       spinning = false;
       const chosen = active[idx];
       lastWinner = chosen;
       const info = getRankInfo(chosen);
       $("spin-winner-name").textContent = chosen.NAME;
       $("spin-winner-sub").textContent = `CLASS: ${chosen.CLASS || "-"} | RANK: ${info.rank} (${info.avg.toFixed(1)}%)`;
-      SFX.access();
-      syncSpinUI();
+      SFX.access(); syncSpinUI();
     }
   }
-
   requestAnimationFrame(frame);
 }
 
@@ -1620,103 +1536,309 @@ $("filter-class").onchange = () => { SFX.click(); syncSpinUI(); };
 $("filter-rank").onchange = () => { SFX.click(); syncSpinUI(); };
 $("btn-spin").onclick = spinWheel;
 $("wheel-canvas").onclick = spinWheel;
-
-$("btn-inspect-winner").onclick = () => {
-  if (lastWinner) bukaStatus(lastWinner);
-};
-
+$("btn-inspect-winner").onclick = () => { if (lastWinner) bukaStatus(lastWinner); };
 $("btn-remove-winner").onclick = () => {
   if (!lastWinner) return;
-  SFX.click();
-  removedIds.add(lastWinner._id);
+  SFX.click(); removedIds.add(lastWinner._id);
   $("spin-winner-sub").textContent = `${lastWinner.NAME} eliminated from pool`;
   syncSpinUI();
 };
-
 $("btn-restore-all").onclick = () => {
   SFX.click();
-  const { removed } = getFilteredPool();
-  removed.forEach(s => removedIds.delete(s._id));
+  getFilteredPool().removed.forEach(s => removedIds.delete(s._id));
   syncSpinUI();
 };
 
-$("profil").onclick = () => {
+/* ARCADE MODE */
+
+function getPlayerById(id) {
+  return data.find(s => s._id === id) || null;
+}
+
+function renderArcadeManualGrid() {
+  const filtered = filterDataBySelect("arcade-class", "arcade-rank");
+  const grid = $("arcade-manual-grid");
+  grid.innerHTML = "";
+  $("arcade-pick-meta").textContent = `MANUAL PICK: ${manualSelectedIds.size} SELECTED (MIN 2)`;
+
+  filtered.forEach(s => {
+    const selected = manualSelectedIds.has(s._id);
+    const item = buat("div", "", grid, "pick-item" + (selected ? " selected" : ""));
+    const info = getRankInfo(s);
+    item.textContent = `${s.NAME} [${info.rank}]`;
+    item.onclick = () => {
+      SFX.click();
+      if (manualSelectedIds.has(s._id)) manualSelectedIds.delete(s._id);
+      else manualSelectedIds.add(s._id);
+      renderArcadeManualGrid();
+    };
+  });
+}
+
+function buildRoundMatches(players, roundIndex) {
+  const matches = [];
+  for (let i = 0; i < players.length; i += 2) {
+    const p1 = players[i];
+    const p2 = players[i + 1] || null;
+    matches.push({
+      id: `R${roundIndex + 1}-M${i / 2 + 1}`,
+      p1Id: p1._id,
+      p2Id: p2 ? p2._id : null,
+      winnerId: p2 ? null : p1._id,
+      bye: !p2
+    });
+  }
+  return matches;
+}
+
+function advanceArcadeIfReady() {
+  const lastRound = arcadeRounds[arcadeRounds.length - 1];
+  if (!lastRound || !lastRound.every(m => m.winnerId)) return;
+  const winners = lastRound.map(m => getPlayerById(m.winnerId)).filter(Boolean);
+  if (winners.length <= 1) return;
+  arcadeRounds.push(buildRoundMatches(winners, arcadeRounds.length));
+}
+
+function saveArcadeHistory() {
+  arcadeHistory.push(JSON.stringify(arcadeRounds));
+  if (arcadeHistory.length > 30) arcadeHistory.shift();
+}
+
+function setMatchWinner(roundIdx, matchIdx, winnerId) {
+  if (arcadeBusy) return;
+  const match = arcadeRounds[roundIdx]?.[matchIdx];
+  if (!match || match.bye) return;
+  saveArcadeHistory();
+  match.winnerId = winnerId;
+  // Hapus ronde berikutnya jika sedang edit ulang ronde lama
+  arcadeRounds = arcadeRounds.slice(0, roundIdx + 1);
+  advanceArcadeIfReady();
+  SFX.access();
+  renderArcade();
+}
+
+function spinMatchWinner(roundIdx, matchIdx) {
+  if (arcadeBusy) return;
+  const match = arcadeRounds[roundIdx]?.[matchIdx];
+  if (!match || match.bye || !match.p2Id) return;
+  arcadeBusy = true;
+  SFX.boot();
+
+  const card = document.querySelector(`[data-match="${match.id}"]`);
+  const btns = card ? [...card.querySelectorAll(".fighter-btn")] : [];
+  let ticks = 0;
+  const totalTicks = 10;
+
+  const timer = setInterval(() => {
+    btns.forEach(b => b.classList.remove("pulse-pick"));
+    const activeBtn = btns[ticks % 2];
+    if (activeBtn) activeBtn.classList.add("pulse-pick");
+    SFX.tick();
+    ticks++;
+    if (ticks >= totalTicks) {
+      clearInterval(timer);
+      const winnerId = Math.random() < 0.5 ? match.p1Id : match.p2Id;
+      arcadeBusy = false;
+      setMatchWinner(roundIdx, matchIdx, winnerId);
+    }
+  }, 110);
+}
+
+function renderArcade() {
+  $("arcade-setup").hidden = arcadeSetupMode !== "manual";
+  $("arcade-mode-auto").classList.toggle("active-mode", arcadeSetupMode === "auto");
+  $("arcade-mode-manual").classList.toggle("active-mode", arcadeSetupMode === "manual");
+  $("arcade-undo").disabled = arcadeHistory.length === 0 || arcadeBusy;
+
+  if (arcadeSetupMode === "manual") renderArcadeManualGrid();
+
+  const roundsWrap = $("arcade-rounds");
+  roundsWrap.innerHTML = "";
+
+  const lastRound = arcadeRounds[arcadeRounds.length - 1];
+  const championId = lastRound && lastRound.length === 1 ? lastRound[0].winnerId : null;
+  const champion = championId ? getPlayerById(championId) : null;
+
+  if (champion) {
+    const info = getRankInfo(champion);
+    $("arcade-champion").hidden = false;
+    $("arcade-champion-name").textContent = champion.NAME;
+    $("arcade-champion-sub").textContent = `CLASS: ${champion.CLASS || "-"} | RANK: ${info.rank} (${info.avg.toFixed(1)}%)`;
+  } else {
+    $("arcade-champion").hidden = true;
+  }
+
+  arcadeRounds.forEach((matches, rIdx) => {
+    const col = buat("div", "", roundsWrap, "round-col");
+    const label = matches.length === 1 ? "FINAL" : matches.length === 2 ? "SEMI-FINAL" : `ROUND ${rIdx + 1}`;
+    buat("div", `${label} (${matches.length} MATCH)`, col, "round-title");
+
+    matches.forEach((m, mIdx) => {
+      const card = buat("div", "", col, "match-card");
+      card.dataset.match = m.id;
+      const head = buat("div", "", card, "match-head");
+      buat("span", m.id, head);
+      buat("span", m.bye ? "AUTO BYE" : m.winnerId ? "CLEARED" : "PENDING", head);
+
+      [m.p1Id, m.p2Id].forEach(pid => {
+        if (!pid) return;
+        const p = getPlayerById(pid);
+        if (!p) return;
+        const info = getRankInfo(p);
+        const btn = buat("button", "", card, "fighter-btn");
+        btn.type = "button";
+        if (m.winnerId) {
+          btn.classList.add(m.winnerId === pid ? "winner" : "loser");
+        }
+        btn.innerHTML = `<span>${p.NAME}</span><span>${info.rank} · ${info.avg.toFixed(0)}%</span>`;
+        btn.onclick = () => setMatchWinner(rIdx, mIdx, pid);
+      });
+
+      const actions = buat("div", "", card, "match-actions");
+      if (!m.bye) {
+        const spinBtn = buat("button", "SPIN MATCH", actions);
+        spinBtn.type = "button";
+        spinBtn.onclick = () => spinMatchWinner(rIdx, mIdx);
+      }
+      const p1 = getPlayerById(m.p1Id);
+      if (p1) {
+        const st1 = buat("button", "STATUS 1", actions);
+        st1.type = "button";
+        st1.onclick = () => bukaStatus(p1);
+      }
+      if (m.p2Id) {
+        const p2 = getPlayerById(m.p2Id);
+        const st2 = buat("button", "STATUS 2", actions);
+        st2.type = "button";
+        st2.onclick = () => bukaStatus(p2);
+      }
+    });
+  });
+}
+
+$("arcade-class").onchange = () => { SFX.click(); renderArcadeManualGrid(); };
+$("arcade-rank").onchange = () => { SFX.click(); renderArcadeManualGrid(); };
+$("arcade-mode-auto").onclick = () => { SFX.click(); arcadeSetupMode = "auto"; renderArcade(); };
+$("arcade-mode-manual").onclick = () => { SFX.click(); arcadeSetupMode = "manual"; renderArcade(); };
+
+$("arcade-pick-all").onclick = () => {
   SFX.click();
-  const buka = $("spin-panel").hidden;
-  $("spin-panel").hidden = !buka;
-  $("cari").hidden = buka;
-  $("wadah-tabel").hidden = buka;
-  $("profil").textContent = buka ? "TABLE VIEW" : "SPIN WHEEL";
-  tampilkan();
+  filterDataBySelect("arcade-class", "arcade-rank").forEach(s => manualSelectedIds.add(s._id));
+  renderArcadeManualGrid();
 };
+
+$("arcade-clear-pick").onclick = () => {
+  SFX.click();
+  manualSelectedIds.clear();
+  renderArcadeManualGrid();
+};
+
+$("arcade-start").onclick = () => {
+  if (arcadeBusy) return;
+  let pool = [];
+  if (arcadeSetupMode === "manual") {
+    pool = data.filter(s => manualSelectedIds.has(s._id));
+    if (pool.length < 2) {
+      SFX.error();
+      $("status").textContent = "SELECT AT LEAST 2 PLAYERS FOR MANUAL ARCADE.";
+      return;
+    }
+  } else {
+    pool = shuffle(filterDataBySelect("arcade-class", "arcade-rank"));
+    if (pool.length < 2) {
+      SFX.error();
+      $("status").textContent = "NEED AT LEAST 2 PLAYERS IN FILTER FOR ARCADE.";
+      return;
+    }
+  }
+  arcadeHistory = [];
+  arcadeRounds = [buildRoundMatches(pool, 0)];
+  advanceArcadeIfReady();
+  $("status").textContent = "";
+  SFX.access();
+  renderArcade();
+};
+
+$("arcade-undo").onclick = () => {
+  if (!arcadeHistory.length || arcadeBusy) return;
+  SFX.click();
+  arcadeRounds = JSON.parse(arcadeHistory.pop());
+  renderArcade();
+};
+
+$("arcade-reset").onclick = () => {
+  if (arcadeBusy) return;
+  SFX.click();
+  arcadeRounds = [];
+  arcadeHistory = [];
+  renderArcade();
+};
+
+/* VIEW SWITCHER */
+
+function setView(view) {
+  SFX.click();
+  activeView = view;
+  $("wadah-tabel").hidden = view !== "table";
+  $("spin-panel").hidden = view !== "spin";
+  $("arcade-panel").hidden = view !== "arcade";
+  $("cari").hidden = view !== "table";
+
+  $("mode-table").classList.toggle("active-mode", view === "table");
+  $("mode-spin").classList.toggle("active-mode", view === "spin");
+  $("mode-arcade").classList.toggle("active-mode", view === "arcade");
+
+  tampilkan();
+}
+
+$("mode-table").onclick = () => setView("table");
+$("mode-spin").onclick = () => setView("spin");
+$("mode-arcade").onclick = () => setView("arcade");
 
 /* TABLE AND SEARCH */
 
 function tampilkan() {
   const kata = $("cari").value.trim().toLowerCase();
   const cocok = kata
-    ? data.filter(s =>
-        (s.NAME || "").toLowerCase().includes(kata) ||
-        (s.CLASS || "").toLowerCase().includes(kata)
-      )
+    ? data.filter(s => (s.NAME || "").toLowerCase().includes(kata) || (s.CLASS || "").toLowerCase().includes(kata))
     : data;
 
   $("daftar").innerHTML = "";
-
   cocok.forEach((s, idx) => {
     const tr = buat("tr","",$("daftar"));
     buat("td",String(idx+1).padStart(2,"0"),tr,"td-no");
     buat("td", s.CLASS ? `${s.NAME} [${s.CLASS}]` : s.NAME, tr, "td-name");
-    buat("td",(s.READING || "0")+"%",tr,"td-stat");
-    buat("td",(s.SPEAKING || "0")+"%",tr,"td-stat");
-    buat("td",(s.LISTENING || "0")+"%",tr,"td-stat");
-    buat("td",(s.WRITING || "0")+"%",tr,"td-stat");
-    buat("td",s.STRENGTH || s.STRENGHT || "-",tr,"td-note");
-    buat("td",s.WEAKNESS || "-",tr,"td-note");
+    ["READING","SPEAKING","LISTENING","WRITING"].forEach(k => buat("td",(s[k]||"0")+"%",tr,"td-stat"));
+    buat("td",s.STRENGTH||s.STRENGHT||"-",tr,"td-note");
+    buat("td",s.WEAKNESS||"-",tr,"td-note");
     tr.onclick = () => bukaStatus(s);
   });
 
-  renderSpinAll();
+  isiSelectKelas("filter-class");
+  isiSelectKelas("arcade-class");
+  syncSpinUI();
+  renderArcade();
 
-  if (keadaan === "memuat") {
-    $("status").textContent = "SYNCING DATABASE...";
-  } else if (keadaan === "gagal") {
-    $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  } else if (!data.length) {
-    $("status").textContent = "NO REGISTERED PLAYERS.";
-  } else if (!$("spin-panel").hidden) {
-    $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
-  } else if (!cocok.length) {
-    $("status").textContent = "PLAYER NOT FOUND.";
-  } else {
-    $("status").textContent = "";
-  }
+  if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
+  else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
+  else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
+  else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
+  else if (activeView === "arcade") $("status").textContent = "CHOOSE AUTO OR MANUAL PICK, START QUALIFIERS, THEN PLAY MATCH BY MATCH.";
+  else if (!cocok.length) $("status").textContent = "PLAYER NOT FOUND.";
+  else $("status").textContent = "";
 }
 
 /* WELCOME AND LOGIN */
 
-$("welcome").onclick = () => {
-  SFX.boot();
-  $("welcome").hidden = true;
-  $("kunci").hidden = false;
-  $("sandi").focus();
-};
-
+$("welcome").onclick = () => { SFX.boot(); $("welcome").hidden = true; $("kunci").hidden = false; $("sandi").focus(); };
 $("kunci").onsubmit = e => {
   e.preventDefault();
   if ($("sandi").value === KATA_SANDI) {
-    SFX.access();
-    $("kunci").hidden = true;
-    $("utama").hidden = false;
-    $("cari").focus();
+    SFX.access(); $("kunci").hidden = true; $("utama").hidden = false; $("cari").focus();
   } else {
-    SFX.error();
-    $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE.";
-    $("sandi").value = "";
-    $("sandi").focus();
+    SFX.error(); $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE."; $("sandi").value = ""; $("sandi").focus();
   }
 };
-
 $("cari").oninput = tampilkan;
 
 /* GOOGLE SHEETS */
@@ -1725,8 +1847,7 @@ async function muatDatabase() {
   try {
     const response = await fetch(SHEET_URL);
     if (!response.ok) throw new Error("HTTP " + response.status);
-    const teks = await response.text();
-    const baris = bacaCSV(teks);
+    const baris = bacaCSV(await response.text());
     const posisi = baris.findIndex(b => b.some(x => x.trim().toUpperCase() === "NAME"));
     if (posisi < 0) throw new Error("Kolom NAME tidak ditemukan.");
     const kolom = baris[posisi].map(x => x.trim().toUpperCase());
