@@ -120,7 +120,6 @@ input:focus, select:focus { border-color:var(--cyan); box-shadow:0 0 12px #00cff
 h1 { margin:0; font:900 clamp(2rem,6vw,3.7rem) 'Orbitron'; color:white; letter-spacing:.13em; text-shadow:0 0 20px #00aaff,0 0 45px #0066ff; }
 .subtitle { color:#6daed0; font:.75rem 'Orbitron'; letter-spacing:.2em; }
 
-/* BIG QUEST BUTTON UNDER HERO */
 .hero-quest-wrap { margin-top:18px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
 .btn-quest-hero {
   padding:15px 38px;
@@ -274,7 +273,7 @@ tbody tr:hover { background:#00aaff12; }
 .champion-box { width:100%; text-align:center; padding:12px 8px; background:#073729; border:1.5px solid var(--win); box-shadow:0 0 24px #5dff9b66; font:900 .74rem 'Orbitron'; color:#b8ffd2; }
 
 /* STATUS & QUEST DIALOG */
-dialog { width:min(540px,95vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
+dialog { width:min(580px,95vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
 dialog::backdrop { background:#000814ed; backdrop-filter:blur(6px); }
 #kartu {
   position:relative; isolation:isolate; max-height:calc(94vh - 16px); overflow:auto; padding:22px;
@@ -301,9 +300,6 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 .video-wrap { margin-top:14px; padding:10px; background:#031222; border:1px solid #087db7; box-shadow:0 0 16px #00aaff2a; }
 .video-label { margin-bottom:8px; color:#80dfff; font:.65rem 'Orbitron'; letter-spacing:.14em; }
 .video-frame { display:block; width:100%; aspect-ratio:16/9; border:1px solid #20cfff; background:#020b17; }
-.quest-opts { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
-.quest-opt { text-align:left; font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:600; }
-.quest-result { margin-top:12px; padding:10px 12px; border:1px solid var(--border); font:.75rem 'Orbitron'; }
 #tutup { width:100%; margin-top:16px; padding:12px; color:#b8f1ff; background:#052744; border:1px solid #20caff; font:.75rem 'Orbitron'; }
 
 @media(max-width:860px) { .spin-stage, .wc-match-hud { grid-template-columns:1fr; } }
@@ -551,22 +547,13 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 
 const KATA_SANDI = "12345";
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
-const QUEST_URL = ""; // Opsional: isi URL CSV tab QUEST dari Google Sheets kamu
+const QUEST_SHEET_URL = ""; // Isi URL CSV publish sheet kedua (Quest) kamu
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
 const DURASI_BUKA = 900, DURASI_TUTUP = 700, SFX_MASTER = 0.85;
 const $ = id => document.getElementById(id);
 
-let data = [], quests = [], keadaan = "memuat", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
+let data = [], quests = [], keadaan = "memuat", questKeadaan = "kosong", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
 let questSkill = "ALL";
-
-const FALLBACK_QUESTS = [
-  { SKILL:"READING", LEVEL:"BEGINNER", TITLE:"Daily Routine Passage", PASSAGE:"Ahmad wakes up at 5:00 AM, studies for two hours, and prepares for class.", QUESTION:"What time does Ahmad wake up?", A:"5:00 AM", B:"6:00 AM", C:"7:00 AM", D:"8:00 AM", ANSWER:"A", MEDIA:"" },
-  { SKILL:"READING", LEVEL:"INTER", TITLE:"Digital Libraries", PASSAGE:"Online archives expand access to rare manuscripts, yet verification remains essential.", QUESTION:"What remains essential for online archives?", A:"Speed", B:"Verification", C:"Advertising", D:"Color", ANSWER:"B", MEDIA:"" },
-  { SKILL:"READING", LEVEL:"ADVANCED", TITLE:"Epistemology & Method", PASSAGE:"Empirical observation constrains speculation, while coherent frameworks interpret anomalies.", QUESTION:"How does empirical observation function?", A:"It replaces theory", B:"It constrains speculation", C:"It ignores anomalies", D:"It removes debate", ANSWER:"B", MEDIA:"" },
-  { SKILL:"LISTENING", LEVEL:"BEGINNER", TITLE:"Classroom Announcement", PASSAGE:"Audio note: Please bring your notebook to room 2B at 8:00 AM.", QUESTION:"Which room is mentioned?", A:"Room 1A", B:"Room 2B", C:"Room 3C", D:"Hall A", ANSWER:"B", MEDIA:"" },
-  { SKILL:"LISTENING", LEVEL:"INTER", TITLE:"Lecture Recap", PASSAGE:"Audio note: The speaker emphasizes consistent review over last-minute cramming.", QUESTION:"What does the speaker recommend?", A:"Cramming", B:"Skipping notes", C:"Consistent review", D:"Audio only", ANSWER:"C", MEDIA:"" },
-  { SKILL:"LISTENING", LEVEL:"ADVANCED", TITLE:"Debate Summary", PASSAGE:"Audio note: Although both sides cite precedent, their premises diverge sharply.", QUESTION:"Where do the two sides differ most?", A:"Premises", B:"Attendance", C:"Duration", D:"Language", ANSWER:"A", MEDIA:"" }
-];
 
 /* SPIN STATE */
 const removedIds = new Set();
@@ -661,11 +648,15 @@ function buat(tag, teks, induk, kelas="") { const el = document.createElement(ta
 function shuffle(arr) { const a = arr.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function getPlayer(id) { return data.find(s => s._id === id) || null; }
 
-function getYouTubeEmbedUrl(rawUrl) {
+function getEmbedUrl(rawUrl) {
   const url = (rawUrl || "").trim();
   if (!url) return "";
   try {
     const u = new URL(url);
+    if (u.hostname.includes("docs.google.com") && u.pathname.includes("/presentation/d/")) {
+      const m = u.pathname.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return `https://docs.google.com/presentation/d/${m[1]}/embed?start=false&loop=false&delayms=3000`;
+    }
     let id = "";
     if (u.hostname.includes("youtu.be")) id = u.pathname.replace("/", "");
     else if (u.hostname.includes("youtube.com")) {
@@ -736,7 +727,7 @@ function bukaStatus(s) {
   $("rank").textContent = info.rank; $("rank").style.setProperty("--warna", info.color);
   const grid = buat("div","",detail,"notes-grid");
   [["STRENGTH",s.STRENGTH||s.STRENGHT],["WEAKNESS",s.WEAKNESS]].forEach(([t,v]) => { const p = buat("p","",grid,"info"); buat("b",t,p); p.append(v||"-"); });
-  const embedUrl = getYouTubeEmbedUrl(s.VIDEO_URL || s.VIDEO_YOUTUBE || s.VIDEO);
+  const embedUrl = getEmbedUrl(s.VIDEO_URL || s.VIDEO_YOUTUBE || s.VIDEO);
   if (embedUrl) {
     const wrap = buat("div","",detail,"video-wrap");
     buat("div","SYSTEM VIDEO FEED",wrap,"video-label");
@@ -753,15 +744,15 @@ function bukaStatus(s) {
 function bukaQuest(q) {
   if (!q) return; SFX.window(true);
   $("win-tag").textContent = `${q.SKILL} · ${q.LEVEL}`;
-  $("win-title").textContent = q.TITLE || "QUEST MISSION";
+  $("win-title").textContent = q.TITLE || "QUEST";
   $("win-kepala").hidden = true;
   const detail = $("detail"); detail.innerHTML = "";
 
   const media = (q.MEDIA || "").trim();
-  const embedUrl = getYouTubeEmbedUrl(media);
+  const embedUrl = getEmbedUrl(media);
   if (embedUrl) {
     const wrap = buat("div","",detail,"video-wrap");
-    buat("div","LISTENING FEED",wrap,"video-label");
+    buat("div","SLIDE / MEDIA FEED",wrap,"video-label");
     const iframe = document.createElement("iframe");
     iframe.className = "video-frame"; iframe.src = embedUrl;
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
@@ -772,51 +763,23 @@ function bukaQuest(q) {
     const audio = document.createElement("audio");
     audio.controls = true; audio.src = media; audio.style.width = "100%";
     wrap.appendChild(audio);
+  } else if (media) {
+    const linkBox = buat("p","",detail,"info");
+    linkBox.style.marginTop = "12px";
+    buat("b","SLIDE / LINK",linkBox);
+    const a = document.createElement("a");
+    a.href = media; a.target = "_blank"; a.rel = "noopener"; a.textContent = media;
+    a.style.color = "#8beaff";
+    linkBox.appendChild(a);
   }
 
-  const passageBox = buat("p","",detail,"info");
-  passageBox.style.marginTop = "12px";
-  buat("b", q.SKILL === "LISTENING" ? "TRANSCRIPT / NOTES" : "READING PASSAGE", passageBox);
-  passageBox.append(q.PASSAGE || "-");
-
-  if (q.QUESTION) {
-    const qBox = buat("p","",detail,"info");
-    qBox.style.marginTop = "12px";
-    buat("b","QUESTION",qBox);
-    qBox.append(q.QUESTION);
-
-    const opts = buat("div","",detail,"quest-opts");
-    const resBox = buat("div","",detail,"quest-result");
-    resBox.hidden = true;
-
-    [["A",q.A],["B",q.B],["C",q.C],["D",q.D]].forEach(([code,txt]) => {
-      if (!txt) return;
-      const btn = buat("button", `${code}. ${txt}`, opts, "quest-opt");
-      btn.type = "button";
-      btn.onclick = () => {
-        resBox.hidden = false;
-        const key = (q.ANSWER || "").trim().toUpperCase();
-        if (!key) {
-          SFX.click();
-          resBox.style.borderColor = "#38c6ff";
-          resBox.style.color = "#8beaff";
-          resBox.textContent = `JAWABAN TERPILIH: ${code}`;
-          return;
-        }
-        if (code === key) {
-          SFX.access();
-          resBox.style.borderColor = "var(--win)";
-          resBox.style.color = "var(--win)";
-          resBox.textContent = `QUEST CLEAR! (${code} BENAR)`;
-        } else {
-          SFX.error();
-          resBox.style.borderColor = "var(--lose)";
-          resBox.style.color = "#ff8fa3";
-          resBox.textContent = `FAILED — KUNCI: ${key}`;
-        }
-      };
-    });
-  }
+  Object.entries(q.RAW || {}).forEach(([k, v]) => {
+    if (!v || ["SKILL","TYPE","CATEGORY","LEVEL","LVL","TIER","TITLE","JUDUL","NAME","AUDIO_URL","VIDEO_URL","SLIDE_URL","MEDIA","URL"].includes(k)) return;
+    const box = buat("p","",detail,"info");
+    box.style.marginTop = "10px";
+    buat("b",k,box);
+    box.append(v);
+  });
 
   sedangMenutup = false;
   if (!$("jendela").open) $("jendela").showModal();
@@ -840,7 +803,12 @@ function renderQuests() {
   $("q-count").textContent = `${list.length} QUEST`;
   const grid = $("quest-grid"); grid.innerHTML = "";
   if (!list.length) {
-    buat("div","Tidak ada quest untuk filter ini.",grid,"spin-winner-sub");
+    const msg = questKeadaan === "belum_diatur"
+      ? "Isi QUEST_SHEET_URL dengan link CSV sheet kedua kamu."
+      : questKeadaan === "gagal"
+        ? "Gagal memuat data dari sheet kedua."
+        : "Tidak ada quest untuk filter ini.";
+    buat("div",msg,grid,"spin-winner-sub");
     return;
   }
   list.forEach(q => {
@@ -848,9 +816,10 @@ function renderQuests() {
     const badges = buat("div","",card,"quest-badges");
     buat("span",q.SKILL,badges,"quest-badge");
     buat("span",q.LEVEL,badges,`quest-badge lvl-${q.LEVEL.toLowerCase()}`);
-    buat("div",q.TITLE || "UNTITLED QUEST",card,"quest-title");
-    buat("div",q.PASSAGE || q.QUESTION || "-",card,"quest-preview");
-    const btn = buat("button","START QUEST",card);
+    buat("div",q.TITLE,card,"quest-title");
+    const preview = q.RAW?.PASSAGE || q.RAW?.TEXT || q.RAW?.SLIDE || q.RAW?.SOAL || q.RAW?.QUESTION || q.MEDIA || "-";
+    buat("div",preview,card,"quest-preview");
+    const btn = buat("button","OPEN QUEST",card);
     btn.type = "button";
     btn.onclick = () => bukaQuest(q);
   });
@@ -1189,7 +1158,7 @@ function tampilkan() {
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  else if (activeView === "quest") $("status").textContent = "PILIH SKILL (READING / LISTENING) & LEVEL (BEGINNER / INTER / ADVANCED).";
+  else if (activeView === "quest") $("status").textContent = questKeadaan === "belum_diatur" ? "ISI QUEST_SHEET_URL DENGAN LINK CSV SHEET KEDUA." : "PILIH SKILL (READING / LISTENING) & LEVEL (BEGINNER / INTER / ADVANCED).";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
@@ -1197,7 +1166,7 @@ function tampilkan() {
   else $("status").textContent = "";
 }
 
-/* AUTH & SHEET */
+/* AUTH & SHEETS */
 $("welcome").onclick = () => { SFX.boot(); $("welcome").hidden = true; $("kunci").hidden = false; $("sandi").focus(); };
 $("kunci").onsubmit = e => {
   e.preventDefault();
@@ -1207,31 +1176,34 @@ $("kunci").onsubmit = e => {
 $("cari").oninput = tampilkan;
 
 async function muatQuests() {
-  if (!QUEST_URL.trim()) { quests = FALLBACK_QUESTS.slice(); renderQuests(); return; }
+  if (!QUEST_SHEET_URL.trim()) {
+    quests = [];
+    questKeadaan = "belum_diatur";
+    renderQuests();
+    return;
+  }
   try {
-    const res = await fetch(QUEST_URL);
+    const res = await fetch(QUEST_SHEET_URL);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const baris = bacaCSV(await res.text());
-    const pos = baris.findIndex(b => b.some(x => ["TITLE","JUDUL","PASSAGE","QUESTION","SKILL"].includes(x.trim().toUpperCase())));
-    if (pos < 0) throw new Error("Header Quest tidak ditemukan.");
+    const pos = baris.findIndex(b => b.some(x => x.trim() !== ""));
+    if (pos < 0) throw new Error("Sheet kedua kosong.");
     const kolom = baris[pos].map(x => x.trim().toUpperCase());
-    quests = baris.slice(pos+1).map(b => {
+    quests = baris.slice(pos+1).map((b, idx) => {
       const o = Object.fromEntries(kolom.map((k,i) => [k, (b[i]||"").trim()]));
       return {
         SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
         LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
-        TITLE: o.TITLE || o.JUDUL || o.NAME || "QUEST",
-        PASSAGE: o.PASSAGE || o.TEXT || o.NASKAH || o.TRANSCRIPT || "",
-        QUESTION: o.QUESTION || o.SOAL || "",
-        A: o.A || o.OPSI_A || "", B: o.B || o.OPSI_B || "", C: o.C || o.OPSI_C || "", D: o.D || o.OPSI_D || "",
-        ANSWER: o.ANSWER || o.KEY || o.KUNCI || "",
-        MEDIA: o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || ""
+        TITLE: o.TITLE || o.JUDUL || o.NAME || `QUEST ${idx + 1}`,
+        MEDIA: o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || "",
+        RAW: o
       };
-    }).filter(q => q.TITLE || q.PASSAGE || q.QUESTION);
-    if (!quests.length) quests = FALLBACK_QUESTS.slice();
+    }).filter(q => Object.values(q.RAW).some(v => v !== ""));
+    questKeadaan = "siap";
   } catch (err) {
-    console.error("Quest fetch fallback:", err);
-    quests = FALLBACK_QUESTS.slice();
+    console.error("Gagal muat sheet kedua:", err);
+    quests = [];
+    questKeadaan = "gagal";
   }
   renderQuests();
 }
