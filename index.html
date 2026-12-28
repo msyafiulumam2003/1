@@ -163,7 +163,7 @@ tbody tr:hover { background:#00aaff12; }
 .spin-winner-label { font:.65rem 'Orbitron'; color:#75a9c8; letter-spacing:.14em; }
 .spin-winner-name { margin-top:6px; font:900 clamp(1.2rem,3vw,1.9rem) 'Orbitron'; color:white; text-shadow:0 0 16px #00cfff; }
 .spin-winner-sub { margin-top:4px; font:.72rem 'Orbitron'; color:var(--cyan); }
-.spin-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.spin-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 #btn-spin { flex:1 1 160px; padding:13px 18px; background:#07365e; border-color:var(--cyan); color:white; font-size:.8rem; }
 .removed-box { padding:14px; background:#03101e; border:1px solid #123e5c; }
 .removed-title { font:.65rem 'Orbitron'; color:#8cc8e6; margin-bottom:10px; }
@@ -567,6 +567,7 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
         <div id="wc-setup" class="wc-setup" hidden>
           <div class="spin-meta" id="wc-pick-meta">PILIH MANUAL: 0 PEMAIN (MIN 2)</div>
           <div class="spin-actions" style="margin-top:10px;">
+            <input id="wc-search" type="search" placeholder="Cari nama pemain manual..." style="flex:1 1 210px;min-width:170px;">
             <button id="wc-pick-all" type="button">PILIH HASIL FILTER</button>
             <button id="wc-clear-pick" type="button">KOSONGKAN</button>
             <button id="wc-add-squad" type="button" hidden>+ TIM KOSONG</button>
@@ -647,8 +648,8 @@ const wcManualIds = new Set();
 let wcSquads = [];
 let wcActiveSquadIdx = 0;
 
-let wcBracket = null; // { rounds: [ [ { id, slots:[entryId|null, entryId|null], winner:0|1|null, side:'left'|'right' } ] ], champion: entryId|null }
-let wcSelectedMatch = null; // { r, m }
+let wcBracket = null;
+let wcSelectedMatch = null;
 let wcHistory = [];
 let wcBusy = false;
 
@@ -718,7 +719,7 @@ const SFX = {
 $("btn-test-sfx").onclick = () => { if (!sfxAktif) { sfxAktif = true; updateSfxLabel(); } SFX.window(true); };
 setInterval(() => SFX.glitch(), 7000);
 $("btn-sfx").onclick = () => { sfxAktif = !sfxAktif; updateSfxLabel(); if (sfxAktif) SFX.click(); };
-["sandi", "cari"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
+["sandi", "cari", "wc-search"].forEach(id => $(id)?.addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
 
 /* HELPERS */
 function bacaCSV(teks) {
@@ -946,7 +947,6 @@ function createBracketFromEntries(entries) {
   }
 
   const bracket = { rounds, champion:null };
-  // Propagate initial BYEs
   for (let ri=0;ri<rounds.length-1;ri++) {
     rounds[ri].forEach((match, mi) => {
       if (match.winner !== null) {
@@ -976,8 +976,19 @@ function saveWcHistory() {
   if (wcHistory.length > 50) wcHistory.shift();
 }
 
+function getFilteredManualPool() {
+  const q = ($("wc-search")?.value || "").trim().toLowerCase();
+  return filterBy("wc-class", "wc-rank").filter(s => {
+    if (!q) return true;
+    const rank = getRankInfo(s).rank.toLowerCase();
+    return (s.NAME || "").toLowerCase().includes(q)
+      || (s.CLASS || "").toLowerCase().includes(q)
+      || rank.includes(q);
+  });
+}
+
 function renderWcManualGrid() {
-  const filtered = filterBy("wc-class", "wc-rank");
+  const filtered = getFilteredManualPool();
   const isTeam = wcFormat === "team";
   $("wc-add-squad").hidden = !isTeam;
   $("wc-assign-selected").hidden = !isTeam;
@@ -986,16 +997,21 @@ function renderWcManualGrid() {
 
   const assigned = new Set(wcSquads.flatMap(q => q.members));
   const grid = $("wc-manual-grid"); grid.innerHTML = "";
+  const qText = ($("wc-search")?.value || "").trim();
   $("wc-pick-meta").textContent = isTeam
-    ? `PILIH MANUAL: ${wcManualIds.size} PEMAIN · TIM AKTIF: ${wcSquads[wcActiveSquadIdx]?.name || "TIM 1"}`
-    : `PILIH MANUAL: ${wcManualIds.size} PEMAIN (MIN 2)`;
+    ? `PILIH MANUAL: ${wcManualIds.size} PEMAIN · TAMPIL: ${filtered.length} · TIM AKTIF: ${wcSquads[wcActiveSquadIdx]?.name || "TIM 1"}`
+    : `PILIH MANUAL: ${wcManualIds.size} PEMAIN (MIN 2) · TAMPIL: ${filtered.length}`;
 
-  filtered.forEach(s => {
-    const sel = wcManualIds.has(s._id);
-    const inSq = isTeam && assigned.has(s._id);
-    const el = buat("div", `${s.NAME} [${getRankInfo(s).rank}]${inSq ? " ✓" : ""}`, grid, "pick-item" + (sel ? " selected" : ""));
-    el.onclick = () => { SFX.click(); sel ? wcManualIds.delete(s._id) : wcManualIds.add(s._id); renderWcManualGrid(); };
-  });
+  if (!filtered.length) {
+    buat("div", qText ? `Tidak ada pemain cocok dengan "${qText}".` : "Tidak ada pemain pada filter ini.", grid, "spin-winner-sub");
+  } else {
+    filtered.forEach(s => {
+      const sel = wcManualIds.has(s._id);
+      const inSq = isTeam && assigned.has(s._id);
+      const el = buat("div", `${s.NAME} [${getRankInfo(s).rank}]${inSq ? " ✓" : ""}`, grid, "pick-item" + (sel ? " selected" : ""));
+      el.onclick = () => { SFX.click(); sel ? wcManualIds.delete(s._id) : wcManualIds.add(s._id); renderWcManualGrid(); };
+    });
+  }
 
   if (isTeam) {
     ensureDefaultSquads();
@@ -1064,7 +1080,6 @@ function renderBracket() {
     $("hud-banner").textContent = `PERTANDINGAN AKTIF: ${getEntryTitle(id1)} VS ${getEntryTitle(id2)}`;
   }
 
-  // Build mirror DOM
   const mirror = $("bracket-mirror"); mirror.innerHTML = "";
   const rounds = wcBracket.rounds;
   const finalRoundIdx = rounds.length - 1;
@@ -1168,11 +1183,16 @@ function spinBracketMatch() {
 /* EVENTS */
 $("wc-class").onchange = () => { SFX.click(); renderWcManualGrid(); };
 $("wc-rank").onchange = () => { SFX.click(); renderWcManualGrid(); };
+$("wc-search").oninput = renderWcManualGrid;
 $("wc-format").onchange = () => { SFX.click(); wcFormat = $("wc-format").value; renderBracket(); };
 $("wc-mode-auto").onclick = () => { SFX.click(); wcMode = "auto"; renderBracket(); };
 $("wc-mode-manual").onclick = () => { SFX.click(); wcMode = "manual"; ensureDefaultSquads(); renderBracket(); };
-$("wc-pick-all").onclick = () => { SFX.click(); filterBy("wc-class","wc-rank").forEach(s => wcManualIds.add(s._id)); renderWcManualGrid(); };
-$("wc-clear-pick").onclick = () => { SFX.click(); wcManualIds.clear(); renderWcManualGrid(); };
+$("wc-pick-all").onclick = () => { SFX.click(); getFilteredManualPool().forEach(s => wcManualIds.add(s._id)); renderWcManualGrid(); };
+$("wc-clear-pick").onclick = () => {
+  SFX.click(); wcManualIds.clear();
+  if ($("wc-search")) $("wc-search").value = "";
+  renderWcManualGrid();
+};
 
 $("wc-add-squad").onclick = () => {
   SFX.click(); const n = wcSquads.length + 1;
@@ -1188,7 +1208,7 @@ $("wc-assign-selected").onclick = () => {
 };
 $("wc-auto-fill-squads").onclick = () => {
   SFX.click(); const size = getCustomTeamSize();
-  const pool = wcManualIds.size ? data.filter(s => wcManualIds.has(s._id)) : filterBy("wc-class","wc-rank");
+  const pool = wcManualIds.size ? data.filter(s => wcManualIds.has(s._id)) : getFilteredManualPool();
   wcSquads = buildAutoSquads(pool, size); wcActiveSquadIdx = 0; renderWcManualGrid();
 };
 
