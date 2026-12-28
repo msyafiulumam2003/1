@@ -164,9 +164,17 @@ tbody tr:hover { background:#00aaff12; }
 /* QUEST BOARD */
 #quest-panel { padding:22px 20px 12px; }
 .quest-top {
-  display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+  display:flex; flex-direction:column; gap:12px;
   padding:14px; margin-bottom:18px; background:#031222; border:1px solid #095b87;
 }
+.quest-top-row {
+  display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+}
+.quest-subbar {
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  padding-top:10px; border-top:1px solid #0b3f5e;
+}
+#q-url-input { flex:1 1 260px; min-width:200px; }
 .quest-tabs { display:flex; flex-wrap:wrap; gap:8px; }
 .quest-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
 .quest-card {
@@ -179,7 +187,7 @@ tbody tr:hover { background:#00aaff12; }
 .quest-badge.lvl-inter { border-color:#38c6ff; color:#8beaff; }
 .quest-badge.lvl-advanced { border-color:#ffd54a; color:#ffe999; }
 .quest-title { font:700 .95rem 'Orbitron'; color:white; }
-.quest-preview { color:#9ed8f2; font-size:.95rem; line-height:1.45; }
+.quest-preview { color:#9ed8f2; font-size:.95rem; line-height:1.45; word-break:break-word; }
 
 /* SPIN WHEEL */
 #spin-panel { padding:24px 20px 10px; }
@@ -295,7 +303,7 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 .bar { height:9px; margin-top:6px; padding:1px; background:#020b17; border:1px solid var(--border); }
 .bar i { display:block; height:100%; width:0; transition:width .85s ease; background:linear-gradient(90deg,#0066ff,#00cfff,#b4f5ff); box-shadow:0 0 12px #00bfff; }
 .notes-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
-.info { margin:0; padding:11px 13px; background:#04182b; border:1px solid var(--border); font-size:.95rem; line-height:1.4; }
+.info { margin:0; padding:11px 13px; background:#04182b; border:1px solid var(--border); font-size:.95rem; line-height:1.4; word-break:break-word; }
 .info b { display:block; margin-bottom:4px; color:#50dfff; font:.65rem 'Orbitron'; }
 .video-wrap { margin-top:14px; padding:10px; background:#031222; border:1px solid #087db7; box-shadow:0 0 16px #00aaff2a; }
 .video-label { margin-bottom:8px; color:#80dfff; font:.65rem 'Orbitron'; letter-spacing:.14em; }
@@ -389,21 +397,27 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 
       <div id="quest-panel" hidden>
         <div class="quest-top">
-          <div class="quest-tabs">
-            <button id="q-skill-all" type="button" class="active-mode">ALL QUEST</button>
-            <button id="q-skill-reading" type="button">READING</button>
-            <button id="q-skill-listening" type="button">LISTENING</button>
+          <div class="quest-top-row">
+            <div class="quest-tabs">
+              <button id="q-skill-all" type="button" class="active-mode">ALL QUEST</button>
+              <button id="q-skill-reading" type="button">READING</button>
+              <button id="q-skill-listening" type="button">LISTENING</button>
+            </div>
+            <div class="spin-filter-group">
+              <label>LEVEL
+                <select id="q-level">
+                  <option value="">ALL LEVEL</option>
+                  <option value="BEGINNER">BEGINNER</option>
+                  <option value="INTER">INTER</option>
+                  <option value="ADVANCED">ADVANCED</option>
+                </select>
+              </label>
+              <div class="spin-meta" id="q-count">0 QUEST</div>
+            </div>
           </div>
-          <div class="spin-filter-group">
-            <label>LEVEL
-              <select id="q-level">
-                <option value="">ALL LEVEL</option>
-                <option value="BEGINNER">BEGINNER</option>
-                <option value="INTER">INTER</option>
-                <option value="ADVANCED">ADVANCED</option>
-              </select>
-            </label>
-            <div class="spin-meta" id="q-count">0 QUEST</div>
+          <div class="quest-subbar">
+            <input id="q-url-input" type="text" placeholder="Auto-detect dari pubhtml (atau isi gid / link CSV sheet ke-2)...">
+            <button id="q-save-url" type="button">SYNC SHEET 2</button>
           </div>
         </div>
         <div id="quest-grid" class="quest-grid"></div>
@@ -546,13 +560,16 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 "use strict";
 
 const KATA_SANDI = "12345";
-const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
-const QUEST_SHEET_URL = ""; // Isi URL CSV publish sheet kedua (Quest) kamu
+const PUB_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub";
+const PUB_HTML_URL = PUB_BASE + "html";
+const SHEET_URL = `${PUB_BASE}?output=csv`;
+const QUEST_STORAGE_KEY = "THE_SECRET_QUEST_SHEET_URL";
+let QUEST_SHEET_URL = localStorage.getItem(QUEST_STORAGE_KEY) || "";
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
 const DURASI_BUKA = 900, DURASI_TUTUP = 700, SFX_MASTER = 0.85;
 const $ = id => document.getElementById(id);
 
-let data = [], quests = [], keadaan = "memuat", questKeadaan = "kosong", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
+let data = [], quests = [], keadaan = "memuat", questKeadaan = "memuat", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
 let questSkill = "ALL";
 
 /* SPIN STATE */
@@ -630,7 +647,7 @@ const SFX = {
 $("btn-test-sfx").onclick = () => { if (!sfxAktif) { sfxAktif = true; updateSfxLabel(); } SFX.window(true); };
 setInterval(() => SFX.glitch(), 7000);
 $("btn-sfx").onclick = () => { sfxAktif = !sfxAktif; updateSfxLabel(); if (sfxAktif) SFX.click(); };
-["sandi", "cari", "wc-search"].forEach(id => $(id)?.addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
+["sandi", "cari", "wc-search", "q-url-input"].forEach(id => $(id)?.addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
 
 /* HELPERS */
 function bacaCSV(teks) {
@@ -797,17 +814,19 @@ function normalizeSkill(sk) {
   const u = (sk || "READING").trim().toUpperCase();
   return u.includes("LIST") ? "LISTENING" : "READING";
 }
+function syncQuestUrlInput() {
+  if ($("q-url-input")) $("q-url-input").value = QUEST_SHEET_URL;
+}
 function renderQuests() {
+  syncQuestUrlInput();
   const lvl = $("q-level").value;
   const list = quests.filter(q => (questSkill === "ALL" || q.SKILL === questSkill) && (!lvl || q.LEVEL === lvl));
   $("q-count").textContent = `${list.length} QUEST`;
   const grid = $("quest-grid"); grid.innerHTML = "";
   if (!list.length) {
-    const msg = questKeadaan === "belum_diatur"
-      ? "Isi QUEST_SHEET_URL dengan link CSV sheet kedua kamu."
-      : questKeadaan === "gagal"
-        ? "Gagal memuat data dari sheet kedua."
-        : "Tidak ada quest untuk filter ini.";
+    const msg = questKeadaan === "memuat"
+      ? "Memuat data Quest dari sheet ke-2..."
+      : "Belum ada quest tampil. Cek apakah tab ke-2 sudah ter-publish atau isi gid / link CSV di atas.";
     buat("div",msg,grid,"spin-winner-sub");
     return;
   }
@@ -817,7 +836,7 @@ function renderQuests() {
     buat("span",q.SKILL,badges,"quest-badge");
     buat("span",q.LEVEL,badges,`quest-badge lvl-${q.LEVEL.toLowerCase()}`);
     buat("div",q.TITLE,card,"quest-title");
-    const preview = q.RAW?.PASSAGE || q.RAW?.TEXT || q.RAW?.SLIDE || q.RAW?.SOAL || q.RAW?.QUESTION || q.MEDIA || "-";
+    const preview = q.RAW?.PASSAGE || q.RAW?.TEXT || q.RAW?.SLIDE || q.RAW?.SOAL || q.RAW?.QUESTION || q.MEDIA || Object.values(q.RAW || {}).find(v => v) || "-";
     buat("div",preview,card,"quest-preview");
     const btn = buat("button","OPEN QUEST",card);
     btn.type = "button";
@@ -835,6 +854,15 @@ $("q-skill-all").onclick = () => setQuestSkill("ALL");
 $("q-skill-reading").onclick = () => setQuestSkill("READING");
 $("q-skill-listening").onclick = () => setQuestSkill("LISTENING");
 $("q-level").onchange = () => { SFX.click(); renderQuests(); };
+$("q-save-url").onclick = () => {
+  SFX.click();
+  const raw = ($("q-url-input")?.value || "").trim();
+  if (/^\d+$/.test(raw)) QUEST_SHEET_URL = `${PUB_BASE}?gid=${raw}&single=true&output=csv`;
+  else QUEST_SHEET_URL = raw;
+  if (QUEST_SHEET_URL) localStorage.setItem(QUEST_STORAGE_KEY, QUEST_SHEET_URL);
+  else localStorage.removeItem(QUEST_STORAGE_KEY);
+  muatQuests();
+};
 
 /* FILTER & SPIN */
 function isiSelectKelas(id) {
@@ -1158,7 +1186,7 @@ function tampilkan() {
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  else if (activeView === "quest") $("status").textContent = questKeadaan === "belum_diatur" ? "ISI QUEST_SHEET_URL DENGAN LINK CSV SHEET KEDUA." : "PILIH SKILL (READING / LISTENING) & LEVEL (BEGINNER / INTER / ADVANCED).";
+  else if (activeView === "quest") $("status").textContent = "PILIH SKILL (READING / LISTENING) & LEVEL (BEGINNER / INTER / ADVANCED).";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
@@ -1175,36 +1203,73 @@ $("kunci").onsubmit = e => {
 };
 $("cari").oninput = tampilkan;
 
-async function muatQuests() {
-  if (!QUEST_SHEET_URL.trim()) {
-    quests = [];
-    questKeadaan = "belum_diatur";
-    renderQuests();
-    return;
-  }
+function parseQuestRows(rows) {
+  const pos = rows.findIndex(r => r.some(c => c.trim() !== ""));
+  if (pos < 0) return [];
+  const cols = rows[pos].map(c => c.trim().toUpperCase());
+  return rows.slice(pos + 1).map((r, idx) => {
+    const o = Object.fromEntries(cols.map((k, i) => [k, (r[i] || "").trim()]));
+    const vals = Object.values(o).filter(Boolean);
+    const media = o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || vals.find(v => /^https?:\/\//i.test(v)) || "";
+    const skillSrc = o.SKILL || o.TYPE || o.CATEGORY || vals.find(v => /read|list/i.test(v)) || "";
+    const levelSrc = o.LEVEL || o.LVL || o.TIER || vals.find(v => /beg|int|adv/i.test(v)) || "";
+    return {
+      SKILL: normalizeSkill(skillSrc),
+      LEVEL: normalizeLevel(levelSrc),
+      TITLE: o.TITLE || o.JUDUL || o.NAME || vals.find(v => !/^https?:\/\//i.test(v)) || `QUEST ${idx + 1}`,
+      MEDIA: media,
+      RAW: o
+    };
+  }).filter(q => Object.values(q.RAW).some(v => v !== ""));
+}
+
+async function discoverSecondSheetCsvUrl() {
   try {
-    const res = await fetch(QUEST_SHEET_URL);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const baris = bacaCSV(await res.text());
-    const pos = baris.findIndex(b => b.some(x => x.trim() !== ""));
-    if (pos < 0) throw new Error("Sheet kedua kosong.");
-    const kolom = baris[pos].map(x => x.trim().toUpperCase());
-    quests = baris.slice(pos+1).map((b, idx) => {
-      const o = Object.fromEntries(kolom.map((k,i) => [k, (b[i]||"").trim()]));
-      return {
-        SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
-        LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
-        TITLE: o.TITLE || o.JUDUL || o.NAME || `QUEST ${idx + 1}`,
-        MEDIA: o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || "",
-        RAW: o
-      };
-    }).filter(q => Object.values(q.RAW).some(v => v !== ""));
-    questKeadaan = "siap";
-  } catch (err) {
-    console.error("Gagal muat sheet kedua:", err);
-    quests = [];
-    questKeadaan = "gagal";
+    const res = await fetch(PUB_HTML_URL);
+    if (!res.ok) return "";
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const tabs = [...doc.querySelectorAll("#sheet-menu li a, ul.waffle-tabs a, a[href*='gid=']")];
+    const items = tabs.map(a => {
+      const m = (a.getAttribute("href") || "").match(/gid=(\d+)/);
+      return { name: (a.textContent || "").trim().toUpperCase(), gid: m ? m[1] : "" };
+    }).filter(x => x.gid);
+    const chosen = items.find(x => x.name.includes("QUEST")) || items[1];
+    return chosen ? `${PUB_BASE}?gid=${chosen.gid}&single=true&output=csv` : "";
+  } catch { return ""; }
+}
+
+async function muatQuests() {
+  questKeadaan = "memuat";
+  renderQuests();
+  let autoUrl = "";
+  if (!QUEST_SHEET_URL.trim()) autoUrl = await discoverSecondSheetCsvUrl();
+  const candidates = [QUEST_SHEET_URL, autoUrl, PUB_HTML_URL].filter(Boolean);
+
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const text = await res.text();
+      let rows = [];
+      if (text.trim().startsWith("<")) {
+        const doc = new DOMParser().parseFromString(text, "text/html");
+        const tables = [...doc.querySelectorAll("table")];
+        const target = tables[1] || tables[0];
+        if (target) rows = [...target.querySelectorAll("tr")].map(tr => [...tr.children].map(td => td.textContent.trim()));
+      } else {
+        rows = bacaCSV(text);
+      }
+      const parsed = parseQuestRows(rows);
+      if (parsed.length) {
+        quests = parsed; questKeadaan = "siap"; renderQuests(); return;
+      }
+    } catch (err) {
+      console.warn("Quest source gagal:", url, err);
+    }
   }
+  quests = [];
+  questKeadaan = "gagal";
   renderQuests();
 }
 
