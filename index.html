@@ -120,6 +120,23 @@ input:focus, select:focus { border-color:var(--cyan); box-shadow:0 0 12px #00cff
 h1 { margin:0; font:900 clamp(2rem,6vw,3.7rem) 'Orbitron'; color:white; letter-spacing:.13em; text-shadow:0 0 20px #00aaff,0 0 45px #0066ff; }
 .subtitle { color:#6daed0; font:.75rem 'Orbitron'; letter-spacing:.2em; }
 
+/* BIG QUEST BUTTON UNDER HERO */
+.hero-quest-wrap { margin-top:18px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+.btn-quest-hero {
+  padding:15px 38px;
+  font-size:.95rem;
+  letter-spacing:.2em;
+  color:white;
+  background:linear-gradient(135deg,#08477a,#04233f);
+  border:1.5px solid var(--cyan);
+  box-shadow:0 0 24px #00cfff66, inset 0 0 14px #00cfff33;
+}
+.btn-quest-hero:hover, .btn-quest-hero.active-quest {
+  background:linear-gradient(135deg,#0c67ad,#073c69);
+  box-shadow:0 0 34px #00cfffcc, 0 0 12px #ffd54a88;
+  border-color:#ffd54a;
+}
+
 .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:26px; }
 .stat-card { background:linear-gradient(135deg,#082440,#041324); border:1px solid #096b9d; padding:20px; }
 .stat-label { font:.65rem 'Orbitron'; color:#75a9c8; margin-bottom:12px; }
@@ -144,6 +161,26 @@ tbody tr:hover { background:#00aaff12; }
 .td-stat { color:#55e2ff; font-family:'Orbitron'; font-size:.8rem; }
 .td-note { max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #status { padding:14px 20px 22px; text-align:center; color:#64b9dc; font:.7rem 'Orbitron'; }
+
+/* QUEST BOARD */
+#quest-panel { padding:22px 20px 12px; }
+.quest-top {
+  display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+  padding:14px; margin-bottom:18px; background:#031222; border:1px solid #095b87;
+}
+.quest-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+.quest-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.quest-card {
+  padding:16px; background:linear-gradient(145deg,#06203a,#03101e);
+  border:1px solid #136899; display:flex; flex-direction:column; gap:10px;
+}
+.quest-badges { display:flex; gap:8px; flex-wrap:wrap; font:.62rem 'Orbitron'; }
+.quest-badge { padding:3px 8px; background:#053154; border:1px solid var(--blue); color:var(--cyan); }
+.quest-badge.lvl-beginner { border-color:#5dff9b; color:#8effba; }
+.quest-badge.lvl-inter { border-color:#38c6ff; color:#8beaff; }
+.quest-badge.lvl-advanced { border-color:#ffd54a; color:#ffe999; }
+.quest-title { font:700 .95rem 'Orbitron'; color:white; }
+.quest-preview { color:#9ed8f2; font-size:.95rem; line-height:1.45; }
 
 /* SPIN WHEEL */
 #spin-panel { padding:24px 20px 10px; }
@@ -203,198 +240,49 @@ tbody tr:hover { background:#00aaff12; }
 
 /* MIRROR BRACKET BOARD */
 .bracket-shell {
-  position:relative;
-  overflow-x:auto;
-  padding:20px 14px;
+  position:relative; overflow-x:auto; padding:20px 14px;
   background:
     radial-gradient(circle at 50% 50%, #09355e55 0%, #020b17 72%),
     repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 28px),
     repeating-linear-gradient(90deg,#00cfff08 0 1px,transparent 1px 28px);
   border:1px solid #0e6394;
 }
-
-.bracket-mirror {
-  display:grid;
-  grid-template-columns:minmax(500px,1fr) 150px minmax(500px,1fr);
-  gap:14px;
-  align-items:stretch;
-  min-width:1180px;
-}
-
-.bracket-half {
-  display:flex;
-  gap:16px;
-  align-items:stretch;
-}
+.bracket-mirror { display:grid; grid-template-columns:minmax(500px,1fr) 150px minmax(500px,1fr); gap:14px; align-items:stretch; min-width:1180px; }
+.bracket-half { display:flex; gap:16px; align-items:stretch; }
 .bracket-half.right { flex-direction:row-reverse; }
-
-.bracket-round {
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-around;
-  gap:10px;
-}
-
-.round-title {
-  text-align:center;
-  font:.62rem 'Orbitron';
-  color:#7edfff;
-  letter-spacing:.12em;
-  margin-bottom:6px;
-  padding:4px 6px;
-  background:#041a30;
-  border:1px solid #0d547c;
-}
-
-.match-pair {
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  padding:6px;
-  border-radius:4px;
-}
-
-/* Connector lines */
-.bracket-half.left .match-pair::after {
-  content:"";
-  position:absolute;
-  top:22%; bottom:22%; right:-12px;
-  width:12px;
-  border-top:2px solid #1d6f9e;
-  border-right:2px solid #1d6f9e;
-  border-bottom:2px solid #1d6f9e;
-  pointer-events:none;
-}
-.bracket-half.right .match-pair::after {
-  content:"";
-  position:absolute;
-  top:22%; bottom:22%; left:-12px;
-  width:12px;
-  border-top:2px solid #1d6f9e;
-  border-left:2px solid #1d6f9e;
-  border-bottom:2px solid #1d6f9e;
-  pointer-events:none;
-}
-
-.match-pair.has-winner::after {
-  border-color:var(--win);
-  box-shadow:0 0 12px #5dff9b99, inset 0 0 8px #5dff9b55;
-  animation:line-pulse 1.4s ease-in-out infinite;
-}
-
-@keyframes line-pulse {
-  0%,100% { filter:drop-shadow(0 0 4px #5dff9b); }
-  50% { filter:drop-shadow(0 0 14px #8beaff); }
-}
-
-.slot-card {
-  position:relative;
-  padding:7px 9px;
-  background:#04192e;
-  border:1.5px solid #17608a;
-  cursor:pointer;
-  transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease, border-color .3s ease, box-shadow .3s ease, filter .3s ease;
-}
+.bracket-round { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:10px; }
+.round-title { text-align:center; font:.62rem 'Orbitron'; color:#7edfff; letter-spacing:.12em; margin-bottom:6px; padding:4px 6px; background:#041a30; border:1px solid #0d547c; }
+.match-pair { position:relative; display:flex; flex-direction:column; gap:6px; padding:6px; border-radius:4px; }
+.bracket-half.left .match-pair::after { content:""; position:absolute; top:22%; bottom:22%; right:-12px; width:12px; border-top:2px solid #1d6f9e; border-right:2px solid #1d6f9e; border-bottom:2px solid #1d6f9e; pointer-events:none; }
+.bracket-half.right .match-pair::after { content:""; position:absolute; top:22%; bottom:22%; left:-12px; width:12px; border-top:2px solid #1d6f9e; border-left:2px solid #1d6f9e; border-bottom:2px solid #1d6f9e; pointer-events:none; }
+.match-pair.has-winner::after { border-color:var(--win); box-shadow:0 0 12px #5dff9b99, inset 0 0 8px #5dff9b55; animation:line-pulse 1.4s ease-in-out infinite; }
+@keyframes line-pulse { 0%,100% { filter:drop-shadow(0 0 4px #5dff9b); } 50% { filter:drop-shadow(0 0 14px #8beaff); } }
+.slot-card { position:relative; padding:7px 9px; background:#04192e; border:1.5px solid #17608a; cursor:pointer; transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease, border-color .3s ease, box-shadow .3s ease, filter .3s ease; }
 .slot-card:hover { border-color:var(--cyan); }
-.slot-card.active-match {
-  border-color:#ffd54a;
-  box-shadow:0 0 14px #ffd54a66;
-}
-.slot-card.winner {
-  border-color:var(--win);
-  background:linear-gradient(90deg,#083629,#0b5642);
-  box-shadow:0 0 18px #5dff9b88;
-  animation:advance-left .55s cubic-bezier(.22,1,.36,1) both;
-}
-.bracket-half.right .slot-card.winner {
-  animation:advance-right .55s cubic-bezier(.22,1,.36,1) both;
-}
-@keyframes advance-left {
-  0% { transform:translateX(-14px) scale(.96); }
-  65% { transform:translateX(8px) scale(1.04); }
-  100% { transform:translateX(0) scale(1); }
-}
-@keyframes advance-right {
-  0% { transform:translateX(14px) scale(.96); }
-  65% { transform:translateX(-8px) scale(1.04); }
-  100% { transform:translateX(0) scale(1); }
-}
-
-.slot-card.loser {
-  opacity:.32;
-  filter:grayscale(.85) brightness(.65);
-  border-color:var(--lose);
-  background:#230712;
-  transform:scale(.96);
-}
-.slot-card.loser::after {
-  content:"✕";
-  position:absolute;
-  top:4px; right:7px;
-  font:900 .85rem 'Orbitron';
-  color:#ff7b93;
-  text-shadow:0 0 8px #ff4d6d;
-}
-
+.slot-card.active-match { border-color:#ffd54a; box-shadow:0 0 14px #ffd54a66; }
+.slot-card.winner { border-color:var(--win); background:linear-gradient(90deg,#083629,#0b5642); box-shadow:0 0 18px #5dff9b88; animation:advance-left .55s cubic-bezier(.22,1,.36,1) both; }
+.bracket-half.right .slot-card.winner { animation:advance-right .55s cubic-bezier(.22,1,.36,1) both; }
+@keyframes advance-left { 0% { transform:translateX(-14px) scale(.96); } 65% { transform:translateX(8px) scale(1.04); } 100% { transform:translateX(0) scale(1); } }
+@keyframes advance-right { 0% { transform:translateX(14px) scale(.96); } 65% { transform:translateX(-8px) scale(1.04); } 100% { transform:translateX(0) scale(1); } }
+.slot-card.loser { opacity:.32; filter:grayscale(.85) brightness(.65); border-color:var(--lose); background:#230712; transform:scale(.96); }
+.slot-card.loser::after { content:"✕"; position:absolute; top:4px; right:7px; font:900 .85rem 'Orbitron'; color:#ff7b93; text-shadow:0 0 8px #ff4d6d; }
 .slot-name { font:700 .72rem 'Orbitron'; color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:18px; }
 .slot-sub { font:.66rem 'Rajdhani'; color:#86d8f7; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bracket-center { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; padding:12px 8px; }
+.trophy-badge { width:100%; text-align:center; padding:12px 8px; background:linear-gradient(180deg,#2c2105,#111d2d); border:1.5px solid #ffd54a; box-shadow:0 0 22px #ffd54a44; font:900 .85rem 'Orbitron'; color:#ffd54a; }
+.final-slot { width:100%; min-height:66px; display:flex; flex-direction:column; justify-content:center; }
+.champion-box { width:100%; text-align:center; padding:12px 8px; background:#073729; border:1.5px solid var(--win); box-shadow:0 0 24px #5dff9b66; font:900 .74rem 'Orbitron'; color:#b8ffd2; }
 
-/* CENTER TROPHY / FINAL */
-.bracket-center {
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
-  padding:12px 8px;
-}
-.trophy-badge {
-  width:100%;
-  text-align:center;
-  padding:12px 8px;
-  background:linear-gradient(180deg,#2c2105,#111d2d);
-  border:1.5px solid #ffd54a;
-  box-shadow:0 0 22px #ffd54a44;
-  font:900 .85rem 'Orbitron';
-  color:#ffd54a;
-}
-.final-slot {
-  width:100%;
-  min-height:66px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-.champion-box {
-  width:100%;
-  text-align:center;
-  padding:12px 8px;
-  background:#073729;
-  border:1.5px solid var(--win);
-  box-shadow:0 0 24px #5dff9b66;
-  font:900 .74rem 'Orbitron';
-  color:#b8ffd2;
-}
-
-/* STATUS DIALOG */
-dialog { width:min(460px,94vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
+/* STATUS & QUEST DIALOG */
+dialog { width:min(540px,95vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
 dialog::backdrop { background:#000814ed; backdrop-filter:blur(6px); }
 #kartu {
   position:relative; isolation:isolate; max-height:calc(94vh - 16px); overflow:auto; padding:22px;
   background:repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 5px), linear-gradient(135deg,#061b30,#020b19,#082b49);
   border:1px solid #20cfff; box-shadow:0 0 20px #00aaff55, 0 0 50px #007bff33, inset 0 0 35px #008cff22;
 }
-#garis {
-  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:0; height:0; opacity:0; z-index:20; pointer-events:none;
-  border-top:2px solid white; border-bottom:2px solid white; filter:drop-shadow(0 0 6px #00cfff) drop-shadow(0 0 16px #008cff);
-}
-#kartu::before {
-  content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
-  background:linear-gradient(transparent,#00cfff16 48%,#8beaff55 50%,#00cfff16 52%,transparent);
-  background-size:100% 200%; animation:hologram-scan 3s linear infinite;
-}
+#garis { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:0; height:0; opacity:0; z-index:20; pointer-events:none; border-top:2px solid white; border-bottom:2px solid white; filter:drop-shadow(0 0 6px #00cfff) drop-shadow(0 0 16px #008cff); }
+#kartu::before { content:""; position:absolute; inset:0; z-index:5; pointer-events:none; background:linear-gradient(transparent,#00cfff16 48%,#8beaff55 50%,#00cfff16 52%,transparent); background-size:100% 200%; animation:hologram-scan 3s linear infinite; }
 @keyframes hologram-scan { from { background-position:0 -100%; } to { background-position:0 200%; } }
 .win-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; color:#80eaff; font:.65rem 'Orbitron'; letter-spacing:.16em; }
 .win-top b { color:#b4f5ff; background:#053454; border:1px solid #00bfff; padding:4px 8px; }
@@ -410,6 +298,12 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 .notes-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
 .info { margin:0; padding:11px 13px; background:#04182b; border:1px solid var(--border); font-size:.95rem; line-height:1.4; }
 .info b { display:block; margin-bottom:4px; color:#50dfff; font:.65rem 'Orbitron'; }
+.video-wrap { margin-top:14px; padding:10px; background:#031222; border:1px solid #087db7; box-shadow:0 0 16px #00aaff2a; }
+.video-label { margin-bottom:8px; color:#80dfff; font:.65rem 'Orbitron'; letter-spacing:.14em; }
+.video-frame { display:block; width:100%; aspect-ratio:16/9; border:1px solid #20cfff; background:#020b17; }
+.quest-opts { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.quest-opt { text-align:left; font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:600; }
+.quest-result { margin-top:12px; padding:10px 12px; border:1px solid var(--border); font:.75rem 'Orbitron'; }
 #tutup { width:100%; margin-top:16px; padding:12px; color:#b8f1ff; background:#052744; border:1px solid #20caff; font:.75rem 'Orbitron'; }
 
 @media(max-width:860px) { .spin-stage, .wc-match-hud { grid-template-columns:1fr; } }
@@ -453,6 +347,9 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
       <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
       <h1>THE SECRET</h1>
       <p class="subtitle">PLAYER INFORMATION NETWORK</p>
+      <div class="hero-quest-wrap">
+        <button id="btn-hero-quest" class="btn-quest-hero" type="button">⚔ QUEST</button>
+      </div>
     </section>
 
     <section class="stats-grid">
@@ -472,12 +369,13 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 
     <section class="db-panel">
       <div class="db-toolbar">
-        <div class="db-title"><span>▶</span> PLAYER DATABASE</div>
+        <div class="db-title" id="panel-title"><span>▶</span> PLAYER DATABASE</div>
         <div class="db-controls">
           <input id="cari" type="search" placeholder="Search player...">
           <button id="mode-table" type="button" class="active-mode">TABLE VIEW</button>
           <button id="mode-spin" type="button">SPIN WHEEL</button>
           <button id="mode-wc" type="button">WORLD CUP</button>
+          <button id="mode-quest" type="button">QUEST</button>
         </div>
       </div>
 
@@ -491,6 +389,28 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
           </thead>
           <tbody id="daftar"></tbody>
         </table>
+      </div>
+
+      <div id="quest-panel" hidden>
+        <div class="quest-top">
+          <div class="quest-tabs">
+            <button id="q-skill-all" type="button" class="active-mode">ALL QUEST</button>
+            <button id="q-skill-reading" type="button">READING</button>
+            <button id="q-skill-listening" type="button">LISTENING</button>
+          </div>
+          <div class="spin-filter-group">
+            <label>LEVEL
+              <select id="q-level">
+                <option value="">ALL LEVEL</option>
+                <option value="BEGINNER">BEGINNER</option>
+                <option value="INTER">INTER</option>
+                <option value="ADVANCED">ADVANCED</option>
+              </select>
+            </label>
+            <div class="spin-meta" id="q-count">0 QUEST</div>
+          </div>
+        </div>
+        <div id="quest-grid" class="quest-grid"></div>
       </div>
 
       <div id="spin-panel" hidden>
@@ -615,9 +535,9 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 <dialog id="jendela">
   <div id="garis"></div>
   <div id="kartu">
-    <div class="win-top"><span>PLAYER DOSSIER</span><b>ACTIVE</b></div>
-    <h3>STATUS WINDOW</h3>
-    <div class="kepala">
+    <div class="win-top"><span id="win-tag">PLAYER DOSSIER</span><b>ACTIVE</b></div>
+    <h3 id="win-title">STATUS WINDOW</h3>
+    <div class="kepala" id="win-kepala">
       <div><div id="nama"></div><div id="kelas"></div></div>
       <div class="kotakrank"><span>RANK</span><div id="rank"></div></div>
     </div>
@@ -631,27 +551,31 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 
 const KATA_SANDI = "12345";
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub?output=csv";
+const QUEST_URL = ""; // Opsional: isi URL CSV tab QUEST dari Google Sheets kamu
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
 const DURASI_BUKA = 900, DURASI_TUTUP = 700, SFX_MASTER = 0.85;
 const $ = id => document.getElementById(id);
 
-let data = [], keadaan = "memuat", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
+let data = [], quests = [], keadaan = "memuat", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
+let questSkill = "ALL";
+
+const FALLBACK_QUESTS = [
+  { SKILL:"READING", LEVEL:"BEGINNER", TITLE:"Daily Routine Passage", PASSAGE:"Ahmad wakes up at 5:00 AM, studies for two hours, and prepares for class.", QUESTION:"What time does Ahmad wake up?", A:"5:00 AM", B:"6:00 AM", C:"7:00 AM", D:"8:00 AM", ANSWER:"A", MEDIA:"" },
+  { SKILL:"READING", LEVEL:"INTER", TITLE:"Digital Libraries", PASSAGE:"Online archives expand access to rare manuscripts, yet verification remains essential.", QUESTION:"What remains essential for online archives?", A:"Speed", B:"Verification", C:"Advertising", D:"Color", ANSWER:"B", MEDIA:"" },
+  { SKILL:"READING", LEVEL:"ADVANCED", TITLE:"Epistemology & Method", PASSAGE:"Empirical observation constrains speculation, while coherent frameworks interpret anomalies.", QUESTION:"How does empirical observation function?", A:"It replaces theory", B:"It constrains speculation", C:"It ignores anomalies", D:"It removes debate", ANSWER:"B", MEDIA:"" },
+  { SKILL:"LISTENING", LEVEL:"BEGINNER", TITLE:"Classroom Announcement", PASSAGE:"Audio note: Please bring your notebook to room 2B at 8:00 AM.", QUESTION:"Which room is mentioned?", A:"Room 1A", B:"Room 2B", C:"Room 3C", D:"Hall A", ANSWER:"B", MEDIA:"" },
+  { SKILL:"LISTENING", LEVEL:"INTER", TITLE:"Lecture Recap", PASSAGE:"Audio note: The speaker emphasizes consistent review over last-minute cramming.", QUESTION:"What does the speaker recommend?", A:"Cramming", B:"Skipping notes", C:"Consistent review", D:"Audio only", ANSWER:"C", MEDIA:"" },
+  { SKILL:"LISTENING", LEVEL:"ADVANCED", TITLE:"Debate Summary", PASSAGE:"Audio note: Although both sides cite precedent, their premises diverge sharply.", QUESTION:"Where do the two sides differ most?", A:"Premises", B:"Attendance", C:"Duration", D:"Language", ANSWER:"A", MEDIA:"" }
+];
 
 /* SPIN STATE */
 const removedIds = new Set();
 let wheelAngle = 0, spinning = false, lastWinner = null, lastTickSegment = -1;
 
 /* WORLD CUP BRACKET STATE */
-let wcMode = "auto";
-let wcFormat = "solo";
+let wcMode = "auto", wcFormat = "solo";
 const wcManualIds = new Set();
-let wcSquads = [];
-let wcActiveSquadIdx = 0;
-
-let wcBracket = null;
-let wcSelectedMatch = null;
-let wcHistory = [];
-let wcBusy = false;
+let wcSquads = [], wcActiveSquadIdx = 0, wcBracket = null, wcSelectedMatch = null, wcHistory = [], wcBusy = false;
 
 /* SFX ENGINE */
 let audioCtx = null, audioOut = null, sfxAktif = true, mp3Ready = false;
@@ -737,6 +661,24 @@ function buat(tag, teks, induk, kelas="") { const el = document.createElement(ta
 function shuffle(arr) { const a = arr.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function getPlayer(id) { return data.find(s => s._id === id) || null; }
 
+function getYouTubeEmbedUrl(rawUrl) {
+  const url = (rawUrl || "").trim();
+  if (!url) return "";
+  try {
+    const u = new URL(url);
+    let id = "";
+    if (u.hostname.includes("youtu.be")) id = u.pathname.replace("/", "");
+    else if (u.hostname.includes("youtube.com")) {
+      if (u.pathname.startsWith("/embed/")) id = u.pathname.split("/embed/")[1];
+      else if (u.pathname.startsWith("/shorts/")) id = u.pathname.split("/shorts/")[1];
+      else id = u.searchParams.get("v") || "";
+    }
+    id = id.split(/[?&/]/)[0];
+    if (!id) return "";
+    return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1`;
+  } catch { return ""; }
+}
+
 const RANK = [[90,"S","#ffd54a"],[80,"A","#5dff9b"],[60,"B","#38c6ff"],[40,"C","#c79bff"],[20,"D","#ff9f4a"],[0,"E","#ff6b6b"]];
 function getRankInfo(s) {
   let total = 0;
@@ -746,7 +688,7 @@ function getRankInfo(s) {
   return { avg, rank, color };
 }
 
-/* STATUS WINDOW */
+/* STATUS & QUEST DIALOG */
 function animasikan(arah, durasi) {
   animasi.forEach(a => a.cancel());
   const opsi = { duration:durasi, direction:arah, fill:"both" }, penuh = "calc(100% - 16px)", e = "ease-in-out";
@@ -764,13 +706,23 @@ function animasikan(arah, durasi) {
   ], opsi);
   animasi = [garis, kartu]; return kartu;
 }
-function tutupStatus() { if (sedangMenutup || !$("jendela").open) return; sedangMenutup = true; SFX.window(false); animasikan("reverse", DURASI_TUTUP).onfinish = () => $("jendela").close(); }
+function tutupStatus() {
+  if (sedangMenutup || !$("jendela").open) return;
+  sedangMenutup = true;
+  $("jendela").querySelectorAll("iframe").forEach(f => { f.src = ""; });
+  $("jendela").querySelectorAll("video, audio").forEach(m => { m.pause(); m.currentTime = 0; });
+  SFX.window(false);
+  animasikan("reverse", DURASI_TUTUP).onfinish = () => $("jendela").close();
+}
 $("tutup").onclick = tutupStatus;
 $("jendela").addEventListener("cancel", e => { e.preventDefault(); tutupStatus(); });
 $("jendela").addEventListener("close", () => { animasi.forEach(a => a.cancel()); sedangMenutup = false; });
 
 function bukaStatus(s) {
   if (!s) return; SFX.window(true);
+  $("win-tag").textContent = "PLAYER DOSSIER";
+  $("win-title").textContent = "STATUS WINDOW";
+  $("win-kepala").hidden = false;
   $("nama").textContent = "Name: " + (s.NAME || "-");
   $("kelas").textContent = "Class: " + (s.CLASS || "-");
   const detail = $("detail"); detail.innerHTML = "";
@@ -784,10 +736,136 @@ function bukaStatus(s) {
   $("rank").textContent = info.rank; $("rank").style.setProperty("--warna", info.color);
   const grid = buat("div","",detail,"notes-grid");
   [["STRENGTH",s.STRENGTH||s.STRENGHT],["WEAKNESS",s.WEAKNESS]].forEach(([t,v]) => { const p = buat("p","",grid,"info"); buat("b",t,p); p.append(v||"-"); });
+  const embedUrl = getYouTubeEmbedUrl(s.VIDEO_URL || s.VIDEO_YOUTUBE || s.VIDEO);
+  if (embedUrl) {
+    const wrap = buat("div","",detail,"video-wrap");
+    buat("div","SYSTEM VIDEO FEED",wrap,"video-label");
+    const iframe = document.createElement("iframe");
+    iframe.className = "video-frame"; iframe.src = embedUrl;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true; wrap.appendChild(iframe);
+  }
   sedangMenutup = false;
   if (!$("jendela").open) $("jendela").showModal();
   $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
 }
+
+function bukaQuest(q) {
+  if (!q) return; SFX.window(true);
+  $("win-tag").textContent = `${q.SKILL} · ${q.LEVEL}`;
+  $("win-title").textContent = q.TITLE || "QUEST MISSION";
+  $("win-kepala").hidden = true;
+  const detail = $("detail"); detail.innerHTML = "";
+
+  const media = (q.MEDIA || "").trim();
+  const embedUrl = getYouTubeEmbedUrl(media);
+  if (embedUrl) {
+    const wrap = buat("div","",detail,"video-wrap");
+    buat("div","LISTENING FEED",wrap,"video-label");
+    const iframe = document.createElement("iframe");
+    iframe.className = "video-frame"; iframe.src = embedUrl;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true; wrap.appendChild(iframe);
+  } else if (/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(media)) {
+    const wrap = buat("div","",detail,"video-wrap");
+    buat("div","AUDIO FEED",wrap,"video-label");
+    const audio = document.createElement("audio");
+    audio.controls = true; audio.src = media; audio.style.width = "100%";
+    wrap.appendChild(audio);
+  }
+
+  const passageBox = buat("p","",detail,"info");
+  passageBox.style.marginTop = "12px";
+  buat("b", q.SKILL === "LISTENING" ? "TRANSCRIPT / NOTES" : "READING PASSAGE", passageBox);
+  passageBox.append(q.PASSAGE || "-");
+
+  if (q.QUESTION) {
+    const qBox = buat("p","",detail,"info");
+    qBox.style.marginTop = "12px";
+    buat("b","QUESTION",qBox);
+    qBox.append(q.QUESTION);
+
+    const opts = buat("div","",detail,"quest-opts");
+    const resBox = buat("div","",detail,"quest-result");
+    resBox.hidden = true;
+
+    [["A",q.A],["B",q.B],["C",q.C],["D",q.D]].forEach(([code,txt]) => {
+      if (!txt) return;
+      const btn = buat("button", `${code}. ${txt}`, opts, "quest-opt");
+      btn.type = "button";
+      btn.onclick = () => {
+        resBox.hidden = false;
+        const key = (q.ANSWER || "").trim().toUpperCase();
+        if (!key) {
+          SFX.click();
+          resBox.style.borderColor = "#38c6ff";
+          resBox.style.color = "#8beaff";
+          resBox.textContent = `JAWABAN TERPILIH: ${code}`;
+          return;
+        }
+        if (code === key) {
+          SFX.access();
+          resBox.style.borderColor = "var(--win)";
+          resBox.style.color = "var(--win)";
+          resBox.textContent = `QUEST CLEAR! (${code} BENAR)`;
+        } else {
+          SFX.error();
+          resBox.style.borderColor = "var(--lose)";
+          resBox.style.color = "#ff8fa3";
+          resBox.textContent = `FAILED — KUNCI: ${key}`;
+        }
+      };
+    });
+  }
+
+  sedangMenutup = false;
+  if (!$("jendela").open) $("jendela").showModal();
+  $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
+}
+
+/* QUEST BOARD */
+function normalizeLevel(lvl) {
+  const u = (lvl || "BEGINNER").trim().toUpperCase();
+  if (u.startsWith("ADV")) return "ADVANCED";
+  if (u.startsWith("INT")) return "INTER";
+  return "BEGINNER";
+}
+function normalizeSkill(sk) {
+  const u = (sk || "READING").trim().toUpperCase();
+  return u.includes("LIST") ? "LISTENING" : "READING";
+}
+function renderQuests() {
+  const lvl = $("q-level").value;
+  const list = quests.filter(q => (questSkill === "ALL" || q.SKILL === questSkill) && (!lvl || q.LEVEL === lvl));
+  $("q-count").textContent = `${list.length} QUEST`;
+  const grid = $("quest-grid"); grid.innerHTML = "";
+  if (!list.length) {
+    buat("div","Tidak ada quest untuk filter ini.",grid,"spin-winner-sub");
+    return;
+  }
+  list.forEach(q => {
+    const card = buat("div","",grid,"quest-card");
+    const badges = buat("div","",card,"quest-badges");
+    buat("span",q.SKILL,badges,"quest-badge");
+    buat("span",q.LEVEL,badges,`quest-badge lvl-${q.LEVEL.toLowerCase()}`);
+    buat("div",q.TITLE || "UNTITLED QUEST",card,"quest-title");
+    buat("div",q.PASSAGE || q.QUESTION || "-",card,"quest-preview");
+    const btn = buat("button","START QUEST",card);
+    btn.type = "button";
+    btn.onclick = () => bukaQuest(q);
+  });
+}
+function setQuestSkill(sk) {
+  SFX.click(); questSkill = sk;
+  $("q-skill-all").classList.toggle("active-mode", sk === "ALL");
+  $("q-skill-reading").classList.toggle("active-mode", sk === "READING");
+  $("q-skill-listening").classList.toggle("active-mode", sk === "LISTENING");
+  renderQuests();
+}
+$("q-skill-all").onclick = () => setQuestSkill("ALL");
+$("q-skill-reading").onclick = () => setQuestSkill("READING");
+$("q-skill-listening").onclick = () => setQuestSkill("LISTENING");
+$("q-level").onchange = () => { SFX.click(); renderQuests(); };
 
 /* FILTER & SPIN */
 function isiSelectKelas(id) {
@@ -876,22 +954,16 @@ $("btn-restore-all").onclick = () => { SFX.click(); getFilteredPool().removed.fo
 function getCustomTeamSize() {
   const raw = parseInt($("wc-team-size").value, 10);
   const size = Number.isFinite(raw) ? Math.min(20, Math.max(2, raw)) : 5;
-  $("wc-team-size").value = size;
-  $("wc-team-size-label").textContent = `${size}v${size}`;
+  $("wc-team-size").value = size; $("wc-team-size-label").textContent = `${size}v${size}`;
   return size;
 }
 $("wc-team-size").oninput = () => {
   const raw = parseInt($("wc-team-size").value, 10);
-  if (Number.isFinite(raw)) {
-    const c = Math.min(20, Math.max(2, raw));
-    $("wc-team-size-label").textContent = `${c}v${c}`;
-  }
+  if (Number.isFinite(raw)) { const c = Math.min(20, Math.max(2, raw)); $("wc-team-size-label").textContent = `${c}v${c}`; }
 };
-
 function getSquad(id) { return wcSquads.find(q => q.id === id) || null; }
 function getEntryTitle(id) {
-  if (!id) return "TBD";
-  if (id === "__BYE__") return "BYE";
+  if (!id) return "TBD"; if (id === "__BYE__") return "BYE";
   if (wcFormat === "team") return getSquad(id)?.name || "TIM";
   return getPlayer(id)?.NAME || "-";
 }
@@ -904,36 +976,23 @@ function getEntrySub(id) {
     return `${sq.members.length}p · ${avg}%`;
   }
   const p = getPlayer(id); if (!p) return "";
-  const info = getRankInfo(p);
-  return `${p.CLASS||"-"} · ${info.rank}`;
+  const info = getRankInfo(p); return `${p.CLASS||"-"} · ${info.rank}`;
 }
 function ensureDefaultSquads() {
-  if (!wcSquads.length) {
-    wcSquads = [{ id:"SQ-1", name:"TIM 1", members:[] }, { id:"SQ-2", name:"TIM 2", members:[] }];
-    wcActiveSquadIdx = 0;
-  }
+  if (!wcSquads.length) { wcSquads = [{ id:"SQ-1", name:"TIM 1", members:[] }, { id:"SQ-2", name:"TIM 2", members:[] }]; wcActiveSquadIdx = 0; }
 }
 function buildAutoSquads(pool, size) {
   const sh = shuffle(pool), squads = [];
   for (let i=0;i<sh.length;i+=size) squads.push({ id:`SQ-${squads.length+1}`, name:`TIM ${squads.length+1}`, members:sh.slice(i,i+size).map(p=>p._id) });
   return squads;
 }
-
 function createBracketFromEntries(entries) {
-  let size = 2;
-  while (size < entries.length) size *= 2;
-  const padded = entries.slice();
-  while (padded.length < size) padded.push("__BYE__");
-
-  const rounds = [];
-  let count = size / 2;
-  let r = 0;
+  let size = 2; while (size < entries.length) size *= 2;
+  const padded = entries.slice(); while (padded.length < size) padded.push("__BYE__");
+  const rounds = []; let count = size / 2, r = 0;
   while (count >= 1) {
     const matches = [];
-    for (let m=0;m<count;m++) {
-      const side = count === 1 ? "final" : (m < count / 2 ? "left" : "right");
-      matches.push({ slots:[null, null], winner:null, side });
-    }
+    for (let m=0;m<count;m++) matches.push({ slots:[null, null], winner:null, side: count === 1 ? "final" : (m < count / 2 ? "left" : "right") });
     if (r === 0) {
       for (let m=0;m<count;m++) {
         matches[m].slots = [padded[m*2], padded[m*2+1]];
@@ -941,243 +1000,121 @@ function createBracketFromEntries(entries) {
         else if (padded[m*2] === "__BYE__" && padded[m*2+1] !== "__BYE__") matches[m].winner = 1;
       }
     }
-    rounds.push(matches);
-    count = Math.floor(count / 2);
-    r++;
+    rounds.push(matches); count = Math.floor(count / 2); r++;
   }
-
   const bracket = { rounds, champion:null };
-  for (let ri=0;ri<rounds.length-1;ri++) {
-    rounds[ri].forEach((match, mi) => {
-      if (match.winner !== null) {
-        const nextM = rounds[ri+1][Math.floor(mi/2)];
-        nextM.slots[mi % 2] = match.slots[match.winner];
-      }
-    });
-  }
+  for (let ri=0;ri<rounds.length-1;ri++) rounds[ri].forEach((match, mi) => { if (match.winner !== null) rounds[ri+1][Math.floor(mi/2)].slots[mi % 2] = match.slots[match.winner]; });
   return bracket;
 }
-
 function findNextPlayableMatch() {
   if (!wcBracket) return null;
-  for (let r=0;r<wcBracket.rounds.length;r++) {
-    for (let m=0;m<wcBracket.rounds[r].length;m++) {
-      const mt = wcBracket.rounds[r][m];
-      if (mt.winner === null && mt.slots[0] && mt.slots[1] && mt.slots[0] !== "__BYE__" && mt.slots[1] !== "__BYE__") {
-        return { r, m };
-      }
-    }
+  for (let r=0;r<wcBracket.rounds.length;r++) for (let m=0;m<wcBracket.rounds[r].length;m++) {
+    const mt = wcBracket.rounds[r][m];
+    if (mt.winner === null && mt.slots[0] && mt.slots[1] && mt.slots[0] !== "__BYE__" && mt.slots[1] !== "__BYE__") return { r, m };
   }
   return null;
 }
-
-function saveWcHistory() {
-  wcHistory.push(JSON.stringify({ wcFormat, wcSquads, wcBracket, wcSelectedMatch }));
-  if (wcHistory.length > 50) wcHistory.shift();
-}
-
+function saveWcHistory() { wcHistory.push(JSON.stringify({ wcFormat, wcSquads, wcBracket, wcSelectedMatch })); if (wcHistory.length > 50) wcHistory.shift(); }
 function getFilteredManualPool() {
   const q = ($("wc-search")?.value || "").trim().toLowerCase();
-  return filterBy("wc-class", "wc-rank").filter(s => {
-    if (!q) return true;
-    const rank = getRankInfo(s).rank.toLowerCase();
-    return (s.NAME || "").toLowerCase().includes(q)
-      || (s.CLASS || "").toLowerCase().includes(q)
-      || rank.includes(q);
-  });
+  return filterBy("wc-class", "wc-rank").filter(s => !q || (s.NAME||"").toLowerCase().includes(q) || (s.CLASS||"").toLowerCase().includes(q) || getRankInfo(s).rank.toLowerCase().includes(q));
 }
-
 function renderWcManualGrid() {
-  const filtered = getFilteredManualPool();
-  const isTeam = wcFormat === "team";
-  $("wc-add-squad").hidden = !isTeam;
-  $("wc-assign-selected").hidden = !isTeam;
-  $("wc-auto-fill-squads").hidden = !isTeam;
-  $("wc-squad-builder").hidden = !isTeam;
-
-  const assigned = new Set(wcSquads.flatMap(q => q.members));
-  const grid = $("wc-manual-grid"); grid.innerHTML = "";
+  const filtered = getFilteredManualPool(), isTeam = wcFormat === "team";
+  $("wc-add-squad").hidden = !isTeam; $("wc-assign-selected").hidden = !isTeam; $("wc-auto-fill-squads").hidden = !isTeam; $("wc-squad-builder").hidden = !isTeam;
+  const assigned = new Set(wcSquads.flatMap(q => q.members)), grid = $("wc-manual-grid"); grid.innerHTML = "";
   const qText = ($("wc-search")?.value || "").trim();
-  $("wc-pick-meta").textContent = isTeam
-    ? `PILIH MANUAL: ${wcManualIds.size} PEMAIN · TAMPIL: ${filtered.length} · TIM AKTIF: ${wcSquads[wcActiveSquadIdx]?.name || "TIM 1"}`
-    : `PILIH MANUAL: ${wcManualIds.size} PEMAIN (MIN 2) · TAMPIL: ${filtered.length}`;
-
-  if (!filtered.length) {
-    buat("div", qText ? `Tidak ada pemain cocok dengan "${qText}".` : "Tidak ada pemain pada filter ini.", grid, "spin-winner-sub");
-  } else {
-    filtered.forEach(s => {
-      const sel = wcManualIds.has(s._id);
-      const inSq = isTeam && assigned.has(s._id);
-      const el = buat("div", `${s.NAME} [${getRankInfo(s).rank}]${inSq ? " ✓" : ""}`, grid, "pick-item" + (sel ? " selected" : ""));
-      el.onclick = () => { SFX.click(); sel ? wcManualIds.delete(s._id) : wcManualIds.add(s._id); renderWcManualGrid(); };
-    });
-  }
-
+  $("wc-pick-meta").textContent = isTeam ? `PILIH MANUAL: ${wcManualIds.size} PEMAIN · TAMPIL: ${filtered.length} · TIM AKTIF: ${wcSquads[wcActiveSquadIdx]?.name || "TIM 1"}` : `PILIH MANUAL: ${wcManualIds.size} PEMAIN (MIN 2) · TAMPIL: ${filtered.length}`;
+  if (!filtered.length) buat("div", qText ? `Tidak ada pemain cocok dengan "${qText}".` : "Tidak ada pemain pada filter ini.", grid, "spin-winner-sub");
+  else filtered.forEach(s => {
+    const sel = wcManualIds.has(s._id), inSq = isTeam && assigned.has(s._id);
+    const el = buat("div", `${s.NAME} [${getRankInfo(s).rank}]${inSq ? " ✓" : ""}`, grid, "pick-item" + (sel ? " selected" : ""));
+    el.onclick = () => { SFX.click(); sel ? wcManualIds.delete(s._id) : wcManualIds.add(s._id); renderWcManualGrid(); };
+  });
   if (isTeam) {
-    ensureDefaultSquads();
-    const sb = $("wc-squad-builder"); sb.innerHTML = "";
+    ensureDefaultSquads(); const sb = $("wc-squad-builder"); sb.innerHTML = "";
     wcSquads.forEach((sq, idx) => {
-      const card = buat("div", "", sb, "squad-card");
-      card.style.borderColor = idx === wcActiveSquadIdx ? "#ffd54a" : "#155880";
-      const head = buat("div", "", card, "squad-head");
-      buat("span", `${sq.name} (${sq.members.length})`, head);
-      const b = buat("button", idx === wcActiveSquadIdx ? "AKTIF" : "PILIH", head);
-      b.type = "button"; b.onclick = () => { SFX.click(); wcActiveSquadIdx = idx; renderWcManualGrid(); };
-      const mw = buat("div", "", card, "squad-members");
-      sq.members.forEach(pid => {
-        const p = getPlayer(pid); if (!p) return;
-        const row = buat("div", "", mw, "squad-member");
-        buat("span", p.NAME, row);
-        const rm = buat("button", "✕", row); rm.type = "button";
-        rm.onclick = () => { SFX.click(); sq.members = sq.members.filter(x => x !== pid); renderWcManualGrid(); };
-      });
+      const card = buat("div","",sb,"squad-card"); card.style.borderColor = idx === wcActiveSquadIdx ? "#ffd54a" : "#155880";
+      const head = buat("div","",card,"squad-head"); buat("span",`${sq.name} (${sq.members.length})`,head);
+      const b = buat("button",idx === wcActiveSquadIdx ? "AKTIF" : "PILIH",head); b.type="button"; b.onclick = () => { SFX.click(); wcActiveSquadIdx = idx; renderWcManualGrid(); };
+      const mw = buat("div","",card,"squad-members");
+      sq.members.forEach(pid => { const p = getPlayer(pid); if (!p) return; const row = buat("div","",mw,"squad-member"); buat("span",p.NAME,row); const rm = buat("button","✕",row); rm.type="button"; rm.onclick = () => { SFX.click(); sq.members = sq.members.filter(x => x !== pid); renderWcManualGrid(); }; });
     });
   }
 }
-
 function renderBracket() {
-  const isTeam = wcFormat === "team";
-  $("wc-team-size-wrap").hidden = !isTeam;
-  getCustomTeamSize();
-  $("wc-setup").hidden = wcMode !== "manual";
-  $("wc-mode-auto").classList.toggle("active-mode", wcMode === "auto");
-  $("wc-mode-manual").classList.toggle("active-mode", wcMode === "manual");
+  const isTeam = wcFormat === "team"; $("wc-team-size-wrap").hidden = !isTeam; getCustomTeamSize();
+  $("wc-setup").hidden = wcMode !== "manual"; $("wc-mode-auto").classList.toggle("active-mode", wcMode === "auto"); $("wc-mode-manual").classList.toggle("active-mode", wcMode === "manual");
   $("wc-undo").disabled = !wcHistory.length || wcBusy;
   if (wcMode === "manual") renderWcManualGrid();
-
   const shell = $("bracket-shell"), hud = $("wc-hud");
   if (!wcBracket) { shell.hidden = true; hud.hidden = true; return; }
   shell.hidden = false; hud.hidden = false;
-
-  if (!wcSelectedMatch || wcBracket.rounds[wcSelectedMatch.r]?.[wcSelectedMatch.m]?.winner !== null) {
-    wcSelectedMatch = findNextPlayableMatch();
-  }
-
+  if (!wcSelectedMatch || wcBracket.rounds[wcSelectedMatch.r]?.[wcSelectedMatch.m]?.winner !== null) wcSelectedMatch = findNextPlayableMatch();
   const totalMatches = wcBracket.rounds.reduce((acc, rd) => acc + rd.length, 0);
   const doneMatches = wcBracket.rounds.reduce((acc, rd) => acc + rd.filter(mt => mt.winner !== null).length, 0);
-
   if (wcBracket.champion) {
-    $("hud-round").textContent = "JUARA PIALA DUNIA";
-    $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
-    $("hud-name-1").textContent = "🏆 " + getEntryTitle(wcBracket.champion);
-    $("hud-meta-1").textContent = getEntrySub(wcBracket.champion);
-    $("hud-name-2").textContent = "-";
-    $("hud-meta-2").textContent = "COMPLETED";
+    $("hud-round").textContent = "JUARA PIALA DUNIA"; $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
+    $("hud-name-1").textContent = "🏆 " + getEntryTitle(wcBracket.champion); $("hud-meta-1").textContent = getEntrySub(wcBracket.champion);
+    $("hud-name-2").textContent = "-"; $("hud-meta-2").textContent = "COMPLETED";
     $("hud-win-1").disabled = true; $("hud-win-2").disabled = true; $("hud-spin").disabled = true;
     $("hud-banner").textContent = `🏆 ${getEntryTitle(wcBracket.champion)} JUARA BRACKET!`;
   } else if (wcSelectedMatch) {
-    const mt = wcBracket.rounds[wcSelectedMatch.r][wcSelectedMatch.m];
-    const [id1, id2] = mt.slots;
-    $("hud-round").textContent = `ROUND ${wcSelectedMatch.r + 1} · MATCH ${wcSelectedMatch.m + 1}`;
-    $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
-    $("hud-name-1").textContent = getEntryTitle(id1);
-    $("hud-meta-1").textContent = getEntrySub(id1);
-    $("hud-name-2").textContent = getEntryTitle(id2);
-    $("hud-meta-2").textContent = getEntrySub(id2);
-    $("hud-win-1").disabled = wcBusy || !id1 || !id2;
-    $("hud-win-2").disabled = wcBusy || !id1 || !id2;
-    $("hud-spin").disabled = wcBusy || !id1 || !id2;
+    const mt = wcBracket.rounds[wcSelectedMatch.r][wcSelectedMatch.m], [id1, id2] = mt.slots;
+    $("hud-round").textContent = `ROUND ${wcSelectedMatch.r + 1} · MATCH ${wcSelectedMatch.m + 1}`; $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
+    $("hud-name-1").textContent = getEntryTitle(id1); $("hud-meta-1").textContent = getEntrySub(id1);
+    $("hud-name-2").textContent = getEntryTitle(id2); $("hud-meta-2").textContent = getEntrySub(id2);
+    $("hud-win-1").disabled = wcBusy || !id1 || !id2; $("hud-win-2").disabled = wcBusy || !id1 || !id2; $("hud-spin").disabled = wcBusy || !id1 || !id2;
     $("hud-banner").textContent = `PERTANDINGAN AKTIF: ${getEntryTitle(id1)} VS ${getEntryTitle(id2)}`;
   }
-
   const mirror = $("bracket-mirror"); mirror.innerHTML = "";
-  const rounds = wcBracket.rounds;
-  const finalRoundIdx = rounds.length - 1;
-  const sideRoundsCount = Math.max(0, finalRoundIdx);
-
-  const leftHalf = buat("div", "", mirror, "bracket-half left");
-  const rightHalf = buat("div", "", mirror, "bracket-half right");
-
+  const rounds = wcBracket.rounds, finalRoundIdx = rounds.length - 1, sideRoundsCount = Math.max(0, finalRoundIdx);
+  const leftHalf = buat("div","",mirror,"bracket-half left"), rightHalf = buat("div","",mirror,"bracket-half right");
   for (let r=0;r<sideRoundsCount;r++) {
-    const rd = rounds[r];
-    const halfCount = Math.max(1, Math.floor(rd.length / 2));
-
-    const lCol = buat("div", "", leftHalf, "bracket-round");
-    buat("div", `R${r+1}`, lCol, "round-title");
-    for (let m=0;m<halfCount;m++) lCol.appendChild(buildMatchPairEl(r, m, rd[m]));
-
-    const rCol = buat("div", "", rightHalf, "bracket-round");
-    buat("div", `R${r+1}`, rCol, "round-title");
-    for (let m=halfCount;m<rd.length;m++) rCol.appendChild(buildMatchPairEl(r, m, rd[m]));
+    const rd = rounds[r], halfCount = Math.max(1, Math.floor(rd.length / 2));
+    const lCol = buat("div","",leftHalf,"bracket-round"); buat("div",`R${r+1}`,lCol,"round-title"); for (let m=0;m<halfCount;m++) lCol.appendChild(buildMatchPairEl(r, m, rd[m]));
+    const rCol = buat("div","",rightHalf,"bracket-round"); buat("div",`R${r+1}`,rCol,"round-title"); for (let m=halfCount;m<rd.length;m++) rCol.appendChild(buildMatchPairEl(r, m, rd[m]));
   }
-
-  const center = buat("div", "", mirror, "bracket-center");
-  buat("div", "🏆 FINAL", center, "trophy-badge");
+  const center = buat("div","",mirror,"bracket-center"); buat("div","🏆 FINAL",center,"trophy-badge");
   const finalMatch = rounds[finalRoundIdx][0];
   center.appendChild(buildSlotEl(finalRoundIdx, 0, 0, finalMatch.slots[0], finalMatch.winner === 0, finalMatch.winner === 1, true));
   center.appendChild(buildSlotEl(finalRoundIdx, 0, 1, finalMatch.slots[1], finalMatch.winner === 1, finalMatch.winner === 0, true));
-  if (wcBracket.champion) {
-    buat("div", `CHAMPION: ${getEntryTitle(wcBracket.champion)}`, center, "champion-box");
-  }
+  if (wcBracket.champion) buat("div",`CHAMPION: ${getEntryTitle(wcBracket.champion)}`,center,"champion-box");
 }
-
 function buildSlotEl(r, m, slotIdx, entryId, isWin, isLose, isFinal=false) {
   const isActive = wcSelectedMatch && wcSelectedMatch.r === r && wcSelectedMatch.m === m && wcBracket.rounds[r][m].winner === null;
-  const cls = ["slot-card"];
-  if (isFinal) cls.push("final-slot");
-  if (isActive) cls.push("active-match");
-  if (isWin) cls.push("winner");
-  if (isLose) cls.push("loser");
-
-  const el = buat("div", "", null, cls.join(" "));
-  buat("div", getEntryTitle(entryId), el, "slot-name");
-  buat("div", getEntrySub(entryId) || " ", el, "slot-sub");
-
+  const cls = ["slot-card"]; if (isFinal) cls.push("final-slot"); if (isActive) cls.push("active-match"); if (isWin) cls.push("winner"); if (isLose) cls.push("loser");
+  const el = buat("div","",null,cls.join(" "));
+  buat("div",getEntryTitle(entryId),el,"slot-name"); buat("div",getEntrySub(entryId)||" ",el,"slot-sub");
   el.onclick = () => {
-    if (wcFormat === "solo" && entryId && entryId !== "__BYE__") {
-      const p = getPlayer(entryId);
-      if (p) { bukaStatus(p); return; }
-    }
+    if (wcFormat === "solo" && entryId && entryId !== "__BYE__") { const p = getPlayer(entryId); if (p) { bukaStatus(p); return; } }
     const mt = wcBracket.rounds[r][m];
-    if (mt.winner === null && mt.slots[0] && mt.slots[1] && mt.slots[0] !== "__BYE__" && mt.slots[1] !== "__BYE__") {
-      SFX.click(); wcSelectedMatch = { r, m }; renderBracket();
-    }
+    if (mt.winner === null && mt.slots[0] && mt.slots[1] && mt.slots[0] !== "__BYE__" && mt.slots[1] !== "__BYE__") { SFX.click(); wcSelectedMatch = { r, m }; renderBracket(); }
   };
   return el;
 }
-
 function buildMatchPairEl(r, m, mt) {
-  const pair = buat("div", "", null, "match-pair" + (mt.winner !== null ? " has-winner" : ""));
+  const pair = buat("div","",null,"match-pair" + (mt.winner !== null ? " has-winner" : ""));
   pair.appendChild(buildSlotEl(r, m, 0, mt.slots[0], mt.winner === 0, mt.winner === 1));
   pair.appendChild(buildSlotEl(r, m, 1, mt.slots[1], mt.winner === 1, mt.winner === 0));
   return pair;
 }
-
 function winBracketSlot(slotIdx) {
   if (wcBusy || !wcBracket || !wcSelectedMatch) return;
-  const { r, m } = wcSelectedMatch;
-  const mt = wcBracket.rounds[r][m];
+  const { r, m } = wcSelectedMatch, mt = wcBracket.rounds[r][m];
   if (mt.winner !== null || !mt.slots[0] || !mt.slots[1]) return;
-
-  saveWcHistory();
-  mt.winner = slotIdx;
-  const winnerId = mt.slots[slotIdx];
-  const loserId = mt.slots[slotIdx === 0 ? 1 : 0];
-
-  if (r + 1 < wcBracket.rounds.length) {
-    wcBracket.rounds[r+1][Math.floor(m/2)].slots[m % 2] = winnerId;
-  } else {
-    wcBracket.champion = winnerId;
-  }
-
+  saveWcHistory(); mt.winner = slotIdx;
+  const winnerId = mt.slots[slotIdx], loserId = mt.slots[slotIdx === 0 ? 1 : 0];
+  if (r + 1 < wcBracket.rounds.length) wcBracket.rounds[r+1][Math.floor(m/2)].slots[m % 2] = winnerId;
+  else wcBracket.champion = winnerId;
   wcSelectedMatch = findNextPlayableMatch();
   $("hud-banner").textContent = `▲ ${getEntryTitle(winnerId)} MAJU! (${getEntryTitle(loserId)} ✕ GUGUR)`;
-  SFX.access();
-  renderBracket();
+  SFX.access(); renderBracket();
 }
-
 function spinBracketMatch() {
   if (wcBusy || !wcBracket || !wcSelectedMatch) return;
-  wcBusy = true; SFX.boot();
-  let ticks = 0;
-  const timer = setInterval(() => {
-    SFX.tick(); ticks++;
-    if (ticks >= 10) {
-      clearInterval(timer);
-      wcBusy = false;
-      winBracketSlot(Math.random() < 0.5 ? 0 : 1);
-    }
-  }, 115);
+  wcBusy = true; SFX.boot(); let ticks = 0;
+  const timer = setInterval(() => { SFX.tick(); ticks++; if (ticks >= 10) { clearInterval(timer); wcBusy = false; winBracketSlot(Math.random() < 0.5 ? 0 : 1); } }, 115);
 }
 
 /* EVENTS */
@@ -1188,70 +1125,29 @@ $("wc-format").onchange = () => { SFX.click(); wcFormat = $("wc-format").value; 
 $("wc-mode-auto").onclick = () => { SFX.click(); wcMode = "auto"; renderBracket(); };
 $("wc-mode-manual").onclick = () => { SFX.click(); wcMode = "manual"; ensureDefaultSquads(); renderBracket(); };
 $("wc-pick-all").onclick = () => { SFX.click(); getFilteredManualPool().forEach(s => wcManualIds.add(s._id)); renderWcManualGrid(); };
-$("wc-clear-pick").onclick = () => {
-  SFX.click(); wcManualIds.clear();
-  if ($("wc-search")) $("wc-search").value = "";
-  renderWcManualGrid();
-};
-
-$("wc-add-squad").onclick = () => {
-  SFX.click(); const n = wcSquads.length + 1;
-  wcSquads.push({ id:`SQ-${n}-${Date.now().toString().slice(-3)}`, name:`TIM ${n}`, members:[] });
-  wcActiveSquadIdx = wcSquads.length - 1; renderWcManualGrid();
-};
-$("wc-assign-selected").onclick = () => {
-  SFX.click(); ensureDefaultSquads();
-  const sq = wcSquads[wcActiveSquadIdx];
-  const existing = new Set(wcSquads.flatMap(q => q.members));
-  wcManualIds.forEach(id => { if (!existing.has(id)) sq.members.push(id); });
-  wcManualIds.clear(); renderWcManualGrid();
-};
-$("wc-auto-fill-squads").onclick = () => {
-  SFX.click(); const size = getCustomTeamSize();
-  const pool = wcManualIds.size ? data.filter(s => wcManualIds.has(s._id)) : getFilteredManualPool();
-  wcSquads = buildAutoSquads(pool, size); wcActiveSquadIdx = 0; renderWcManualGrid();
-};
+$("wc-clear-pick").onclick = () => { SFX.click(); wcManualIds.clear(); if ($("wc-search")) $("wc-search").value = ""; renderWcManualGrid(); };
+$("wc-add-squad").onclick = () => { SFX.click(); const n = wcSquads.length + 1; wcSquads.push({ id:`SQ-${n}-${Date.now().toString().slice(-3)}`, name:`TIM ${n}`, members:[] }); wcActiveSquadIdx = wcSquads.length - 1; renderWcManualGrid(); };
+$("wc-assign-selected").onclick = () => { SFX.click(); ensureDefaultSquads(); const sq = wcSquads[wcActiveSquadIdx]; const existing = new Set(wcSquads.flatMap(q => q.members)); wcManualIds.forEach(id => { if (!existing.has(id)) sq.members.push(id); }); wcManualIds.clear(); renderWcManualGrid(); };
+$("wc-auto-fill-squads").onclick = () => { SFX.click(); const size = getCustomTeamSize(); const pool = wcManualIds.size ? data.filter(s => wcManualIds.has(s._id)) : getFilteredManualPool(); wcSquads = buildAutoSquads(pool, size); wcActiveSquadIdx = 0; renderWcManualGrid(); };
 
 $("wc-start").onclick = () => {
-  if (wcBusy) return;
-  const size = getCustomTeamSize();
-  let entries = [];
+  if (wcBusy) return; const size = getCustomTeamSize(); let entries = [];
   if (wcFormat === "team") {
-    if (wcMode === "manual") {
-      const valid = wcSquads.filter(q => q.members.length > 0);
-      if (valid.length < 2) { SFX.error(); $("status").textContent = "BUAT MINIMAL 2 TIM BERANGGOTA."; return; }
-      entries = valid.map(q => q.id);
-    } else {
-      const pool = filterBy("wc-class","wc-rank");
-      wcSquads = buildAutoSquads(pool, size);
-      if (wcSquads.length < 2) { SFX.error(); $("status").textContent = "PEMAIN KURANG UNTUK MEMBUAT MINIMAL 2 TIM."; return; }
-      entries = wcSquads.map(q => q.id);
-    }
+    if (wcMode === "manual") { const valid = wcSquads.filter(q => q.members.length > 0); if (valid.length < 2) { SFX.error(); $("status").textContent = "BUAT MINIMAL 2 TIM BERANGGOTA."; return; } entries = valid.map(q => q.id); }
+    else { const pool = filterBy("wc-class","wc-rank"); wcSquads = buildAutoSquads(pool, size); if (wcSquads.length < 2) { SFX.error(); $("status").textContent = "PEMAIN KURANG UNTUK MEMBUAT MINIMAL 2 TIM."; return; } entries = wcSquads.map(q => q.id); }
   } else {
     const pool = wcMode === "manual" ? data.filter(s => wcManualIds.has(s._id)) : shuffle(filterBy("wc-class","wc-rank"));
     if (pool.length < 2) { SFX.error(); $("status").textContent = "MINIMAL 2 PEMAIN UNTUK MULAI BRACKET."; return; }
     entries = pool.map(s => s._id);
   }
-  wcHistory = [];
-  wcBracket = createBracketFromEntries(entries);
-  wcSelectedMatch = findNextPlayableMatch();
+  wcHistory = []; wcBracket = createBracketFromEntries(entries); wcSelectedMatch = findNextPlayableMatch();
   $("status").textContent = ""; SFX.access(); renderBracket();
 };
-
 $("hud-win-1").onclick = () => winBracketSlot(0);
 $("hud-win-2").onclick = () => winBracketSlot(1);
 $("hud-spin").onclick = spinBracketMatch;
-
-$("wc-undo").onclick = () => {
-  if (!wcHistory.length || wcBusy) return; SFX.click();
-  const snap = JSON.parse(wcHistory.pop());
-  wcFormat = snap.wcFormat; wcSquads = snap.wcSquads; wcBracket = snap.wcBracket; wcSelectedMatch = snap.wcSelectedMatch;
-  $("wc-format").value = wcFormat; renderBracket();
-};
-$("wc-reset").onclick = () => {
-  if (wcBusy) return; SFX.click();
-  wcBracket = null; wcSelectedMatch = null; wcHistory = []; renderBracket();
-};
+$("wc-undo").onclick = () => { if (!wcHistory.length || wcBusy) return; SFX.click(); const snap = JSON.parse(wcHistory.pop()); wcFormat = snap.wcFormat; wcSquads = snap.wcSquads; wcBracket = snap.wcBracket; wcSelectedMatch = snap.wcSelectedMatch; $("wc-format").value = wcFormat; renderBracket(); };
+$("wc-reset").onclick = () => { if (wcBusy) return; SFX.click(); wcBracket = null; wcSelectedMatch = null; wcHistory = []; renderBracket(); };
 
 /* VIEW SWITCHER & TABLE */
 function setView(view) {
@@ -1259,15 +1155,21 @@ function setView(view) {
   $("wadah-tabel").hidden = view !== "table";
   $("spin-panel").hidden = view !== "spin";
   $("worldcup-panel").hidden = view !== "wc";
+  $("quest-panel").hidden = view !== "quest";
   $("cari").hidden = view !== "table";
   $("mode-table").classList.toggle("active-mode", view === "table");
   $("mode-spin").classList.toggle("active-mode", view === "spin");
   $("mode-wc").classList.toggle("active-mode", view === "wc");
+  $("mode-quest").classList.toggle("active-mode", view === "quest");
+  $("btn-hero-quest").classList.toggle("active-quest", view === "quest");
+  $("panel-title").innerHTML = view === "quest" ? "<span>▶</span> QUEST BOARD" : "<span>▶</span> PLAYER DATABASE";
   tampilkan();
 }
 $("mode-table").onclick = () => setView("table");
 $("mode-spin").onclick = () => setView("spin");
 $("mode-wc").onclick = () => setView("wc");
+$("mode-quest").onclick = () => setView("quest");
+$("btn-hero-quest").onclick = () => { setView("quest"); $("quest-panel").scrollIntoView({ behavior:"smooth", block:"start" }); };
 
 function tampilkan() {
   const kata = $("cari").value.trim().toLowerCase();
@@ -1283,10 +1185,11 @@ function tampilkan() {
     tr.onclick = () => bukaStatus(s);
   });
   isiSelectKelas("filter-class"); isiSelectKelas("wc-class");
-  syncSpinUI(); renderBracket();
+  syncSpinUI(); renderBracket(); renderQuests();
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
+  else if (activeView === "quest") $("status").textContent = "PILIH SKILL (READING / LISTENING) & LEVEL (BEGINNER / INTER / ADVANCED).";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
@@ -1302,6 +1205,36 @@ $("kunci").onsubmit = e => {
   else { SFX.error(); $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE."; $("sandi").value = ""; $("sandi").focus(); }
 };
 $("cari").oninput = tampilkan;
+
+async function muatQuests() {
+  if (!QUEST_URL.trim()) { quests = FALLBACK_QUESTS.slice(); renderQuests(); return; }
+  try {
+    const res = await fetch(QUEST_URL);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const baris = bacaCSV(await res.text());
+    const pos = baris.findIndex(b => b.some(x => ["TITLE","JUDUL","PASSAGE","QUESTION","SKILL"].includes(x.trim().toUpperCase())));
+    if (pos < 0) throw new Error("Header Quest tidak ditemukan.");
+    const kolom = baris[pos].map(x => x.trim().toUpperCase());
+    quests = baris.slice(pos+1).map(b => {
+      const o = Object.fromEntries(kolom.map((k,i) => [k, (b[i]||"").trim()]));
+      return {
+        SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
+        LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
+        TITLE: o.TITLE || o.JUDUL || o.NAME || "QUEST",
+        PASSAGE: o.PASSAGE || o.TEXT || o.NASKAH || o.TRANSCRIPT || "",
+        QUESTION: o.QUESTION || o.SOAL || "",
+        A: o.A || o.OPSI_A || "", B: o.B || o.OPSI_B || "", C: o.C || o.OPSI_C || "", D: o.D || o.OPSI_D || "",
+        ANSWER: o.ANSWER || o.KEY || o.KUNCI || "",
+        MEDIA: o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || ""
+      };
+    }).filter(q => q.TITLE || q.PASSAGE || q.QUESTION);
+    if (!quests.length) quests = FALLBACK_QUESTS.slice();
+  } catch (err) {
+    console.error("Quest fetch fallback:", err);
+    quests = FALLBACK_QUESTS.slice();
+  }
+  renderQuests();
+}
 
 async function muatDatabase() {
   try {
@@ -1323,6 +1256,7 @@ async function muatDatabase() {
 
 updateSfxLabel();
 muatDatabase();
+muatQuests();
 </script>
 </body>
 </html>
