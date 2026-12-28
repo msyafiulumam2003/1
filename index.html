@@ -416,7 +416,7 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
             </div>
           </div>
           <div class="quest-subbar">
-            <input id="q-url-input" type="text" placeholder="Auto-detect dari pubhtml (atau isi gid / link CSV sheet ke-2)...">
+            <input id="q-url-input" type="text" placeholder="Link CSV / gid Sheet2...">
             <button id="q-save-url" type="button">SYNC SHEET 2</button>
           </div>
         </div>
@@ -561,10 +561,10 @@ h3 { margin:0 0 18px; padding:12px; text-align:center; background:#052744; borde
 
 const KATA_SANDI = "12345";
 const PUB_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub";
-const PUB_HTML_URL = PUB_BASE + "html";
 const SHEET_URL = `${PUB_BASE}?output=csv`;
-const QUEST_STORAGE_KEY = "THE_SECRET_QUEST_SHEET_URL";
-let QUEST_SHEET_URL = localStorage.getItem(QUEST_STORAGE_KEY) || "";
+const DEFAULT_QUEST_SHEET_URL = `${PUB_BASE}?gid=1948984561&single=true&output=csv`;
+const QUEST_STORAGE_KEY = "THE_SECRET_QUEST_SHEET_URL_V2";
+let QUEST_SHEET_URL = localStorage.getItem(QUEST_STORAGE_KEY) || DEFAULT_QUEST_SHEET_URL;
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
 const DURASI_BUKA = 900, DURASI_TUTUP = 700, SFX_MASTER = 0.85;
 const $ = id => document.getElementById(id);
@@ -825,8 +825,8 @@ function renderQuests() {
   const grid = $("quest-grid"); grid.innerHTML = "";
   if (!list.length) {
     const msg = questKeadaan === "memuat"
-      ? "Memuat data Quest dari sheet ke-2..."
-      : "Belum ada quest tampil. Cek apakah tab ke-2 sudah ter-publish atau isi gid / link CSV di atas.";
+      ? "Memuat data Quest dari Sheet2..."
+      : "Belum ada quest tampil. Cek apakah gid=1948984561 sudah ter-publish CSV.";
     buat("div",msg,grid,"spin-winner-sub");
     return;
   }
@@ -858,9 +858,8 @@ $("q-save-url").onclick = () => {
   SFX.click();
   const raw = ($("q-url-input")?.value || "").trim();
   if (/^\d+$/.test(raw)) QUEST_SHEET_URL = `${PUB_BASE}?gid=${raw}&single=true&output=csv`;
-  else QUEST_SHEET_URL = raw;
-  if (QUEST_SHEET_URL) localStorage.setItem(QUEST_STORAGE_KEY, QUEST_SHEET_URL);
-  else localStorage.removeItem(QUEST_STORAGE_KEY);
+  else QUEST_SHEET_URL = raw || DEFAULT_QUEST_SHEET_URL;
+  localStorage.setItem(QUEST_STORAGE_KEY, QUEST_SHEET_URL);
   muatQuests();
 };
 
@@ -1203,73 +1202,66 @@ $("kunci").onsubmit = e => {
 };
 $("cari").oninput = tampilkan;
 
+function parseQuestMatrixRows(rows) {
+  const specs = [
+    { col: 0, skill: "READING",   level: "BEGINNER" },
+    { col: 1, skill: "READING",   level: "INTER" },
+    { col: 2, skill: "READING",   level: "ADVANCED" },
+    { col: 3, skill: "LISTENING", level: "BEGINNER" },
+    { col: 4, skill: "LISTENING", level: "INTER" },
+    { col: 5, skill: "LISTENING", level: "ADVANCED" }
+  ];
+  const isHeaderCell = v => /^(QUEST|READING|LISTENING|BEGINNER|INTER|INTERMEDIATE|ADVANCED)$/i.test(v.trim());
+  const out = [];
+  rows.forEach((r, rIdx) => {
+    specs.forEach(({ col, skill, level }) => {
+      const val = (r[col] || "").trim();
+      if (!val || isHeaderCell(val)) return;
+      const isUrl = /^https?:\/\//i.test(val);
+      out.push({
+        SKILL: skill,
+        LEVEL: level,
+        TITLE: `${skill} ${level} #${rIdx + 1}`,
+        MEDIA: isUrl ? val : "",
+        RAW: isUrl ? { URL: val } : { PASSAGE: val }
+      });
+    });
+  });
+  return out;
+}
+
 function parseQuestRows(rows) {
   const pos = rows.findIndex(r => r.some(c => c.trim() !== ""));
   if (pos < 0) return [];
   const cols = rows[pos].map(c => c.trim().toUpperCase());
   return rows.slice(pos + 1).map((r, idx) => {
     const o = Object.fromEntries(cols.map((k, i) => [k, (r[i] || "").trim()]));
-    const vals = Object.values(o).filter(Boolean);
-    const media = o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || vals.find(v => /^https?:\/\//i.test(v)) || "";
-    const skillSrc = o.SKILL || o.TYPE || o.CATEGORY || vals.find(v => /read|list/i.test(v)) || "";
-    const levelSrc = o.LEVEL || o.LVL || o.TIER || vals.find(v => /beg|int|adv/i.test(v)) || "";
     return {
-      SKILL: normalizeSkill(skillSrc),
-      LEVEL: normalizeLevel(levelSrc),
-      TITLE: o.TITLE || o.JUDUL || o.NAME || vals.find(v => !/^https?:\/\//i.test(v)) || `QUEST ${idx + 1}`,
-      MEDIA: media,
+      SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
+      LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
+      TITLE: o.TITLE || o.JUDUL || o.NAME || `QUEST ${idx + 1}`,
+      MEDIA: o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || "",
       RAW: o
     };
   }).filter(q => Object.values(q.RAW).some(v => v !== ""));
 }
 
-async function discoverSecondSheetCsvUrl() {
-  try {
-    const res = await fetch(PUB_HTML_URL);
-    if (!res.ok) return "";
-    const html = await res.text();
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const tabs = [...doc.querySelectorAll("#sheet-menu li a, ul.waffle-tabs a, a[href*='gid=']")];
-    const items = tabs.map(a => {
-      const m = (a.getAttribute("href") || "").match(/gid=(\d+)/);
-      return { name: (a.textContent || "").trim().toUpperCase(), gid: m ? m[1] : "" };
-    }).filter(x => x.gid);
-    const chosen = items.find(x => x.name.includes("QUEST")) || items[1];
-    return chosen ? `${PUB_BASE}?gid=${chosen.gid}&single=true&output=csv` : "";
-  } catch { return ""; }
-}
-
 async function muatQuests() {
   questKeadaan = "memuat";
   renderQuests();
-  let autoUrl = "";
-  if (!QUEST_SHEET_URL.trim()) autoUrl = await discoverSecondSheetCsvUrl();
-  const candidates = [QUEST_SHEET_URL, autoUrl, PUB_HTML_URL].filter(Boolean);
-
-  for (const url of candidates) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const text = await res.text();
-      let rows = [];
-      if (text.trim().startsWith("<")) {
-        const doc = new DOMParser().parseFromString(text, "text/html");
-        const tables = [...doc.querySelectorAll("table")];
-        const target = tables[1] || tables[0];
-        if (target) rows = [...target.querySelectorAll("tr")].map(tr => [...tr.children].map(td => td.textContent.trim()));
-      } else {
-        rows = bacaCSV(text);
-      }
-      const parsed = parseQuestRows(rows);
-      if (parsed.length) {
-        quests = parsed; questKeadaan = "siap"; renderQuests(); return;
-      }
-    } catch (err) {
-      console.warn("Quest source gagal:", url, err);
-    }
+  try {
+    const res = await fetch(QUEST_SHEET_URL);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const rows = bacaCSV(await res.text());
+    const matrixParsed = parseQuestMatrixRows(rows);
+    const parsed = matrixParsed.length ? matrixParsed : parseQuestRows(rows);
+    quests = parsed;
+    questKeadaan = parsed.length ? "siap" : "gagal";
+  } catch (err) {
+    console.warn("Quest sheet gagal:", err);
+    quests = [];
+    questKeadaan = "gagal";
   }
-  quests = [];
-  questKeadaan = "gagal";
   renderQuests();
 }
 
