@@ -426,6 +426,18 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 .au-gap.salah { border-color:#ff4d6d; color:#ff8a9d; }
 .au-kunci { color:#5dff9b; font-size:1.1rem; margin:0 4px; }
 .au-skor { margin-top:6px; text-align:center; color:#5dff9b; font:.82rem 'Orbitron'; }
+
+/* KUIS MISI */
+.kz { margin-top:18px; border:1px solid #2aa9d8; border-radius:8px; padding:14px; font-family:'Rajdhani',sans-serif; font-size:1.1rem; color:#e6fbff; }
+.kz h3 { margin:0 0 6px; color:#8beaff; font-size:1.25rem; }
+.kz-soal { border-top:1px solid #1d5873; padding:12px 0; }
+.kz-teks { font-size:1.4rem; line-height:1.9; margin:6px 0; }
+.kz input, .kz textarea { width:100%; box-sizing:border-box; background:#04131f; color:#fff; border:1px solid #2aa9d8; border-radius:6px; padding:9px; font-size:1.2rem; }
+.kz button { background:#082436; color:#e6fbff; border:1px solid #2aa9d8; border-radius:6px; padding:8px 12px; margin:6px 6px 0 0; font-size:1.05rem; cursor:pointer; }
+.kz button.dipilih { background:#1b6f94; }
+.kz .benar { border-color:#3ddc84; box-shadow:0 0 0 1px #3ddc84; }
+.kz .salah { border-color:#ff5d6c; box-shadow:0 0 0 1px #ff5d6c; }
+.kz-skor { font-size:1.3rem; color:#ffd54a; margin-top:8px; }
 </style>
 </head>
 
@@ -912,10 +924,150 @@ function bukaQuest(q) {
   }
 
   if (q.SKILL === "LISTENING") pasangDuaMode(q, detail);
+  pasangKuis(q, detail);
 
   sedangMenutup = false;
   if (!$("jendela").open) $("jendela").showModal();
   $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
+}
+
+/* ===== KUIS OTOMATIS TIAP MISI ===== */
+/* Opsional: link CSV tab soal buatan sendiri. Kolom: MISI | PERTANYAAN | JAWABAN | PILIHAN
+   MISI ditulis seperti "READING BEGINNER 1", PILIHAN dipisah tanda | */
+const SOAL_URL = "";
+const MAKS_BANK = 100, PER_RONDE = 10;
+let muatSoal = null;
+let tanpaPG = false; try { tanpaPG = localStorage.getItem("kuis-tanpa-pg") === "1"; } catch {}
+function soalManual(q) {
+  if (!SOAL_URL) return Promise.resolve([]);
+  muatSoal = muatSoal || fetch(SOAL_URL).then(r => { if (!r.ok) throw 0; return r.text(); }).then(bacaCSV)
+    .catch(() => { muatSoal = null; return []; });
+  const kunciMisi = t => (t || "").toUpperCase().replace(/MISI|[^A-Z0-9]/g, "");
+  return muatSoal.then(rows => rows.filter(r => kunciMisi(r[0]) === kunciMisi(q.TITLE) && r[1] && r[2]).map(r => ({
+    tanya: "Jawab pertanyaan ini:", teks: r[1].trim(), kunci: r[2].trim(),
+    pilihan: (r[3] || "").split("|").map(x => x.trim()).filter(Boolean)
+  })));
+}
+
+const samakan = t => rapikanArab((t || "").toLowerCase());
+function opsiAcak(benar, semua) {
+  const lain = shuffle([...new Set(semua)].filter(x => samakan(x) !== samakan(benar))).slice(0, 3);
+  return lain.length ? shuffle([benar, ...lain]) : [];
+}
+
+function kalimatMisi(q, tempel) {
+  const sub = parseSubtitle(q.SUB);
+  if (sub.length) return sub.map(b => ({ ar: b.ar, id: b.id }));
+  return (q.RAW?.PASSAGE || tempel || "").split(/\n+|(?<=[.!?؟۔])\s+/).map(x => {
+    const [ar, ...id] = x.split("||"); return { ar: ar.trim(), id: id.join(" ").trim() };
+  }).filter(k => k.ar);
+}
+
+function susunSoal(kal) {
+  const bersih = k => k.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu, "");
+  const semuaKata = kal.flatMap(k => k.ar.split(/\s+/).map(bersih)).filter(k => samakan(k).length >= 3);
+  const semuaAr = kal.map(k => k.ar).filter(Boolean), semuaId = kal.map(k => k.id).filter(Boolean);
+  const soal = [];
+  kal.forEach((k, n) => {
+    const kata = k.ar.split(/\s+/);
+    kata.forEach((w, i) => {
+      const inti = bersih(w);
+      if (samakan(inti).length < 3 || kata.length < 3) return;
+      const rumpang = kata.map((x, j) => j === i ? x.replace(inti, "_____") : x).join(" ");
+      soal.push({ tanya: "Isi kata yang hilang:", teks: rumpang, bantu: k.id, kunci: inti, pilihan: opsiAcak(inti, semuaKata), ketik: true });
+    });
+    if (k.ar && k.id) {
+      soal.push({ tanya: "Apa arti kalimat ini?", teks: k.ar, kunci: k.id, pilihan: opsiAcak(k.id, semuaId) });
+      soal.push({ tanya: "Mana kalimat yang artinya:", teks: k.id, kunci: k.ar, pilihan: opsiAcak(k.ar, semuaAr) });
+    }
+    const lanjut = kal[n + 1];
+    if (k.ar && lanjut?.ar) soal.push({ tanya: "Kalimat apa yang muncul setelah ini?", teks: k.ar, kunci: lanjut.ar, pilihan: opsiAcak(lanjut.ar, semuaAr) });
+  });
+  /* Soal pilihan tanpa opsi pengecoh dibuang, soal kembar juga */
+  return [...new Map(soal.filter(x => x.ketik || x.pilihan.length).map(x => [x.tanya + x.teks + x.kunci, x])).values()];
+}
+
+function pasangKuis(q, detail) {
+  const box = buat("div", "", detail, "kz");
+  const kunciSimpan = "kuis-teks:" + (q.MEDIA || q.TITLE);
+  const baca = () => { try { return localStorage.getItem(kunciSimpan) || ""; } catch { return ""; } };
+  const tombol = (teks, induk, aksi) => { const b = buat("button", teks, induk); b.type = "button"; b.onclick = aksi; return b; };
+
+  soalManual(q).then(manual => mulai(manual, baca()));
+
+  function mulai(manual, tempel) {
+    box.innerHTML = "";
+    buat("h3", "PERTANYAAN MISI", box);
+    const otomatis = shuffle(susunSoal(kalimatMisi(q, tempel)));
+    const tanpa = tanpaPG;
+    const bank = [...manual, ...otomatis.filter(s => !tanpa || s.ketik)].slice(0, MAKS_BANK);
+    const label = buat("label", "", box), cek2 = document.createElement("input");
+    cek2.type = "checkbox"; cek2.checked = tanpa; cek2.style.width = "auto";
+    label.append(cek2, " Tanpa pilihan ganda (ketik sendiri)");
+    cek2.onchange = () => { tanpaPG = cek2.checked; try { localStorage.setItem("kuis-tanpa-pg", cek2.checked ? "1" : "0"); } catch {} mulai(manual, tempel); };
+    const adaTeksSheet = parseSubtitle(q.SUB).length || q.RAW?.PASSAGE;
+    const formTeks = () => {
+      const area = document.createElement("textarea"); area.rows = 6; area.dir = "auto"; area.value = tempel;
+      area.placeholder = "Tempel teks materi di sini. Satu kalimat per baris. Boleh: kalimat Arab || artinya";
+      box.appendChild(area);
+      tombol("BUAT SOAL", box, () => { try { localStorage.setItem(kunciSimpan, area.value); } catch {} mulai(manual, area.value); });
+    };
+    if (!bank.length) {
+      buat("div", "Belum ada teks yang cukup untuk dibuat soal (isi slide/video tidak bisa dibaca otomatis).", box);
+      formTeks(); return;
+    }
+    const info = buat("div", "", box), isi = buat("div", "", box), bar = buat("div", "", box);
+    const skor = buat("div", "", box, "kz-skor"); skor.setAttribute("aria-live", "polite");
+    let antre = [], ronde = [], totalBenar = 0, totalDijawab = 0;
+
+    function acak() {
+      if (antre.length < Math.min(PER_RONDE, bank.length)) antre = shuffle(bank);
+      isi.innerHTML = ""; skor.textContent = ""; cek.disabled = false;
+      info.textContent = `Bank: ${bank.length} soal. Tampil ${Math.min(PER_RONDE, bank.length)} soal acak.`;
+      ronde = antre.splice(0, PER_RONDE).map((s, n) => {
+        const el = buat("div", "", isi, "kz-soal");
+        buat("div", `${n + 1}. ${s.tanya}`, el);
+        buat("div", s.teks, el, "kz-teks").dir = "auto";
+        if (s.bantu) buat("div", "Arti: " + s.bantu, el);
+        const item = { s, el, jawab: "", input: null };
+        const opsi = buat("div", "", el);
+        const isiOpsi = () => s.pilihan.forEach(p => {
+          const b = tombol(p, opsi, () => {
+            if (cek.disabled) return;
+            item.jawab = p; if (item.input) item.input.value = p;
+            opsi.querySelectorAll("button").forEach(x => x.classList.toggle("dipilih", x === b));
+          });
+          b.dir = "auto";
+        });
+        if (tanpa || s.ketik || !s.pilihan.length) {
+          const inp = item.input = document.createElement("input");
+          inp.dir = "auto"; inp.autocomplete = "off"; inp.placeholder = "Tulis jawaban...";
+          inp.setAttribute("aria-label", "Jawaban nomor " + (n + 1));
+          inp.oninput = () => { item.jawab = inp.value; };
+          el.insertBefore(inp, opsi);
+          if (!tanpa && s.pilihan.length) { const h = tombol("BANTUAN PILIHAN", el, () => { h.remove(); isiOpsi(); }); el.insertBefore(h, opsi); }
+        } else isiOpsi();
+        return item;
+      });
+    }
+
+    const cek = tombol("CEK JAWABAN", bar, () => {
+      let benar = 0;
+      ronde.forEach(({ s, el, jawab, input }) => {
+        const ok = samakan(jawab) === samakan(s.kunci);
+        if (ok) benar++;
+        el.classList.add(ok ? "benar" : "salah");
+        el.style.paddingInline = "8px";
+        if (input) input.readOnly = true;
+        buat("div", ok ? "✔ Benar" : "✘ Salah. Jawaban: " + s.kunci, el).dir = "auto";
+      });
+      cek.disabled = true; totalBenar += benar; totalDijawab += ronde.length;
+      skor.textContent = `BENAR ${benar} | SALAH ${ronde.length - benar} | NILAI ${Math.round(benar / ronde.length * 100)}. Total sesi: ${totalBenar} benar, ${totalDijawab - totalBenar} salah.`;
+    });
+    tombol("10 SOAL BARU", bar, () => { acak(); box.scrollIntoView({ block: "start" }); });
+    if (!adaTeksSheet) tombol("GANTI TEKS", bar, () => { box.innerHTML = ""; formTeks(); });
+    acak();
+  }
 }
 
 /* ===== MODE AUDIO LISTENING ===== */
@@ -1183,6 +1335,7 @@ function pasangDuaMode(q, detail) {
       if (iframe) iframe.src = "about:blank";
       videoWrap?.querySelector("audio")?.pause();
       buatModeAudio(detail, q, fileAudio);
+      const kuis = detail.querySelector(".kz"); if (kuis) detail.append(kuis);
     } else {
       hentikanModeAudio();
       if (iframe) iframe.src = srcAsli;
