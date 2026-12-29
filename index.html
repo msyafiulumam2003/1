@@ -1049,7 +1049,8 @@ function renderQuestModalContent() {
   const useYouTube = Boolean(ytId);
   const audioSrc = normalizeAudioUrl(rawMedia);
   const timedRaw = (q.TIMED || q.RAW?.TRANSCRIPT_TIMED || q.CLOZE || q.RAW?.PASSAGE || "").trim();
-  const draftKey = `ELBAAR_DRAFT_${q.SKILL}_${q.LEVEL}_${q.ROW || ""}_${q.TITLE}`;
+  const stableKey = `${q.SKILL}_${q.LEVEL}_${q.TITLE}`;
+  const draftKey = `ELBAAR_DRAFT_${stableKey}`;
   const effectiveText = timedRaw || localStorage.getItem(draftKey) || "";
   let segments = parseTimedWithTranslation(effectiveText);
 
@@ -1484,7 +1485,9 @@ function renderQuests() {
       const left = document.createElement("span");
       left.textContent = q.ROW ? `MISI ${idx + 1} (R${q.ROW})` : `MISI ${idx + 1}`;
       const right = document.createElement("span"); right.className = "mission-tag";
-      right.textContent = q.MEDIA ? (questSkill === "ALL" ? `${q.SKILL} · LINK` : "LINK") : (questSkill === "ALL" ? `${q.SKILL} · TEKS` : "TEKS");
+      const hasSaved = Boolean(localStorage.getItem(`ELBAAR_DRAFT_${q.SKILL}_${q.LEVEL}_${q.TITLE}`));
+      const hasText = Boolean((q.TIMED || q.CLOZE || "").trim()) || hasSaved;
+      right.textContent = q.MEDIA ? (hasText ? `${q.SKILL} · LINK+TEKS` : `${q.SKILL} · LINK`) : (hasText ? `${q.SKILL} · TEKS` : "KOSONG");
       btn.append(left, right);
       btn.onclick = () => bukaQuest(q);
       listWrap.appendChild(btn);
@@ -1851,6 +1854,13 @@ $("kunci").onsubmit = e => {
 };
 $("cari").oninput = tampilkan;
 
+function pickFirstNonEmpty(obj, keys) {
+  for (const k of keys) {
+    if (obj[k] && String(obj[k]).trim() !== "") return String(obj[k]).trim();
+  }
+  return "";
+}
+
 function splitCellMediaAndCloze(val) {
   const cleaned = cleanBidi(val || "").replace(/\r\n/g, "\n").trim();
   const urlMatch = cleaned.match(/https?:\/\/[^\s\]"'<>]+/i);
@@ -1898,15 +1908,18 @@ function parseQuestMatrixRows(rows) {
       counters[key] = (counters[key] || 0) + 1;
       const misiNo = counters[key];
       const { media, cloze } = splitCellMediaAndCloze(val);
+      const title = `${skill} · ${level} · MISI ${misiNo}`;
+      const savedDraft = localStorage.getItem(`ELBAAR_DRAFT_${skill}_${level}_${title}`) || "";
+      const effectiveCloze = cloze || savedDraft;
       out.push({
         SKILL: skill,
         LEVEL: level,
         ROW: rowIdx + 1,
-        TITLE: `${skill} · ${level} · MISI ${misiNo}`,
+        TITLE: title,
         MEDIA: media,
-        CLOZE: cloze,
-        TIMED: cloze,
-        RAW: { PASSAGE: cloze, URL: media }
+        CLOZE: effectiveCloze,
+        TIMED: effectiveCloze,
+        RAW: { PASSAGE: effectiveCloze, URL: media }
       });
     });
   });
@@ -1919,16 +1932,22 @@ function parseQuestRows(rows) {
   const cols = rows[pos].map(c => c.trim().toUpperCase());
   return rows.slice(pos + 1).map((r, idx) => {
     const o = Object.fromEntries(cols.map((k, i) => [k, (r[i] || "").trim()]));
-    const rawMedia = o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || "";
+    const rawMedia = pickFirstNonEmpty(o, ["SLIDE_URL", "AUDIO_URL", "VIDEO_URL", "MEDIA", "URL", "YOUTUBE", "LINK"]);
     const { media, cloze } = splitCellMediaAndCloze(rawMedia);
-    const timed = o.TRANSCRIPT_TIMED || o.TIMED || cloze;
+    const skill = normalizeSkill(pickFirstNonEmpty(o, ["SKILL", "TYPE", "CATEGORY"]));
+    const level = normalizeLevel(pickFirstNonEmpty(o, ["LEVEL", "LVL", "TIER"]));
+    const title = pickFirstNonEmpty(o, ["TITLE", "JUDUL", "NAME"]) || `MISI ${idx + 1}`;
+    const savedDraft = localStorage.getItem(`ELBAAR_DRAFT_${skill}_${level}_${title}`) || "";
+    const timed = pickFirstNonEmpty(o, [
+      "TRANSCRIPT_TIMED", "TIMED", "SRT", "VTT", "TRANSCRIPT", "SUBTITLE", "TEXT", "PASSAGE"
+    ]) || cloze || savedDraft;
     return {
-      SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
-      LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
+      SKILL: skill,
+      LEVEL: level,
       ROW: idx + 1,
-      TITLE: o.TITLE || o.JUDUL || o.NAME || `MISI ${idx + 1}`,
+      TITLE: title,
       MEDIA: media,
-      CLOZE: o.PASSAGE || cloze,
+      CLOZE: pickFirstNonEmpty(o, ["PASSAGE", "TEXT"]) || cloze || savedDraft,
       TIMED: timed,
       RAW: o
     };
