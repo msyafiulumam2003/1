@@ -6,6 +6,7 @@
 <title>THE SECRET - SOLO LEVELING</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.youtube.com/iframe_api"></script>
 
 <style>
 :root {
@@ -699,6 +700,18 @@ let questAnswers = {};
 let questGraded = false;
 let questShowTranslation = true;
 let questAudioEl = null;
+let ytPlayer = null;
+let ytPollTimer = null;
+let ytApiReady = false;
+const pendingYtCallbacks = [];
+
+window.onYouTubeIframeAPIReady = () => {
+  ytApiReady = true;
+  while (pendingYtCallbacks.length) {
+    const fn = pendingYtCallbacks.shift();
+    try { fn(); } catch {}
+  }
+};
 
 /* SFX ENGINE */
 let audioCtx = null, audioOut = null, sfxAktif = true, mp3Ready = false;
@@ -792,6 +805,21 @@ function normalizeAudioUrl(raw) {
   return u;
 }
 
+function extractYouTubeId(rawUrl) {
+  const url = (rawUrl || "").trim();
+  if (!url) return "";
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "").split(/[?&/]/)[0];
+    if (u.hostname.includes("youtube.com")) {
+      if (u.pathname.startsWith("/embed/")) return u.pathname.split("/embed/")[1].split(/[?&/]/)[0];
+      if (u.pathname.startsWith("/shorts/")) return u.pathname.split("/shorts/")[1].split(/[?&/]/)[0];
+      return (u.searchParams.get("v") || "").split(/[?&/]/)[0];
+    }
+  } catch {}
+  return "";
+}
+
 function getEmbedUrl(rawUrl, autoplay=false) {
   const url = (rawUrl || "").trim();
   if (!url) return "";
@@ -801,14 +829,7 @@ function getEmbedUrl(rawUrl, autoplay=false) {
       const m = u.pathname.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
       if (m) return `https://docs.google.com/presentation/d/${m[1]}/embed?start=false&loop=false&delayms=3000`;
     }
-    let id = "";
-    if (u.hostname.includes("youtu.be")) id = u.pathname.replace("/", "");
-    else if (u.hostname.includes("youtube.com")) {
-      if (u.pathname.startsWith("/embed/")) id = u.pathname.split("/embed/")[1];
-      else if (u.pathname.startsWith("/shorts/")) id = u.pathname.split("/shorts/")[1];
-      else id = u.searchParams.get("v") || "";
-    }
-    id = id.split(/[?&/]/)[0];
+    const id = extractYouTubeId(url);
     if (!id) return "";
     const auto = autoplay ? "&autoplay=1" : "";
     return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1${auto}`;
@@ -826,6 +847,11 @@ function getRankInfo(s) {
 
 /* DIALOG ANIMATION */
 function stopQuestAudio() {
+  if (ytPollTimer) { clearInterval(ytPollTimer); ytPollTimer = null; }
+  if (ytPlayer && typeof ytPlayer.destroy === "function") {
+    try { ytPlayer.destroy(); } catch {}
+    ytPlayer = null;
+  }
   if (questAudioEl) {
     questAudioEl.pause();
     questAudioEl.currentTime = 0;
@@ -971,6 +997,8 @@ function renderQuestModalContent() {
   detail.innerHTML = "";
 
   const rawMedia = (q.MEDIA || q.RAW?.AUDIO_URL || q.RAW?.MEDIA || "").trim();
+  const ytId = extractYouTubeId(rawMedia);
+  const useYouTube = Boolean(ytId);
   const audioSrc = normalizeAudioUrl(rawMedia);
   const timedRaw = (q.TIMED || q.RAW?.TRANSCRIPT_TIMED || q.CLOZE || q.RAW?.PASSAGE || "").trim();
   const draftKey = `ELBAAR_DRAFT_${q.SKILL}_${q.LEVEL}_${q.TITLE}`;
@@ -1005,15 +1033,55 @@ function renderQuestModalContent() {
   seekBar.appendChild(range);
   const timeLbl = buat("span", "00:00 / 00:00", seekBar, "audio-time");
 
+  const modeBanner = buat("div", "", detail, "video-label");
+  modeBanner.style.marginTop = "10px";
+  modeBanner.textContent = listeningMode === "training"
+    ? "MODE AKTIF: TRAINING MODE (klik kata kosong untuk menebak / cek jawaban)"
+    : "MODE AKTIF: SERIOUS AUDIO (audio tersembunyi + sinkronisasi baris)";
+
+  const ytHostWrap = buat("div", "", detail, "video-wrap");
+  ytHostWrap.style.marginTop = "10px";
+  ytHostWrap.hidden = !useYouTube;
+  const ytHostId = "yt-quest-player";
+  const ytHost = document.createElement("div");
+  ytHost.id = ytHostId;
+  ytHostWrap.appendChild(ytHost);
+
+  const syncYtVisibility = () => {
+    if (!useYouTube) { ytHostWrap.hidden = true; return; }
+    ytHostWrap.hidden = false;
+    if (listeningMode === "serious") {
+      ytHostWrap.style.cssText = "position:fixed;width:2px;height:2px;opacity:0.01;pointer-events:none;overflow:hidden;left:-10px;top:-10px;";
+    } else {
+      ytHostWrap.style.cssText = "margin-top:10px;";
+    }
+  };
+  syncYtVisibility();
+
   const audio = document.createElement("audio");
   audio.preload = "metadata";
-  if (audioSrc) audio.src = audioSrc;
+  if (!useYouTube && audioSrc) audio.src = audioSrc;
   questAudioEl = audio;
-  detail.appendChild(audio);
+  if (!useYouTube) detail.appendChild(audio);
 
   const rateMap = { EASY: 0.15, MEDIUM: 0.30, HARD: 0.50 };
   const box = buat("div", "", detail, "sync-transcript-box");
   const scoreHolder = buat("div", "", detail);
+
+  let isScrubbing = false;
+  let ytDuration = 0;
+
+  const getCurrentSec = () => {
+    if (useYouTube && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      return Number(ytPlayer.getCurrentTime()) || 0;
+    }
+    return Number(audio.currentTime) || 0;
+  };
+
+  const getDurationSec = () => {
+    if (useYouTube) return Number(ytDuration) || Number(range.max) || 0;
+    return Number(audio.duration) || Number(range.max) || 0;
+  };
 
   const getBlankTargets = () => {
     const rate = rateMap[questBlankLevel] ?? 0.3;
@@ -1027,6 +1095,20 @@ function renderQuestModalContent() {
       });
     });
     return targets;
+  };
+
+  const seekToSec = (sec, autoplay = false) => {
+    const target = Math.max(0, Number(sec) || 0);
+    if (useYouTube && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(target, true);
+      if (autoplay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else if (audio.src) {
+      audio.currentTime = target;
+      if (autoplay) audio.play().catch(() => {});
+    }
+    range.value = target;
+    timeLbl.textContent = `${fmtSec(target)} / ${fmtSec(getDurationSec())}`;
+    paintTranscript(target);
   };
 
   const paintTranscript = (currentSec = 0) => {
@@ -1050,13 +1132,13 @@ function renderQuestModalContent() {
       words.forEach((w, wi) => {
         const key = `${idx}_${wi}`;
         const r = seededRand(questBlankSeed * 31 + idx * 19 + wi);
-        const shouldBlank = r < rate && normWord(w).length >= 2;
+        const shouldBlank = listeningMode === "training" && r < rate && normWord(w).length >= 2;
 
         if (!shouldBlank) {
           arWrap.append(w + " ");
         } else if (questGraded) {
           const ok = normWord(questAnswers[key] || "") === normWord(w);
-          const sp = buat("span", ok ? w : `${w} (${questAnswers[key] || "—"})`, arWrap, "sync-blank " + (ok ? "revealed" : "wrong"));
+          buat("span", ok ? w : `${w} (${questAnswers[key] || "—"})`, arWrap, "sync-blank " + (ok ? "revealed" : "wrong"));
           arWrap.append(" ");
         } else {
           const ans = questAnswers[key];
@@ -1066,7 +1148,7 @@ function renderQuestModalContent() {
             const tebak = prompt("Tebak kata (kosongkan untuk buka kunci):", ans || "");
             if (tebak === null) return;
             questAnswers[key] = tebak.trim() || w;
-            paintTranscript(audio.currentTime);
+            paintTranscript(getCurrentSec());
           };
           arWrap.append(" ");
         }
@@ -1076,11 +1158,7 @@ function renderQuestModalContent() {
         buat("div", seg.tr || "(Belum ada terjemahan di baris ini)", row, "sync-tr");
       }
 
-      row.onclick = () => {
-        if (!audio.src) return;
-        audio.currentTime = seg.start;
-        audio.play().catch(() => {});
-      };
+      row.onclick = () => seekToSec(seg.start, true);
     });
 
     const activeEl = box.querySelector(".sync-row.active");
@@ -1089,53 +1167,139 @@ function renderQuestModalContent() {
 
   paintTranscript(0);
 
-  let isScrubbing = false;
-  btnPlay.onclick = () => { if (audio.src) audio.paused ? audio.play().catch(() => {}) : audio.pause(); };
-  btnBack.onclick = () => { if (audio.src) audio.currentTime = Math.max(0, audio.currentTime - 5); };
-  btnFwd.onclick  = () => { if (audio.src) audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5); };
-  audio.onplay = () => { btnPlay.textContent = "⏸ PAUSE"; };
-  audio.onpause = () => { btnPlay.textContent = "▶ PLAY"; };
-  audio.onloadedmetadata = () => {
-    range.max = audio.duration || 0;
-    timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration)}`;
-  };
-  range.oninput = () => {
-    isScrubbing = true;
-    timeLbl.textContent = `${fmtSec(range.value)} / ${fmtSec(audio.duration || 0)}`;
-  };
-  range.onchange = () => {
-    if (audio.src) audio.currentTime = Number(range.value);
-    isScrubbing = false;
-  };
-  audio.ontimeupdate = () => {
-    if (!isScrubbing) {
-      range.value = audio.currentTime;
-      timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration || 0)}`;
+  const togglePlay = () => {
+    if (useYouTube) {
+      if (!ytPlayer || typeof ytPlayer.getPlayerState !== "function") return;
+      if (ytPlayer.getPlayerState() === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+      return;
     }
-    paintTranscript(audio.currentTime);
+    if (!audio.src) return;
+    audio.paused ? audio.play().catch(() => {}) : audio.pause();
   };
 
-  btnSerious.onclick = () => { listeningMode = "serious"; questGraded = false; scoreHolder.innerHTML = ""; paintTranscript(audio.currentTime); };
-  btnTrain.onclick   = () => { listeningMode = "training"; questGraded = false; scoreHolder.innerHTML = ""; paintTranscript(audio.currentTime); };
-  selLvl.onchange    = () => { questBlankLevel = selLvl.value; questAnswers = {}; questGraded = false; questBlankSeed = Math.floor(Math.random() * 997) + 2; scoreHolder.innerHTML = ""; paintTranscript(audio.currentTime); };
-  btnAuto.onclick    = () => { questAnswers = {}; questGraded = false; questBlankSeed = Math.floor(Math.random() * 997) + 2; scoreHolder.innerHTML = ""; paintTranscript(audio.currentTime); };
-  btnCheck.onclick   = () => {
+  btnPlay.onclick = togglePlay;
+  btnBack.onclick = () => seekToSec(getCurrentSec() - 5, false);
+  btnFwd.onclick  = () => seekToSec(getCurrentSec() + 5, false);
+
+  range.oninput = () => {
+    isScrubbing = true;
+    timeLbl.textContent = `${fmtSec(range.value)} / ${fmtSec(getDurationSec())}`;
+  };
+  range.onchange = () => {
+    seekToSec(Number(range.value), false);
+    isScrubbing = false;
+  };
+
+  if (useYouTube) {
+    const mountYT = () => {
+      if (!window.YT || !window.YT.Player) {
+        pendingYtCallbacks.push(mountYT);
+        return;
+      }
+      ytPlayer = new window.YT.Player(ytHostId, {
+        videoId: ytId,
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: (ev) => {
+            ytDuration = ev.target.getDuration() || 0;
+            range.max = ytDuration || 100;
+            timeLbl.textContent = `00:00 / ${fmtSec(ytDuration)}`;
+          },
+          onStateChange: (ev) => {
+            const playing = ev.data === 1;
+            btnPlay.textContent = playing ? "⏸ PAUSE" : "▶ PLAY";
+            ytDuration = ev.target.getDuration() || ytDuration;
+            if (ytDuration) range.max = ytDuration;
+          }
+        }
+      });
+      ytPollTimer = setInterval(() => {
+        if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+        const cur = Number(ytPlayer.getCurrentTime()) || 0;
+        const dur = Number(ytPlayer.getDuration()) || ytDuration || 0;
+        if (dur && Number(range.max) !== dur) { ytDuration = dur; range.max = dur; }
+        if (!isScrubbing) {
+          range.value = cur;
+          timeLbl.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
+        }
+        if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) paintTranscript(cur);
+      }, 400);
+    };
+    mountYT();
+  } else {
+    audio.onplay = () => { btnPlay.textContent = "⏸ PAUSE"; };
+    audio.onpause = () => { btnPlay.textContent = "▶ PLAY"; };
+    audio.onloadedmetadata = () => {
+      range.max = audio.duration || 0;
+      timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration)}`;
+    };
+    audio.ontimeupdate = () => {
+      if (!isScrubbing) {
+        range.value = audio.currentTime;
+        timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration || 0)}`;
+      }
+      paintTranscript(audio.currentTime);
+    };
+  }
+
+  const syncModeButtons = () => {
+    btnSerious.classList.toggle("active-mode", listeningMode === "serious");
+    btnTrain.classList.toggle("active-mode", listeningMode === "training");
+    syncYtVisibility();
+  };
+
+  btnSerious.onclick = () => {
+    listeningMode = "serious";
+    questGraded = false;
+    scoreHolder.innerHTML = "";
+    syncModeButtons();
+    modeBanner.textContent = "MODE AKTIF: SERIOUS AUDIO (audio tersembunyi + sinkronisasi baris)";
+    paintTranscript(getCurrentSec());
+  };
+  btnTrain.onclick = () => {
+    listeningMode = "training";
+    questGraded = false;
+    scoreHolder.innerHTML = "";
+    syncModeButtons();
+    modeBanner.textContent = "MODE AKTIF: TRAINING MODE (klik kata kosong untuk menebak / cek jawaban)";
+    paintTranscript(getCurrentSec());
+  };
+  selLvl.onchange = () => {
+    questBlankLevel = selLvl.value;
+    questAnswers = {};
+    questGraded = false;
+    questBlankSeed = Math.floor(Math.random() * 997) + 2;
+    scoreHolder.innerHTML = "";
+    paintTranscript(getCurrentSec());
+  };
+  btnAuto.onclick = () => {
+    listeningMode = "training";
+    questAnswers = {};
+    questGraded = false;
+    questBlankSeed = Math.floor(Math.random() * 997) + 2;
+    scoreHolder.innerHTML = "";
+    syncModeButtons();
+    modeBanner.textContent = "MODE AKTIF: TRAINING MODE (klik kata kosong untuk menebak / cek jawaban)";
+    paintTranscript(getCurrentSec());
+  };
+  btnCheck.onclick = () => {
     questGraded = true;
     const targets = getBlankTargets();
     let benar = 0;
     targets.forEach(t => { if (normWord(questAnswers[t.key] || "") === normWord(t.word)) benar++; });
-    paintTranscript(audio.currentTime);
+    paintTranscript(getCurrentSec());
     scoreHolder.innerHTML = `<div class="result-card">SKOR: ${benar} / ${targets.length}</div>`;
   };
   btnKey.onclick = () => {
     questGraded = false;
     getBlankTargets().forEach(t => { questAnswers[t.key] = t.word; });
-    paintTranscript(audio.currentTime);
+    paintTranscript(getCurrentSec());
   };
   btnTr.onclick = () => {
     questShowTranslation = !questShowTranslation;
     btnTr.textContent = questShowTranslation ? "TRANSLATE: ON" : "TRANSLATE: OFF";
-    paintTranscript(audio.currentTime);
+    paintTranscript(getCurrentSec());
   };
   btnCopy.onclick = () => {
     const promptTxt = `Buat soal listening & terjemahan dari teks berikut:\n${segments.map(s => `[${fmtSec(s.start)}] ${s.ar}`).join("\n")}`;
@@ -1149,15 +1313,26 @@ function renderQuestModalContent() {
   const ta = document.createElement("textarea");
   ta.value = effectiveText;
   editorWrap.appendChild(ta);
-  const btnSaveDraft = buat("button", "TERAPKAN & SIMPAN", editorWrap);
-  btnSaveDraft.style.marginTop = "8px";
+
+  const actRow = buat("div", "", editorWrap, "serious-toolbar");
+  const btnSaveDraft = buat("button", "TERAPKAN & SIMPAN", actRow);
+  const btnSample    = buat("button", "ISI CONTOH TEKS", actRow);
+
   btnSaveDraft.onclick = () => {
     localStorage.setItem(draftKey, ta.value);
     segments = parseTimedWithTranslation(ta.value);
     questAnswers = {};
     questGraded = false;
     scoreHolder.innerHTML = "";
-    paintTranscript(audio.currentTime);
+    paintTranscript(getCurrentSec());
+  };
+  btnSample.onclick = () => {
+    ta.value = [
+      "[0:08] مرحباً بكم في حلقة جديدة || Selamat datang di episode baru",
+      "[0:14] أهلاً بكم في هذا اللقاء || Selamat datang di pertemuan ini",
+      "[0:17] أنا لولي ومعي صديقي يوسف || Aku Loli dan bersamaku temanku Yusuf"
+    ].join("\n");
+    btnSaveDraft.click();
   };
 }
 
