@@ -374,9 +374,13 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
   display:flex; flex-wrap:wrap; gap:8px; align-items:center;
   padding:10px; margin-top:10px; background:#031222; border:1px solid #1679b0;
 }
-.serious-toolbar button, .serious-toolbar select {
+.serious-toolbar button, .serious-toolbar select, .serious-toolbar label.file-btn {
   padding:8px 12px; font-family:'Orbitron',sans-serif; font-size:.72rem;
 }
+label.file-btn {
+  cursor:pointer; background:#04182b; border:1px solid var(--border); color:var(--light); display:inline-flex; align-items:center;
+}
+label.file-btn:hover { border-color:var(--cyan); background:#073052; }
 .audio-seek-bar {
   display:flex; flex-wrap:wrap; gap:8px; align-items:center;
   margin-top:10px; padding:10px 12px; background:#020d1a; border:1px solid #00cfff;
@@ -694,12 +698,13 @@ let wcSquads = [], wcActiveSquadIdx = 0, wcBracket = null, wcSelectedMatch = nul
 
 /* QUEST & SERIOUS AUDIO STATE */
 let activeQuest = null;
-let listeningMode = "serious"; // "serious" (audio + blank acak) | "training" (video + subtitle penuh)
+let listeningMode = "serious";
 let questBlankLevel = "MEDIUM";
 let questBlankSeed = Math.floor(Math.random() * 900) + 10;
 let questAnswers = {};
 let questGraded = false;
 let questShowTranslation = true;
+let questAutoScroll = true;
 let questAudioEl = null;
 let ytPlayer = null;
 let ytPollTimer = null;
@@ -919,7 +924,7 @@ function bukaStatus(s) {
   $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
 }
 
-/* TIMED TRANSCRIPT & RANDOM CLOZE */
+/* TIMED TRANSCRIPT (SRT / VTT / [mm:ss]) & RANDOM CLOZE */
 function fmtSec(sec) {
   if (!Number.isFinite(sec) || sec < 0) return "00:00";
   const m = Math.floor(sec / 60);
@@ -927,10 +932,11 @@ function fmtSec(sec) {
   return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
 }
 function toSec(str) {
-  const parts = String(str || "").trim().split(":").map(Number);
+  const clean = String(str || "").trim().replace(",", ".");
+  const parts = clean.split(":").map(Number);
   if (parts.length === 3) return parts[0]*3600 + parts[1]*60 + parts[2];
   if (parts.length === 2) return parts[0]*60 + parts[1];
-  return Number(str) || 0;
+  return Number(clean) || 0;
 }
 function normWord(str) {
   return (str || "")
@@ -944,12 +950,30 @@ function seededRand(seed) {
   return x - Math.floor(x);
 }
 function parseTimedWithTranslation(rawTimed, fallbackText = "") {
-  const src = (rawTimed || fallbackText || "").trim();
+  const src = (rawTimed || fallbackText || "").replace(/\r\n/g, "\n").trim();
   if (!src) return [];
-  const lines = src.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+  const blocks = src.split(/\n\s*\n+/);
+  const srtHits = [];
+  for (const blk of blocks) {
+    const lines = blk.split("\n").map(l => l.trim()).filter(Boolean);
+    const tcIdx = lines.findIndex(l => /\d{1,2}:\d{2}(?::\d{2})?[.,]\d{1,3}\s*-->\s*\d{1,2}:\d{2}(?::\d{2})?[.,]\d{1,3}/.test(l));
+    if (tcIdx >= 0) {
+      const m = lines[tcIdx].match(/(\d{1,2}:\d{2}(?::\d{2})?[.,]\d{1,3})\s*-->\s*(\d{1,2}:\d{2}(?::\d{2})?[.,]\d{1,3})/);
+      const start = toSec(m[1]);
+      const end = Math.max(start + 0.8, toSec(m[2]));
+      const body = lines.slice(tcIdx + 1).join(" ");
+      const parts = body.split(/\s*\|\|\s*|\s*;\s*TR:\s*/i);
+      srtHits.push({ start, end, ar: (parts[0] || "").trim(), tr: (parts[1] || "").trim() });
+    }
+  }
+  if (srtHits.length) return srtHits;
+
+  const lines = src.split("\n").map(l => l.trim()).filter(Boolean);
   const out = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    if (/^WEBVTT/i.test(line) || /^\d+$/.test(line)) continue;
     const m = line.match(/^\[?(\d{1,2}:\d{2}(?:\.\d+)?)\]?\s*(.+)$/);
     const start = m ? toSec(m[1]) : i * 5;
     const body = m ? m[2] : line;
@@ -964,6 +988,7 @@ function parseTimedWithTranslation(rawTimed, fallbackText = "") {
   for (let i = 0; i < out.length - 1; i++) {
     out[i].end = Math.max(out[i].start + 1, out[i + 1].start);
   }
+  if (out.length) out[out.length - 1].end = Math.max(out[out.length - 1].end, out[out.length - 1].start + 12);
   return out;
 }
 
@@ -975,6 +1000,7 @@ function bukaQuest(q) {
   questAnswers = {};
   questGraded = false;
   questShowTranslation = true;
+  questAutoScroll = true;
   stopQuestAudio();
 
   $("win-tag").textContent = `${q.SKILL} · ${q.LEVEL}`;
@@ -1015,12 +1041,23 @@ function renderQuestModalContent() {
     selLvl.appendChild(o);
   });
   bar1.appendChild(selLvl);
+  const btnScroll  = buat("button", questAutoScroll ? "AUTO-SCROLL: ON" : "AUTO-SCROLL: OFF", bar1, questAutoScroll ? "active-mode" : "");
 
   const bar2 = buat("div", "", detail, "serious-toolbar");
   const btnCheck = buat("button", "CEK JAWABAN", bar2);
   const btnKey   = buat("button", "KUNCI JAWABAN", bar2);
   const btnCopy  = buat("button", "SALIN PROMPT SOAL", bar2);
   const btnTr    = buat("button", questShowTranslation ? "TRANSLATE: ON" : "TRANSLATE: OFF", bar2);
+
+  const fileLbl = document.createElement("label");
+  fileLbl.className = "file-btn";
+  fileLbl.textContent = "UPLOAD .SRT/.VTT";
+  const fileInp = document.createElement("input");
+  fileInp.type = "file";
+  fileInp.accept = ".srt,.vtt,.txt";
+  fileInp.hidden = true;
+  fileLbl.appendChild(fileInp);
+  bar2.appendChild(fileLbl);
 
   /* AUDIO SEEK DECK */
   const seekBar = buat("div", "", detail, "audio-seek-bar");
@@ -1072,6 +1109,11 @@ function renderQuestModalContent() {
 
   let isScrubbing = false;
   let ytDuration = 0;
+  let lastActiveIdx = -1;
+  let userScrollPauseUntil = 0;
+
+  box.addEventListener("wheel", () => { userScrollPauseUntil = Date.now() + 5000; }, { passive: true });
+  box.addEventListener("touchstart", () => { userScrollPauseUntil = Date.now() + 5000; }, { passive: true });
 
   const getCurrentSec = () => {
     if (useYouTube && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
@@ -1102,6 +1144,7 @@ function renderQuestModalContent() {
 
   const seekToSec = (sec, autoplay = false) => {
     const target = Math.max(0, Number(sec) || 0);
+    userScrollPauseUntil = 0;
     if (useYouTube && ytPlayer && typeof ytPlayer.seekTo === "function") {
       ytPlayer.seekTo(target, true);
       if (autoplay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
@@ -1111,64 +1154,79 @@ function renderQuestModalContent() {
     }
     range.value = target;
     timeLbl.textContent = `${fmtSec(target)} / ${fmtSec(getDurationSec())}`;
-    paintTranscript(target);
+    paintTranscript(target, true);
   };
 
-  const paintTranscript = (currentSec = 0) => {
-    box.innerHTML = "";
+  const paintTranscript = (currentSec = 0, forceScroll = false) => {
     if (!segments.length) {
-      box.innerHTML = `<div class="sync-tr">Belum ada teks ber-timestamp di Sheet2. Tempel di kotak bawah lalu klik TERAPKAN & SIMPAN.</div>`;
+      box.innerHTML = `<div class="sync-tr">Belum ada teks ber-timestamp di Sheet2. Upload .srt/.vtt atau tempel di kotak bawah lalu klik TERAPKAN & SIMPAN.</div>`;
       return;
     }
-    const rate = rateMap[questBlankLevel] ?? 0.35;
-    segments.forEach((seg, idx) => {
-      const active = currentSec >= seg.start && currentSec < seg.end;
-      const row = buat("div", "", box, "sync-row" + (active ? " active" : ""));
-      row.dataset.start = seg.start;
-      row.dataset.end = seg.end;
 
-      const head = buat("div", "", row, "sync-head");
-      buat("span", `[${fmtSec(seg.start)}]`, head, "sync-ts");
-      const arWrap = buat("div", "", head, "sync-ar");
+    let activeIdx = segments.findIndex(s => currentSec >= s.start && currentSec < s.end);
+    if (activeIdx < 0 && currentSec >= segments[segments.length - 1].start) activeIdx = segments.length - 1;
 
-      const words = seg.ar.split(/\s+/).filter(Boolean);
-      words.forEach((w, wi) => {
-        const key = `${idx}_${wi}`;
-        const r = seededRand(questBlankSeed * 31 + idx * 19 + wi);
-        const shouldBlank = listeningMode === "serious" && r < rate && normWord(w).length >= 1;
+    const needsRebuild = !box.querySelector(".sync-row") || box.dataset.renderKey !== `${listeningMode}|${questBlankLevel}|${questBlankSeed}|${questGraded}|${questShowTranslation}|${segments.length}`;
 
-        if (!shouldBlank) {
-          arWrap.append(w + " ");
-        } else if (questGraded) {
-          const ok = normWord(questAnswers[key] || "") === normWord(w);
-          buat("span", ok ? w : `${w} (${questAnswers[key] || "—"})`, arWrap, "sync-blank " + (ok ? "revealed" : "wrong"));
-          arWrap.append(" ");
-        } else {
-          const ans = questAnswers[key];
-          const sp = buat("span", ans || "••••", arWrap, "sync-blank" + (ans ? " revealed" : ""));
-          sp.onclick = ev => {
-            ev.stopPropagation();
-            const tebak = prompt("Tebak kata (kosongkan untuk buka kunci):", ans || "");
-            if (tebak === null) return;
-            questAnswers[key] = tebak.trim() || w;
-            paintTranscript(getCurrentSec());
-          };
-          arWrap.append(" ");
+    if (needsRebuild) {
+      box.innerHTML = "";
+      box.dataset.renderKey = `${listeningMode}|${questBlankLevel}|${questBlankSeed}|${questGraded}|${questShowTranslation}|${segments.length}`;
+      const rate = rateMap[questBlankLevel] ?? 0.35;
+
+      segments.forEach((seg, idx) => {
+        const row = buat("div", "", box, "sync-row");
+        row.dataset.idx = idx;
+
+        const head = buat("div", "", row, "sync-head");
+        buat("span", `[${fmtSec(seg.start)}]`, head, "sync-ts");
+        const arWrap = buat("div", "", head, "sync-ar");
+
+        const words = seg.ar.split(/\s+/).filter(Boolean);
+        words.forEach((w, wi) => {
+          const key = `${idx}_${wi}`;
+          const r = seededRand(questBlankSeed * 31 + idx * 19 + wi);
+          const shouldBlank = listeningMode === "serious" && r < rate && normWord(w).length >= 1;
+
+          if (!shouldBlank) {
+            arWrap.append(w + " ");
+          } else if (questGraded) {
+            const ok = normWord(questAnswers[key] || "") === normWord(w);
+            buat("span", ok ? w : `${w} (${questAnswers[key] || "—"})`, arWrap, "sync-blank " + (ok ? "revealed" : "wrong"));
+            arWrap.append(" ");
+          } else {
+            const ans = questAnswers[key];
+            const sp = buat("span", ans || "••••", arWrap, "sync-blank" + (ans ? " revealed" : ""));
+            sp.onclick = ev => {
+              ev.stopPropagation();
+              const tebak = prompt("Tebak kata (kosongkan untuk buka kunci):", ans || "");
+              if (tebak === null) return;
+              questAnswers[key] = tebak.trim() || w;
+              box.dataset.renderKey = "";
+              paintTranscript(getCurrentSec(), false);
+            };
+            arWrap.append(" ");
+          }
+        });
+
+        if (questShowTranslation) {
+          buat("div", seg.tr || "(Belum ada terjemahan di baris ini)", row, "sync-tr");
         }
+
+        row.onclick = () => seekToSec(seg.start, true);
       });
+    }
 
-      if (questShowTranslation) {
-        buat("div", seg.tr || "(Belum ada terjemahan di baris ini)", row, "sync-tr");
-      }
+    box.querySelectorAll(".sync-row").forEach((row, i) => row.classList.toggle("active", i === activeIdx));
 
-      row.onclick = () => seekToSec(seg.start, true);
-    });
-
-    const activeEl = box.querySelector(".sync-row.active");
-    if (activeEl) activeEl.scrollIntoView({ block:"nearest", behavior:"smooth" });
+    const shouldScroll = questAutoScroll && (forceScroll || (activeIdx >= 0 && activeIdx !== lastActiveIdx && Date.now() > userScrollPauseUntil));
+    if (shouldScroll && activeIdx >= 0) {
+      const targetRow = box.querySelector(`.sync-row[data-idx="${activeIdx}"]`);
+      if (targetRow) targetRow.scrollIntoView({ block:"center", behavior:"smooth" });
+    }
+    lastActiveIdx = activeIdx;
   };
 
-  paintTranscript(0);
+  paintTranscript(0, false);
 
   const togglePlay = () => {
     if (useYouTube) {
@@ -1214,6 +1272,7 @@ function renderQuestModalContent() {
             btnPlay.textContent = playing ? "⏸ PAUSE" : "▶ PLAY";
             ytDuration = ev.target.getDuration() || ytDuration;
             if (ytDuration) range.max = ytDuration;
+            paintTranscript(getCurrentSec(), false);
           }
         }
       });
@@ -1226,8 +1285,8 @@ function renderQuestModalContent() {
           range.value = cur;
           timeLbl.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
         }
-        if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) paintTranscript(cur);
-      }, 400);
+        if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) paintTranscript(cur, false);
+      }, 250);
     };
     mountYT();
   } else {
@@ -1242,7 +1301,7 @@ function renderQuestModalContent() {
         range.value = audio.currentTime;
         timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration || 0)}`;
       }
-      paintTranscript(audio.currentTime);
+      paintTranscript(audio.currentTime, false);
     };
   }
 
@@ -1254,55 +1313,46 @@ function renderQuestModalContent() {
   };
 
   btnSerious.onclick = () => {
-    listeningMode = "serious";
-    questGraded = false;
-    scoreHolder.innerHTML = "";
-    syncModeButtons();
-    paintTranscript(getCurrentSec());
+    listeningMode = "serious"; questGraded = false; scoreHolder.innerHTML = "";
+    syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
   };
   btnTrain.onclick = () => {
-    listeningMode = "training";
-    questGraded = false;
-    scoreHolder.innerHTML = "";
-    syncModeButtons();
-    paintTranscript(getCurrentSec());
+    listeningMode = "training"; questGraded = false; scoreHolder.innerHTML = "";
+    syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
+  };
+  btnScroll.onclick = () => {
+    questAutoScroll = !questAutoScroll;
+    btnScroll.textContent = questAutoScroll ? "AUTO-SCROLL: ON" : "AUTO-SCROLL: OFF";
+    btnScroll.classList.toggle("active-mode", questAutoScroll);
+    if (questAutoScroll) { userScrollPauseUntil = 0; paintTranscript(getCurrentSec(), true); }
   };
   selLvl.onchange = () => {
-    questBlankLevel = selLvl.value;
-    listeningMode = "serious";
-    questAnswers = {};
-    questGraded = false;
-    questBlankSeed = Math.floor(Math.random() * 997) + 2;
-    scoreHolder.innerHTML = "";
-    syncModeButtons();
-    paintTranscript(getCurrentSec());
+    questBlankLevel = selLvl.value; listeningMode = "serious"; questAnswers = {}; questGraded = false;
+    questBlankSeed = Math.floor(Math.random() * 997) + 2; scoreHolder.innerHTML = "";
+    syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
   };
   btnAuto.onclick = () => {
-    listeningMode = "serious";
-    questAnswers = {};
-    questGraded = false;
-    questBlankSeed = Math.floor(Math.random() * 997) + 2;
-    scoreHolder.innerHTML = "";
-    syncModeButtons();
-    paintTranscript(getCurrentSec());
+    listeningMode = "serious"; questAnswers = {}; questGraded = false;
+    questBlankSeed = Math.floor(Math.random() * 997) + 2; scoreHolder.innerHTML = "";
+    syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
   };
   btnCheck.onclick = () => {
     questGraded = true;
     const targets = getBlankTargets();
     let benar = 0;
     targets.forEach(t => { if (normWord(questAnswers[t.key] || "") === normWord(t.word)) benar++; });
-    paintTranscript(getCurrentSec());
+    box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
     scoreHolder.innerHTML = `<div class="result-card">SKOR: ${benar} / ${targets.length}</div>`;
   };
   btnKey.onclick = () => {
     questGraded = false;
     getBlankTargets().forEach(t => { questAnswers[t.key] = t.word; });
-    paintTranscript(getCurrentSec());
+    box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
   };
   btnTr.onclick = () => {
     questShowTranslation = !questShowTranslation;
     btnTr.textContent = questShowTranslation ? "TRANSLATE: ON" : "TRANSLATE: OFF";
-    paintTranscript(getCurrentSec());
+    box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
   };
   btnCopy.onclick = () => {
     const promptTxt = `Buat soal listening & terjemahan dari teks berikut:\n${segments.map(s => `[${fmtSec(s.start)}] ${s.ar}`).join("\n")}`;
@@ -1312,10 +1362,17 @@ function renderQuestModalContent() {
   };
 
   const editorWrap = buat("div", "", detail, "autoblock");
-  buat("div", "TRANSCRIPT_TIMED (FORMAT: [0:08] Teks Arab || Terjemahan)", editorWrap, "video-label");
+  buat("div", "TRANSCRIPT_TIMED (SRT / VTT / [0:08] Teks Arab || Terjemahan)", editorWrap, "video-label");
   const ta = document.createElement("textarea");
   ta.value = effectiveText;
   editorWrap.appendChild(ta);
+
+  fileInp.onchange = async () => {
+    const f = fileInp.files?.[0];
+    if (!f) return;
+    ta.value = await f.text();
+    btnSaveDraft.click();
+  };
 
   const actRow = buat("div", "", editorWrap, "serious-toolbar");
   const btnSaveDraft = buat("button", "TERAPKAN & SIMPAN", actRow);
@@ -1324,10 +1381,9 @@ function renderQuestModalContent() {
   btnSaveDraft.onclick = () => {
     localStorage.setItem(draftKey, ta.value);
     segments = parseTimedWithTranslation(ta.value);
-    questAnswers = {};
-    questGraded = false;
-    scoreHolder.innerHTML = "";
-    paintTranscript(getCurrentSec());
+    questAnswers = {}; questGraded = false; lastActiveIdx = -1;
+    scoreHolder.innerHTML = ""; box.dataset.renderKey = "";
+    paintTranscript(getCurrentSec(), false);
   };
   btnSample.onclick = () => {
     ta.value = [
