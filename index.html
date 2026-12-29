@@ -944,7 +944,7 @@ function bukaStatus(s) {
   $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
 }
 
-/* TIMED TRANSCRIPT (SRT / VTT / [mm:ss]) & RANDOM CLOZE */
+/* TIMED TRANSCRIPT (SRT / VTT / [mm:ss]) & AUTO-SEGMENT FALLBACK */
 function fmtSec(sec) {
   if (!Number.isFinite(sec) || sec < 0) return "00:00";
   const m = Math.floor(sec / 60);
@@ -993,26 +993,42 @@ function parseTimedWithTranslation(rawTimed, fallbackText = "") {
   if (srtHits.length) return srtHits;
 
   const lines = src.split("\n").map(l => l.trim()).filter(Boolean);
+  const hasTimestamp = lines.some(l => /^\[?\d{1,2}:\d{2}(?:\.\d+)?\]?\s+/.test(l));
   const out = [];
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (/^WEBVTT/i.test(line) || /^\d+$/.test(line)) continue;
-    const m = line.match(/^\[?(\d{1,2}:\d{2}(?:\.\d+)?)\]?\s*(.+)$/);
-    const start = m ? toSec(m[1]) : i * 5;
-    const body = m ? m[2] : line;
-    const parts = body.split(/\s*\|\|\s*|\s*;\s*TR:\s*/i);
-    out.push({
-      start,
-      end: start + 6,
+
+  if (hasTimestamp) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (/^WEBVTT/i.test(line) || /^\d+$/.test(line)) continue;
+      const m = line.match(/^\[?(\d{1,2}:\d{2}(?:\.\d+)?)\]?\s*(.+)$/);
+      const start = m ? toSec(m[1]) : i * 6;
+      const body = m ? m[2] : line;
+      const parts = body.split(/\s*\|\|\s*|\s*;\s*TR:\s*/i);
+      out.push({ start, end: start + 6, ar: (parts[0] || "").trim(), tr: cleanTranslation(parts[1] || "") });
+    }
+    for (let i = 0; i < out.length - 1; i++) {
+      out[i].end = Math.max(out[i].start + 1, out[i + 1].start);
+    }
+    if (out.length) out[out.length - 1].end = Math.max(out[out.length - 1].end, out[out.length - 1].start + 12);
+    return out;
+  }
+
+  // Fallback otomatis untuk teks Arab polos (tanpa timestamp)
+  const chunks = src
+    .split(/\n+/)
+    .flatMap(p => p.split(/(?<=[.!?؟])\s+/))
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  return chunks.map((line, i) => {
+    const parts = line.split(/\s*\|\|\s*|\s*;\s*TR:\s*/i);
+    return {
+      start: i * 6,
+      end: (i + 1) * 6,
       ar: (parts[0] || "").trim(),
       tr: cleanTranslation(parts[1] || "")
-    });
-  }
-  for (let i = 0; i < out.length - 1; i++) {
-    out[i].end = Math.max(out[i].start + 1, out[i + 1].start);
-  }
-  if (out.length) out[out.length - 1].end = Math.max(out[out.length - 1].end, out[out.length - 1].start + 12);
-  return out;
+    };
+  });
 }
 
 function bukaQuest(q) {
@@ -1194,7 +1210,7 @@ function renderQuestModalContent() {
 
   const paintTranscript = (currentSec = 0, forceScroll = false) => {
     if (!segments.length) {
-      box.innerHTML = `<div class="sync-tr">Belum ada teks ber-timestamp di Sheet2. Upload .srt/.vtt atau tempel di kotak bawah lalu klik TERAPKAN & SIMPAN.</div>`;
+      box.innerHTML = `<div class="sync-tr">Belum ada teks di Sheet2 untuk misi ini. Upload .srt/.vtt atau tempel teks di kotak bawah lalu klik TERAPKAN & SIMPAN.</div>`;
       return;
     }
 
@@ -1243,8 +1259,8 @@ function renderQuestModalContent() {
           }
         });
 
-        if (questShowTranslation) {
-          buat("div", seg.tr || "(Belum ada terjemahan di baris ini)", row, "sync-tr");
+        if (questShowTranslation && seg.tr) {
+          buat("div", seg.tr, row, "sync-tr");
         }
 
         row.onclick = () => seekToSec(seg.start, true);
@@ -1421,6 +1437,7 @@ function renderQuestModalContent() {
     questAnswers = {}; questGraded = false; lastActiveIdx = -1;
     scoreHolder.innerHTML = ""; box.dataset.renderKey = "";
     paintTranscript(getCurrentSec(), false);
+    renderQuests();
   };
   btnSample.onclick = () => {
     ta.value = [
@@ -1438,7 +1455,7 @@ function renderQuestModalContent() {
 function normalizeLevel(lvl) {
   const u = (lvl || "BEGINNER").trim().toUpperCase();
   if (u.startsWith("ADV")) return "ADVANCED";
-  if (u.startsWith("INT")) return "INTERMEDIETTE";
+  if (u.startsWith("INT")) return "INTERMEDIATE";
   return "BEGINNER";
 }
 function normalizeSkill(sk) {
@@ -1464,9 +1481,9 @@ function renderQuests() {
   if (!quests.length) { buat("div","Belum ada misi tampil. Cek link CSV / gid Sheet2 di atas.",grid,"quest-empty"); return; }
 
   const levels = [
-    { key: "BEGINNER",      label: "BEGINNER",      cls: "lvl-beginner" },
-    { key: "INTERMEDIETTE", label: "INTERMEDIETTE", cls: "lvl-inter" },
-    { key: "ADVANCED",      label: "ADVANCED",      cls: "lvl-advanced" }
+    { key: "BEGINNER",     label: "BEGINNER",     cls: "lvl-beginner" },
+    { key: "INTERMEDIATE", label: "INTERMEDIATE", cls: "lvl-inter" },
+    { key: "ADVANCED",     label: "ADVANCED",     cls: "lvl-advanced" }
   ];
 
   levels.forEach(lv => {
@@ -1837,7 +1854,7 @@ function tampilkan() {
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING / SUBTITLE → KOLOM BEGINNER, INTERMEDIETTE, ADVANCED → KLIK MISI.";
+  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING / SUBTITLE → KOLOM BEGINNER, INTERMEDIATE, ADVANCED → KLIK MISI.";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
@@ -1887,20 +1904,21 @@ function splitCellMediaAndCloze(val) {
 function parseQuestMatrixRows(rows) {
   const specs = [
     { col: 0, skill: "READING",   level: "BEGINNER" },
-    { col: 1, skill: "READING",   level: "INTERMEDIETTE" },
+    { col: 1, skill: "READING",   level: "INTERMEDIATE" },
     { col: 2, skill: "READING",   level: "ADVANCED" },
     { col: 3, skill: "LISTENING", level: "BEGINNER" },
-    { col: 4, skill: "LISTENING", level: "INTERMEDIETTE" },
+    { col: 4, skill: "LISTENING", level: "INTERMEDIATE" },
     { col: 5, skill: "LISTENING", level: "ADVANCED" },
     { col: 6, skill: "SUBTITLE",  level: "BEGINNER" },
-    { col: 7, skill: "SUBTITLE",  level: "INTERMEDIETTE" },
+    { col: 7, skill: "SUBTITLE",  level: "INTERMEDIATE" },
     { col: 8, skill: "SUBTITLE",  level: "ADVANCED" }
   ];
   const isHeaderCell = v => /^(QUEST|READING|LISTENING|SUBTITLE|BEGINNER|INTER|INTERMEDIATE|INTERMEDIETTE|ADVANCED)$/i.test(v.trim());
   const counters = {};
   const out = [];
 
-  rows.forEach((r, rowIdx) => {
+  const startRow = rows.length > 3 ? 3 : 0;
+  rows.slice(startRow).forEach((r, rowIdx) => {
     specs.forEach(({ col, skill, level }) => {
       const val = (r[col] || "").trim();
       if (!val || isHeaderCell(val)) return;
@@ -1914,7 +1932,7 @@ function parseQuestMatrixRows(rows) {
       out.push({
         SKILL: skill,
         LEVEL: level,
-        ROW: rowIdx + 1,
+        ROW: startRow + rowIdx + 1,
         TITLE: title,
         MEDIA: media,
         CLOZE: effectiveCloze,
