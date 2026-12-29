@@ -521,6 +521,7 @@ label.file-btn:hover { border-color:var(--cyan); background:#073052; }
               <button id="q-skill-all" type="button" class="active-mode">ALL QUEST</button>
               <button id="q-skill-reading" type="button">READING</button>
               <button id="q-skill-listening" type="button">LISTENING</button>
+              <button id="q-skill-subtitle" type="button">SUBTITLE</button>
             </div>
             <div class="spin-meta" id="q-count">0 MISI</div>
           </div>
@@ -801,8 +802,12 @@ function buat(tag, teks, induk, kelas="") { const el = document.createElement(ta
 function shuffle(arr) { const a = arr.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function getPlayer(id) { return data.find(s => s._id === id) || null; }
 
+function cleanBidi(str) {
+  return String(str || "").replace(/[\u200E\u200F\u202A-\u202E]/g, "");
+}
+
 function normalizeAudioUrl(raw) {
-  const u = (raw || "").trim();
+  const u = cleanBidi(raw || "").trim();
   if (!u) return "";
   const dm = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (dm) return `https://drive.google.com/uc?export=download&id=${dm[1]}`;
@@ -810,10 +815,11 @@ function normalizeAudioUrl(raw) {
 }
 
 function extractYouTubeId(rawUrl) {
-  const url = (rawUrl || "").trim();
-  if (!url) return "";
+  const cleaned = cleanBidi(rawUrl || "").trim();
+  const match = cleaned.match(/https?:\/\/(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?v=))([a-zA-Z0-9_-]{6,})/i);
+  if (match) return match[1].split(/[?&/]/)[0];
   try {
-    const u = new URL(url);
+    const u = new URL(cleaned);
     if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "").split(/[?&/]/)[0];
     if (u.hostname.includes("youtube.com")) {
       if (u.pathname.startsWith("/embed/")) return u.pathname.split("/embed/")[1].split(/[?&/]/)[0];
@@ -825,7 +831,7 @@ function extractYouTubeId(rawUrl) {
 }
 
 function getEmbedUrl(rawUrl, autoplay=false) {
-  const url = (rawUrl || "").trim();
+  const url = cleanBidi(rawUrl || "").trim();
   if (!url) return "";
   try {
     const u = new URL(url);
@@ -949,8 +955,11 @@ function seededRand(seed) {
   const x = Math.sin(seed * 9999.13) * 10000;
   return x - Math.floor(x);
 }
+function cleanTranslation(raw) {
+  return cleanBidi(raw || "").replace(/^[.?!،؛:\s]+/, "").trim();
+}
 function parseTimedWithTranslation(rawTimed, fallbackText = "") {
-  const src = (rawTimed || fallbackText || "").replace(/\r\n/g, "\n").trim();
+  const src = cleanBidi(rawTimed || fallbackText || "").replace(/\r\n/g, "\n").trim();
   if (!src) return [];
 
   const blocks = src.split(/\n\s*\n+/);
@@ -964,7 +973,7 @@ function parseTimedWithTranslation(rawTimed, fallbackText = "") {
       const end = Math.max(start + 0.8, toSec(m[2]));
       const body = lines.slice(tcIdx + 1).join(" ");
       const parts = body.split(/\s*\|\|\s*|\s*;\s*TR:\s*/i);
-      srtHits.push({ start, end, ar: (parts[0] || "").trim(), tr: (parts[1] || "").trim() });
+      srtHits.push({ start, end, ar: (parts[0] || "").trim(), tr: cleanTranslation(parts[1] || "") });
     }
   }
   if (srtHits.length) return srtHits;
@@ -982,7 +991,7 @@ function parseTimedWithTranslation(rawTimed, fallbackText = "") {
       start,
       end: start + 6,
       ar: (parts[0] || "").trim(),
-      tr: (parts[1] || "").trim()
+      tr: cleanTranslation(parts[1] || "")
     });
   }
   for (let i = 0; i < out.length - 1; i++) {
@@ -1026,7 +1035,7 @@ function renderQuestModalContent() {
   const useYouTube = Boolean(ytId);
   const audioSrc = normalizeAudioUrl(rawMedia);
   const timedRaw = (q.TIMED || q.RAW?.TRANSCRIPT_TIMED || q.CLOZE || q.RAW?.PASSAGE || "").trim();
-  const draftKey = `ELBAAR_DRAFT_${q.SKILL}_${q.LEVEL}_${q.TITLE}`;
+  const draftKey = `ELBAAR_DRAFT_${q.SKILL}_${q.LEVEL}_${q.ROW || ""}_${q.TITLE}`;
   const effectiveText = timedRaw || localStorage.getItem(draftKey) || "";
   let segments = parseTimedWithTranslation(effectiveText);
 
@@ -1406,6 +1415,7 @@ function normalizeLevel(lvl) {
 }
 function normalizeSkill(sk) {
   const u = (sk || "READING").trim().toUpperCase();
+  if (u.includes("SUB")) return "SUBTITLE";
   return u.includes("LIST") ? "LISTENING" : "READING";
 }
 function syncQuestUrlInput() {
@@ -1444,7 +1454,8 @@ function renderQuests() {
     items.forEach((q, idx) => {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "mission-btn";
-      const left = document.createElement("span"); left.textContent = `MISI ${idx + 1}`;
+      const left = document.createElement("span");
+      left.textContent = q.ROW ? `MISI ${idx + 1} (R${q.ROW})` : `MISI ${idx + 1}`;
       const right = document.createElement("span"); right.className = "mission-tag";
       right.textContent = q.MEDIA ? (questSkill === "ALL" ? `${q.SKILL} · LINK` : "LINK") : (questSkill === "ALL" ? `${q.SKILL} · TEKS` : "TEKS");
       btn.append(left, right);
@@ -1458,11 +1469,13 @@ function setQuestSkill(sk) {
   $("q-skill-all").classList.toggle("active-mode", sk === "ALL");
   $("q-skill-reading").classList.toggle("active-mode", sk === "READING");
   $("q-skill-listening").classList.toggle("active-mode", sk === "LISTENING");
+  $("q-skill-subtitle")?.classList.toggle("active-mode", sk === "SUBTITLE");
   renderQuests();
 }
 $("q-skill-all").onclick = () => setQuestSkill("ALL");
 $("q-skill-reading").onclick = () => setQuestSkill("READING");
 $("q-skill-listening").onclick = () => setQuestSkill("LISTENING");
+$("q-skill-subtitle").onclick = () => setQuestSkill("SUBTITLE");
 $("q-save-url").onclick = () => {
   SFX.click();
   const raw = ($("q-url-input")?.value || "").trim();
@@ -1794,7 +1807,7 @@ function tampilkan() {
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING → KOLOM BEGINNER, INTERMEDIETTE, ADVANCED → KLIK MISI 1 / MISI 2.";
+  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING / SUBTITLE → KOLOM BEGINNER, INTERMEDIETTE, ADVANCED → KLIK MISI.";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
@@ -1812,14 +1825,24 @@ $("kunci").onsubmit = e => {
 $("cari").oninput = tampilkan;
 
 function splitCellMediaAndCloze(val) {
-  const sepIdx = val.indexOf("===");
+  const cleaned = cleanBidi(val || "").trim();
+  const urlMatch = cleaned.match(/https?:\/\/\S+/i);
+  const media = urlMatch ? urlMatch[0].replace(/[|=]+$/g, "").trim() : "";
+  const sepIdx = cleaned.indexOf("===");
+  let cloze = cleaned;
   if (sepIdx >= 0) {
-    const media = val.slice(0, sepIdx).trim();
-    const cloze = val.slice(sepIdx + 3).trim();
-    return { media, cloze };
+    const before = cleaned.slice(0, sepIdx).trim();
+    const after = cleaned.slice(sepIdx + 3).trim();
+    const hasUrlBefore = /https?:\/\//i.test(before);
+    const hasUrlAfter = /https?:\/\//i.test(after);
+    if (hasUrlBefore && !hasUrlAfter) cloze = after;
+    else if (hasUrlAfter && !hasUrlBefore) cloze = before;
+    else cloze = after || before;
+  } else if (media) {
+    cloze = cleaned.replace(media, "").replace(/^=+\s*|\s*=+$/g, "").trim();
   }
-  const isUrl = /^https?:\/\//i.test(val);
-  return { media: isUrl ? val : "", cloze: isUrl ? "" : val };
+  cloze = cloze.replace(/^[A-Za-z]{1,3}\d{1,3}\s+/, "").trim();
+  return { media, cloze };
 }
 
 function parseQuestMatrixRows(rows) {
@@ -1829,13 +1852,16 @@ function parseQuestMatrixRows(rows) {
     { col: 2, skill: "READING",   level: "ADVANCED" },
     { col: 3, skill: "LISTENING", level: "BEGINNER" },
     { col: 4, skill: "LISTENING", level: "INTERMEDIETTE" },
-    { col: 5, skill: "LISTENING", level: "ADVANCED" }
+    { col: 5, skill: "LISTENING", level: "ADVANCED" },
+    { col: 6, skill: "SUBTITLE",  level: "BEGINNER" },
+    { col: 7, skill: "SUBTITLE",  level: "INTERMEDIETTE" },
+    { col: 8, skill: "SUBTITLE",  level: "ADVANCED" }
   ];
-  const isHeaderCell = v => /^(QUEST|READING|LISTENING|BEGINNER|INTER|INTERMEDIATE|INTERMEDIETTE|ADVANCED)$/i.test(v.trim());
+  const isHeaderCell = v => /^(QUEST|READING|LISTENING|SUBTITLE|BEGINNER|INTER|INTERMEDIATE|INTERMEDIETTE|ADVANCED)$/i.test(v.trim());
   const counters = {};
   const out = [];
 
-  rows.forEach(r => {
+  rows.forEach((r, rowIdx) => {
     specs.forEach(({ col, skill, level }) => {
       const val = (r[col] || "").trim();
       if (!val || isHeaderCell(val)) return;
@@ -1846,6 +1872,7 @@ function parseQuestMatrixRows(rows) {
       out.push({
         SKILL: skill,
         LEVEL: level,
+        ROW: rowIdx + 1,
         TITLE: `${skill} · ${level} · MISI ${misiNo}`,
         MEDIA: media,
         CLOZE: cloze,
@@ -1869,6 +1896,7 @@ function parseQuestRows(rows) {
     return {
       SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
       LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
+      ROW: idx + 1,
       TITLE: o.TITLE || o.JUDUL || o.NAME || `MISI ${idx + 1}`,
       MEDIA: media,
       CLOZE: o.PASSAGE || cloze,
