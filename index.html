@@ -69,7 +69,6 @@ button.active-mode {
 input, select, textarea { padding:10px 12px; }
 input:focus, select:focus, textarea:focus { border-color:var(--cyan); box-shadow:0 0 12px #00cfff44; }
 
-/* GLOBAL SIGNAL GLITCH */
 #global-glitch { position:fixed; inset:0; z-index:999; pointer-events:none; overflow:hidden; }
 .signal-line {
   position:absolute; left:-10%; width:120%; height:2px;
@@ -87,7 +86,6 @@ input:focus, select:focus, textarea:focus { border-color:var(--cyan); box-shadow
   90% { opacity:.9; transform:translateX(-8px); }
 }
 
-/* WELCOME & LOGIN */
 #welcome {
   display:flex; flex-direction:column; justify-content:center; align-items:center; gap:22px;
   width:100%; min-height:100vh; background:transparent; border:0; position:relative; z-index:2; text-align:center;
@@ -103,7 +101,6 @@ input:focus, select:focus, textarea:focus { border-color:var(--cyan); box-shadow
 #sandi { text-align:center; letter-spacing:.3em; }
 #salah { color:#ff5b79; }
 
-/* HEADER & MAIN */
 .topbar {
   display:flex; justify-content:space-between; align-items:center; padding:13px 22px;
   background:#03101e; border-bottom:1px solid var(--border); font:.72rem 'Orbitron';
@@ -123,18 +120,13 @@ h1 { margin:0; font:900 clamp(2rem,6vw,3.7rem) 'Orbitron'; color:white; letter-s
 
 .hero-quest-wrap { margin-top:18px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
 .btn-quest-hero {
-  padding:15px 38px;
-  font-size:.98rem;
-  letter-spacing:.2em;
-  color:white;
-  background:linear-gradient(135deg,#08477a,#04233f);
-  border:1.5px solid var(--cyan);
+  padding:15px 38px; font-size:.98rem; letter-spacing:.2em; color:white;
+  background:linear-gradient(135deg,#08477a,#04233f); border:1.5px solid var(--cyan);
   box-shadow:0 0 24px #00cfff66, inset 0 0 14px #00cfff33;
 }
 .btn-quest-hero:hover, .btn-quest-hero.active-quest {
   background:linear-gradient(135deg,#0c67ad,#073c69);
-  box-shadow:0 0 34px #00cfffcc, 0 0 12px #ffd54a88;
-  border-color:#ffd54a;
+  box-shadow:0 0 34px #00cfffcc, 0 0 12px #ffd54a88; border-color:#ffd54a;
 }
 
 .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:26px; }
@@ -149,7 +141,6 @@ h1 { margin:0; font:900 clamp(2rem,6vw,3.7rem) 'Orbitron'; color:white; letter-s
 .db-controls { display:flex; flex:1; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
 #cari { width:min(230px,100%); }
 
-/* TABLE */
 .table-wrap { width:100%; overflow-x:auto; }
 table { width:100%; border-collapse:collapse; text-align:left; }
 th { padding:14px 16px; background:#082644; color:#5edfff; font:.68rem 'Orbitron'; border-bottom:1px solid var(--border); white-space:nowrap; }
@@ -162,53 +153,25 @@ tbody tr:hover { background:#00aaff12; }
 .td-note { max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #status { padding:14px 20px 22px; text-align:center; color:#64b9dc; font:.75rem 'Orbitron'; }
 
-/* QUEST BOARD */
 #quest-panel { padding:22px 20px 16px; }
-.quest-top {
-  display:flex; flex-direction:column; gap:12px;
-  padding:16px; margin-bottom:20px; background:#031222; border:1px solid #095b87;
-}
-.quest-top-row {
-  display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
-}
-.quest-subbar {
-  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
-  padding-top:10px; border-top:1px solid #0b3f5e;
-}
+.quest-top { display:flex; flex-direction:column; gap:12px; padding:16px; margin-bottom:20px; background:#031222; border:1px solid #095b87; }
+.quest-top-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+.quest-subbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-top:10px; border-top:1px solid #0b3f5e; }
 #q-url-input { flex:1 1 260px; min-width:200px; font-size:1rem; }
 .quest-tabs { display:flex; flex-wrap:wrap; gap:8px; }
 .quest-skill-banner {
   display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
-  margin-bottom:16px; padding:12px 16px;
-  background:linear-gradient(90deg,#062744,#031526);
-  border:1px solid #1679b0;
-  font-family:'Orbitron',sans-serif; font-size:.9rem; color:white;
+  margin-bottom:16px; padding:12px 16px; background:linear-gradient(90deg,#062744,#031526);
+  border:1px solid #1679b0; font-family:'Orbitron',sans-serif; font-size:.9rem; color:white;
 }
 .quest-skill-banner span { color:#ffd54a; }
 
-.quest-levels-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(260px,1fr));
-  gap:16px;
-}
-.quest-col {
-  background:linear-gradient(160deg,#051d34,#030f1c);
-  border:1px solid #136899;
-  border-radius:6px;
-  padding:16px;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  min-height:260px;
-}
+.quest-levels-grid { display:grid; grid-template-columns:repeat(3,minmax(260px,1fr)); gap:16px; }
+.quest-col { background:linear-gradient(160deg,#051d34,#030f1c); border:1px solid #136899; border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:12px; min-height:260px; }
 .quest-col.lvl-beginner { border-top:3px solid #5dff9b; }
 .quest-col.lvl-inter { border-top:3px solid #38c6ff; }
 .quest-col.lvl-advanced { border-top:3px solid #ffd54a; }
-.quest-col-head {
-  display:flex; justify-content:space-between; align-items:center;
-  padding-bottom:10px; border-bottom:1px solid #124666;
-  font-family:'Orbitron',sans-serif;
-}
+.quest-col-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #124666; font-family:'Orbitron',sans-serif; }
 .quest-col-title { font-size:1rem; font-weight:900; letter-spacing:.1em; color:white; }
 .quest-col.lvl-beginner .quest-col-title { color:#8effba; }
 .quest-col.lvl-inter .quest-col-title { color:#8beaff; }
@@ -217,46 +180,16 @@ tbody tr:hover { background:#00aaff12; }
 
 .mission-list { display:flex; flex-direction:column; gap:10px; }
 .mission-btn {
-  width:100%;
-  text-align:left;
-  padding:15px 16px;
-  background:linear-gradient(135deg,#072c4d,#04172a);
-  border:1.5px solid #1a7bb3;
-  border-radius:5px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  font-family:'Orbitron',sans-serif;
-  font-size:.95rem;
-  font-weight:700;
-  color:#ffffff;
+  width:100%; text-align:left; padding:15px 16px; background:linear-gradient(135deg,#072c4d,#04172a);
+  border:1.5px solid #1a7bb3; border-radius:5px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  font-family:'Orbitron',sans-serif; font-size:.95rem; font-weight:700; color:#ffffff;
 }
-.mission-btn:hover {
-  border-color:#ffd54a;
-  background:linear-gradient(135deg,#0b4575,#062642);
-  box-shadow:0 0 18px #00cfff55;
-  transform:translateY(-1px);
-}
-.mission-tag {
-  font-family:'Rajdhani',sans-serif;
-  font-size:.95rem;
-  font-weight:700;
-  color:#8beaff;
-  background:#031424;
-  padding:3px 10px;
-  border:1px solid #15628d;
-  border-radius:4px;
-  white-space:nowrap;
-}
+.mission-btn:hover { border-color:#ffd54a; background:linear-gradient(135deg,#0b4575,#062642); box-shadow:0 0 18px #00cfff55; transform:translateY(-1px); }
+.mission-tag { font-family:'Rajdhani',sans-serif; font-size:.95rem; font-weight:700; color:#8beaff; background:#031424; padding:3px 10px; border:1px solid #15628d; border-radius:4px; white-space:nowrap; }
 .quest-empty { color:#79b2d1; font-size:1.05rem; padding:16px 6px; text-align:center; }
 
-/* SPIN & WORLD CUP */
 #spin-panel { padding:24px 20px 10px; }
-.spin-filters, .wc-bar {
-  display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
-  margin-bottom:18px; padding:14px; background:#031222; border:1px solid #095b87;
-}
+.spin-filters, .wc-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:18px; padding:14px; background:#031222; border:1px solid #095b87; }
 .spin-filter-group { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 .spin-filter-group label { font:.72rem 'Orbitron'; color:#7edfff; display:flex; align-items:center; gap:6px; }
 .spin-meta { font:.78rem 'Orbitron'; color:var(--cyan); }
@@ -290,12 +223,7 @@ tbody tr:hover { background:#00aaff12; }
 .squad-member { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 8px; background:#06233d; border:1px solid #1a6794; font-size:.95rem; }
 .squad-member button { padding:1px 6px; font-size:.62rem; }
 
-.wc-match-hud {
-  display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center;
-  padding:16px; margin-bottom:18px;
-  background:linear-gradient(135deg,#072542,#03101e 55%,#072b4d);
-  border:1px solid var(--blue); box-shadow:0 0 24px #00aaff2a;
-}
+.wc-match-hud { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center; padding:16px; margin-bottom:18px; background:linear-gradient(135deg,#072542,#03101e 55%,#072b4d); border:1px solid var(--blue); box-shadow:0 0 24px #00aaff2a; }
 .hud-side { display:flex; flex-direction:column; gap:8px; }
 .hud-name { font:900 clamp(.95rem,2vw,1.25rem) 'Orbitron'; color:white; }
 .hud-meta { font:.72rem 'Orbitron'; color:var(--cyan); }
@@ -305,14 +233,7 @@ tbody tr:hover { background:#00aaff12; }
 .hud-vs { font:900 1.4rem 'Orbitron'; color:var(--cyan); margin:4px 0; }
 .hud-banner { grid-column:1 / -1; text-align:center; padding:10px; font:.8rem 'Orbitron'; color:#ffd54a; background:#051e36; border:1px solid #ffd54a; }
 
-.bracket-shell {
-  position:relative; overflow-x:auto; padding:20px 14px;
-  background:
-    radial-gradient(circle at 50% 50%, #09355e55 0%, #020b17 72%),
-    repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 28px),
-    repeating-linear-gradient(90deg,#00cfff08 0 1px,transparent 1px 28px);
-  border:1px solid #0e6394;
-}
+.bracket-shell { position:relative; overflow-x:auto; padding:20px 14px; background:radial-gradient(circle at 50% 50%, #09355e55 0%, #020b17 72%), repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 28px), repeating-linear-gradient(90deg,#00cfff08 0 1px,transparent 1px 28px); border:1px solid #0e6394; }
 .bracket-mirror { display:grid; grid-template-columns:minmax(500px,1fr) 150px minmax(500px,1fr); gap:14px; align-items:stretch; min-width:1180px; }
 .bracket-half { display:flex; gap:16px; align-items:stretch; }
 .bracket-half.right { flex-direction:row-reverse; }
@@ -339,7 +260,6 @@ tbody tr:hover { background:#00aaff12; }
 .final-slot { width:100%; min-height:66px; display:flex; flex-direction:column; justify-content:center; }
 .champion-box { width:100%; text-align:center; padding:12px 8px; background:#073729; border:1.5px solid var(--win); box-shadow:0 0 24px #5dff9b66; font:900 .76rem 'Orbitron'; color:#b8ffd2; }
 
-/* STATUS & QUEST DIALOG */
 dialog { width:min(940px,96vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
 dialog::backdrop { background:#000814ed; backdrop-filter:blur(6px); }
 #kartu {
@@ -369,64 +289,31 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 .video-frame { display:block; width:100%; aspect-ratio:16/9; border:1px solid #20cfff; background:#020b17; }
 #tutup { width:100%; margin-top:18px; padding:14px; color:#b8f1ff; background:#052744; border:1px solid #20caff; font:.85rem 'Orbitron'; }
 
-/* SERIOUS AUDIO + SEEK BAR + SYNC TRANSCRIPT + RANDOM BLANK */
-.serious-toolbar {
-  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
-  padding:10px; margin-top:10px; background:#031222; border:1px solid #1679b0;
-}
-.serious-toolbar button, .serious-toolbar select, .serious-toolbar label.file-btn {
-  padding:8px 12px; font-family:'Orbitron',sans-serif; font-size:.72rem;
-}
-label.file-btn {
-  cursor:pointer; background:#04182b; border:1px solid var(--border); color:var(--light); display:inline-flex; align-items:center;
-}
+.serious-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px; margin-top:10px; background:#031222; border:1px solid #1679b0; }
+.serious-toolbar button, .serious-toolbar select, .serious-toolbar label.file-btn { padding:8px 12px; font-family:'Orbitron',sans-serif; font-size:.72rem; }
+label.file-btn { cursor:pointer; background:#04182b; border:1px solid var(--border); color:var(--light); display:inline-flex; align-items:center; }
 label.file-btn:hover { border-color:var(--cyan); background:#073052; }
-.audio-seek-bar {
-  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
-  margin-top:10px; padding:10px 12px; background:#020d1a; border:1px solid #00cfff;
-}
+.audio-seek-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; padding:10px 12px; background:#020d1a; border:1px solid #00cfff; }
 .audio-seek-bar input[type="range"] { flex:1 1 180px; accent-color:#00cfff; cursor:pointer; }
 .audio-time { font-family:'Orbitron',sans-serif; font-size:.78rem; color:#8beaff; white-space:nowrap; }
-.sync-transcript-box {
-  margin-top:12px; max-height:460px; overflow-y:auto; padding:14px 16px;
-  background:#020c18; border:1.5px solid #00cfff; border-radius:4px;
+.sync-transcript-box { margin-top:12px; max-height:460px; overflow-y:auto; padding:14px 16px; background:#020c18; border:1.5px solid #00cfff; border-radius:4px; }
+.reading-plain-box {
+  margin-top:12px; padding:18px 20px; background:#020c18; border:1.5px solid #00cfff; border-radius:4px;
+  font-family:'Amiri',serif; font-size:1.75rem; line-height:2.25; color:#f4fcff; direction:rtl; text-align:right; white-space:pre-line;
 }
-.sync-row {
-  padding:10px 12px; margin-bottom:8px; border-radius:4px;
-  border-right:3px solid transparent; cursor:pointer; transition:.15s;
-}
+.sync-row { padding:10px 12px; margin-bottom:8px; border-radius:4px; border-right:3px solid transparent; cursor:pointer; transition:.15s; }
 .sync-row:hover { background:#062542; }
-.sync-row.active {
-  background:rgba(0,207,255,.18);
-  border-right-color:#ffd54a;
-  box-shadow:inset 0 0 14px rgba(0,207,255,.22);
-}
+.sync-row.active { background:rgba(0,207,255,.18); border-right-color:#ffd54a; box-shadow:inset 0 0 14px rgba(0,207,255,.22); }
 .sync-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
-.sync-ar {
-  font-family:'Amiri',serif; font-size:1.55rem; line-height:2.1;
-  color:#f4fcff; direction:rtl; text-align:right; flex:1;
-}
+.sync-ar { font-family:'Amiri',serif; font-size:1.55rem; line-height:2.1; color:#f4fcff; direction:rtl; text-align:right; flex:1; }
 .sync-ts { font-family:'Orbitron',sans-serif; font-size:.75rem; color:#ffd54a; white-space:nowrap; }
-.sync-tr {
-  margin-top:4px; font-family:'Rajdhani',sans-serif; font-size:1.05rem;
-  color:#8beaff; direction:ltr; text-align:left;
-}
-.sync-blank {
-  display:inline-flex; align-items:center; justify-content:center;
-  min-width:66px; padding:0 8px; margin:0 3px;
-  background:#0a2a47; color:#ffd54a; border:1px dashed #ffd54a;
-  border-radius:4px; cursor:pointer; font-family:'Orbitron',sans-serif; font-size:.78rem;
-}
+.sync-tr { margin-top:4px; font-family:'Rajdhani',sans-serif; font-size:1.05rem; color:#8beaff; direction:ltr; text-align:left; }
+.sync-blank { display:inline-flex; align-items:center; justify-content:center; min-width:66px; padding:0 8px; margin:0 3px; background:#0a2a47; color:#ffd54a; border:1px dashed #ffd54a; border-radius:4px; cursor:pointer; font-family:'Orbitron',sans-serif; font-size:.78rem; }
 .sync-blank.revealed { background:rgba(93,255,155,.18); color:#8effba; border:1px solid #5dff9b; font-family:'Amiri',serif; font-size:1.35rem; }
 .sync-blank.wrong { background:rgba(255,77,109,.2); color:#ff9cb0; border:1px solid #ff4d6d; font-family:'Amiri',serif; font-size:1.35rem; }
-.autoblock {
-  margin-top:12px; padding:14px; background:#031222; border:1px solid #1679b0; border-radius:5px;
-}
+.autoblock { margin-top:12px; padding:14px; background:#031222; border:1px solid #1679b0; border-radius:5px; }
 .autoblock textarea { width:100%; min-height:170px; margin-top:8px; font-size:1rem; line-height:1.55; }
-.result-card {
-  margin-top:12px; padding:14px; background:#041f36; border:1.5px solid #5dff9b; border-radius:6px;
-  font-family:'Orbitron',sans-serif; color:#5dff9b;
-}
+.result-card { margin-top:12px; padding:14px; background:#041f36; border:1.5px solid #5dff9b; border-radius:6px; font-family:'Orbitron',sans-serif; color:#5dff9b; }
 
 @media(max-width:1020px) { .quest-levels-grid { grid-template-columns:1fr; } }
 @media(max-width:860px) { .spin-stage, .wc-match-hud { grid-template-columns:1fr; } }
@@ -688,16 +575,13 @@ const $ = id => document.getElementById(id);
 let data = [], quests = [], keadaan = "memuat", questKeadaan = "memuat", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
 let questSkill = "ALL";
 
-/* SPIN STATE */
 const removedIds = new Set();
 let wheelAngle = 0, spinning = false, lastWinner = null, lastTickSegment = -1;
 
-/* WORLD CUP BRACKET STATE */
 let wcMode = "auto", wcFormat = "solo";
 const wcManualIds = new Set();
 let wcSquads = [], wcActiveSquadIdx = 0, wcBracket = null, wcSelectedMatch = null, wcHistory = [], wcBusy = false;
 
-/* QUEST & SERIOUS AUDIO STATE */
 let activeQuest = null;
 let listeningMode = "serious";
 let questBlankLevel = "MEDIUM";
@@ -718,7 +602,6 @@ window.onYouTubeIframeAPIReady = () => {
   }
 };
 
-/* SFX ENGINE */
 let audioCtx = null, audioOut = null, sfxAktif = true, mp3Ready = false;
 const masterNotifyAudio = new Audio(SYSTEM_NOTIFY_SRC);
 masterNotifyAudio.preload = "auto";
@@ -786,7 +669,6 @@ setInterval(() => SFX.glitch(), 7000);
 $("btn-sfx").onclick = () => { sfxAktif = !sfxAktif; updateSfxLabel(); if (sfxAktif) SFX.click(); };
 ["sandi", "cari", "wc-search", "q-url-input"].forEach(id => $(id)?.addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
 
-/* HELPERS */
 function bacaCSV(teks) {
   const hasil = [[""]]; let kutip = false;
   for (let i=0;i<teks.length;i++) {
@@ -801,15 +683,8 @@ function bacaCSV(teks) {
 function buat(tag, teks, induk, kelas="") { const el = document.createElement(tag); el.textContent = teks; if (kelas) el.className = kelas; if (induk) induk.appendChild(el); return el; }
 function shuffle(arr) { const a = arr.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function getPlayer(id) { return data.find(s => s._id === id) || null; }
-
-function cleanBidi(str) {
-  return String(str || "").replace(/[\u200E\u200F\u202A-\u202E]/g, "");
-}
-
-function withCacheBust(url) {
-  const sep = url.includes("?") ? "&" : "?";
-  return `${url}${sep}_t=${Date.now()}`;
-}
+function cleanBidi(str) { return String(str || "").replace(/[\u200E\u200F\u202A-\u202E]/g, ""); }
+function withCacheBust(url) { const sep = url.includes("?") ? "&" : "?"; return `${url}${sep}_t=${Date.now()}`; }
 
 function normalizeAudioUrl(raw) {
   const u = cleanBidi(raw || "").trim();
@@ -821,9 +696,7 @@ function normalizeAudioUrl(raw) {
 
 function extractYouTubeId(rawUrl) {
   const cleaned = cleanBidi(rawUrl || "").trim();
-  const match = cleaned.match(
-    /(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?v=))?([a-zA-Z0-9_-]{11})(?:[?&=#\s]|$)/i
-  );
+  const match = cleaned.match(/(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?v=))?([a-zA-Z0-9_-]{11})(?:[?&=#\s]|$)/i);
   if (match) return match[1];
   const vParam = cleaned.match(/[?&]v=([a-zA-Z0-9_-]{11})/i);
   if (vParam) return vParam[1];
@@ -848,16 +721,11 @@ function getEmbedUrl(rawUrl, autoplay=false) {
       const m = u.pathname.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
       if (m) return `https://docs.google.com/presentation/d/${m[1]}/embed?start=false&loop=false&delayms=3000`;
     }
-    const id = extractYouTubeId(url);
-    if (!id) return "";
-    const auto = autoplay ? "&autoplay=1" : "";
-    return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1${auto}`;
-  } catch {
-    const id = extractYouTubeId(url);
-    if (!id) return "";
-    const auto = autoplay ? "&autoplay=1" : "";
-    return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1${auto}`;
-  }
+  } catch {}
+  const id = extractYouTubeId(url);
+  if (!id) return "";
+  const auto = autoplay ? "&autoplay=1" : "";
+  return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1${auto}`;
 }
 
 const RANK = [[90,"S","#ffd54a"],[80,"A","#5dff9b"],[60,"B","#38c6ff"],[40,"C","#c79bff"],[20,"D","#ff9f4a"],[0,"E","#ff6b6b"]];
@@ -869,7 +737,6 @@ function getRankInfo(s) {
   return { avg, rank, color };
 }
 
-/* DIALOG ANIMATION */
 function stopQuestAudio() {
   if (ytPollTimer) { clearInterval(ytPollTimer); ytPollTimer = null; }
   if (ytPlayer && typeof ytPlayer.destroy === "function") {
@@ -882,6 +749,7 @@ function stopQuestAudio() {
     questAudioEl = null;
   }
 }
+
 function animasikan(arah, durasi) {
   animasi.forEach(a => a.cancel());
   const opsi = { duration:durasi, direction:arah, fill:"both" }, penuh = "calc(100% - 16px)", e = "ease-in-out";
@@ -899,6 +767,7 @@ function animasikan(arah, durasi) {
   ], opsi);
   animasi = [garis, kartu]; return kartu;
 }
+
 function tutupStatus() {
   if (sedangMenutup || !$("jendela").open) return;
   sedangMenutup = true;
@@ -944,7 +813,6 @@ function bukaStatus(s) {
   $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
 }
 
-/* TIMED TRANSCRIPT (SRT / VTT / [mm:ss]) & AUTO-SEGMENT FALLBACK */
 function fmtSec(sec) {
   if (!Number.isFinite(sec) || sec < 0) return "00:00";
   const m = Math.floor(sec / 60);
@@ -959,11 +827,7 @@ function toSec(str) {
   return Number(clean) || 0;
 }
 function normWord(str) {
-  return (str || "")
-    .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "")
-    .trim();
+  return (str || "").toLowerCase().replace(/[\u064B-\u065F\u0670]/g, "").replace(/[^\p{L}\p{N}]+/gu, "").trim();
 }
 function seededRand(seed) {
   const x = Math.sin(seed * 9999.13) * 10000;
@@ -972,6 +836,7 @@ function seededRand(seed) {
 function cleanTranslation(raw) {
   return cleanBidi(raw || "").replace(/^[.?!،؛:\s]+/, "").trim();
 }
+
 function parseTimedWithTranslation(rawTimed, fallbackText = "") {
   const src = cleanBidi(rawTimed || fallbackText || "").replace(/\r\n/g, "\n").trim();
   if (!src) return [];
@@ -994,47 +859,31 @@ function parseTimedWithTranslation(rawTimed, fallbackText = "") {
 
   const lines = src.split("\n").map(l => l.trim()).filter(Boolean);
   const hasTimestamp = lines.some(l => /^\[?\d{1,2}:\d{2}(?:\.\d+)?\]?\s+/.test(l));
+  if (!hasTimestamp) return [];
+
   const out = [];
-
-  if (hasTimestamp) {
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      if (/^WEBVTT/i.test(line) || /^\d+$/.test(line)) continue;
-      const m = line.match(/^\[?(\d{1,2}:\d{2}(?:\.\d+)?)\]?\s*(.+)$/);
-      const start = m ? toSec(m[1]) : i * 6;
-      const body = m ? m[2] : line;
-      const parts = body.split(/\s*\|\|\s*|\s*;\s*TR:\s*/i);
-      out.push({ start, end: start + 6, ar: (parts[0] || "").trim(), tr: cleanTranslation(parts[1] || "") });
-    }
-    for (let i = 0; i < out.length - 1; i++) {
-      out[i].end = Math.max(out[i].start + 1, out[i + 1].start);
-    }
-    if (out.length) out[out.length - 1].end = Math.max(out[out.length - 1].end, out[out.length - 1].start + 12);
-    return out;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^WEBVTT/i.test(line) || /^\d+$/.test(line)) continue;
+    const m = line.match(/^\[?(\d{1,2}:\d{2}(?:\.\d+)?)\]?\s*(.+)$/);
+    const start = m ? toSec(m[1]) : i * 6;
+    const body = m ? m[2] : line;
+    const parts = body.split(/\s*\|\|\s*|\s*;\s*TR:\s*/i);
+    out.push({ start, end: start + 6, ar: (parts[0] || "").trim(), tr: cleanTranslation(parts[1] || "") });
   }
-
-  // Fallback otomatis untuk teks Arab polos (tanpa timestamp)
-  const chunks = src
-    .split(/\n+/)
-    .flatMap(p => p.split(/(?<=[.!?؟])\s+/))
-    .map(s => s.trim())
-    .filter(Boolean);
-
-  return chunks.map((line, i) => {
-    const parts = line.split(/\s*\|\|\s*|\s*;\s*TR:\s*/i);
-    return {
-      start: i * 6,
-      end: (i + 1) * 6,
-      ar: (parts[0] || "").trim(),
-      tr: cleanTranslation(parts[1] || "")
-    };
-  });
+  for (let i = 0; i < out.length - 1; i++) {
+    out[i].end = Math.max(out[i].start + 1, out[i + 1].start);
+  }
+  if (out.length) out[out.length - 1].end = Math.max(out[out.length - 1].end, out[out.length - 1].start + 12);
+  return out;
 }
 
 function bukaQuest(q) {
   if (!q) return; SFX.window(true);
   activeQuest = q;
-  listeningMode = "serious";
+  const draftKey = `ELBAAR_DRAFT_${q.SKILL}_${q.LEVEL}_${q.TITLE}`;
+  const hasDraft = Boolean(localStorage.getItem(draftKey));
+  listeningMode = (q.SKILL === "READING" || (!hasDraft && extractYouTubeId(q.MEDIA))) ? "training" : "serious";
   questBlankSeed = Math.floor(Math.random() * 900) + 10;
   questAnswers = {};
   questGraded = false;
@@ -1060,15 +909,16 @@ function renderQuestModalContent() {
   const detail = $("detail");
   detail.innerHTML = "";
 
+  const isReading = q.SKILL === "READING";
   const rawMedia = (q.MEDIA || q.RAW?.AUDIO_URL || q.RAW?.MEDIA || "").trim();
   const ytId = extractYouTubeId(rawMedia);
   const useYouTube = Boolean(ytId);
   const audioSrc = normalizeAudioUrl(rawMedia);
-  const timedRaw = (q.TIMED || q.RAW?.TRANSCRIPT_TIMED || q.CLOZE || q.RAW?.PASSAGE || "").trim();
   const stableKey = `${q.SKILL}_${q.LEVEL}_${q.TITLE}`;
   const draftKey = `ELBAAR_DRAFT_${stableKey}`;
-  const effectiveText = timedRaw || localStorage.getItem(draftKey) || "";
-  let segments = parseTimedWithTranslation(effectiveText);
+  const savedDraft = localStorage.getItem(draftKey) || "";
+  const rawPassage = (q.CLOZE || q.TIMED || q.RAW?.PASSAGE || "").trim();
+  let segments = parseTimedWithTranslation(savedDraft);
 
   const bar1 = buat("div", "", detail, "serious-toolbar");
   const btnSerious = buat("button", "SERIOUS AUDIO", bar1, listeningMode === "serious" ? "active-mode" : "");
@@ -1093,9 +943,7 @@ function renderQuestModalContent() {
   fileLbl.className = "file-btn";
   fileLbl.textContent = "UPLOAD .SRT/.VTT";
   const fileInp = document.createElement("input");
-  fileInp.type = "file";
-  fileInp.accept = ".srt,.vtt,.txt";
-  fileInp.hidden = true;
+  fileInp.type = "file"; fileInp.accept = ".srt,.vtt,.txt"; fileInp.hidden = true;
   fileLbl.appendChild(fileInp);
   bar2.appendChild(fileLbl);
 
@@ -1111,9 +959,13 @@ function renderQuestModalContent() {
   const modeBanner = buat("div", "", detail, "video-label");
   modeBanner.style.marginTop = "10px";
   const updateBannerText = () => {
+    if (isReading && !segments.length) {
+      modeBanner.textContent = "MODE AKTIF: READING ASLI (teks utuh tanpa hilang kata)";
+      return;
+    }
     modeBanner.textContent = listeningMode === "serious"
       ? `MODE AKTIF: SERIOUS AUDIO (audio tersembunyi + blank kata acak ${questBlankLevel})`
-      : "MODE AKTIF: TRAINING MODE (video tampil + teks penuh untuk review)";
+      : "MODE AKTIF: TRAINING MODE (video tampil)";
   };
   updateBannerText();
 
@@ -1155,37 +1007,24 @@ function renderQuestModalContent() {
   if (!useYouTube) detail.appendChild(audio);
 
   const rateMap = { EASY: 0.18, MEDIUM: 0.35, HARD: 0.55 };
-  const box = buat("div", "", detail, "sync-transcript-box");
+  const box = buat("div", "", detail, isReading && !segments.length ? "reading-plain-box" : "sync-transcript-box");
   const scoreHolder = buat("div", "", detail);
 
-  let isScrubbing = false;
-  let ytDuration = 0;
-  let lastActiveIdx = -1;
-  let userScrollPauseUntil = 0;
+  let isScrubbing = false, ytDuration = 0, lastActiveIdx = -1, userScrollPauseUntil = 0;
 
   box.addEventListener("wheel", () => { userScrollPauseUntil = Date.now() + 5000; }, { passive: true });
   box.addEventListener("touchstart", () => { userScrollPauseUntil = Date.now() + 5000; }, { passive: true });
 
-  const getCurrentSec = () => {
-    if (useYouTube && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
-      return Number(ytPlayer.getCurrentTime()) || 0;
-    }
-    return Number(audio.currentTime) || 0;
-  };
-
-  const getDurationSec = () => {
-    if (useYouTube) return Number(ytDuration) || Number(range.max) || 0;
-    return Number(audio.duration) || Number(range.max) || 0;
-  };
+  const getCurrentSec = () => (useYouTube && ytPlayer && typeof ytPlayer.getCurrentTime === "function") ? (Number(ytPlayer.getCurrentTime()) || 0) : (Number(audio.currentTime) || 0);
+  const getDurationSec = () => useYouTube ? (Number(ytDuration) || Number(range.max) || 0) : (Number(audio.duration) || Number(range.max) || 0);
 
   const getBlankTargets = () => {
-    if (listeningMode !== "serious") return [];
+    if (listeningMode !== "serious" || !segments.length) return [];
     const rate = rateMap[questBlankLevel] ?? 0.35;
     const targets = [];
     segments.forEach((seg, idx) => {
       seg.ar.split(/\s+/).filter(Boolean).forEach((w, wi) => {
-        const r = seededRand(questBlankSeed * 31 + idx * 19 + wi);
-        if (r < rate && normWord(w).length >= 1) {
+        if (seededRand(questBlankSeed * 31 + idx * 19 + wi) < rate && normWord(w).length >= 1) {
           targets.push({ key: `${idx}_${wi}`, word: w });
         }
       });
@@ -1209,8 +1048,17 @@ function renderQuestModalContent() {
   };
 
   const paintTranscript = (currentSec = 0, forceScroll = false) => {
+    if (isReading && !segments.length) {
+      box.className = "reading-plain-box";
+      box.textContent = rawPassage || "Belum ada teks READING di Sheet2.";
+      return;
+    }
+    box.className = "sync-transcript-box";
+
     if (!segments.length) {
-      box.innerHTML = `<div class="sync-tr">Belum ada teks di Sheet2 untuk misi ini. Upload .srt/.vtt atau tempel teks di kotak bawah lalu klik TERAPKAN & SIMPAN.</div>`;
+      box.innerHTML = useYouTube
+        ? `<div class="sync-tr">Video/Audio YouTube siap (${ytId}). Gunakake <b>TRAINING MODE</b> kanggo nonton, utawa upload <b>.srt/.vtt</b> / tempel transkrip ing ngisor kanggo sync.</div>`
+        : `<div class="sync-tr">Durung ana teks ber-timestamp. Upload .srt/.vtt utawa tempel ing ngisor banjur klik TERAPKAN & SIMPAN.</div>`;
       return;
     }
 
@@ -1227,17 +1075,13 @@ function renderQuestModalContent() {
       segments.forEach((seg, idx) => {
         const row = buat("div", "", box, "sync-row");
         row.dataset.idx = idx;
-
         const head = buat("div", "", row, "sync-head");
         buat("span", `[${fmtSec(seg.start)}]`, head, "sync-ts");
         const arWrap = buat("div", "", head, "sync-ar");
 
-        const words = seg.ar.split(/\s+/).filter(Boolean);
-        words.forEach((w, wi) => {
+        seg.ar.split(/\s+/).filter(Boolean).forEach((w, wi) => {
           const key = `${idx}_${wi}`;
-          const r = seededRand(questBlankSeed * 31 + idx * 19 + wi);
-          const shouldBlank = listeningMode === "serious" && r < rate && normWord(w).length >= 1;
-
+          const shouldBlank = listeningMode === "serious" && seededRand(questBlankSeed * 31 + idx * 19 + wi) < rate && normWord(w).length >= 1;
           if (!shouldBlank) {
             arWrap.append(w + " ");
           } else if (questGraded) {
@@ -1259,18 +1103,13 @@ function renderQuestModalContent() {
           }
         });
 
-        if (questShowTranslation && seg.tr) {
-          buat("div", seg.tr, row, "sync-tr");
-        }
-
+        if (questShowTranslation && seg.tr) buat("div", seg.tr, row, "sync-tr");
         row.onclick = () => seekToSec(seg.start, true);
       });
     }
 
     box.querySelectorAll(".sync-row").forEach((row, i) => row.classList.toggle("active", i === activeIdx));
-
-    const shouldScroll = questAutoScroll && (forceScroll || (activeIdx >= 0 && activeIdx !== lastActiveIdx && Date.now() > userScrollPauseUntil));
-    if (shouldScroll && activeIdx >= 0) {
+    if (questAutoScroll && (forceScroll || (activeIdx >= 0 && activeIdx !== lastActiveIdx && Date.now() > userScrollPauseUntil))) {
       const targetRow = box.querySelector(`.sync-row[data-idx="${activeIdx}"]`);
       if (targetRow) targetRow.scrollIntoView({ block:"center", behavior:"smooth" });
     }
@@ -1281,7 +1120,11 @@ function renderQuestModalContent() {
 
   const togglePlay = () => {
     if (useYouTube) {
-      if (!ytPlayer || typeof ytPlayer.getPlayerState !== "function") return;
+      if (!ytPlayer || typeof ytPlayer.getPlayerState !== "function") {
+        listeningMode = "training";
+        syncYtVisibility();
+        return;
+      }
       if (ytPlayer.getPlayerState() === 1) ytPlayer.pauseVideo();
       else ytPlayer.playVideo();
       return;
@@ -1294,28 +1137,18 @@ function renderQuestModalContent() {
   btnBack.onclick = () => seekToSec(getCurrentSec() - 5, false);
   btnFwd.onclick  = () => seekToSec(getCurrentSec() + 5, false);
 
-  range.oninput = () => {
-    isScrubbing = true;
-    timeLbl.textContent = `${fmtSec(range.value)} / ${fmtSec(getDurationSec())}`;
-  };
-  range.onchange = () => {
-    seekToSec(Number(range.value), false);
-    isScrubbing = false;
-  };
+  range.oninput = () => { isScrubbing = true; timeLbl.textContent = `${fmtSec(range.value)} / ${fmtSec(getDurationSec())}`; };
+  range.onchange = () => { seekToSec(Number(range.value), false); isScrubbing = false; };
 
   if (useYouTube) {
     const mountYT = () => {
-      if (!window.YT || !window.YT.Player) {
-        pendingYtCallbacks.push(mountYT);
-        return;
-      }
+      if (!window.YT || !window.YT.Player) { pendingYtCallbacks.push(mountYT); return; }
       ytPlayer = new window.YT.Player(ytHostId, {
         videoId: ytId,
         playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
         events: {
           onReady: (ev) => {
-            fallbackIframe.hidden = true;
-            fallbackIframe.src = "";
+            fallbackIframe.hidden = true; fallbackIframe.src = "";
             ytDuration = ev.target.getDuration() || 0;
             range.max = ytDuration || 100;
             timeLbl.textContent = `00:00 / ${fmtSec(ytDuration)}`;
@@ -1334,10 +1167,7 @@ function renderQuestModalContent() {
         const cur = Number(ytPlayer.getCurrentTime()) || 0;
         const dur = Number(ytPlayer.getDuration()) || ytDuration || 0;
         if (dur && Number(range.max) !== dur) { ytDuration = dur; range.max = dur; }
-        if (!isScrubbing) {
-          range.value = cur;
-          timeLbl.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
-        }
+        if (!isScrubbing) { range.value = cur; timeLbl.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`; }
         if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) paintTranscript(cur, false);
       }, 250);
     };
@@ -1345,15 +1175,9 @@ function renderQuestModalContent() {
   } else {
     audio.onplay = () => { btnPlay.textContent = "⏸ PAUSE"; };
     audio.onpause = () => { btnPlay.textContent = "▶ PLAY"; };
-    audio.onloadedmetadata = () => {
-      range.max = audio.duration || 0;
-      timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration)}`;
-    };
+    audio.onloadedmetadata = () => { range.max = audio.duration || 0; timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration)}`; };
     audio.ontimeupdate = () => {
-      if (!isScrubbing) {
-        range.value = audio.currentTime;
-        timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration || 0)}`;
-      }
+      if (!isScrubbing) { range.value = audio.currentTime; timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration || 0)}`; }
       paintTranscript(audio.currentTime, false);
     };
   }
@@ -1365,50 +1189,18 @@ function renderQuestModalContent() {
     updateBannerText();
   };
 
-  btnSerious.onclick = () => {
-    listeningMode = "serious"; questGraded = false; scoreHolder.innerHTML = "";
-    syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
-  };
-  btnTrain.onclick = () => {
-    listeningMode = "training"; questGraded = false; scoreHolder.innerHTML = "";
-    syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
-  };
-  btnScroll.onclick = () => {
-    questAutoScroll = !questAutoScroll;
-    btnScroll.textContent = questAutoScroll ? "AUTO-SCROLL: ON" : "AUTO-SCROLL: OFF";
-    btnScroll.classList.toggle("active-mode", questAutoScroll);
-    if (questAutoScroll) { userScrollPauseUntil = 0; paintTranscript(getCurrentSec(), true); }
-  };
-  selLvl.onchange = () => {
-    questBlankLevel = selLvl.value; listeningMode = "serious"; questAnswers = {}; questGraded = false;
-    questBlankSeed = Math.floor(Math.random() * 997) + 2; scoreHolder.innerHTML = "";
-    syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
-  };
-  btnAuto.onclick = () => {
-    listeningMode = "serious"; questAnswers = {}; questGraded = false;
-    questBlankSeed = Math.floor(Math.random() * 997) + 2; scoreHolder.innerHTML = "";
-    syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
-  };
-  btnCheck.onclick = () => {
-    questGraded = true;
-    const targets = getBlankTargets();
-    let benar = 0;
-    targets.forEach(t => { if (normWord(questAnswers[t.key] || "") === normWord(t.word)) benar++; });
-    box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
-    scoreHolder.innerHTML = `<div class="result-card">SKOR: ${benar} / ${targets.length}</div>`;
-  };
-  btnKey.onclick = () => {
-    questGraded = false;
-    getBlankTargets().forEach(t => { questAnswers[t.key] = t.word; });
-    box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
-  };
-  btnTr.onclick = () => {
-    questShowTranslation = !questShowTranslation;
-    btnTr.textContent = questShowTranslation ? "TRANSLATE: ON" : "TRANSLATE: OFF";
-    box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false);
-  };
-  btnCopy.onclick = () => {
-    const promptTxt = `Buat soal listening & terjemahan dari teks berikut:\n${segments.map(s => `[${fmtSec(s.start)}] ${s.ar}`).join("\n")}`;
+  btnSerious.onclick = () => { listeningMode = "serious"; questGraded = false; scoreHolder.innerHTML = ""; syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false); };
+  btnTrain.onclick   = () => { listeningMode = "training"; questGraded = false; scoreHolder.innerHTML = ""; syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false); };
+  btnScroll.onclick  = () => { questAutoScroll = !questAutoScroll; btnScroll.textContent = questAutoScroll ? "AUTO-SCROLL: ON" : "AUTO-SCROLL: OFF"; btnScroll.classList.toggle("active-mode", questAutoScroll); if (questAutoScroll) { userScrollPauseUntil = 0; paintTranscript(getCurrentSec(), true); } };
+  selLvl.onchange    = () => { questBlankLevel = selLvl.value; listeningMode = "serious"; questAnswers = {}; questGraded = false; questBlankSeed = Math.floor(Math.random() * 997) + 2; scoreHolder.innerHTML = ""; syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false); };
+  btnAuto.onclick    = () => { listeningMode = "serious"; questAnswers = {}; questGraded = false; questBlankSeed = Math.floor(Math.random() * 997) + 2; scoreHolder.innerHTML = ""; syncModeButtons(); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false); };
+  btnCheck.onclick   = () => { questGraded = true; const targets = getBlankTargets(); let benar = 0; targets.forEach(t => { if (normWord(questAnswers[t.key] || "") === normWord(t.word)) benar++; }); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false); scoreHolder.innerHTML = `<div class="result-card">SKOR: ${benar} / ${targets.length}</div>`; };
+  btnKey.onclick     = () => { questGraded = false; getBlankTargets().forEach(t => { questAnswers[t.key] = t.word; }); box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false); };
+  btnTr.onclick      = () => { questShowTranslation = !questShowTranslation; btnTr.textContent = questShowTranslation ? "TRANSLATE: ON" : "TRANSLATE: OFF"; box.dataset.renderKey = ""; paintTranscript(getCurrentSec(), false); };
+  btnCopy.onclick    = () => {
+    const promptTxt = segments.length
+      ? `Buat soal listening & terjemahan dari teks berikut:\n${segments.map(s => `[${fmtSec(s.start)}] ${s.ar}`).join("\n")}`
+      : `Buat soal dari teks berikut:\n${rawPassage}`;
     navigator.clipboard?.writeText(promptTxt);
     btnCopy.textContent = "TERSALIN ✓";
     setTimeout(() => { btnCopy.textContent = "SALIN PROMPT SOAL"; }, 1200);
@@ -1417,15 +1209,10 @@ function renderQuestModalContent() {
   const editorWrap = buat("div", "", detail, "autoblock");
   buat("div", "TRANSCRIPT_TIMED (SRT / VTT / [0:08] Teks Arab || Terjemahan)", editorWrap, "video-label");
   const ta = document.createElement("textarea");
-  ta.value = effectiveText;
+  ta.value = savedDraft;
   editorWrap.appendChild(ta);
 
-  fileInp.onchange = async () => {
-    const f = fileInp.files?.[0];
-    if (!f) return;
-    ta.value = await f.text();
-    btnSaveDraft.click();
-  };
+  fileInp.onchange = async () => { const f = fileInp.files?.[0]; if (!f) return; ta.value = await f.text(); btnSaveDraft.click(); };
 
   const actRow = buat("div", "", editorWrap, "serious-toolbar");
   const btnSaveDraft = buat("button", "TERAPKAN & SIMPAN", actRow);
@@ -1434,6 +1221,8 @@ function renderQuestModalContent() {
   btnSaveDraft.onclick = () => {
     localStorage.setItem(draftKey, ta.value);
     segments = parseTimedWithTranslation(ta.value);
+    if (segments.length) listeningMode = "serious";
+    syncModeButtons();
     questAnswers = {}; questGraded = false; lastActiveIdx = -1;
     scoreHolder.innerHTML = ""; box.dataset.renderKey = "";
     paintTranscript(getCurrentSec(), false);
@@ -1451,7 +1240,6 @@ function renderQuestModalContent() {
   };
 }
 
-/* QUEST BOARD */
 function normalizeLevel(lvl) {
   const u = (lvl || "BEGINNER").trim().toUpperCase();
   if (u.startsWith("ADV")) return "ADVANCED";
@@ -1463,47 +1251,37 @@ function normalizeSkill(sk) {
   if (u.includes("SUB")) return "SUBTITLE";
   return u.includes("LIST") ? "LISTENING" : "READING";
 }
-function syncQuestUrlInput() {
-  if ($("q-url-input")) $("q-url-input").value = QUEST_SHEET_URL;
-}
+function syncQuestUrlInput() { if ($("q-url-input")) $("q-url-input").value = QUEST_SHEET_URL; }
+
 function renderQuests() {
   syncQuestUrlInput();
-  const skillLabel = questSkill === "ALL" ? "ALL QUEST" : questSkill;
-  if ($("q-active-skill-label")) $("q-active-skill-label").textContent = skillLabel;
-
+  if ($("q-active-skill-label")) $("q-active-skill-label").textContent = questSkill === "ALL" ? "ALL QUEST" : questSkill;
   const baseList = quests.filter(q => questSkill === "ALL" || q.SKILL === questSkill);
   $("q-count").textContent = `${baseList.length} MISI`;
-
-  const grid = $("quest-grid");
-  grid.innerHTML = "";
+  const grid = $("quest-grid"); grid.innerHTML = "";
 
   if (questKeadaan === "memuat") { buat("div","Memuat daftar misi dari Sheet2...",grid,"quest-empty"); return; }
   if (!quests.length) { buat("div","Belum ada misi tampil. Cek link CSV / gid Sheet2 di atas.",grid,"quest-empty"); return; }
 
-  const levels = [
+  [
     { key: "BEGINNER",     label: "BEGINNER",     cls: "lvl-beginner" },
     { key: "INTERMEDIATE", label: "INTERMEDIATE", cls: "lvl-inter" },
     { key: "ADVANCED",     label: "ADVANCED",     cls: "lvl-advanced" }
-  ];
-
-  levels.forEach(lv => {
+  ].forEach(lv => {
     const items = baseList.filter(q => q.LEVEL === lv.key);
     const col = buat("div","",grid,`quest-col ${lv.cls}`);
     const head = buat("div","",col,"quest-col-head");
     buat("span",lv.label,head,"quest-col-title");
     buat("span",`${items.length} MISI`,head,"quest-col-count");
-
     const listWrap = buat("div","",col,"mission-list");
     if (!items.length) { buat("div","Belum ada misi di level ini",listWrap,"quest-empty"); return; }
-
     items.forEach((q, idx) => {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "mission-btn";
-      const left = document.createElement("span");
-      left.textContent = q.ROW ? `MISI ${idx + 1} (R${q.ROW})` : `MISI ${idx + 1}`;
+      const left = document.createElement("span"); left.textContent = q.ROW ? `MISI ${idx + 1} (R${q.ROW})` : `MISI ${idx + 1}`;
       const right = document.createElement("span"); right.className = "mission-tag";
       const hasSaved = Boolean(localStorage.getItem(`ELBAAR_DRAFT_${q.SKILL}_${q.LEVEL}_${q.TITLE}`));
-      const hasText = Boolean((q.TIMED || q.CLOZE || "").trim()) || hasSaved;
+      const hasText = Boolean((q.CLOZE || "").trim()) || hasSaved;
       right.textContent = q.MEDIA ? (hasText ? `${q.SKILL} · LINK+TEKS` : `${q.SKILL} · LINK`) : (hasText ? `${q.SKILL} · TEKS` : "KOSONG");
       btn.append(left, right);
       btn.onclick = () => bukaQuest(q);
@@ -1511,6 +1289,7 @@ function renderQuests() {
     });
   });
 }
+
 function setQuestSkill(sk) {
   SFX.click(); questSkill = sk;
   $("q-skill-all").classList.toggle("active-mode", sk === "ALL");
@@ -1526,13 +1305,11 @@ $("q-skill-subtitle").onclick = () => setQuestSkill("SUBTITLE");
 $("q-save-url").onclick = () => {
   SFX.click();
   const raw = ($("q-url-input")?.value || "").trim();
-  if (/^\d+$/.test(raw)) QUEST_SHEET_URL = `${PUB_BASE}?gid=${raw}&single=true&output=csv`;
-  else QUEST_SHEET_URL = raw || DEFAULT_QUEST_SHEET_URL;
+  QUEST_SHEET_URL = /^\d+$/.test(raw) ? `${PUB_BASE}?gid=${raw}&single=true&output=csv` : (raw || DEFAULT_QUEST_SHEET_URL);
   localStorage.setItem(QUEST_STORAGE_KEY, QUEST_SHEET_URL);
   muatQuests();
 };
 
-/* FILTER & SPIN */
 function isiSelectKelas(id) {
   const sel = $(id), cur = sel.value;
   const classes = [...new Set(data.map(s => (s.CLASS||"").trim()).filter(Boolean))].sort();
@@ -1615,7 +1392,6 @@ $("btn-inspect-winner").onclick = () => { if (lastWinner) bukaStatus(lastWinner)
 $("btn-remove-winner").onclick = () => { if (!lastWinner) return; SFX.click(); removedIds.add(lastWinner._id); $("spin-winner-sub").textContent = `${lastWinner.NAME} eliminated from pool`; syncSpinUI(); };
 $("btn-restore-all").onclick = () => { SFX.click(); getFilteredPool().removed.forEach(s => removedIds.delete(s._id)); syncSpinUI(); };
 
-/* WORLD CUP MIRROR BRACKET */
 function getCustomTeamSize() {
   const raw = parseInt($("wc-team-size").value, 10);
   const size = Number.isFinite(raw) ? Math.min(20, Math.max(2, raw)) : 5;
@@ -1641,7 +1417,7 @@ function getEntrySub(id) {
     return `${sq.members.length}p · ${avg}%`;
   }
   const p = getPlayer(id); if (!p) return "";
-  const info = getRankInfo(p); return `${p.CLASS||"-"} · ${info.rank}`;
+  return `${p.CLASS||"-"} · ${getRankInfo(p).rank}`;
 }
 function ensureDefaultSquads() {
   if (!wcSquads.length) { wcSquads = [{ id:"SQ-1", name:"TIM 1", members:[] }, { id:"SQ-2", name:"TIM 2", members:[] }]; wcActiveSquadIdx = 0; }
@@ -1782,7 +1558,6 @@ function spinBracketMatch() {
   const timer = setInterval(() => { SFX.tick(); ticks++; if (ticks >= 10) { clearInterval(timer); wcBusy = false; winBracketSlot(Math.random() < 0.5 ? 0 : 1); } }, 115);
 }
 
-/* EVENTS */
 $("wc-class").onchange = () => { SFX.click(); renderWcManualGrid(); };
 $("wc-rank").onchange = () => { SFX.click(); renderWcManualGrid(); };
 $("wc-search").oninput = renderWcManualGrid;
@@ -1814,7 +1589,6 @@ $("hud-spin").onclick = spinBracketMatch;
 $("wc-undo").onclick = () => { if (!wcHistory.length || wcBusy) return; SFX.click(); const snap = JSON.parse(wcHistory.pop()); wcFormat = snap.wcFormat; wcSquads = snap.wcSquads; wcBracket = snap.wcBracket; wcSelectedMatch = snap.wcSelectedMatch; $("wc-format").value = wcFormat; renderBracket(); };
 $("wc-reset").onclick = () => { if (wcBusy) return; SFX.click(); wcBracket = null; wcSelectedMatch = null; wcHistory = []; renderBracket(); };
 
-/* VIEW SWITCHER & TABLE */
 function setView(view) {
   SFX.click(); activeView = view;
   $("wadah-tabel").hidden = view !== "table";
@@ -1862,7 +1636,6 @@ function tampilkan() {
   else $("status").textContent = "";
 }
 
-/* AUTH & SHEETS */
 $("welcome").onclick = () => { SFX.boot(); $("welcome").hidden = true; $("kunci").hidden = false; $("sandi").focus(); };
 $("kunci").onsubmit = e => {
   e.preventDefault();
@@ -1924,20 +1697,18 @@ function parseQuestMatrixRows(rows) {
       if (!val || isHeaderCell(val)) return;
       const key = `${skill}_${level}`;
       counters[key] = (counters[key] || 0) + 1;
-      const misiNo = counters[key];
+      const title = `${skill} · ${level} · MISI ${counters[key]}`;
       const { media, cloze } = splitCellMediaAndCloze(val);
-      const title = `${skill} · ${level} · MISI ${misiNo}`;
       const savedDraft = localStorage.getItem(`ELBAAR_DRAFT_${skill}_${level}_${title}`) || "";
-      const effectiveCloze = cloze || savedDraft;
       out.push({
         SKILL: skill,
         LEVEL: level,
         ROW: startRow + rowIdx + 1,
         TITLE: title,
         MEDIA: media,
-        CLOZE: effectiveCloze,
-        TIMED: effectiveCloze,
-        RAW: { PASSAGE: effectiveCloze, URL: media }
+        CLOZE: cloze,
+        TIMED: savedDraft,
+        RAW: { PASSAGE: cloze, URL: media }
       });
     });
   });
@@ -1956,17 +1727,14 @@ function parseQuestRows(rows) {
     const level = normalizeLevel(pickFirstNonEmpty(o, ["LEVEL", "LVL", "TIER"]));
     const title = pickFirstNonEmpty(o, ["TITLE", "JUDUL", "NAME"]) || `MISI ${idx + 1}`;
     const savedDraft = localStorage.getItem(`ELBAAR_DRAFT_${skill}_${level}_${title}`) || "";
-    const timed = pickFirstNonEmpty(o, [
-      "TRANSCRIPT_TIMED", "TIMED", "SRT", "VTT", "TRANSCRIPT", "SUBTITLE", "TEXT", "PASSAGE"
-    ]) || cloze || savedDraft;
     return {
       SKILL: skill,
       LEVEL: level,
       ROW: idx + 1,
       TITLE: title,
       MEDIA: media,
-      CLOZE: pickFirstNonEmpty(o, ["PASSAGE", "TEXT"]) || cloze || savedDraft,
-      TIMED: timed,
+      CLOZE: pickFirstNonEmpty(o, ["PASSAGE", "TEXT"]) || cloze,
+      TIMED: savedDraft,
       RAW: o
     };
   }).filter(q => Object.values(q.RAW).some(v => v !== ""));
