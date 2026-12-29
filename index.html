@@ -340,7 +340,7 @@ tbody tr:hover { background:#00aaff12; }
 .champion-box { width:100%; text-align:center; padding:12px 8px; background:#073729; border:1.5px solid var(--win); box-shadow:0 0 24px #5dff9b66; font:900 .76rem 'Orbitron'; color:#b8ffd2; }
 
 /* STATUS & QUEST DIALOG */
-dialog { width:min(900px,96vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
+dialog { width:min(940px,96vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
 dialog::backdrop { background:#000814ed; backdrop-filter:blur(6px); }
 #kartu {
   position:relative; isolation:isolate; max-height:calc(94vh - 16px); overflow:auto; padding:26px;
@@ -369,7 +369,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 .video-frame { display:block; width:100%; aspect-ratio:16/9; border:1px solid #20cfff; background:#020b17; }
 #tutup { width:100%; margin-top:18px; padding:14px; color:#b8f1ff; background:#052744; border:1px solid #20caff; font:.85rem 'Orbitron'; }
 
-/* SERIOUS AUDIO + SEEK BAR + SYNC TRANSCRIPT + AUTO RANDOM BLANK */
+/* SERIOUS AUDIO + SEEK BAR + SYNC TRANSCRIPT + RANDOM BLANK */
 .serious-toolbar {
   display:flex; flex-wrap:wrap; gap:8px; align-items:center;
   padding:10px; margin-top:10px; background:#031222; border:1px solid #1679b0;
@@ -384,7 +384,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 .audio-seek-bar input[type="range"] { flex:1 1 180px; accent-color:#00cfff; cursor:pointer; }
 .audio-time { font-family:'Orbitron',sans-serif; font-size:.78rem; color:#8beaff; white-space:nowrap; }
 .sync-transcript-box {
-  margin-top:12px; max-height:380px; overflow-y:auto; padding:14px 16px;
+  margin-top:12px; max-height:460px; overflow-y:auto; padding:14px 16px;
   background:#020c18; border:1.5px solid #00cfff; border-radius:4px;
 }
 .sync-row {
@@ -399,7 +399,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 }
 .sync-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
 .sync-ar {
-  font-family:'Amiri',serif; font-size:1.55rem; line-height:2;
+  font-family:'Amiri',serif; font-size:1.55rem; line-height:2.1;
   color:#f4fcff; direction:rtl; text-align:right; flex:1;
 }
 .sync-ts { font-family:'Orbitron',sans-serif; font-size:.75rem; color:#ffd54a; white-space:nowrap; }
@@ -408,16 +408,17 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
   color:#8beaff; direction:ltr; text-align:left;
 }
 .sync-blank {
-  display:inline-block; min-width:68px; text-align:center; padding:0 6px; margin:0 2px;
-  background:#0c2d4d; color:transparent; border-bottom:2px solid #ffd54a;
-  border-radius:3px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:66px; padding:0 8px; margin:0 3px;
+  background:#0a2a47; color:#ffd54a; border:1px dashed #ffd54a;
+  border-radius:4px; cursor:pointer; font-family:'Orbitron',sans-serif; font-size:.78rem;
 }
-.sync-blank.revealed { background:rgba(93,255,155,.18); color:#8effba; border-bottom-color:#5dff9b; }
-.sync-blank.wrong { background:rgba(255,77,109,.2); color:#ff9cb0; border-bottom-color:#ff4d6d; }
+.sync-blank.revealed { background:rgba(93,255,155,.18); color:#8effba; border:1px solid #5dff9b; font-family:'Amiri',serif; font-size:1.35rem; }
+.sync-blank.wrong { background:rgba(255,77,109,.2); color:#ff9cb0; border:1px solid #ff4d6d; font-family:'Amiri',serif; font-size:1.35rem; }
 .autoblock {
   margin-top:12px; padding:14px; background:#031222; border:1px solid #1679b0; border-radius:5px;
 }
-.autoblock textarea { width:100%; min-height:110px; margin-top:8px; font-size:1rem; line-height:1.5; }
+.autoblock textarea { width:100%; min-height:170px; margin-top:8px; font-size:1rem; line-height:1.55; }
 .result-card {
   margin-top:12px; padding:14px; background:#041f36; border:1.5px solid #5dff9b; border-radius:6px;
   font-family:'Orbitron',sans-serif; color:#5dff9b;
@@ -693,8 +694,8 @@ let wcSquads = [], wcActiveSquadIdx = 0, wcBracket = null, wcSelectedMatch = nul
 
 /* QUEST & SERIOUS AUDIO STATE */
 let activeQuest = null;
-let listeningMode = "serious"; // "serious" | "training"
-let questBlankLevel = "MEDIUM"; // "EASY" | "MEDIUM" | "HARD"
+let listeningMode = "serious"; // "serious" (audio + blank acak) | "training" (video + subtitle penuh)
+let questBlankLevel = "MEDIUM";
 let questBlankSeed = Math.floor(Math.random() * 900) + 10;
 let questAnswers = {};
 let questGraded = false;
@@ -702,11 +703,9 @@ let questShowTranslation = true;
 let questAudioEl = null;
 let ytPlayer = null;
 let ytPollTimer = null;
-let ytApiReady = false;
 const pendingYtCallbacks = [];
 
 window.onYouTubeIframeAPIReady = () => {
-  ytApiReady = true;
   while (pendingYtCallbacks.length) {
     const fn = pendingYtCallbacks.shift();
     try { fn(); } catch {}
@@ -1023,7 +1022,7 @@ function renderQuestModalContent() {
   const btnCopy  = buat("button", "SALIN PROMPT SOAL", bar2);
   const btnTr    = buat("button", questShowTranslation ? "TRANSLATE: ON" : "TRANSLATE: OFF", bar2);
 
-  /* AUDIO SEEK DECK (MAJU / MUNDUR / JUJUK) */
+  /* AUDIO SEEK DECK */
   const seekBar = buat("div", "", detail, "audio-seek-bar");
   const btnPlay = buat("button", "▶ PLAY", seekBar);
   const btnBack = buat("button", "-5S", seekBar);
@@ -1035,9 +1034,12 @@ function renderQuestModalContent() {
 
   const modeBanner = buat("div", "", detail, "video-label");
   modeBanner.style.marginTop = "10px";
-  modeBanner.textContent = listeningMode === "training"
-    ? "MODE AKTIF: TRAINING MODE (klik kata kosong untuk menebak / cek jawaban)"
-    : "MODE AKTIF: SERIOUS AUDIO (audio tersembunyi + sinkronisasi baris)";
+  const updateBannerText = () => {
+    modeBanner.textContent = listeningMode === "serious"
+      ? `MODE AKTIF: SERIOUS AUDIO (audio tersembunyi + blank kata acak ${questBlankLevel})`
+      : "MODE AKTIF: TRAINING MODE (video tampil + teks penuh untuk review)";
+  };
+  updateBannerText();
 
   const ytHostWrap = buat("div", "", detail, "video-wrap");
   ytHostWrap.style.marginTop = "10px";
@@ -1064,7 +1066,7 @@ function renderQuestModalContent() {
   questAudioEl = audio;
   if (!useYouTube) detail.appendChild(audio);
 
-  const rateMap = { EASY: 0.15, MEDIUM: 0.30, HARD: 0.50 };
+  const rateMap = { EASY: 0.18, MEDIUM: 0.35, HARD: 0.55 };
   const box = buat("div", "", detail, "sync-transcript-box");
   const scoreHolder = buat("div", "", detail);
 
@@ -1084,12 +1086,13 @@ function renderQuestModalContent() {
   };
 
   const getBlankTargets = () => {
-    const rate = rateMap[questBlankLevel] ?? 0.3;
+    if (listeningMode !== "serious") return [];
+    const rate = rateMap[questBlankLevel] ?? 0.35;
     const targets = [];
     segments.forEach((seg, idx) => {
       seg.ar.split(/\s+/).filter(Boolean).forEach((w, wi) => {
         const r = seededRand(questBlankSeed * 31 + idx * 19 + wi);
-        if (r < rate && normWord(w).length >= 2) {
+        if (r < rate && normWord(w).length >= 1) {
           targets.push({ key: `${idx}_${wi}`, word: w });
         }
       });
@@ -1117,7 +1120,7 @@ function renderQuestModalContent() {
       box.innerHTML = `<div class="sync-tr">Belum ada teks ber-timestamp di Sheet2. Tempel di kotak bawah lalu klik TERAPKAN & SIMPAN.</div>`;
       return;
     }
-    const rate = rateMap[questBlankLevel] ?? 0.3;
+    const rate = rateMap[questBlankLevel] ?? 0.35;
     segments.forEach((seg, idx) => {
       const active = currentSec >= seg.start && currentSec < seg.end;
       const row = buat("div", "", box, "sync-row" + (active ? " active" : ""));
@@ -1132,7 +1135,7 @@ function renderQuestModalContent() {
       words.forEach((w, wi) => {
         const key = `${idx}_${wi}`;
         const r = seededRand(questBlankSeed * 31 + idx * 19 + wi);
-        const shouldBlank = listeningMode === "training" && r < rate && normWord(w).length >= 2;
+        const shouldBlank = listeningMode === "serious" && r < rate && normWord(w).length >= 1;
 
         if (!shouldBlank) {
           arWrap.append(w + " ");
@@ -1247,6 +1250,7 @@ function renderQuestModalContent() {
     btnSerious.classList.toggle("active-mode", listeningMode === "serious");
     btnTrain.classList.toggle("active-mode", listeningMode === "training");
     syncYtVisibility();
+    updateBannerText();
   };
 
   btnSerious.onclick = () => {
@@ -1254,7 +1258,6 @@ function renderQuestModalContent() {
     questGraded = false;
     scoreHolder.innerHTML = "";
     syncModeButtons();
-    modeBanner.textContent = "MODE AKTIF: SERIOUS AUDIO (audio tersembunyi + sinkronisasi baris)";
     paintTranscript(getCurrentSec());
   };
   btnTrain.onclick = () => {
@@ -1262,25 +1265,25 @@ function renderQuestModalContent() {
     questGraded = false;
     scoreHolder.innerHTML = "";
     syncModeButtons();
-    modeBanner.textContent = "MODE AKTIF: TRAINING MODE (klik kata kosong untuk menebak / cek jawaban)";
     paintTranscript(getCurrentSec());
   };
   selLvl.onchange = () => {
     questBlankLevel = selLvl.value;
-    questAnswers = {};
-    questGraded = false;
-    questBlankSeed = Math.floor(Math.random() * 997) + 2;
-    scoreHolder.innerHTML = "";
-    paintTranscript(getCurrentSec());
-  };
-  btnAuto.onclick = () => {
-    listeningMode = "training";
+    listeningMode = "serious";
     questAnswers = {};
     questGraded = false;
     questBlankSeed = Math.floor(Math.random() * 997) + 2;
     scoreHolder.innerHTML = "";
     syncModeButtons();
-    modeBanner.textContent = "MODE AKTIF: TRAINING MODE (klik kata kosong untuk menebak / cek jawaban)";
+    paintTranscript(getCurrentSec());
+  };
+  btnAuto.onclick = () => {
+    listeningMode = "serious";
+    questAnswers = {};
+    questGraded = false;
+    questBlankSeed = Math.floor(Math.random() * 997) + 2;
+    scoreHolder.innerHTML = "";
+    syncModeButtons();
     paintTranscript(getCurrentSec());
   };
   btnCheck.onclick = () => {
@@ -1330,7 +1333,9 @@ function renderQuestModalContent() {
     ta.value = [
       "[0:08] مرحباً بكم في حلقة جديدة || Selamat datang di episode baru",
       "[0:14] أهلاً بكم في هذا اللقاء || Selamat datang di pertemuan ini",
-      "[0:17] أنا لولي ومعي صديقي يوسف || Aku Loli dan bersamaku temanku Yusuf"
+      "[0:17] أنا لولي ومعي صديقي يوسف || Aku Loli dan bersamaku temanku Yusuf",
+      "[0:24] سنتحدث اليوم عن مكتبة الإسكندرية القديمة || Hari ini kita akan membahas Perpustakaan Aleksandria kuno",
+      "[0:32] كيف أثرت الكتب في تاريخ العلوم والفلسفة || Bagaimana buku memengaruhi sejarah sains dan filsafat"
     ].join("\n");
     btnSaveDraft.click();
   };
