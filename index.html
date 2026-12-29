@@ -935,7 +935,7 @@ function bukaQuest(q) {
 /* Opsional: link CSV tab soal buatan sendiri. Kolom: MISI | PERTANYAAN | JAWABAN | PILIHAN
    MISI ditulis seperti "READING BEGINNER 1", PILIHAN dipisah tanda | */
 const SOAL_URL = "";
-const MAKS_BANK = 100, PER_RONDE = 10;
+const MAKS_BANK = 100, PER_RONDE = 25;
 let muatSoal = null;
 let tanpaPG = false; try { tanpaPG = localStorage.getItem("kuis-tanpa-pg") === "1"; } catch {}
 function soalManual(q) {
@@ -963,12 +963,33 @@ function kalimatMisi(q, tempel) {
   }).filter(k => k.ar);
 }
 
+/* Arti otomatis (mesin terjemah Google, layanan tidak resmi) untuk kalimat Arab yang belum punya "|| arti" */
+const simpananArti = new Map();
+async function artikan(teks) {
+  if (simpananArti.has(teks)) return simpananArti.get(teks);
+  const kunci = "arti:" + teks;
+  try { const lama = localStorage.getItem(kunci); if (lama) return lama; } catch {}
+  try {
+    const r = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=id&dt=t&q=" + encodeURIComponent(teks), { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return "";
+    const hasil = (await r.json())[0].map(x => x[0]).join("").trim();
+    if (hasil) { simpananArti.set(teks, hasil); try { localStorage.setItem(kunci, hasil); } catch {} }
+    return hasil;
+  } catch { return ""; }
+}
+async function lengkapiArti(kal) {
+  const perlu = kal.filter(k => !k.id && /[\u0600-\u06FF]/.test(k.ar) && k.ar.split(/\s+/).length >= 3).slice(0, 60);
+  for (let i = 0; i < perlu.length; i += 5)
+    await Promise.all(perlu.slice(i, i + 5).map(async k => { k.id = await artikan(k.ar); }));
+  return kal;
+}
+
 function susunSoal(kal) {
   const semuaAr = kal.map(k => k.ar), semuaId = kal.map(k => k.id).filter(Boolean);
   const soal = [];
   const tambah = (tanya, teks, kunci, pilihan) => { if (pilihan.length) soal.push({ tanya, teks, kunci, pilihan }); };
-  kal.forEach((k, n) => {
-    if (k.id) {
+  kal.forEach(k => {
+    if (k.id && k.ar.split(/\s+/).length >= 3) {
       tambah("Apa maksud kalimat ini?", k.ar, k.id, opsiAcak(k.id, semuaId));
       tambah("Kalimat mana yang maksudnya:", k.id, k.ar, opsiAcak(k.ar, semuaAr));
       const lain = shuffle(semuaId.filter(x => samakan(x) !== samakan(k.id)))[0];
@@ -977,9 +998,6 @@ function susunSoal(kal) {
         tambah("Benar atau salah, arti ini sesuai dengan kalimatnya?", k.ar + " = " + (cocok ? k.id : lain), cocok ? "Benar" : "Salah", ["Benar", "Salah"]);
       }
     }
-    const lanjut = kal[n + 1], sebelum = kal[n - 1];
-    if (lanjut) tambah("Menurut teks, kalimat apa sesudah ini?", k.ar, lanjut.ar, opsiAcak(lanjut.ar, semuaAr));
-    if (sebelum) tambah("Menurut teks, kalimat apa sebelum ini?", k.ar, sebelum.ar, opsiAcak(sebelum.ar, semuaAr));
   });
   return [...new Map(soal.map(x => [x.tanya + x.teks + x.kunci, x])).values()];
 }
@@ -1001,10 +1019,13 @@ function pasangKuis(q, detail) {
 
   soalManual(q).then(manual => mulai(manual, baca()));
 
-  function mulai(manual, tempel) {
+  async function mulai(manual, tempel) {
+    box.innerHTML = "";
+    buat("div", "Menyiapkan soal dan arti kalimat...", box);
+    const kal = await lengkapiArti(kalimatMisi(q, tempel));
     box.innerHTML = "";
     buat("h3", "PERTANYAAN MISI", box);
-    const otomatis = shuffle(susunSoal(kalimatMisi(q, tempel)));
+    const otomatis = shuffle(susunSoal(kal));
     const tanpa = tanpaPG;
     const bank = [...manual, ...otomatis].slice(0, MAKS_BANK);
     const label = buat("label", "", box), cek2 = document.createElement("input");
@@ -1019,7 +1040,7 @@ function pasangKuis(q, detail) {
       tombol("BUAT SOAL", box, () => { try { localStorage.setItem(kunciSimpan, area.value); } catch {} mulai(manual, area.value); });
     };
     if (!bank.length) {
-      buat("div", "Belum ada teks yang cukup untuk dibuat soal (isi slide/video tidak bisa dibaca otomatis).", box);
+      buat("div", "Soal belum bisa dibuat: teks belum ada (slide/video tidak terbaca) atau arti kalimat gagal diambil. Cek internet, atau tambahkan || arti.", box);
       formTeks(); return;
     }
     const info = buat("div", "", box), isi = buat("div", "", box), bar = buat("div", "", box);
@@ -1070,7 +1091,7 @@ function pasangKuis(q, detail) {
       cek.disabled = true; totalBenar += benar; totalDijawab += ronde.length;
       skor.textContent = `BENAR ${benar} | SALAH ${ronde.length - benar} | NILAI ${Math.round(benar / ronde.length * 100)}. Total sesi: ${totalBenar} benar, ${totalDijawab - totalBenar} salah.`;
     });
-    tombol("10 SOAL BARU", bar, () => { acak(); box.scrollIntoView({ block: "start" }); });
+    tombol("25 SOAL BARU", bar, () => { acak(); box.scrollIntoView({ block: "start" }); });
     if (!adaTeksSheet) tombol("GANTI TEKS", bar, () => { box.innerHTML = ""; formTeks(); });
     acak();
   }
