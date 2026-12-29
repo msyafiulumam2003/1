@@ -339,7 +339,7 @@ tbody tr:hover { background:#00aaff12; }
 .champion-box { width:100%; text-align:center; padding:12px 8px; background:#073729; border:1.5px solid var(--win); box-shadow:0 0 24px #5dff9b66; font:900 .76rem 'Orbitron'; color:#b8ffd2; }
 
 /* STATUS & QUEST DIALOG */
-dialog { width:min(820px,96vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
+dialog { width:min(860px,96vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
 dialog::backdrop { background:#000814ed; backdrop-filter:blur(6px); }
 #kartu {
   position:relative; isolation:isolate; max-height:calc(94vh - 16px); overflow:auto; padding:26px;
@@ -365,34 +365,63 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 .info b { display:block; margin-bottom:8px; color:#50dfff; font:.72rem 'Orbitron'; letter-spacing:.12em; }
 .quest-passage-box {
   margin-top:14px;
-  padding:22px 24px;
+  padding:20px 22px;
   background:#031526;
   border:1.5px solid #20cfff;
   border-radius:6px;
   color:#f4fcff;
   font-family:'Amiri','Rajdhani',serif;
-  font-size:clamp(1.35rem,2.6vw,1.9rem);
-  line-height:2.15;
-  white-space:pre-line;
+  font-size:clamp(1.2rem,2.2vw,1.65rem);
+  line-height:2.1;
   box-shadow:inset 0 0 24px #00aaff1f;
+  max-height:340px;
+  overflow-y:auto;
 }
 .quest-passage-box[dir="rtl"] { text-align:right; }
-.quest-passage-box[dir="ltr"] { text-align:left; font-family:'Rajdhani',sans-serif; font-size:1.3rem; line-height:1.85; }
+.quest-passage-box[dir="ltr"] { text-align:left; font-family:'Rajdhani',sans-serif; font-size:1.25rem; line-height:1.85; }
 .video-wrap { margin-top:14px; padding:12px; background:#031222; border:1px solid #087db7; box-shadow:0 0 16px #00aaff2a; }
 .video-label { margin-bottom:8px; color:#80dfff; font:.72rem 'Orbitron'; letter-spacing:.14em; }
 .video-frame { display:block; width:100%; aspect-ratio:16/9; border:1px solid #20cfff; background:#020b17; }
 #tutup { width:100%; margin-top:18px; padding:14px; color:#b8f1ff; background:#052744; border:1px solid #20caff; font:.85rem 'Orbitron'; }
 
-/* LISTENING MODE SWITCHER, AUDIO SHIELD & CLOZE */
+/* AUDIO SEEK BAR + SYNC TRANSCRIPT + RANDOM CLOZE */
 .mode-bar {
   display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
   padding:10px 12px; margin-top:10px; background:#031222; border:1px solid #136899; border-radius:5px;
 }
+.audio-deck {
+  margin-top:12px; padding:14px; background:#031222; border:1.5px solid #20cfff; border-radius:6px;
+}
+.audio-deck-row {
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;
+}
+.audio-seek { flex:1 1 180px; accent-color:#00cfff; cursor:pointer; }
+.audio-time { font-family:'Orbitron',sans-serif; font-size:.78rem; color:#8beaff; white-space:nowrap; }
+.sync-line {
+  padding:6px 10px; margin-bottom:6px; border-radius:5px;
+  border-left:3px solid transparent; cursor:pointer; transition:.15s;
+}
+.sync-line:hover { background:#062744; }
+.sync-line.active {
+  background:rgba(0, 207, 255, 0.2);
+  border-left-color:#ffd54a;
+  box-shadow:inset 0 0 12px rgba(0, 207, 255, 0.18);
+}
+.rand-blank {
+  display:inline-block; min-width:58px; text-align:center;
+  padding:0 6px; margin:0 2px; border-radius:4px;
+  background:#123456; color:transparent; border-bottom:2px solid #ffd54a;
+  cursor:pointer; user-select:none;
+}
+.rand-blank.selected { outline:2px solid #ffd54a; }
+.rand-blank.revealed {
+  background:rgba(93, 255, 155, 0.18); color:#8effba; border-bottom-color:#5dff9b;
+}
 .audio-shield {
-  position:relative; width:100%; aspect-ratio:16/9;
+  position:relative; width:100%; padding:18px;
   background:radial-gradient(circle at 50% 45%,#0b3b66 0%,#020a14 75%);
   border:1.5px solid #ffd54a; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:10px; padding:18px; text-align:center;
+  align-items:center; justify-content:center; gap:10px; text-align:center;
 }
 .audio-shield-title { font:900 1.05rem 'Orbitron'; color:#ffd54a; letter-spacing:.14em; }
 .audio-shield-sub { font:.95rem 'Rajdhani'; color:#bfefff; }
@@ -690,13 +719,18 @@ let wcMode = "auto", wcFormat = "solo";
 const wcManualIds = new Set();
 let wcSquads = [], wcActiveSquadIdx = 0, wcBracket = null, wcSelectedMatch = null, wcHistory = [], wcBusy = false;
 
-/* LISTENING MODE STATE */
+/* LISTENING & SYNC STATE */
 let activeQuest = null;
 let listeningMode = "training"; // "training" | "serious"
 let seriousTimerSec = 600;
 let seriousTimerId = null;
 let seriousPlays = 0;
 const SERIOUS_MAX_PLAYS = 2;
+let currentAudioEl = null;
+let randomClozeEnabled = false;
+let randomClozeRate = 0.25;
+let randomClozeSeed = 1;
+let selectedRandBlank = null;
 
 /* SFX ENGINE */
 let audioCtx = null, audioOut = null, sfxAktif = true, mp3Ready = false;
@@ -782,9 +816,17 @@ function buat(tag, teks, induk, kelas="") { const el = document.createElement(ta
 function shuffle(arr) { const a = arr.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function getPlayer(id) { return data.find(s => s._id === id) || null; }
 
+function isDirectAudioUrl(rawUrl) {
+  const u = (rawUrl || "").trim();
+  if (!u) return false;
+  if (/\.(mp3|wav|ogg|m4a|aac|webm)(\?|$)/i.test(u)) return true;
+  if (/drive\.google\.com\/uc\?/i.test(u) && /export=download/i.test(u)) return true;
+  return false;
+}
+
 function getEmbedUrl(rawUrl, autoplay=false) {
   const url = (rawUrl || "").trim();
-  if (!url) return "";
+  if (!url || isDirectAudioUrl(url)) return "";
   try {
     const u = new URL(url);
     if (u.hostname.includes("docs.google.com") && u.pathname.includes("/presentation/d/")) {
@@ -818,6 +860,13 @@ function getRankInfo(s) {
 function stopSeriousTimer() {
   if (seriousTimerId) { clearInterval(seriousTimerId); seriousTimerId = null; }
 }
+function stopAudioDeck() {
+  if (currentAudioEl) {
+    currentAudioEl.pause();
+    currentAudioEl.currentTime = 0;
+    currentAudioEl = null;
+  }
+}
 function animasikan(arah, durasi) {
   animasi.forEach(a => a.cancel());
   const opsi = { duration:durasi, direction:arah, fill:"both" }, penuh = "calc(100% - 16px)", e = "ease-in-out";
@@ -839,6 +888,7 @@ function tutupStatus() {
   if (sedangMenutup || !$("jendela").open) return;
   sedangMenutup = true;
   stopSeriousTimer();
+  stopAudioDeck();
   $("jendela").querySelectorAll("iframe").forEach(f => { f.src = ""; });
   $("jendela").querySelectorAll("video, audio").forEach(m => { m.pause(); m.currentTime = 0; });
   SFX.window(false);
@@ -846,7 +896,7 @@ function tutupStatus() {
 }
 $("tutup").onclick = tutupStatus;
 $("jendela").addEventListener("cancel", e => { e.preventDefault(); tutupStatus(); });
-$("jendela").addEventListener("close", () => { animasi.forEach(a => a.cancel()); sedangMenutup = false; stopSeriousTimer(); });
+$("jendela").addEventListener("close", () => { animasi.forEach(a => a.cancel()); sedangMenutup = false; stopSeriousTimer(); stopAudioDeck(); });
 
 function bukaStatus(s) {
   if (!s) return; SFX.window(true);
@@ -878,6 +928,61 @@ function bukaStatus(s) {
   sedangMenutup = false;
   if (!$("jendela").open) $("jendela").showModal();
   $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
+}
+
+/* TIMED TRANSCRIPT PARSER & SYNC */
+function fmtSec(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "00:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+function toSec(str) {
+  const parts = String(str || "").trim().split(":").map(Number);
+  if (parts.length === 3) return parts[0]*3600 + parts[1]*60 + parts[2];
+  if (parts.length === 2) return parts[0]*60 + parts[1];
+  return Number(str) || 0;
+}
+function parseTimedTranscript(raw, fallbackText="") {
+  const txt = (raw || "").trim();
+  if (txt.startsWith("[")) {
+    try {
+      const arr = JSON.parse(txt);
+      if (Array.isArray(arr) && arr.length) {
+        return arr.map((item, i) => ({
+          start: Number(item.start ?? item.t ?? i*5) || 0,
+          end: Number(item.end ?? (Number(item.start ?? i*5) + 6)) || (i*5 + 6),
+          text: String(item.text ?? item.line ?? "")
+        }));
+      }
+    } catch {}
+  }
+  const source = txt || (fallbackText || "").trim();
+  if (!source) return [];
+  const lines = source.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  return lines.map((line, i) => {
+    const r = line.match(/^(\d{1,2}:\d{2}(?:\.\d+)?)\s*-\s*(\d{1,2}:\d{2}(?:\.\d+)?)\s*\|\s*(.+)$/);
+    if (r) return { start: toSec(r[1]), end: toSec(r[2]), text: r[3] };
+    const s = line.match(/^\[?(\d{1,2}:\d{2}(?:\.\d+)?)\]?\s*(.+)$/);
+    if (s) {
+      const st = toSec(s[1]);
+      return { start: st, end: st + 6, text: s[2] };
+    }
+    return { start: i * 5, end: (i + 1) * 5, text: line };
+  });
+}
+
+function normWord(str) {
+  return (str || "")
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "")
+    .trim();
+}
+
+function seededRand(seed) {
+  let x = Math.sin(seed * 9999.13) * 10000;
+  return x - Math.floor(x);
 }
 
 /* AUTO-BLANK GENERATOR FOR SERIOUS MODE */
@@ -943,7 +1048,6 @@ function buildClozeElements(clozeText, container, answersStore, graded=false) {
       const isOk = userNorm !== "" && userNorm === keyNorm;
       if (isOk) { correctCount += 1; inp.classList.add("ok"); }
       else inp.classList.add("bad");
-      inp.addEventListener("input", () => {});
       container.appendChild(inp);
       const badge = document.createElement("span");
       badge.className = "cloze-key";
@@ -958,18 +1062,85 @@ function buildClozeElements(clozeText, container, answersStore, graded=false) {
   return { totalBlanks: blankIndex, correctCount };
 }
 
+function renderSyncedTranscriptBox(container, segments, guessInputEl, feedbackEl) {
+  container.innerHTML = "";
+  selectedRandBlank = null;
+  const sample = segments.map(s => s.text).join(" ");
+  container.dir = /[\u0600-\u06FF]/.test(sample) ? "rtl" : "ltr";
+
+  let tokenCounter = 0;
+  segments.forEach((seg, segIdx) => {
+    const line = document.createElement("div");
+    line.className = "sync-line";
+    line.dataset.start = seg.start;
+    line.dataset.end = seg.end;
+
+    const stamp = document.createElement("small");
+    stamp.textContent = `[${fmtSec(seg.start)}] `;
+    stamp.style.opacity = "0.7";
+    line.appendChild(stamp);
+
+    seg.text.split(/\s+/).forEach(tok => {
+      tokenCounter += 1;
+      const clean = normWord(tok);
+      const r = seededRand(randomClozeSeed * 131 + segIdx * 17 + tokenCounter);
+      const shouldHide = randomClozeEnabled && clean.length >= 2 && r < randomClozeRate;
+
+      if (shouldHide) {
+        const sp = document.createElement("span");
+        sp.className = "rand-blank";
+        sp.textContent = tok;
+        sp.dataset.answer = clean;
+        sp.title = "Klik untuk pilih & tebak, klik 2x untuk buka";
+        sp.addEventListener("click", ev => {
+          ev.stopPropagation();
+          if (selectedRandBlank) selectedRandBlank.classList.remove("selected");
+          selectedRandBlank = sp;
+          sp.classList.add("selected");
+          guessInputEl?.focus();
+        });
+        sp.addEventListener("dblclick", ev => {
+          ev.stopPropagation();
+          sp.classList.add("revealed");
+        });
+        line.appendChild(sp);
+      } else {
+        const sp = document.createElement("span");
+        sp.textContent = tok;
+        line.appendChild(sp);
+      }
+      line.appendChild(document.createTextNode(" "));
+    });
+
+    line.addEventListener("click", () => {
+      if (currentAudioEl) {
+        currentAudioEl.currentTime = seg.start;
+        currentAudioEl.play().catch(() => {});
+      }
+    });
+    container.appendChild(line);
+  });
+
+  if (!segments.length && feedbackEl) {
+    container.textContent = "Belum ada transcript_timed di Sheet2. Kamu bisa tempel teks bertimestamp di Auto-Blank / Sync di bawah.";
+  }
+}
+
 function bukaQuest(q) {
   if (!q) return; SFX.window(true);
   activeQuest = q;
   listeningMode = "training";
   seriousPlays = 0;
   seriousTimerSec = 600;
+  randomClozeEnabled = false;
+  randomClozeSeed = Date.now() % 100000;
   stopSeriousTimer();
+  stopAudioDeck();
 
   $("win-tag").textContent = `${q.SKILL} · ${q.LEVEL}`;
   $("win-title").textContent = q.TITLE || "MISI";
   $("win-kepala").hidden = true;
-  renderQuestModalContent(false);
+  renderQuestModalContent(false, {});
 
   sedangMenutup = false;
   if (!$("jendela").open) $("jendela").showModal();
@@ -979,12 +1150,15 @@ function bukaQuest(q) {
 function renderQuestModalContent(graded=false, userAnswers={}) {
   const q = activeQuest;
   if (!q) return;
+  stopAudioDeck();
   const detail = $("detail");
   detail.innerHTML = "";
 
   const isListening = q.SKILL === "LISTENING";
   const media = (q.MEDIA || "").trim();
+  const timedRaw = (q.TIMED || "").trim();
   const baseCloze = (q.CLOZE || q.RAW?.PASSAGE || "").trim();
+  let segments = parseTimedTranscript(timedRaw, baseCloze);
 
   if (isListening) {
     const modeBar = buat("div","",detail,"mode-bar");
@@ -998,7 +1172,7 @@ function renderQuestModalContent(graded=false, userAnswers={}) {
     statusInfo.id = "serious-meta";
     statusInfo.textContent = listeningMode === "serious"
       ? `TIMER: 10:00 · PLAYS: ${seriousPlays}/${SERIOUS_MAX_PLAYS}`
-      : "AUDIO FOCUS · NO TEXT AT START";
+      : "AUDIO + SYNC + RANDOM CLOZE";
 
     bTrain.onclick = () => {
       SFX.click();
@@ -1015,39 +1189,87 @@ function renderQuestModalContent(graded=false, userAnswers={}) {
     };
   }
 
-  const embedUrl = getEmbedUrl(media, isListening && listeningMode === "serious" && seriousPlays > 0);
-  if (isListening && listeningMode === "serious") {
+  /* AUDIO PLAYER WITH SEEK BAR (-5s / +5s / SCRUB) */
+  const directAudio = isDirectAudioUrl(media);
+  const embedUrl = getEmbedUrl(media, false);
+
+  if (directAudio) {
+    const deck = buat("div","",detail,"audio-deck");
+    buat("div","AUDIO SEEK DECK (MAJU / MUNDUR / JUJUK)",deck,"video-label");
+    const audio = document.createElement("audio");
+    audio.preload = "metadata";
+    audio.src = media;
+    currentAudioEl = audio;
+
+    const row = buat("div","",deck,"audio-deck-row");
+    const btnPlay = buat("button","PLAY",row); btnPlay.type="button";
+    const btnBack = buat("button","-5S",row); btnBack.type="button";
+    const btnFwd = buat("button","+5S",row); btnFwd.type="button";
+    const seek = document.createElement("input");
+    seek.type = "range"; seek.className = "audio-seek"; seek.min = "0"; seek.max = "100"; seek.step = "0.1"; seek.value = "0";
+    row.appendChild(seek);
+    const timeLbl = buat("span","00:00 / 00:00",row,"audio-time");
+
+    let seeking = false;
+    btnPlay.onclick = () => {
+      if (listeningMode === "serious" && seriousPlays >= SERIOUS_MAX_PLAYS && audio.paused) return;
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    btnBack.onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 5); };
+    btnFwd.onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5); };
+
+    audio.onplay = () => {
+      btnPlay.textContent = "PAUSE";
+      if (listeningMode === "serious") {
+        seriousPlays += 1;
+        if (!seriousTimerId) {
+          seriousTimerId = setInterval(() => {
+            if (seriousTimerSec <= 0) { stopSeriousTimer(); return; }
+            seriousTimerSec -= 1;
+            const m = String(Math.floor(seriousTimerSec/60)).padStart(2,"0");
+            const s = String(seriousTimerSec%60).padStart(2,"0");
+            const meta = $("serious-meta");
+            if (meta) meta.textContent = `TIMER: ${m}:${s} · PLAYS: ${seriousPlays}/${SERIOUS_MAX_PLAYS}`;
+          }, 1000);
+        }
+      }
+    };
+    audio.onpause = () => { btnPlay.textContent = "PLAY"; };
+    audio.onloadedmetadata = () => {
+      seek.max = audio.duration || 0;
+      timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration)}`;
+    };
+    seek.oninput = () => { seeking = true; timeLbl.textContent = `${fmtSec(seek.value)} / ${fmtSec(audio.duration)}`; };
+    seek.onchange = () => { audio.currentTime = Number(seek.value); seeking = false; };
+    audio.ontimeupdate = () => {
+      if (!seeking) {
+        seek.value = audio.currentTime;
+        timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration)}`;
+      }
+      const t = audio.currentTime;
+      detail.querySelectorAll(".sync-line").forEach(line => {
+        const active = t >= Number(line.dataset.start) && t < Number(line.dataset.end);
+        line.classList.toggle("active", active);
+        if (active) line.scrollIntoView({ block:"nearest", behavior:"smooth" });
+      });
+    };
+  } else if (isListening && listeningMode === "serious") {
     const shield = buat("div","",detail,"audio-shield");
     buat("div","🎧 SERIOUS MODE — AUDIO ONLY",shield,"audio-shield-title");
-    buat("div","Visual video disembunyikan agar mirip simulasi IELTS.",shield,"audio-shield-sub");
+    buat("div","Visual video disembunyikan agar mirip simulasi IELTS (YouTube embed tidak mendukung scrub bar langsung).",shield,"audio-shield-sub");
     const playBtn = buat("button", seriousPlays >= SERIOUS_MAX_PLAYS ? "LIMIT PLAYS REACHED" : "▶ PLAY AUDIO (SERIOUS)", shield);
     playBtn.type = "button";
     playBtn.disabled = seriousPlays >= SERIOUS_MAX_PLAYS;
-
     const frameHolder = document.createElement("div");
     frameHolder.style.display = "none";
     shield.appendChild(frameHolder);
-
     playBtn.onclick = () => {
       if (seriousPlays >= SERIOUS_MAX_PLAYS) return;
       seriousPlays += 1;
       SFX.boot();
       const urlWithAuto = getEmbedUrl(media, true);
-      if (urlWithAuto) {
-        frameHolder.innerHTML = `<iframe class="video-frame" style="width:1px;height:1px;opacity:0.01;" src="${urlWithAuto}" allow="autoplay; encrypted-media"></iframe>`;
-      }
-      if (!seriousTimerId) {
-        seriousTimerId = setInterval(() => {
-          if (seriousTimerSec <= 0) { stopSeriousTimer(); return; }
-          seriousTimerSec -= 1;
-          const m = String(Math.floor(seriousTimerSec / 60)).padStart(2, "0");
-          const s = String(seriousTimerSec % 60).padStart(2, "0");
-          const meta = $("serious-meta");
-          if (meta) meta.textContent = `TIMER: ${m}:${s} · PLAYS: ${seriousPlays}/${SERIOUS_MAX_PLAYS}`;
-        }, 1000);
-      }
-      const meta = $("serious-meta");
-      if (meta) meta.textContent = `TIMER: ${String(Math.floor(seriousTimerSec/60)).padStart(2,"0")}:${String(seriousTimerSec%60).padStart(2,"0")} · PLAYS: ${seriousPlays}/${SERIOUS_MAX_PLAYS}`;
+      if (urlWithAuto) frameHolder.innerHTML = `<iframe class="video-frame" style="width:1px;height:1px;opacity:0.01;" src="${urlWithAuto}" allow="autoplay; encrypted-media"></iframe>`;
       playBtn.textContent = seriousPlays >= SERIOUS_MAX_PLAYS ? "LIMIT PLAYS REACHED" : `▶ PLAY AGAIN (${SERIOUS_MAX_PLAYS - seriousPlays} LEFT)`;
       playBtn.disabled = seriousPlays >= SERIOUS_MAX_PLAYS;
     };
@@ -1058,12 +1280,6 @@ function renderQuestModalContent(graded=false, userAnswers={}) {
     iframe.className = "video-frame"; iframe.src = embedUrl;
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
     iframe.allowFullscreen = true; wrap.appendChild(iframe);
-  } else if (/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(media)) {
-    const wrap = buat("div","",detail,"video-wrap");
-    buat("div","AUDIO FEED",wrap,"video-label");
-    const audio = document.createElement("audio");
-    audio.controls = true; audio.src = media; audio.style.width = "100%";
-    wrap.appendChild(audio);
   } else if (media) {
     const linkBox = buat("p","",detail,"info");
     buat("b","LINK MATERI",linkBox);
@@ -1073,25 +1289,80 @@ function renderQuestModalContent(graded=false, userAnswers={}) {
     linkBox.appendChild(a);
   }
 
-  /* Di TRAINING MODE untuk LISTENING, teks tidak ditampilkan dari awal */
-  if (isListening && listeningMode === "training") {
-    return;
-  }
+  /* TOOLBAR SYNC + RANDOM CLOZE */
+  const syncBar = buat("div","",detail,"mode-bar");
+  const syncLeft = buat("div","",syncBar,"quest-tabs");
+  const chkRand = document.createElement("input");
+  chkRand.type = "checkbox"; chkRand.checked = randomClozeEnabled;
+  const lblRand = document.createElement("label");
+  lblRand.style.cssText = "display:inline-flex;align-items:center;gap:6px;font-family:Orbitron,sans-serif;font-size:.75rem;cursor:pointer;";
+  lblRand.append(chkRand, "TUTUP KATA RANDOM");
+  syncLeft.appendChild(lblRand);
 
-  /* SERIOUS MODE (Listening) -> Auto-Blank + Cloze + Submit + Skor & Kunci */
+  const selRate = document.createElement("select");
+  [["0.15","15%"],["0.25","25%"],["0.4","40%"],["0.6","60%"]].forEach(([v,t]) => {
+    const o = document.createElement("option"); o.value = v; o.textContent = t; if (Math.abs(randomClozeRate - Number(v)) < 0.02) o.selected = true; selRate.appendChild(o);
+  });
+  syncLeft.appendChild(selRate);
+
+  const btnReshuffle = buat("button","ACAK ULANG",syncLeft); btnReshuffle.type="button";
+  const btnReveal = buat("button","BUKA SEMUA",syncLeft); btnReveal.type="button";
+
+  const syncBox = document.createElement("div");
+  syncBox.className = "quest-passage-box";
+  detail.appendChild(syncBox);
+
+  const guessRow = buat("div","",detail,"audio-deck-row");
+  const guessInp = document.createElement("input");
+  guessInp.type = "text"; guessInp.style.flex = "1";
+  guessInp.placeholder = "Ketik kata yang tertutup lalu Enter (atau klik 2x untuk buka)...";
+  const btnGuess = buat("button","CEK",guessRow); btnGuess.type="button";
+  const guessFeedback = buat("span","",guessRow,"spin-meta");
+  guessRow.append(guessInp, btnGuess, guessFeedback);
+
+  const redrawSync = () => renderSyncedTranscriptBox(syncBox, segments, guessInp, guessFeedback);
+  redrawSync();
+
+  chkRand.onchange = () => { randomClozeEnabled = chkRand.checked; redrawSync(); };
+  selRate.onchange = () => { randomClozeRate = Number(selRate.value); redrawSync(); };
+  btnReshuffle.onclick = () => { randomClozeEnabled = true; chkRand.checked = true; randomClozeSeed = (randomClozeSeed * 37 + 13) % 100000; redrawSync(); };
+  btnReveal.onclick = () => { syncBox.querySelectorAll(".rand-blank").forEach(b => b.classList.add("revealed")); };
+
+  const checkRandGuess = () => {
+    const val = normWord(guessInp.value);
+    if (!val) return;
+    const blanks = [...syncBox.querySelectorAll(".rand-blank:not(.revealed)")];
+    const target = (selectedRandBlank && !selectedRandBlank.classList.contains("revealed"))
+      ? selectedRandBlank
+      : blanks.find(b => b.dataset.answer === val);
+    if (target && target.dataset.answer === val) {
+      target.classList.add("revealed");
+      target.classList.remove("selected");
+      guessFeedback.textContent = "BENAR!";
+      guessFeedback.style.color = "#5dff9b";
+      guessInp.value = "";
+    } else {
+      guessFeedback.textContent = "BELUM TEPAT";
+      guessFeedback.style.color = "#ff4d6d";
+    }
+  };
+  btnGuess.onclick = checkRandGuess;
+  guessInp.onkeydown = e => { if (e.key === "Enter") checkRandGuess(); };
+
+  /* AUTO-BLANK GENERATOR (SERIOUS MODE) */
   if (isListening && listeningMode === "serious") {
     const autoWrap = buat("div","",detail,"autoblock");
-    buat("div","AUTO-BLANK GENERATOR (TEMPEL TRANSKRIP / TEKS LALU LUBANGI OTOMATIS)",autoWrap,"video-label");
+    buat("div","AUTO-BLANK GENERATOR (TEMPEL TRANSKRIP / TIMED TEXT)",autoWrap,"video-label");
     const ta = document.createElement("textarea");
-    ta.placeholder = "Paste transcript di sini kalau sel spreadsheet belum ada teks [jawaban]...";
-    ta.value = baseCloze;
+    ta.placeholder = "Paste transcript di sini (bisa pakai 00:00-00:05 | Teks atau [jawaban])...";
+    ta.value = timedRaw || baseCloze;
     autoWrap.appendChild(ta);
 
     const bar = buat("div","",autoWrap,"quest-tabs");
     bar.style.marginTop = "8px";
-    const btnKw = buat("button","AUTO BLANK (KEYWORD / ANGKA)",bar); btnKw.type="button";
+    const btnApplyTimed = buat("button","SYNC KE TEKS ATAS",bar); btnApplyTimed.type="button";
+    const btnKw = buat("button","AUTO BLANK (KEYWORD)",bar); btnKw.type="button";
     const btnEvery = buat("button","AUTO BLANK (TIAP 6 KATA)",bar); btnEvery.type="button";
-    const btnCopy = buat("button","COPY FORMAT SHEET2",bar); btnCopy.type="button";
 
     const clozeBox = document.createElement("div");
     clozeBox.className = "quest-passage-box";
@@ -1101,35 +1372,23 @@ function renderQuestModalContent(graded=false, userAnswers={}) {
 
     const currentAnswers = { ...userAnswers };
     let stats = buildClozeElements(ta.value, clozeBox, currentAnswers, graded);
-
     const refreshCloze = (textVal, isGraded=false) => {
       clozeBox.innerHTML = "";
       clozeBox.dir = /[\u0600-\u06FF]/.test(textVal) ? "rtl" : "ltr";
       stats = buildClozeElements(textVal, clozeBox, currentAnswers, isGraded);
     };
 
+    btnApplyTimed.onclick = () => { SFX.click(); segments = parseTimedTranscript(ta.value, ta.value); redrawSync(); };
     btnKw.onclick = () => { SFX.click(); ta.value = autoBlankText(ta.value, "keyword"); refreshCloze(ta.value, false); };
     btnEvery.onclick = () => { SFX.click(); ta.value = autoBlankText(ta.value, "every", 6); refreshCloze(ta.value, false); };
-    btnCopy.onclick = () => {
-      SFX.click();
-      const payload = `${media}\n===\n${ta.value.trim()}`;
-      navigator.clipboard?.writeText(payload);
-      btnCopy.textContent = "COPIED ✓";
-      setTimeout(() => { btnCopy.textContent = "COPY FORMAT SHEET2"; }, 1400);
-    };
 
     const submitBtn = buat("button","SUBMIT ANSWERS & SCORE",detail);
-    submitBtn.type = "button";
-    submitBtn.style.width = "100%";
-    submitBtn.style.marginTop = "12px";
-
+    submitBtn.type = "button"; submitBtn.style.width = "100%"; submitBtn.style.marginTop = "12px";
     const resultHolder = document.createElement("div");
     detail.appendChild(resultHolder);
 
     submitBtn.onclick = () => {
-      SFX.access();
-      stopSeriousTimer();
-      refreshCloze(ta.value, true);
+      SFX.access(); stopSeriousTimer(); refreshCloze(ta.value, true);
       const band = estimateBand(stats.correctCount, stats.totalBlanks);
       const fullText = ta.value.replace(/\[([^\]]+)\]/g, (_, k) => `**${k}**`);
       resultHolder.innerHTML = `
@@ -1139,16 +1398,6 @@ function renderQuestModalContent(graded=false, userAnswers={}) {
         </div>
       `;
     };
-    return;
-  }
-
-  /* READING / NON-LISTENING */
-  if (baseCloze) {
-    const box = document.createElement("div");
-    box.className = "quest-passage-box";
-    box.dir = /[\u0600-\u06FF]/.test(baseCloze) ? "rtl" : "ltr";
-    box.textContent = baseCloze;
-    detail.appendChild(box);
   }
 }
 
@@ -1177,14 +1426,8 @@ function renderQuests() {
   const grid = $("quest-grid");
   grid.innerHTML = "";
 
-  if (questKeadaan === "memuat") {
-    buat("div","Memuat daftar misi dari Sheet2...",grid,"quest-empty");
-    return;
-  }
-  if (!quests.length) {
-    buat("div","Belum ada misi tampil. Cek link CSV / gid Sheet2 di atas.",grid,"quest-empty");
-    return;
-  }
+  if (questKeadaan === "memuat") { buat("div","Memuat daftar misi dari Sheet2...",grid,"quest-empty"); return; }
+  if (!quests.length) { buat("div","Belum ada misi tampil. Cek link CSV / gid Sheet2 di atas.",grid,"quest-empty"); return; }
 
   const levels = [
     { key: "BEGINNER",      label: "BEGINNER",      cls: "lvl-beginner" },
@@ -1200,23 +1443,14 @@ function renderQuests() {
     buat("span",`${items.length} MISI`,head,"quest-col-count");
 
     const listWrap = buat("div","",col,"mission-list");
-    if (!items.length) {
-      buat("div","Belum ada misi di level ini",listWrap,"quest-empty");
-      return;
-    }
+    if (!items.length) { buat("div","Belum ada misi di level ini",listWrap,"quest-empty"); return; }
 
     items.forEach((q, idx) => {
       const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "mission-btn";
-
-      const left = document.createElement("span");
-      left.textContent = `MISI ${idx + 1}`;
-
-      const right = document.createElement("span");
-      right.className = "mission-tag";
+      btn.type = "button"; btn.className = "mission-btn";
+      const left = document.createElement("span"); left.textContent = `MISI ${idx + 1}`;
+      const right = document.createElement("span"); right.className = "mission-tag";
       right.textContent = q.MEDIA ? (questSkill === "ALL" ? `${q.SKILL} · LINK` : "LINK") : (questSkill === "ALL" ? `${q.SKILL} · TEKS` : "TEKS");
-
       btn.append(left, right);
       btn.onclick = () => bukaQuest(q);
       listWrap.appendChild(btn);
@@ -1619,6 +1853,7 @@ function parseQuestMatrixRows(rows) {
         TITLE: `${skill} · ${level} · MISI ${misiNo}`,
         MEDIA: media,
         CLOZE: cloze,
+        TIMED: cloze,
         RAW: { PASSAGE: cloze, URL: media }
       });
     });
@@ -1634,12 +1869,14 @@ function parseQuestRows(rows) {
     const o = Object.fromEntries(cols.map((k, i) => [k, (r[i] || "").trim()]));
     const rawMedia = o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || "";
     const { media, cloze } = splitCellMediaAndCloze(rawMedia);
+    const timed = o.TRANSCRIPT_TIMED || o.TIMED || cloze;
     return {
       SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
       LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
       TITLE: o.TITLE || o.JUDUL || o.NAME || `MISI ${idx + 1}`,
       MEDIA: media,
       CLOZE: o.PASSAGE || cloze,
+      TIMED: timed,
       RAW: o
     };
   }).filter(q => Object.values(q.RAW).some(v => v !== ""));
