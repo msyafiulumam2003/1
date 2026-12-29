@@ -400,6 +400,11 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 .lm-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
 .au { margin-top:12px; padding:12px; background:#031222; border:1px solid #087db7; }
 .au-dock { position:sticky; top:-26px; z-index:6; margin:0 -12px; padding:8px 12px 10px; background:#031222; border-bottom:1px solid #087db7; }
+.au-dock .au-row { margin-top:5px; }
+.au-dock .au-row button, .au-dock .au-row select { padding:6px 8px; font-size:.68rem; }
+.au-dock .au-seek { height:20px; }
+.au-skor:empty { display:none; }
+@media(max-width:460px) { .au-dock .au-row { gap:4px; } .au-dock .au-row button, .au-dock .au-row select { padding:5px 6px; font-size:.62rem; letter-spacing:0; } .au-dock .au-row label { font-size:.9rem; } }
 .au-src { width:220px; height:200px; margin:0 auto 8px; background:#000; }
 .au-src iframe { display:block; width:100%; height:100%; border:0; }
 .au-seek { width:100%; height:28px; padding:0; border:0; background:transparent; accent-color:#00cfff; cursor:pointer; }
@@ -420,7 +425,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 .au-gap.benar { border-color:#5dff9b; color:#5dff9b; }
 .au-gap.salah { border-color:#ff4d6d; color:#ff8a9d; }
 .au-kunci { color:#5dff9b; font-size:1.1rem; margin:0 4px; }
-.au-skor { min-height:1.4em; margin-top:6px; text-align:center; color:#5dff9b; font:.82rem 'Orbitron'; }
+.au-skor { margin-top:6px; text-align:center; color:#5dff9b; font:.82rem 'Orbitron'; }
 </style>
 </head>
 
@@ -1021,7 +1026,7 @@ function buatModeAudio(wadah, q, fileAudio) {
   seek.oninput = () => { geser = true; jamKini.textContent = formatJam(+seek.value); };
   seek.onchange = () => { geser = false; lompat(+seek.value); };
 
-  const opsiBar = buat("div", "", root, "au-row");
+  const opsiBar = buat("div", "", dock, "au-row");
   const mode = pilih([["baca", "Mode baca"], ["0.15", "Tes: mudah"], ["0.3", "Tes: sedang"], ["0.5", "Tes: sulit"]], opsiBar, "Mode latihan");
   const adaTerjemah = baris.some(b => b.id);
   const bahasa = pilih(adaTerjemah ? [["dua", "Arab + Indo"], ["ar", "Arab saja"], ["id", "Indo saja"]] : [["ar", "Arab saja"]], opsiBar, "Bahasa");
@@ -1029,8 +1034,8 @@ function buatModeAudio(wadah, q, fileAudio) {
   const sesuaiMenit = centang("Muncul sesuai menit");
   const ikuti = centang("Ikuti audio");
 
-  const tesBar = buat("div", "", root, "au-row");
-  const skor = buat("div", "", root, "au-skor");
+  const tesBar = buat("div", "", dock, "au-row");
+  const skor = buat("div", "", dock, "au-skor");
   skor.setAttribute("aria-live", "polite");
   const daftar = buat("div", "", root, "au-lines");
   let elemen = [], celah = [], sudahCek = false;
