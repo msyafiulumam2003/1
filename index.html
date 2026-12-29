@@ -1892,5 +1892,109 @@ updateSfxLabel();
 muatDatabase();
 muatQuests();
 </script>
+<!-- KUIS PEMAHAMAN: tempel seluruh blok ini tepat sebelum </body> -->
+<script>
+/* Isi dengan angka gid tab SOAL (lihat di ujung link tab: ...gid=123456) */
+const GID_SOAL = "12345610025093001201230100012510064";
+const BANK_MISI = 100, TAMPIL = 25;
+
+/* Menggantikan pasangKuis lama */
+function pasangKuis(q, detail) {
+  const box = buat("div", "", detail, "kz");
+  const kunciMisi = t => (t || "").toUpperCase().replace(/MISI|[^A-Z0-9]/g, "");
+  const tombol = (teks, induk, aksi) => { const b = buat("button", teks, induk); b.type = "button"; b.onclick = aksi; return b; };
+  muat();
+
+  async function muat() {
+    box.innerHTML = "";
+    buat("h3", "SOAL PEMAHAMAN", box);
+    const status = buat("div", "Memuat soal...", box);
+    let rows = [], gagal = false;
+    if (GID_SOAL) try {
+      const r = await fetch(`${PUB_BASE}?gid=${GID_SOAL}&single=true&output=csv`, { cache: "no-store" });
+      if (!r.ok) throw 0;
+      rows = bacaCSV(await r.text());
+    } catch { gagal = true; }
+    const bank = rows.filter(r => kunciMisi(r[0]) === kunciMisi(q.TITLE) && (r[1] || "").trim() && (r[2] || "").trim())
+      .slice(0, BANK_MISI)
+      .map(r => ({ tanya: r[1].trim(), kunci: r[2].trim(), pilihan: (r[3] || "").split("|").map(x => x.trim()).filter(Boolean) }));
+    if (gagal) { status.textContent = "Soal gagal dimuat. Cek internet dan GID_SOAL."; tombol("COBA LAGI", box, muat); }
+    else if (!bank.length) status.textContent = "Belum ada soal untuk misi ini di tab SOAL.";
+    else { status.remove(); kuis(bank); }
+    alatGuru();
+  }
+
+  function kuis(bank) {
+    const info = buat("div", "", box);
+    const label = buat("label", "", box), cek = document.createElement("input");
+    cek.type = "checkbox"; cek.style.width = "auto"; label.append(cek, " Ketik sendiri (tanpa pilihan ganda)");
+    const isi = buat("div", "", box), bar = buat("div", "", box), skor = buat("div", "", box, "kz-skor");
+    let antre = [], ronde = [];
+    const btnCek = tombol("CEK JAWABAN", bar, () => {
+      let benar = 0;
+      ronde.forEach(it => {
+        const ketik = cek.checked || !it.s.pilihan.length;
+        const ok = samakan(it.jawab) === samakan(it.s.kunci) || (ketik && mirip(it.jawab, it.s.kunci));
+        if (ok) benar++;
+        it.el.classList.add(ok ? "benar" : "salah");
+        it.el.querySelectorAll("button, input").forEach(x => x.disabled = true);
+        buat("div", ok ? "✔ Benar" : "✘ Salah. Jawaban: " + it.s.kunci, it.el).dir = "auto";
+      });
+      btnCek.disabled = true;
+      skor.textContent = `BENAR ${benar} | SALAH ${ronde.length - benar} | NILAI ${Math.round(benar / ronde.length * 100)}`;
+    });
+    function baru() {
+      if (antre.length < Math.min(TAMPIL, bank.length)) antre = shuffle(bank);
+      isi.innerHTML = ""; skor.textContent = ""; btnCek.disabled = false;
+      info.textContent = `Bank: ${bank.length} soal. Tampil ${Math.min(TAMPIL, bank.length)} soal acak.`;
+      ronde = antre.splice(0, TAMPIL).map((s, n) => {
+        const el = buat("div", "", isi, "kz-soal"), it = { s, el, jawab: "" };
+        buat("div", `${n + 1}. ${s.tanya}`, el, "kz-teks").dir = "auto";
+        if (cek.checked || !s.pilihan.length) {
+          const inp = document.createElement("input");
+          inp.dir = "auto"; inp.placeholder = "Tulis jawaban..."; inp.oninput = () => it.jawab = inp.value;
+          el.appendChild(inp);
+        } else {
+          const semua = s.pilihan.some(p => samakan(p) === samakan(s.kunci)) ? s.pilihan : [...s.pilihan, s.kunci];
+          shuffle(semua).forEach(p => {
+            const b = tombol(p, el, () => {
+              it.jawab = p;
+              el.querySelectorAll("button").forEach(x => x.classList.toggle("dipilih", x === b));
+            });
+            b.dir = "auto";
+          });
+        }
+        return it;
+      });
+    }
+    cek.onchange = baru;
+    tombol("25 SOAL BARU", bar, () => { baru(); box.scrollIntoView({ block: "start" }); });
+    baru();
+  }
+
+  /* Untuk guru: salin perintah ke AI, lalu tempel hasilnya ke tab SOAL */
+  function alatGuru() {
+    const d = buat("details", "", box);
+    buat("summary", "Guru: buat 100 soal untuk misi ini", d);
+    const area = document.createElement("textarea");
+    area.rows = 6; area.dir = "auto"; area.placeholder = "Tempel teks materi di sini";
+    area.value = parseSubtitle(q.SUB).map(b => b.ar).join("\n") || q.RAW?.PASSAGE || "";
+    d.appendChild(area);
+    const pesan = buat("div", "", d);
+    tombol("SALIN PERINTAH AI", d, async () => {
+      if (!area.value.trim()) { pesan.textContent = "Tempel teks materinya dulu."; return; }
+      const perintah = `Buat ${BANK_MISI} soal PEMAHAMAN berbeda dalam bahasa Indonesia dari teks di bawah: gagasan pokok, informasi rinci, sebab-akibat, kesimpulan, makna kosakata dalam konteks, rujukan kata ganti, sikap atau tujuan penulis. Jangan menanyakan kalimat sebelum atau sesudah suatu kalimat. Semua jawaban harus bisa dibuktikan dari teks. Kalau teks terlalu pendek untuk ${BANK_MISI} soal yang berbeda, buat sebanyak yang layak dan katakan jumlahnya.
+Keluarkan CSV tanpa judul kolom: MISI,PERTANYAAN,JAWABAN,PILIHAN
+MISI selalu "${q.TITLE}". PILIHAN berisi 4 opsi dipisah tanda | dan salah satunya sama persis dengan JAWABAN. Apit setiap kolom dengan tanda kutip.
+
+TEKS:
+${area.value.trim()}`;
+      try { await navigator.clipboard.writeText(perintah); pesan.textContent = "Tersalin. Tempel ke AI."; }
+      catch { area.value = perintah; area.select(); pesan.textContent = "Salin manual teks di kotak."; }
+    });
+  }
+}
+</script>
+
 </body>
 </html>
