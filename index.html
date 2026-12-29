@@ -430,7 +430,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 
   <main class="container">
     <section class="hero">
-      <div class="sub-badge">ELBAAR ACADEMY DATABASE</div>
+      <div class="sub-badge">ALTAIR ACADEMY DATABASE</div>
       <h1>THE SECRET</h1>
       <p class="subtitle">PLAYER INFORMATION NETWORK</p>
       <div class="hero-quest-wrap">
@@ -886,7 +886,7 @@ function bukaQuest(q) {
 function normalizeLevel(lvl) {
   const u = (lvl || "BEGINNER").trim().toUpperCase();
   if (u.startsWith("ADV")) return "ADVANCED";
-  if (u.startsWith("INT")) return "INTER";
+  if (u.startsWith("INT")) return "INTERMEDIETTE";
   return "BEGINNER";
 }
 function normalizeSkill(sk) {
@@ -917,9 +917,9 @@ function renderQuests() {
   }
 
   const levels = [
-    { key: "BEGINNER", label: "BEGINNER", cls: "lvl-beginner" },
-    { key: "INTER",    label: "INTER",    cls: "lvl-inter" },
-    { key: "ADVANCED", label: "ADVANCED", cls: "lvl-advanced" }
+    { key: "BEGINNER",      label: "BEGINNER",      cls: "lvl-beginner" },
+    { key: "INTERMEDIETTE", label: "INTERMEDIETTE", cls: "lvl-inter" },
+    { key: "ADVANCED",      label: "ADVANCED",      cls: "lvl-advanced" }
   ];
 
   levels.forEach(lv => {
@@ -1294,7 +1294,7 @@ function tampilkan() {
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING → KOLOM BEGINNER, INTER, ADVANCED → KLIK MISI 1 / MISI 2.";
+  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING → KOLOM BEGINNER, INTERMEDIETTE, ADVANCED → KLIK MISI 1 / MISI 2.";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
@@ -1314,13 +1314,13 @@ $("cari").oninput = tampilkan;
 function parseQuestMatrixRows(rows) {
   const specs = [
     { col: 0, skill: "READING",   level: "BEGINNER" },
-    { col: 1, skill: "READING",   level: "INTER" },
+    { col: 1, skill: "READING",   level: "INTERMEDIETTE" },
     { col: 2, skill: "READING",   level: "ADVANCED" },
     { col: 3, skill: "LISTENING", level: "BEGINNER" },
-    { col: 4, skill: "LISTENING", level: "INTER" },
+    { col: 4, skill: "LISTENING", level: "INTERMEDIETTE" },
     { col: 5, skill: "LISTENING", level: "ADVANCED" }
   ];
-  const isHeaderCell = v => /^(QUEST|READING|LISTENING|BEGINNER|INTER|INTERMEDIATE|ADVANCED)$/i.test(v.trim());
+  const isHeaderCell = v => /^(QUEST|READING|LISTENING|BEGINNER|INTER|INTERMEDIATE|INTERMEDIETTE|ADVANCED)$/i.test(v.trim());
   const counters = {};
   const out = [];
 
