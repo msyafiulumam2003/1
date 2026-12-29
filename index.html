@@ -806,6 +806,11 @@ function cleanBidi(str) {
   return String(str || "").replace(/[\u200E\u200F\u202A-\u202E]/g, "");
 }
 
+function withCacheBust(url) {
+  const sep = url.includes("?") ? "&" : "?";
+  return `${url}${sep}_t=${Date.now()}`;
+}
+
 function normalizeAudioUrl(raw) {
   const u = cleanBidi(raw || "").trim();
   if (!u) return "";
@@ -1068,7 +1073,6 @@ function renderQuestModalContent() {
   fileLbl.appendChild(fileInp);
   bar2.appendChild(fileLbl);
 
-  /* AUDIO SEEK DECK */
   const seekBar = buat("div", "", detail, "audio-seek-bar");
   const btnPlay = buat("button", "▶ PLAY", seekBar);
   const btnBack = buat("button", "-5S", seekBar);
@@ -1825,23 +1829,21 @@ $("kunci").onsubmit = e => {
 $("cari").oninput = tampilkan;
 
 function splitCellMediaAndCloze(val) {
-  const cleaned = cleanBidi(val || "").trim();
-  const urlMatch = cleaned.match(/https?:\/\/\S+/i);
-  const media = urlMatch ? urlMatch[0].replace(/[|=]+$/g, "").trim() : "";
-  const sepIdx = cleaned.indexOf("===");
+  const cleaned = cleanBidi(val || "").replace(/\r\n/g, "\n").trim();
+  const urlMatch = cleaned.match(/https?:\/\/[^\s|="']+/i);
+  const media = urlMatch ? urlMatch[0].replace(/[=]+$/g, "").trim() : "";
+
   let cloze = cleaned;
-  if (sepIdx >= 0) {
-    const before = cleaned.slice(0, sepIdx).trim();
-    const after = cleaned.slice(sepIdx + 3).trim();
-    const hasUrlBefore = /https?:\/\//i.test(before);
-    const hasUrlAfter = /https?:\/\//i.test(after);
-    if (hasUrlBefore && !hasUrlAfter) cloze = after;
-    else if (hasUrlAfter && !hasUrlBefore) cloze = before;
-    else cloze = after || before;
-  } else if (media) {
-    cloze = cleaned.replace(media, "").replace(/^=+\s*|\s*=+$/g, "").trim();
+  if (urlMatch) {
+    cloze = cleaned.replace(urlMatch[0], " ");
   }
-  cloze = cloze.replace(/^[A-Za-z]{1,3}\d{1,3}\s+/, "").trim();
+  cloze = cloze
+    .replace(/={2,}/g, " ")
+    .replace(/\b[Ff]\d+\b/g, " ")
+    .replace(/^\s*[\[\(]?\s*(?:url|link)?\s*[:\-]?\s*$/gim, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
   return { media, cloze };
 }
 
@@ -1910,7 +1912,7 @@ async function muatQuests() {
   questKeadaan = "memuat";
   renderQuests();
   try {
-    const res = await fetch(QUEST_SHEET_URL);
+    const res = await fetch(withCacheBust(QUEST_SHEET_URL), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const rows = bacaCSV(await res.text());
     const matrixParsed = parseQuestMatrixRows(rows);
@@ -1927,7 +1929,7 @@ async function muatQuests() {
 
 async function muatDatabase() {
   try {
-    const res = await fetch(SHEET_URL);
+    const res = await fetch(withCacheBust(SHEET_URL), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const baris = bacaCSV(await res.text());
     const pos = baris.findIndex(b => b.some(x => x.trim().toUpperCase() === "NAME"));
