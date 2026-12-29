@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THE SECRET - SOLO LEVELING</title>
+<title>ALTAIR ACADEMY - THE SECRET</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -15,6 +15,7 @@
   --border:#087db7;
   --win:#5dff9b;
   --lose:#ff4d6d;
+  --gold:#ffd54a;
 }
 
 * { box-sizing:border-box; }
@@ -122,18 +123,13 @@ h1 { margin:0; font:900 clamp(2rem,6vw,3.7rem) 'Orbitron'; color:white; letter-s
 
 .hero-quest-wrap { margin-top:18px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
 .btn-quest-hero {
-  padding:15px 38px;
-  font-size:.98rem;
-  letter-spacing:.2em;
-  color:white;
-  background:linear-gradient(135deg,#08477a,#04233f);
-  border:1.5px solid var(--cyan);
+  padding:15px 38px; font-size:.98rem; letter-spacing:.2em; color:white;
+  background:linear-gradient(135deg,#08477a,#04233f); border:1.5px solid var(--cyan);
   box-shadow:0 0 24px #00cfff66, inset 0 0 14px #00cfff33;
 }
 .btn-quest-hero:hover, .btn-quest-hero.active-quest {
   background:linear-gradient(135deg,#0c67ad,#073c69);
-  box-shadow:0 0 34px #00cfffcc, 0 0 12px #ffd54a88;
-  border-color:#ffd54a;
+  box-shadow:0 0 34px #00cfffcc, 0 0 12px #ffd54a88; border-color:var(--gold);
 }
 
 .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:26px; }
@@ -163,105 +159,85 @@ tbody tr:hover { background:#00aaff12; }
 
 /* QUEST BOARD */
 #quest-panel { padding:22px 20px 16px; }
-.quest-top {
-  display:flex; flex-direction:column; gap:12px;
-  padding:16px; margin-bottom:20px; background:#031222; border:1px solid #095b87;
-}
-.quest-top-row {
-  display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
-}
-.quest-subbar {
-  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
-  padding-top:10px; border-top:1px solid #0b3f5e;
-}
-#q-url-input { flex:1 1 260px; min-width:200px; font-size:1rem; }
+.quest-top { display:flex; flex-direction:column; gap:12px; padding:16px; margin-bottom:20px; background:#031222; border:1px solid #095b87; }
+.quest-top-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+.quest-subbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-top:10px; border-top:1px solid #0b3f5e; }
+#q-url-input, #q-transcript-url-input { flex:1 1 220px; min-width:180px; font-size:.98rem; }
 .quest-tabs { display:flex; flex-wrap:wrap; gap:8px; }
 .quest-skill-banner {
   display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
-  margin-bottom:16px; padding:12px 16px;
-  background:linear-gradient(90deg,#062744,#031526);
-  border:1px solid #1679b0;
-  font-family:'Orbitron',sans-serif; font-size:.9rem; color:white;
+  margin-bottom:16px; padding:12px 16px; background:linear-gradient(90deg,#062744,#031526);
+  border:1px solid #1679b0; font-family:'Orbitron',sans-serif; font-size:.9rem; color:white;
 }
-.quest-skill-banner span { color:#ffd54a; }
+.quest-skill-banner span { color:var(--gold); }
 
-.quest-levels-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(260px,1fr));
-  gap:16px;
-}
+.quest-levels-grid { display:grid; grid-template-columns:repeat(3,minmax(260px,1fr)); gap:16px; }
 .quest-col {
-  background:linear-gradient(160deg,#051d34,#030f1c);
-  border:1px solid #136899;
-  border-radius:6px;
-  padding:16px;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  min-height:260px;
+  background:linear-gradient(160deg,#051d34,#030f1c); border:1px solid #136899; border-radius:6px;
+  padding:16px; display:flex; flex-direction:column; gap:12px; min-height:240px;
 }
-.quest-col.lvl-beginner { border-top:3px solid #5dff9b; }
-.quest-col.lvl-inter { border-top:3px solid #38c6ff; }
-.quest-col.lvl-advanced { border-top:3px solid #ffd54a; }
-.quest-col-head {
-  display:flex; justify-content:space-between; align-items:center;
-  padding-bottom:10px; border-bottom:1px solid #124666;
-  font-family:'Orbitron',sans-serif;
-}
-.quest-col-title { font-size:1rem; font-weight:900; letter-spacing:.1em; color:white; }
+.quest-col.lvl-beginner { border-top:3px solid var(--win); }
+.quest-col.lvl-intermediate { border-top:3px solid #38c6ff; }
+.quest-col.lvl-advanced { border-top:3px solid var(--gold); }
+.quest-col-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #124666; font-family:'Orbitron',sans-serif; }
+.quest-col-title { font-size:.96rem; font-weight:900; letter-spacing:.09em; color:white; }
 .quest-col.lvl-beginner .quest-col-title { color:#8effba; }
-.quest-col.lvl-inter .quest-col-title { color:#8beaff; }
+.quest-col.lvl-intermediate .quest-col-title { color:#8beaff; }
 .quest-col.lvl-advanced .quest-col-title { color:#ffe999; }
 .quest-col-count { font-size:.75rem; color:#86d8f7; background:#062d4c; padding:3px 9px; border:1px solid #176c9c; }
 
 .mission-list { display:flex; flex-direction:column; gap:10px; }
 .mission-btn {
-  width:100%;
-  text-align:left;
-  padding:15px 16px;
-  background:linear-gradient(135deg,#072c4d,#04172a);
-  border:1.5px solid #1a7bb3;
-  border-radius:5px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  font-family:'Orbitron',sans-serif;
-  font-size:.95rem;
-  font-weight:700;
-  color:#ffffff;
+  width:100%; text-align:left; padding:15px 16px; background:linear-gradient(135deg,#072c4d,#04172a);
+  border:1.5px solid #1a7bb3; border-radius:5px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  font-family:'Orbitron',sans-serif; font-size:.92rem; font-weight:700; color:#ffffff;
 }
-.mission-btn:hover {
-  border-color:#ffd54a;
-  background:linear-gradient(135deg,#0b4575,#062642);
-  box-shadow:0 0 18px #00cfff55;
-  transform:translateY(-1px);
-}
-.mission-tag {
-  font-family:'Rajdhani',sans-serif;
-  font-size:.95rem;
-  font-weight:700;
-  color:#8beaff;
-  background:#031424;
-  padding:3px 10px;
-  border:1px solid #15628d;
-  border-radius:4px;
-  white-space:nowrap;
-}
+.mission-btn:hover { border-color:var(--gold); background:linear-gradient(135deg,#0b4575,#062642); box-shadow:0 0 18px #00cfff55; transform:translateY(-1px); }
+.mission-tag { font-family:'Rajdhani',sans-serif; font-size:.95rem; font-weight:700; color:var(--cyan); background:#031424; padding:3px 10px; border:1px solid #15628d; border-radius:4px; white-space:nowrap; }
 .quest-empty { color:#79b2d1; font-size:1.05rem; padding:16px 6px; text-align:center; }
 
-/* SPIN & WORLD CUP */
-#spin-panel { padding:24px 20px 10px; }
-.spin-filters, .wc-bar {
-  display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
-  margin-bottom:18px; padding:14px; background:#031222; border:1px solid #095b87;
+/* LISTENING / QUEST PLAYER & AUTO-BLANK */
+.audio-only-bar {
+  margin-top:14px; padding:14px 16px; background:#031629; border:1.5px solid var(--gold); border-radius:6px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
 }
+.audio-only-title { font-family:'Orbitron',sans-serif; font-size:.82rem; color:var(--gold); }
+.quest-controls-bar {
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+  margin-top:12px; padding:12px 14px; background:#031526; border:1px solid #146a9c; border-radius:6px;
+}
+.quest-controls-group { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.quest-passage-box {
+  margin-top:14px; padding:22px 24px; background:#031526; border:1.5px solid #20cfff; border-radius:6px;
+  color:#f4fcff; font-family:'Amiri','Rajdhani',serif; font-size:clamp(1.45rem,2.7vw,2.05rem); line-height:2.25;
+  box-shadow:inset 0 0 24px #00aaff1f;
+}
+.quest-passage-box[dir="rtl"] { text-align:right; }
+.quest-passage-box[dir="ltr"] { text-align:left; font-family:'Rajdhani',sans-serif; font-size:1.3rem; line-height:1.75; }
+
+.cue-line { padding:6px 10px; margin:4px 0; border-radius:4px; border-left:3px solid transparent; transition:.2s; }
+.cue-line.active-cue { background:#093b63; border-left-color:var(--gold); box-shadow:0 0 14px #00cfff33; }
+.cue-time { display:inline-block; margin-inline-end:10px; font-family:'Orbitron',sans-serif; font-size:.78rem; color:var(--gold); direction:ltr; unicode-bidi:embed; cursor:pointer; }
+.blank-input {
+  display:inline-block; min-width:110px; max-width:210px; padding:2px 8px; margin:0 3px;
+  font-family:'Amiri',serif; font-size:1.15rem; color:#ffffff; background:#062845;
+  border:1px dashed var(--cyan); border-radius:4px; text-align:center;
+}
+.blank-input.correct { border-style:solid; border-color:var(--win); background:#083829; color:#b8ffd2; }
+.blank-input.wrong { border-style:solid; border-color:var(--lose); background:#330b18; color:#ff9cb0; }
+.answer-key-box { margin-top:12px; padding:14px 16px; background:#041c31; border:1px solid var(--gold); border-radius:6px; font-size:1.05rem; line-height:1.7; }
+.answer-key-box b { color:var(--gold); font-family:'Orbitron',sans-serif; font-size:.78rem; }
+.prompt-box { width:100%; min-height:130px; margin-top:10px; font-family:'Rajdhani',sans-serif; font-size:1.05rem; }
+
+/* SPIN WHEEL */
+#spin-panel { padding:24px 20px 10px; }
+.spin-filters, .wc-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:18px; padding:14px; background:#031222; border:1px solid #095b87; }
 .spin-filter-group { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 .spin-filter-group label { font:.72rem 'Orbitron'; color:#7edfff; display:flex; align-items:center; gap:6px; }
 .spin-meta { font:.78rem 'Orbitron'; color:var(--cyan); }
 .spin-stage { display:grid; grid-template-columns:minmax(260px,440px) 1fr; gap:24px; align-items:center; }
 .wheel-box { position:relative; width:100%; aspect-ratio:1/1; max-width:420px; margin:0 auto; display:flex; align-items:center; justify-content:center; }
-.wheel-pointer { position:absolute; top:-10px; left:50%; transform:translateX(-50%); z-index:10; width:0; height:0; border-left:16px solid transparent; border-right:16px solid transparent; border-top:30px solid #ffdf6b; filter:drop-shadow(0 0 12px #00cfff); }
+.wheel-pointer { position:absolute; top:-10px; left:50%; transform:translateX(-50%); z-index:10; width:0; height:0; border-left:16px solid transparent; border-right:16px solid transparent; border-top:30px solid var(--gold); filter:drop-shadow(0 0 12px #00cfff); }
 #wheel-canvas { width:100%; height:100%; border-radius:50%; box-shadow:0 0 28px #00aaff55, inset 0 0 25px #000814; }
 .spin-side { display:flex; flex-direction:column; gap:14px; }
 .spin-winner { padding:18px; background:linear-gradient(135deg,#07233f,#031222); border:1px solid var(--blue); box-shadow:0 0 20px #00aaff26; }
@@ -276,6 +252,7 @@ tbody tr:hover { background:#00aaff12; }
 .removed-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; font:.72rem 'Orbitron'; background:#092038; border:1px solid #2b6f96; color:#b6ecff; }
 .removed-chip button { padding:2px 6px; font-size:.62rem; border-color:#3aa6dc; }
 
+/* WORLD CUP */
 #worldcup-panel { padding:20px 18px 10px; }
 .wc-setup { padding:16px; margin-bottom:18px; background:#031222; border:1px solid #0b5d8a; }
 .wc-manual-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px; max-height:190px; overflow:auto; margin-top:12px; }
@@ -290,26 +267,21 @@ tbody tr:hover { background:#00aaff12; }
 .squad-member button { padding:1px 6px; font-size:.62rem; }
 
 .wc-match-hud {
-  display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center;
-  padding:16px; margin-bottom:18px;
-  background:linear-gradient(135deg,#072542,#03101e 55%,#072b4d);
-  border:1px solid var(--blue); box-shadow:0 0 24px #00aaff2a;
+  display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center; padding:16px; margin-bottom:18px;
+  background:linear-gradient(135deg,#072542,#03101e 55%,#072b4d); border:1px solid var(--blue); box-shadow:0 0 24px #00aaff2a;
 }
 .hud-side { display:flex; flex-direction:column; gap:8px; }
 .hud-name { font:900 clamp(.95rem,2vw,1.25rem) 'Orbitron'; color:white; }
 .hud-meta { font:.72rem 'Orbitron'; color:var(--cyan); }
 .hud-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .hud-center { text-align:center; }
-.hud-round { font:.78rem 'Orbitron'; color:#ffd54a; letter-spacing:.12em; }
+.hud-round { font:.78rem 'Orbitron'; color:var(--gold); letter-spacing:.12em; }
 .hud-vs { font:900 1.4rem 'Orbitron'; color:var(--cyan); margin:4px 0; }
-.hud-banner { grid-column:1 / -1; text-align:center; padding:10px; font:.8rem 'Orbitron'; color:#ffd54a; background:#051e36; border:1px solid #ffd54a; }
+.hud-banner { grid-column:1 / -1; text-align:center; padding:10px; font:.8rem 'Orbitron'; color:var(--gold); background:#051e36; border:1px solid var(--gold); }
 
 .bracket-shell {
   position:relative; overflow-x:auto; padding:20px 14px;
-  background:
-    radial-gradient(circle at 50% 50%, #09355e55 0%, #020b17 72%),
-    repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 28px),
-    repeating-linear-gradient(90deg,#00cfff08 0 1px,transparent 1px 28px);
+  background:radial-gradient(circle at 50% 50%, #09355e55 0%, #020b17 72%), repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 28px), repeating-linear-gradient(90deg,#00cfff08 0 1px,transparent 1px 28px);
   border:1px solid #0e6394;
 }
 .bracket-mirror { display:grid; grid-template-columns:minmax(500px,1fr) 150px minmax(500px,1fr); gap:14px; align-items:stretch; min-width:1180px; }
@@ -322,134 +294,46 @@ tbody tr:hover { background:#00aaff12; }
 .bracket-half.right .match-pair::after { content:""; position:absolute; top:22%; bottom:22%; left:-12px; width:12px; border-top:2px solid #1d6f9e; border-left:2px solid #1d6f9e; border-bottom:2px solid #1d6f9e; pointer-events:none; }
 .match-pair.has-winner::after { border-color:var(--win); box-shadow:0 0 12px #5dff9b99, inset 0 0 8px #5dff9b55; animation:line-pulse 1.4s ease-in-out infinite; }
 @keyframes line-pulse { 0%,100% { filter:drop-shadow(0 0 4px #5dff9b); } 50% { filter:drop-shadow(0 0 14px #8beaff); } }
-.slot-card { position:relative; padding:7px 9px; background:#04192e; border:1.5px solid #17608a; cursor:pointer; transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease, border-color .3s ease, box-shadow .3s ease, filter .3s ease; }
+.slot-card { position:relative; padding:7px 9px; background:#04192e; border:1.5px solid #17608a; cursor:pointer; transition:.3s; }
 .slot-card:hover { border-color:var(--cyan); }
-.slot-card.active-match { border-color:#ffd54a; box-shadow:0 0 14px #ffd54a66; }
-.slot-card.winner { border-color:var(--win); background:linear-gradient(90deg,#083629,#0b5642); box-shadow:0 0 18px #5dff9b88; animation:advance-left .55s cubic-bezier(.22,1,.36,1) both; }
-.bracket-half.right .slot-card.winner { animation:advance-right .55s cubic-bezier(.22,1,.36,1) both; }
-@keyframes advance-left { 0% { transform:translateX(-14px) scale(.96); } 65% { transform:translateX(8px) scale(1.04); } 100% { transform:translateX(0) scale(1); } }
-@keyframes advance-right { 0% { transform:translateX(14px) scale(.96); } 65% { transform:translateX(-8px) scale(1.04); } 100% { transform:translateX(0) scale(1); } }
+.slot-card.active-match { border-color:var(--gold); box-shadow:0 0 14px #ffd54a66; }
+.slot-card.winner { border-color:var(--win); background:linear-gradient(90deg,#083629,#0b5642); box-shadow:0 0 18px #5dff9b88; }
 .slot-card.loser { opacity:.32; filter:grayscale(.85) brightness(.65); border-color:var(--lose); background:#230712; transform:scale(.96); }
-.slot-card.loser::after { content:"✕"; position:absolute; top:4px; right:7px; font:900 .85rem 'Orbitron'; color:#ff7b93; text-shadow:0 0 8px #ff4d6d; }
+.slot-card.loser::after { content:"✕"; position:absolute; top:4px; right:7px; font:900 .85rem 'Orbitron'; color:#ff7b93; }
 .slot-name { font:700 .74rem 'Orbitron'; color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:18px; }
 .slot-sub { font:.72rem 'Rajdhani'; color:#86d8f7; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .bracket-center { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; padding:12px 8px; }
-.trophy-badge { width:100%; text-align:center; padding:12px 8px; background:linear-gradient(180deg,#2c2105,#111d2d); border:1.5px solid #ffd54a; box-shadow:0 0 22px #ffd54a44; font:900 .85rem 'Orbitron'; color:#ffd54a; }
+.trophy-badge { width:100%; text-align:center; padding:12px 8px; background:linear-gradient(180deg,#2c2105,#111d2d); border:1.5px solid var(--gold); font:900 .85rem 'Orbitron'; color:var(--gold); }
 .final-slot { width:100%; min-height:66px; display:flex; flex-direction:column; justify-content:center; }
-.champion-box { width:100%; text-align:center; padding:12px 8px; background:#073729; border:1.5px solid var(--win); box-shadow:0 0 24px #5dff9b66; font:900 .76rem 'Orbitron'; color:#b8ffd2; }
+.champion-box { width:100%; text-align:center; padding:12px 8px; background:#073729; border:1.5px solid var(--win); font:900 .76rem 'Orbitron'; color:#b8ffd2; }
 
 /* STATUS & QUEST DIALOG */
-dialog { width:min(860px,96vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
+dialog { width:min(820px,96vw); max-height:94vh; padding:8px; overflow:visible; background:transparent; border:0; color:var(--light); }
 dialog::backdrop { background:#000814ed; backdrop-filter:blur(6px); }
 #kartu {
   position:relative; isolation:isolate; max-height:calc(94vh - 16px); overflow:auto; padding:26px;
   background:repeating-linear-gradient(0deg,#00cfff08 0 1px,transparent 1px 5px), linear-gradient(135deg,#061b30,#020b19,#082b49);
   border:1px solid #20cfff; box-shadow:0 0 20px #00aaff55, 0 0 50px #007bff33, inset 0 0 35px #008cff22;
 }
-#garis { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:0; height:0; opacity:0; z-index:20; pointer-events:none; border-top:2px solid white; border-bottom:2px solid white; filter:drop-shadow(0 0 6px #00cfff) drop-shadow(0 0 16px #008cff); }
-#kartu::before { content:""; position:absolute; inset:0; z-index:5; pointer-events:none; background:linear-gradient(transparent,#00cfff16 48%,#8beaff55 50%,#00cfff16 52%,transparent); background-size:100% 200%; animation:hologram-scan 3s linear infinite; }
-@keyframes hologram-scan { from { background-position:0 -100%; } to { background-position:0 200%; } }
+#garis { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:0; height:0; opacity:0; z-index:20; pointer-events:none; border-top:2px solid white; border-bottom:2px solid white; }
 .win-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; color:#80eaff; font:.72rem 'Orbitron'; letter-spacing:.16em; }
 .win-top b { color:#b4f5ff; background:#053454; border:1px solid #00bfff; padding:4px 8px; }
-h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; border:1px solid var(--border); border-left:3px solid var(--blue); font:700 1.08rem 'Orbitron'; letter-spacing:.18em; color:white; text-shadow:0 0 12px #00cfff; }
+h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; border:1px solid var(--border); border-left:3px solid var(--blue); font:700 1.08rem 'Orbitron'; letter-spacing:.18em; color:white; }
 .kepala { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 16px; background:#04182b; border:1px solid var(--border); }
 #nama { font:700 1.05rem 'Orbitron'; color:white; }
 #kelas { margin-top:5px; color:#7edfff; font:.75rem 'Orbitron'; }
 .kotakrank { display:flex; flex-direction:column; align-items:center; gap:4px; color:#7eb5d1; font:.68rem 'Orbitron'; }
-#rank { width:52px; height:52px; display:flex; align-items:center; justify-content:center; font:900 1.8rem 'Orbitron'; color:var(--warna); background:#04182b; border:1.5px solid var(--warna); box-shadow:0 0 15px var(--warna); }
+#rank { width:52px; height:52px; display:flex; align-items:center; justify-content:center; font:900 1.8rem 'Orbitron'; color:var(--warna); background:#04182b; border:1.5px solid var(--warna); }
 .label { display:flex; justify-content:space-between; margin-top:15px; color:#80dfff; font:.76rem 'Orbitron'; }
 .bar { height:9px; margin-top:6px; padding:1px; background:#020b17; border:1px solid var(--border); }
-.bar i { display:block; height:100%; width:0; transition:width .85s ease; background:linear-gradient(90deg,#0066ff,#00cfff,#b4f5ff); box-shadow:0 0 12px #00bfff; }
+.bar i { display:block; height:100%; width:0; transition:width .85s ease; background:linear-gradient(90deg,#0066ff,#00cfff,#b4f5ff); }
 .notes-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
 .info { margin:0; padding:16px 18px; background:#04182b; border:1px solid var(--border); font-size:1.18rem; line-height:1.65; word-break:break-word; }
 .info b { display:block; margin-bottom:8px; color:#50dfff; font:.72rem 'Orbitron'; letter-spacing:.12em; }
-.quest-passage-box {
-  margin-top:14px;
-  padding:20px 22px;
-  background:#031526;
-  border:1.5px solid #20cfff;
-  border-radius:6px;
-  color:#f4fcff;
-  font-family:'Amiri','Rajdhani',serif;
-  font-size:clamp(1.2rem,2.2vw,1.65rem);
-  line-height:2.1;
-  box-shadow:inset 0 0 24px #00aaff1f;
-  max-height:340px;
-  overflow-y:auto;
-}
-.quest-passage-box[dir="rtl"] { text-align:right; }
-.quest-passage-box[dir="ltr"] { text-align:left; font-family:'Rajdhani',sans-serif; font-size:1.25rem; line-height:1.85; }
-.video-wrap { margin-top:14px; padding:12px; background:#031222; border:1px solid #087db7; box-shadow:0 0 16px #00aaff2a; }
+.video-wrap { margin-top:14px; padding:12px; background:#031222; border:1px solid #087db7; }
 .video-label { margin-bottom:8px; color:#80dfff; font:.72rem 'Orbitron'; letter-spacing:.14em; }
 .video-frame { display:block; width:100%; aspect-ratio:16/9; border:1px solid #20cfff; background:#020b17; }
 #tutup { width:100%; margin-top:18px; padding:14px; color:#b8f1ff; background:#052744; border:1px solid #20caff; font:.85rem 'Orbitron'; }
-
-/* AUDIO SEEK BAR + SYNC TRANSCRIPT + RANDOM CLOZE */
-.mode-bar {
-  display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
-  padding:10px 12px; margin-top:10px; background:#031222; border:1px solid #136899; border-radius:5px;
-}
-.audio-deck {
-  margin-top:12px; padding:14px; background:#031222; border:1.5px solid #20cfff; border-radius:6px;
-}
-.audio-deck-row {
-  display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;
-}
-.audio-seek { flex:1 1 180px; accent-color:#00cfff; cursor:pointer; }
-.audio-time { font-family:'Orbitron',sans-serif; font-size:.78rem; color:#8beaff; white-space:nowrap; }
-.sync-line {
-  padding:6px 10px; margin-bottom:6px; border-radius:5px;
-  border-left:3px solid transparent; cursor:pointer; transition:.15s;
-}
-.sync-line:hover { background:#062744; }
-.sync-line.active {
-  background:rgba(0, 207, 255, 0.2);
-  border-left-color:#ffd54a;
-  box-shadow:inset 0 0 12px rgba(0, 207, 255, 0.18);
-}
-.rand-blank {
-  display:inline-block; min-width:58px; text-align:center;
-  padding:0 6px; margin:0 2px; border-radius:4px;
-  background:#123456; color:transparent; border-bottom:2px solid #ffd54a;
-  cursor:pointer; user-select:none;
-}
-.rand-blank.selected { outline:2px solid #ffd54a; }
-.rand-blank.revealed {
-  background:rgba(93, 255, 155, 0.18); color:#8effba; border-bottom-color:#5dff9b;
-}
-.audio-shield {
-  position:relative; width:100%; padding:18px;
-  background:radial-gradient(circle at 50% 45%,#0b3b66 0%,#020a14 75%);
-  border:1.5px solid #ffd54a; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:10px; text-align:center;
-}
-.audio-shield-title { font:900 1.05rem 'Orbitron'; color:#ffd54a; letter-spacing:.14em; }
-.audio-shield-sub { font:.95rem 'Rajdhani'; color:#bfefff; }
-.cloze-input {
-  display:inline-block; min-width:120px; max-width:220px;
-  padding:3px 9px; margin:0 3px; font-family:'Rajdhani',sans-serif;
-  font-size:1.12rem; font-weight:700; color:#fff; background:#042038;
-  border:1.5px solid #20cfff; border-radius:4px; vertical-align:baseline;
-}
-.cloze-input.ok { border-color:var(--win); background:#073629; color:#b8ffd2; }
-.cloze-input.bad { border-color:var(--lose); background:#2d0916; color:#ff9cb0; }
-.cloze-key {
-  display:inline-block; margin-left:4px; padding:1px 7px;
-  font-family:'Orbitron',sans-serif; font-size:.72rem; color:#ffd54a;
-  background:#241c05; border:1px solid #ffd54a; border-radius:4px;
-}
-.autoblock {
-  margin-top:12px; padding:14px; background:#031222; border:1px solid #1679b0; border-radius:5px;
-}
-.autoblock textarea { width:100%; min-height:110px; margin-top:8px; font-size:1rem; line-height:1.5; }
-.result-card {
-  margin-top:14px; padding:16px; background:#041f36; border:1.5px solid #5dff9b; border-radius:6px;
-}
-.result-score { font:900 1.25rem 'Orbitron'; color:#5dff9b; }
-.result-transcript {
-  margin-top:10px; padding:14px; background:#020d1a; border:1px solid #136899;
-  white-space:pre-line; line-height:1.95; font-size:1.15rem;
-}
 
 @media(max-width:1020px) { .quest-levels-grid { grid-template-columns:1fr; } }
 @media(max-width:860px) { .spin-stage, .wc-match-hud { grid-template-columns:1fr; } }
@@ -468,7 +352,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 
 <button id="welcome">
   <strong>WELCOME, SAVIOR</strong>
-  <span>[ TOUCH TO ENTER SYSTEM ]</span>
+  <span>[ TOUCH TO ENTER ALTAIR ACADEMY ]</span>
 </button>
 
 <form id="kunci" hidden>
@@ -480,7 +364,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 
 <div id="utama" hidden>
   <header class="topbar">
-    <div class="badge-sys">SYSTEM INTERFACE</div>
+    <div class="badge-sys">ALTAIR ACADEMY · SYSTEM INTERFACE</div>
     <div class="topbar-right">
       <button id="btn-test-sfx" type="button">TEST SFX</button>
       <button id="btn-sfx" type="button">SFX: CHECK</button>
@@ -548,14 +432,15 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
             <div class="spin-meta" id="q-count">0 MISI</div>
           </div>
           <div class="quest-subbar">
-            <input id="q-url-input" type="text" placeholder="Link CSV / gid Sheet2...">
-            <button id="q-save-url" type="button">SYNC SHEET 2</button>
+            <input id="q-url-input" type="text" placeholder="Link CSV / gid Sheet2 (Quest)...">
+            <input id="q-transcript-url-input" type="text" placeholder="Link CSV / gid Tab Transcripts (opsional)...">
+            <button id="q-save-url" type="button">SYNC SHEETS</button>
           </div>
         </div>
 
         <div class="quest-skill-banner">
           <div>SKILL AKTIF: <span id="q-active-skill-label">ALL QUEST</span></div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:1.05rem;color:#8beaff;">Klik MISI 1 / MISI 2 untuk membuka isi</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:1.05rem;color:#8beaff;">Klik MISI untuk membuka teks, audio, atau latihan</div>
         </div>
 
         <div class="quest-levels-grid" id="quest-grid"></div>
@@ -620,7 +505,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
             </label>
             <label id="wc-team-size-wrap" hidden>UKURAN TIM
               <input id="wc-team-size" type="number" min="2" max="20" value="5" style="width:70px;text-align:center;">
-              <span id="wc-team-size-label" style="margin-left:4px;color:#ffd54a;">5v5</span>
+              <span id="wc-team-size-label" style="margin-left:4px;color:var(--gold);">5v5</span>
             </label>
             <button id="wc-mode-auto" type="button" class="active-mode">ACAK</button>
             <button id="wc-mode-manual" type="button">MANUAL</button>
@@ -701,38 +586,27 @@ const KATA_SANDI = "12345";
 const PUB_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub";
 const SHEET_URL = `${PUB_BASE}?output=csv`;
 const DEFAULT_QUEST_SHEET_URL = `${PUB_BASE}?gid=1948984561&single=true&output=csv`;
-const QUEST_STORAGE_KEY = "THE_SECRET_QUEST_SHEET_URL_V2";
+const QUEST_STORAGE_KEY = "ALTAIR_QUEST_SHEET_URL_V5";
+const TRANSCRIPT_STORAGE_KEY = "ALTAIR_TRANSCRIPT_SHEET_URL_V3";
+
 let QUEST_SHEET_URL = localStorage.getItem(QUEST_STORAGE_KEY) || DEFAULT_QUEST_SHEET_URL;
+let TRANSCRIPT_SHEET_URL = localStorage.getItem(TRANSCRIPT_STORAGE_KEY) || "";
+
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
 const DURASI_BUKA = 900, DURASI_TUTUP = 700, SFX_MASTER = 0.85;
 const $ = id => document.getElementById(id);
 
-let data = [], quests = [], keadaan = "memuat", questKeadaan = "memuat", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
+let data = [], quests = [], transcriptsMap = new Map();
+let keadaan = "memuat", questKeadaan = "memuat", animasi = [], sedangMenutup = false, lastTypeSfx = 0, activeView = "table";
 let questSkill = "ALL";
 
-/* SPIN STATE */
 const removedIds = new Set();
 let wheelAngle = 0, spinning = false, lastWinner = null, lastTickSegment = -1;
 
-/* WORLD CUP BRACKET STATE */
 let wcMode = "auto", wcFormat = "solo";
 const wcManualIds = new Set();
 let wcSquads = [], wcActiveSquadIdx = 0, wcBracket = null, wcSelectedMatch = null, wcHistory = [], wcBusy = false;
 
-/* LISTENING & SYNC STATE */
-let activeQuest = null;
-let listeningMode = "training"; // "training" | "serious"
-let seriousTimerSec = 600;
-let seriousTimerId = null;
-let seriousPlays = 0;
-const SERIOUS_MAX_PLAYS = 2;
-let currentAudioEl = null;
-let randomClozeEnabled = false;
-let randomClozeRate = 0.25;
-let randomClozeSeed = 1;
-let selectedRandBlank = null;
-
-/* SFX ENGINE */
 let audioCtx = null, audioOut = null, sfxAktif = true, mp3Ready = false;
 const masterNotifyAudio = new Audio(SYSTEM_NOTIFY_SRC);
 masterNotifyAudio.preload = "auto";
@@ -798,9 +672,8 @@ const SFX = {
 $("btn-test-sfx").onclick = () => { if (!sfxAktif) { sfxAktif = true; updateSfxLabel(); } SFX.window(true); };
 setInterval(() => SFX.glitch(), 7000);
 $("btn-sfx").onclick = () => { sfxAktif = !sfxAktif; updateSfxLabel(); if (sfxAktif) SFX.click(); };
-["sandi", "cari", "wc-search", "q-url-input"].forEach(id => $(id)?.addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
+["sandi", "cari", "wc-search", "q-url-input", "q-transcript-url-input"].forEach(id => $(id)?.addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
 
-/* HELPERS */
 function bacaCSV(teks) {
   const hasil = [[""]]; let kutip = false;
   for (let i=0;i<teks.length;i++) {
@@ -816,17 +689,26 @@ function buat(tag, teks, induk, kelas="") { const el = document.createElement(ta
 function shuffle(arr) { const a = arr.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function getPlayer(id) { return data.find(s => s._id === id) || null; }
 
-function isDirectAudioUrl(rawUrl) {
-  const u = (rawUrl || "").trim();
-  if (!u) return false;
-  if (/\.(mp3|wav|ogg|m4a|aac|webm)(\?|$)/i.test(u)) return true;
-  if (/drive\.google\.com\/uc\?/i.test(u) && /export=download/i.test(u)) return true;
-  return false;
+function normalizeMediaKey(rawUrl) {
+  const url = (rawUrl || "").trim();
+  if (!url) return "";
+  try {
+    const u = new URL(url);
+    let id = "";
+    if (u.hostname.includes("youtu.be")) id = u.pathname.replace("/", "");
+    else if (u.hostname.includes("youtube.com")) {
+      if (u.pathname.startsWith("/embed/")) id = u.pathname.split("/embed/")[1];
+      else if (u.pathname.startsWith("/shorts/")) id = u.pathname.split("/shorts/")[1];
+      else id = u.searchParams.get("v") || "";
+    }
+    id = id.split(/[?&/]/)[0];
+    return id ? `yt:${id}` : url.toLowerCase();
+  } catch { return url.toLowerCase(); }
 }
 
-function getEmbedUrl(rawUrl, autoplay=false) {
+function getEmbedUrl(rawUrl) {
   const url = (rawUrl || "").trim();
-  if (!url || isDirectAudioUrl(url)) return "";
+  if (!url) return "";
   try {
     const u = new URL(url);
     if (u.hostname.includes("docs.google.com") && u.pathname.includes("/presentation/d/")) {
@@ -842,8 +724,7 @@ function getEmbedUrl(rawUrl, autoplay=false) {
     }
     id = id.split(/[?&/]/)[0];
     if (!id) return "";
-    const auto = autoplay ? "&autoplay=1" : "";
-    return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1${auto}`;
+    return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
   } catch { return ""; }
 }
 
@@ -856,17 +737,50 @@ function getRankInfo(s) {
   return { avg, rank, color };
 }
 
-/* STATUS & QUEST DIALOG */
-function stopSeriousTimer() {
-  if (seriousTimerId) { clearInterval(seriousTimerId); seriousTimerId = null; }
-}
-function stopAudioDeck() {
-  if (currentAudioEl) {
-    currentAudioEl.pause();
-    currentAudioEl.currentTime = 0;
-    currentAudioEl = null;
+function parseTimedTranscript(raw) {
+  const text = (raw || "").trim();
+  if (!text) return [];
+  const regex = /\((\d{1,2}:\d{2}(?::\d{2})?)\)\s*([\s\S]*?)(?=(?:\(\d{1,2}:\d{2}(?::\d{2})?\))|$)/g;
+  const cues = [];
+  let m;
+  while ((m = regex.exec(text)) !== null) {
+    const parts = m[1].split(":").map(Number);
+    const sec = parts.length === 3 ? parts[0]*3600 + parts[1]*60 + parts[2] : parts[0]*60 + parts[1];
+    const body = m[2].trim();
+    if (body) cues.push({ timeLabel: m[1], sec, text: body });
   }
+  if (!cues.length) {
+    return text.split(/\n+/).map((line, i) => ({ timeLabel: `#${i+1}`, sec: i * 10, text: line.trim() })).filter(x => x.text);
+  }
+  return cues;
 }
+
+function normalizeArabicWord(w) {
+  return w.replace(/[\u064B-\u065F\u0670]/g, "").replace(/[.,،؛:!?؟«»"()\[\]]/g, "").trim();
+}
+
+function buildBlankSegments(text, difficulty) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const step = difficulty === "hard" ? 4 : difficulty === "medium" ? 6 : 9;
+  const minLen = difficulty === "hard" ? 3 : 4;
+  const out = [];
+  const answers = [];
+  words.forEach((word, idx) => {
+    const clean = normalizeArabicWord(word);
+    if (idx > 0 && idx % step === 0 && clean.length >= minLen && answers.length < 25) {
+      const id = answers.length;
+      answers.push({ index: id + 1, answer: word, normalized: clean });
+      out.push({ type: "blank", id, answer: word, normalized: clean });
+    } else {
+      out.push({ type: "word", value: word });
+    }
+  });
+  return { segments: out, answers };
+}
+
+let cueInterval = null;
+function stopCueSync() { if (cueInterval) { clearInterval(cueInterval); cueInterval = null; } }
+
 function animasikan(arah, durasi) {
   animasi.forEach(a => a.cancel());
   const opsi = { duration:durasi, direction:arah, fill:"both" }, penuh = "calc(100% - 16px)", e = "ease-in-out";
@@ -884,11 +798,11 @@ function animasikan(arah, durasi) {
   ], opsi);
   animasi = [garis, kartu]; return kartu;
 }
+
 function tutupStatus() {
   if (sedangMenutup || !$("jendela").open) return;
   sedangMenutup = true;
-  stopSeriousTimer();
-  stopAudioDeck();
+  stopCueSync();
   $("jendela").querySelectorAll("iframe").forEach(f => { f.src = ""; });
   $("jendela").querySelectorAll("video, audio").forEach(m => { m.pause(); m.currentTime = 0; });
   SFX.window(false);
@@ -896,10 +810,10 @@ function tutupStatus() {
 }
 $("tutup").onclick = tutupStatus;
 $("jendela").addEventListener("cancel", e => { e.preventDefault(); tutupStatus(); });
-$("jendela").addEventListener("close", () => { animasi.forEach(a => a.cancel()); sedangMenutup = false; stopSeriousTimer(); stopAudioDeck(); });
+$("jendela").addEventListener("close", () => { stopCueSync(); animasi.forEach(a => a.cancel()); sedangMenutup = false; });
 
 function bukaStatus(s) {
-  if (!s) return; SFX.window(true);
+  if (!s) return; stopCueSync(); SFX.window(true);
   $("win-tag").textContent = "PLAYER DOSSIER";
   $("win-title").textContent = "STATUS WINDOW";
   $("win-kepala").hidden = false;
@@ -930,530 +844,261 @@ function bukaStatus(s) {
   $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
 }
 
-/* TIMED TRANSCRIPT PARSER & SYNC */
-function fmtSec(sec) {
-  if (!Number.isFinite(sec) || sec < 0) return "00:00";
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-}
-function toSec(str) {
-  const parts = String(str || "").trim().split(":").map(Number);
-  if (parts.length === 3) return parts[0]*3600 + parts[1]*60 + parts[2];
-  if (parts.length === 2) return parts[0]*60 + parts[1];
-  return Number(str) || 0;
-}
-function parseTimedTranscript(raw, fallbackText="") {
-  const txt = (raw || "").trim();
-  if (txt.startsWith("[")) {
-    try {
-      const arr = JSON.parse(txt);
-      if (Array.isArray(arr) && arr.length) {
-        return arr.map((item, i) => ({
-          start: Number(item.start ?? item.t ?? i*5) || 0,
-          end: Number(item.end ?? (Number(item.start ?? i*5) + 6)) || (i*5 + 6),
-          text: String(item.text ?? item.line ?? "")
-        }));
-      }
-    } catch {}
-  }
-  const source = txt || (fallbackText || "").trim();
-  if (!source) return [];
-  const lines = source.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  return lines.map((line, i) => {
-    const r = line.match(/^(\d{1,2}:\d{2}(?:\.\d+)?)\s*-\s*(\d{1,2}:\d{2}(?:\.\d+)?)\s*\|\s*(.+)$/);
-    if (r) return { start: toSec(r[1]), end: toSec(r[2]), text: r[3] };
-    const s = line.match(/^\[?(\d{1,2}:\d{2}(?:\.\d+)?)\]?\s*(.+)$/);
-    if (s) {
-      const st = toSec(s[1]);
-      return { start: st, end: st + 6, text: s[2] };
-    }
-    return { start: i * 5, end: (i + 1) * 5, text: line };
-  });
-}
-
-function normWord(str) {
-  return (str || "")
-    .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "")
-    .trim();
-}
-
-function seededRand(seed) {
-  let x = Math.sin(seed * 9999.13) * 10000;
-  return x - Math.floor(x);
-}
-
-/* AUTO-BLANK GENERATOR FOR SERIOUS MODE */
-const STOPWORDS = new Set(["the","a","an","and","or","but","in","on","at","to","for","of","with","by","is","are","was","were","be","been","it","this","that","as","from"]);
-function autoBlankText(rawText, mode="keyword", everyN=6) {
-  const clean = (rawText || "").replace(/\[([^\]]+)\]/g, "$1").trim();
-  if (!clean) return "";
-  const tokens = clean.split(/(\s+)/);
-  let wordCount = 0;
-  return tokens.map(tok => {
-    if (/^\s+$/.test(tok)) return tok;
-    const match = tok.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}'’-]+)([^\p{L}\p{N}]*)$/u);
-    if (!match) return tok;
-    const [, pre, word, post] = match;
-    wordCount += 1;
-    const lower = word.toLowerCase();
-    const isNumber = /\d/.test(word);
-    const shouldBlank = mode === "every"
-      ? (wordCount % Math.max(2, everyN) === 0)
-      : (isNumber || (word.length >= 5 && !STOPWORDS.has(lower)));
-    return shouldBlank ? `${pre}[${word}]${post}` : tok;
-  }).join("");
-}
-
-function estimateBand(correct, total) {
-  if (!total) return "0.0";
-  const scaled = (correct / total) * 40;
-  if (scaled >= 39) return "9.0";
-  if (scaled >= 37) return "8.5";
-  if (scaled >= 35) return "8.0";
-  if (scaled >= 32) return "7.5";
-  if (scaled >= 30) return "7.0";
-  if (scaled >= 26) return "6.5";
-  if (scaled >= 23) return "6.0";
-  if (scaled >= 18) return "5.5";
-  return "5.0";
-}
-
-function buildClozeElements(clozeText, container, answersStore, graded=false) {
-  const parts = clozeText.split(/(\[[^\]]+\])/g);
-  let blankIndex = 0;
-  let correctCount = 0;
-
-  parts.forEach(part => {
-    const m = part.match(/^\[([^\]]+)\]$/);
-    if (!m) {
-      container.appendChild(document.createTextNode(part));
-      return;
-    }
-    const idx = blankIndex++;
-    const key = m[1].trim();
-    const inp = document.createElement("input");
-    inp.type = "text";
-    inp.className = "cloze-input";
-    inp.placeholder = `#${idx + 1}`;
-    inp.autocomplete = "off";
-    inp.value = answersStore[idx] || "";
-    inp.disabled = graded;
-
-    if (graded) {
-      const userNorm = (inp.value || "").trim().toLowerCase().replace(/[.,!?]+$/g, "");
-      const keyNorm = key.toLowerCase().replace(/[.,!?]+$/g, "");
-      const isOk = userNorm !== "" && userNorm === keyNorm;
-      if (isOk) { correctCount += 1; inp.classList.add("ok"); }
-      else inp.classList.add("bad");
-      container.appendChild(inp);
-      const badge = document.createElement("span");
-      badge.className = "cloze-key";
-      badge.textContent = key;
-      container.appendChild(badge);
-    } else {
-      inp.oninput = () => { answersStore[idx] = inp.value; };
-      container.appendChild(inp);
-    }
-  });
-
-  return { totalBlanks: blankIndex, correctCount };
-}
-
-function renderSyncedTranscriptBox(container, segments, guessInputEl, feedbackEl) {
-  container.innerHTML = "";
-  selectedRandBlank = null;
-  const sample = segments.map(s => s.text).join(" ");
-  container.dir = /[\u0600-\u06FF]/.test(sample) ? "rtl" : "ltr";
-
-  let tokenCounter = 0;
-  segments.forEach((seg, segIdx) => {
-    const line = document.createElement("div");
-    line.className = "sync-line";
-    line.dataset.start = seg.start;
-    line.dataset.end = seg.end;
-
-    const stamp = document.createElement("small");
-    stamp.textContent = `[${fmtSec(seg.start)}] `;
-    stamp.style.opacity = "0.7";
-    line.appendChild(stamp);
-
-    seg.text.split(/\s+/).forEach(tok => {
-      tokenCounter += 1;
-      const clean = normWord(tok);
-      const r = seededRand(randomClozeSeed * 131 + segIdx * 17 + tokenCounter);
-      const shouldHide = randomClozeEnabled && clean.length >= 2 && r < randomClozeRate;
-
-      if (shouldHide) {
-        const sp = document.createElement("span");
-        sp.className = "rand-blank";
-        sp.textContent = tok;
-        sp.dataset.answer = clean;
-        sp.title = "Klik untuk pilih & tebak, klik 2x untuk buka";
-        sp.addEventListener("click", ev => {
-          ev.stopPropagation();
-          if (selectedRandBlank) selectedRandBlank.classList.remove("selected");
-          selectedRandBlank = sp;
-          sp.classList.add("selected");
-          guessInputEl?.focus();
-        });
-        sp.addEventListener("dblclick", ev => {
-          ev.stopPropagation();
-          sp.classList.add("revealed");
-        });
-        line.appendChild(sp);
-      } else {
-        const sp = document.createElement("span");
-        sp.textContent = tok;
-        line.appendChild(sp);
-      }
-      line.appendChild(document.createTextNode(" "));
-    });
-
-    line.addEventListener("click", () => {
-      if (currentAudioEl) {
-        currentAudioEl.currentTime = seg.start;
-        currentAudioEl.play().catch(() => {});
-      }
-    });
-    container.appendChild(line);
-  });
-
-  if (!segments.length && feedbackEl) {
-    container.textContent = "Belum ada transcript_timed di Sheet2. Kamu bisa tempel teks bertimestamp di Auto-Blank / Sync di bawah.";
-  }
-}
-
 function bukaQuest(q) {
-  if (!q) return; SFX.window(true);
-  activeQuest = q;
-  listeningMode = "training";
-  seriousPlays = 0;
-  seriousTimerSec = 600;
-  randomClozeEnabled = false;
-  randomClozeSeed = Date.now() % 100000;
-  stopSeriousTimer();
-  stopAudioDeck();
-
+  if (!q) return; stopCueSync(); SFX.window(true);
   $("win-tag").textContent = `${q.SKILL} · ${q.LEVEL}`;
   $("win-title").textContent = q.TITLE || "MISI";
   $("win-kepala").hidden = true;
-  renderQuestModalContent(false, {});
+  const detail = $("detail"); detail.innerHTML = "";
+
+  const media = (q.MEDIA || "").trim();
+  const embedUrl = getEmbedUrl(media);
+  const isDirectAudio = /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(media);
+
+  const transcriptRaw = (q.TRANSCRIPT || transcriptsMap.get(normalizeMediaKey(media)) || "").trim();
+  const passageRaw = (q.RAW?.PASSAGE || "").trim();
+  const combinedText = transcriptRaw || passageRaw;
+
+  let mode = q.SKILL === "LISTENING" ? "serious" : "training";
+  let showText = q.SKILL !== "LISTENING";
+  let blankEnabled = false;
+  let blankDiff = "medium";
+  let manualSec = 0;
+
+  const mediaWrap = buat("div","",detail,"video-wrap");
+  buat("div","MEDIA / VIDEO FEED",mediaWrap,"video-label");
+  let audioEl = null;
+
+  if (embedUrl) {
+    const iframe = document.createElement("iframe");
+    iframe.className = "video-frame"; iframe.src = embedUrl;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true; mediaWrap.appendChild(iframe);
+  } else if (isDirectAudio) {
+    audioEl = document.createElement("audio");
+    audioEl.controls = true; audioEl.src = media; audioEl.style.width = "100%";
+    mediaWrap.appendChild(audioEl);
+  } else if (media) {
+    const a = document.createElement("a");
+    a.href = media; a.target = "_blank"; a.rel = "noopener"; a.textContent = media;
+    a.style.color = "#8beaff"; mediaWrap.appendChild(a);
+  } else {
+    mediaWrap.hidden = true;
+  }
+
+  const audioOnlyBar = buat("div","",detail,"audio-only-bar");
+  audioOnlyBar.hidden = true;
+  buat("div","SERIOUS AUDIO MODE (VIDEO DISEMBUNYIKAN)",audioOnlyBar,"audio-only-title");
+  const audioOnlyActions = buat("div","",audioOnlyBar,"quest-controls-group");
+
+  let seriousAudioEl = null;
+  if (isDirectAudio) {
+    seriousAudioEl = document.createElement("audio");
+    seriousAudioEl.controls = true; seriousAudioEl.src = media; seriousAudioEl.style.width = "100%";
+    audioOnlyBar.appendChild(seriousAudioEl);
+  } else if (media) {
+    const btnOpenAudio = buat("button","BUKA AUDIO / LINK",audioOnlyActions);
+    btnOpenAudio.type = "button";
+    btnOpenAudio.onclick = () => window.open(media, "_blank", "noopener");
+  }
+
+  const controlsBar = buat("div","",detail,"quest-controls-bar");
+  const leftGrp = buat("div","",controlsBar,"quest-controls-group");
+  const rightGrp = buat("div","",controlsBar,"quest-controls-group");
+
+  const btnModeSerious = buat("button","SERIOUS AUDIO",leftGrp); btnModeSerious.type = "button";
+  const btnModeTraining = buat("button","TRAINING MODE",leftGrp); btnModeTraining.type = "button";
+  const btnAutoBlank = buat("button","AUTO BLANK",leftGrp); btnAutoBlank.type = "button";
+  const selDiff = document.createElement("select");
+  selDiff.innerHTML = '<option value="easy">EASY</option><option value="medium" selected>MEDIUM</option><option value="hard">HARD</option>';
+  leftGrp.appendChild(selDiff);
+
+  const btnCheck = buat("button","CEK JAWABAN",rightGrp); btnCheck.type = "button";
+  const btnKey = buat("button","KUNCI JAWABAN",rightGrp); btnKey.type = "button";
+  const btnPrompt = buat("button","SALIN PROMPT SOAL",rightGrp); btnPrompt.type = "button";
+
+  const passageBox = document.createElement("div");
+  passageBox.className = "quest-passage-box";
+  const hasArabic = /[\u0600-\u06FF]/.test(combinedText || q.TITLE);
+  passageBox.dir = hasArabic ? "rtl" : "ltr";
+  detail.appendChild(passageBox);
+
+  const answerKeyBox = buat("div","",detail,"answer-key-box");
+  answerKeyBox.hidden = true;
+
+  const promptArea = document.createElement("textarea");
+  promptArea.className = "prompt-box";
+  promptArea.hidden = true;
+  detail.appendChild(promptArea);
+
+  const cues = parseTimedTranscript(combinedText);
+  let currentAnswers = [];
+
+  function syncMediaVisibility() {
+    const isSeriousAudio = mode === "serious";
+    mediaWrap.hidden = isSeriousAudio || !media;
+    audioOnlyBar.hidden = !isSeriousAudio;
+    if (isSeriousAudio && audioEl) audioEl.pause();
+    if (!isSeriousAudio && seriousAudioEl) seriousAudioEl.pause();
+  }
+
+  function renderPassage() {
+    passageBox.innerHTML = "";
+    currentAnswers = [];
+    answerKeyBox.hidden = true;
+
+    if (!combinedText) {
+      passageBox.textContent = "Teks / transkrip belum tersedia untuk misi ini.";
+      return;
+    }
+
+    if (mode === "serious" && !showText) {
+      passageBox.style.textAlign = "center";
+      passageBox.textContent = "SERIOUS AUDIO MODE — Teks disembunyikan. Klik TRAINING MODE untuk membuka teks & latihan.";
+      return;
+    }
+
+    passageBox.style.textAlign = hasArabic ? "right" : "left";
+    const activeAudio = seriousAudioEl && !seriousAudioEl.paused ? seriousAudioEl : (audioEl && !audioEl.paused ? audioEl : null);
+    const activeSec = activeAudio ? activeAudio.currentTime : manualSec;
+
+    cues.forEach((cue, idx) => {
+      const nextSec = cues[idx + 1]?.sec ?? Infinity;
+      const isActive = cues.length > 1 && activeSec >= cue.sec && activeSec < nextSec;
+      const line = buat("div","",passageBox,"cue-line" + (isActive ? " active-cue" : ""));
+      const tSpan = buat("span",`(${cue.timeLabel})`,line,"cue-time");
+      tSpan.onclick = () => {
+        manualSec = cue.sec;
+        const targetAudio = seriousAudioEl || audioEl;
+        if (targetAudio) { targetAudio.currentTime = cue.sec; targetAudio.play().catch(()=>{}); }
+        renderPassage();
+      };
+
+      if (blankEnabled) {
+        const { segments, answers } = buildBlankSegments(cue.text, blankDiff);
+        answers.forEach(a => currentAnswers.push({ ...a, cueIndex: idx + 1 }));
+        segments.forEach(seg => {
+          if (seg.type === "word") line.append(seg.value + " ");
+          else {
+            const inp = document.createElement("input");
+            inp.type = "text"; inp.className = "blank-input";
+            inp.dataset.answer = seg.answer; inp.dataset.norm = seg.normalized; inp.placeholder = "_____";
+            line.appendChild(inp); line.append(" ");
+          }
+        });
+      } else {
+        line.append(cue.text);
+      }
+    });
+  }
+
+  function syncModeButtons() {
+    btnModeSerious.classList.toggle("active-mode", mode === "serious");
+    btnModeTraining.classList.toggle("active-mode", mode === "training");
+    btnAutoBlank.classList.toggle("active-mode", blankEnabled);
+    syncMediaVisibility();
+  }
+
+  btnModeSerious.onclick = () => { SFX.click(); mode = "serious"; showText = false; blankEnabled = false; syncModeButtons(); renderPassage(); };
+  btnModeTraining.onclick = () => { SFX.click(); mode = "training"; showText = true; syncModeButtons(); renderPassage(); };
+  btnAutoBlank.onclick = () => { SFX.click(); mode = "training"; showText = true; blankEnabled = !blankEnabled; syncModeButtons(); renderPassage(); };
+  selDiff.onchange = () => { blankDiff = selDiff.value; if (blankEnabled) renderPassage(); };
+
+  btnCheck.onclick = () => {
+    SFX.click();
+    const inputs = passageBox.querySelectorAll(".blank-input");
+    if (!inputs.length) {
+      answerKeyBox.hidden = false;
+      answerKeyBox.innerHTML = "<b>INFO:</b> Aktifkan <b>AUTO BLANK</b> terlebih dahulu untuk menguji isian.";
+      return;
+    }
+    let correct = 0;
+    inputs.forEach(inp => {
+      const userNorm = normalizeArabicWord(inp.value);
+      const expected = inp.dataset.norm;
+      inp.classList.remove("correct", "wrong");
+      if (userNorm && userNorm === expected) { inp.classList.add("correct"); correct++; }
+      else { inp.classList.add("wrong"); }
+    });
+    answerKeyBox.hidden = false;
+    answerKeyBox.innerHTML = `<b>HASIL:</b> ${correct} / ${inputs.length} jawaban benar.`;
+  };
+
+  btnKey.onclick = () => {
+    SFX.click();
+    if (!currentAnswers.length) currentAnswers = buildBlankSegments(combinedText, blankDiff).answers;
+    answerKeyBox.hidden = false;
+    answerKeyBox.innerHTML = currentAnswers.length
+      ? "<b>KUNCI JAWABAN:</b> " + currentAnswers.map(a => `#${a.index}: ${a.answer}`).join(" · ")
+      : "<b>KUNCI JAWABAN:</b> Tidak ada blank aktif.";
+  };
+
+  btnPrompt.onclick = () => {
+    SFX.click();
+    const snippet = combinedText.slice(0, 1800);
+    const langLabel = hasArabic ? "bahasa Arab" : "bahasa Inggris";
+    const prompt = `Buat 5 soal pemahaman (pilihan ganda + kunci jawaban) untuk materi ${langLabel} Altair Academy (Level: ${q.LEVEL}, Skill: ${q.SKILL}) berdasarkan teks berikut:\n\n${snippet}`;
+    promptArea.hidden = false;
+    promptArea.value = prompt;
+    navigator.clipboard?.writeText(prompt).catch(() => {});
+  };
+
+  cueInterval = setInterval(() => {
+    const activeAudio = seriousAudioEl && !seriousAudioEl.paused ? seriousAudioEl : (audioEl && !audioEl.paused ? audioEl : null);
+    if (activeAudio && cues.length > 1 && mode === "training") renderPassage();
+  }, 800);
+
+  syncModeButtons();
+  renderPassage();
 
   sedangMenutup = false;
   if (!$("jendela").open) $("jendela").showModal();
   $("kartu").scrollTop = 0; animasikan("normal", DURASI_BUKA);
 }
 
-function renderQuestModalContent(graded=false, userAnswers={}) {
-  const q = activeQuest;
-  if (!q) return;
-  stopAudioDeck();
-  const detail = $("detail");
-  detail.innerHTML = "";
-
-  const isListening = q.SKILL === "LISTENING";
-  const media = (q.MEDIA || "").trim();
-  const timedRaw = (q.TIMED || "").trim();
-  const baseCloze = (q.CLOZE || q.RAW?.PASSAGE || "").trim();
-  let segments = parseTimedTranscript(timedRaw, baseCloze);
-
-  if (isListening) {
-    const modeBar = buat("div","",detail,"mode-bar");
-    const leftBtns = buat("div","",modeBar,"quest-tabs");
-    const bTrain = buat("button","TRAINING MODE",leftBtns, listeningMode === "training" ? "active-mode" : "");
-    bTrain.type = "button";
-    const bSerious = buat("button","SERIOUS MODE (IELTS)",leftBtns, listeningMode === "serious" ? "active-mode" : "");
-    bSerious.type = "button";
-
-    const statusInfo = buat("div","",modeBar,"spin-meta");
-    statusInfo.id = "serious-meta";
-    statusInfo.textContent = listeningMode === "serious"
-      ? `TIMER: 10:00 · PLAYS: ${seriousPlays}/${SERIOUS_MAX_PLAYS}`
-      : "AUDIO + SYNC + RANDOM CLOZE";
-
-    bTrain.onclick = () => {
-      SFX.click();
-      stopSeriousTimer();
-      listeningMode = "training";
-      renderQuestModalContent(false, {});
-    };
-    bSerious.onclick = () => {
-      SFX.click();
-      listeningMode = "serious";
-      seriousPlays = 0;
-      seriousTimerSec = 600;
-      renderQuestModalContent(false, {});
-    };
-  }
-
-  /* AUDIO PLAYER WITH SEEK BAR (-5s / +5s / SCRUB) */
-  const directAudio = isDirectAudioUrl(media);
-  const embedUrl = getEmbedUrl(media, false);
-
-  if (directAudio) {
-    const deck = buat("div","",detail,"audio-deck");
-    buat("div","AUDIO SEEK DECK (MAJU / MUNDUR / JUJUK)",deck,"video-label");
-    const audio = document.createElement("audio");
-    audio.preload = "metadata";
-    audio.src = media;
-    currentAudioEl = audio;
-
-    const row = buat("div","",deck,"audio-deck-row");
-    const btnPlay = buat("button","PLAY",row); btnPlay.type="button";
-    const btnBack = buat("button","-5S",row); btnBack.type="button";
-    const btnFwd = buat("button","+5S",row); btnFwd.type="button";
-    const seek = document.createElement("input");
-    seek.type = "range"; seek.className = "audio-seek"; seek.min = "0"; seek.max = "100"; seek.step = "0.1"; seek.value = "0";
-    row.appendChild(seek);
-    const timeLbl = buat("span","00:00 / 00:00",row,"audio-time");
-
-    let seeking = false;
-    btnPlay.onclick = () => {
-      if (listeningMode === "serious" && seriousPlays >= SERIOUS_MAX_PLAYS && audio.paused) return;
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
-    };
-    btnBack.onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 5); };
-    btnFwd.onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5); };
-
-    audio.onplay = () => {
-      btnPlay.textContent = "PAUSE";
-      if (listeningMode === "serious") {
-        seriousPlays += 1;
-        if (!seriousTimerId) {
-          seriousTimerId = setInterval(() => {
-            if (seriousTimerSec <= 0) { stopSeriousTimer(); return; }
-            seriousTimerSec -= 1;
-            const m = String(Math.floor(seriousTimerSec/60)).padStart(2,"0");
-            const s = String(seriousTimerSec%60).padStart(2,"0");
-            const meta = $("serious-meta");
-            if (meta) meta.textContent = `TIMER: ${m}:${s} · PLAYS: ${seriousPlays}/${SERIOUS_MAX_PLAYS}`;
-          }, 1000);
-        }
-      }
-    };
-    audio.onpause = () => { btnPlay.textContent = "PLAY"; };
-    audio.onloadedmetadata = () => {
-      seek.max = audio.duration || 0;
-      timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration)}`;
-    };
-    seek.oninput = () => { seeking = true; timeLbl.textContent = `${fmtSec(seek.value)} / ${fmtSec(audio.duration)}`; };
-    seek.onchange = () => { audio.currentTime = Number(seek.value); seeking = false; };
-    audio.ontimeupdate = () => {
-      if (!seeking) {
-        seek.value = audio.currentTime;
-        timeLbl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(audio.duration)}`;
-      }
-      const t = audio.currentTime;
-      detail.querySelectorAll(".sync-line").forEach(line => {
-        const active = t >= Number(line.dataset.start) && t < Number(line.dataset.end);
-        line.classList.toggle("active", active);
-        if (active) line.scrollIntoView({ block:"nearest", behavior:"smooth" });
-      });
-    };
-  } else if (isListening && listeningMode === "serious") {
-    const shield = buat("div","",detail,"audio-shield");
-    buat("div","🎧 SERIOUS MODE — AUDIO ONLY",shield,"audio-shield-title");
-    buat("div","Visual video disembunyikan agar mirip simulasi IELTS (YouTube embed tidak mendukung scrub bar langsung).",shield,"audio-shield-sub");
-    const playBtn = buat("button", seriousPlays >= SERIOUS_MAX_PLAYS ? "LIMIT PLAYS REACHED" : "▶ PLAY AUDIO (SERIOUS)", shield);
-    playBtn.type = "button";
-    playBtn.disabled = seriousPlays >= SERIOUS_MAX_PLAYS;
-    const frameHolder = document.createElement("div");
-    frameHolder.style.display = "none";
-    shield.appendChild(frameHolder);
-    playBtn.onclick = () => {
-      if (seriousPlays >= SERIOUS_MAX_PLAYS) return;
-      seriousPlays += 1;
-      SFX.boot();
-      const urlWithAuto = getEmbedUrl(media, true);
-      if (urlWithAuto) frameHolder.innerHTML = `<iframe class="video-frame" style="width:1px;height:1px;opacity:0.01;" src="${urlWithAuto}" allow="autoplay; encrypted-media"></iframe>`;
-      playBtn.textContent = seriousPlays >= SERIOUS_MAX_PLAYS ? "LIMIT PLAYS REACHED" : `▶ PLAY AGAIN (${SERIOUS_MAX_PLAYS - seriousPlays} LEFT)`;
-      playBtn.disabled = seriousPlays >= SERIOUS_MAX_PLAYS;
-    };
-  } else if (embedUrl) {
-    const wrap = buat("div","",detail,"video-wrap");
-    buat("div", isListening ? "TRAINING AUDIO / VIDEO FEED" : "MEDIA / AUDIO / SLIDE FEED", wrap, "video-label");
-    const iframe = document.createElement("iframe");
-    iframe.className = "video-frame"; iframe.src = embedUrl;
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true; wrap.appendChild(iframe);
-  } else if (media) {
-    const linkBox = buat("p","",detail,"info");
-    buat("b","LINK MATERI",linkBox);
-    const a = document.createElement("a");
-    a.href = media; a.target = "_blank"; a.rel = "noopener"; a.textContent = media;
-    a.style.color = "#8beaff";
-    linkBox.appendChild(a);
-  }
-
-  /* TOOLBAR SYNC + RANDOM CLOZE */
-  const syncBar = buat("div","",detail,"mode-bar");
-  const syncLeft = buat("div","",syncBar,"quest-tabs");
-  const chkRand = document.createElement("input");
-  chkRand.type = "checkbox"; chkRand.checked = randomClozeEnabled;
-  const lblRand = document.createElement("label");
-  lblRand.style.cssText = "display:inline-flex;align-items:center;gap:6px;font-family:Orbitron,sans-serif;font-size:.75rem;cursor:pointer;";
-  lblRand.append(chkRand, "TUTUP KATA RANDOM");
-  syncLeft.appendChild(lblRand);
-
-  const selRate = document.createElement("select");
-  [["0.15","15%"],["0.25","25%"],["0.4","40%"],["0.6","60%"]].forEach(([v,t]) => {
-    const o = document.createElement("option"); o.value = v; o.textContent = t; if (Math.abs(randomClozeRate - Number(v)) < 0.02) o.selected = true; selRate.appendChild(o);
-  });
-  syncLeft.appendChild(selRate);
-
-  const btnReshuffle = buat("button","ACAK ULANG",syncLeft); btnReshuffle.type="button";
-  const btnReveal = buat("button","BUKA SEMUA",syncLeft); btnReveal.type="button";
-
-  const syncBox = document.createElement("div");
-  syncBox.className = "quest-passage-box";
-  detail.appendChild(syncBox);
-
-  const guessRow = buat("div","",detail,"audio-deck-row");
-  const guessInp = document.createElement("input");
-  guessInp.type = "text"; guessInp.style.flex = "1";
-  guessInp.placeholder = "Ketik kata yang tertutup lalu Enter (atau klik 2x untuk buka)...";
-  const btnGuess = buat("button","CEK",guessRow); btnGuess.type="button";
-  const guessFeedback = buat("span","",guessRow,"spin-meta");
-  guessRow.append(guessInp, btnGuess, guessFeedback);
-
-  const redrawSync = () => renderSyncedTranscriptBox(syncBox, segments, guessInp, guessFeedback);
-  redrawSync();
-
-  chkRand.onchange = () => { randomClozeEnabled = chkRand.checked; redrawSync(); };
-  selRate.onchange = () => { randomClozeRate = Number(selRate.value); redrawSync(); };
-  btnReshuffle.onclick = () => { randomClozeEnabled = true; chkRand.checked = true; randomClozeSeed = (randomClozeSeed * 37 + 13) % 100000; redrawSync(); };
-  btnReveal.onclick = () => { syncBox.querySelectorAll(".rand-blank").forEach(b => b.classList.add("revealed")); };
-
-  const checkRandGuess = () => {
-    const val = normWord(guessInp.value);
-    if (!val) return;
-    const blanks = [...syncBox.querySelectorAll(".rand-blank:not(.revealed)")];
-    const target = (selectedRandBlank && !selectedRandBlank.classList.contains("revealed"))
-      ? selectedRandBlank
-      : blanks.find(b => b.dataset.answer === val);
-    if (target && target.dataset.answer === val) {
-      target.classList.add("revealed");
-      target.classList.remove("selected");
-      guessFeedback.textContent = "BENAR!";
-      guessFeedback.style.color = "#5dff9b";
-      guessInp.value = "";
-    } else {
-      guessFeedback.textContent = "BELUM TEPAT";
-      guessFeedback.style.color = "#ff4d6d";
-    }
-  };
-  btnGuess.onclick = checkRandGuess;
-  guessInp.onkeydown = e => { if (e.key === "Enter") checkRandGuess(); };
-
-  /* AUTO-BLANK GENERATOR (SERIOUS MODE) */
-  if (isListening && listeningMode === "serious") {
-    const autoWrap = buat("div","",detail,"autoblock");
-    buat("div","AUTO-BLANK GENERATOR (TEMPEL TRANSKRIP / TIMED TEXT)",autoWrap,"video-label");
-    const ta = document.createElement("textarea");
-    ta.placeholder = "Paste transcript di sini (bisa pakai 00:00-00:05 | Teks atau [jawaban])...";
-    ta.value = timedRaw || baseCloze;
-    autoWrap.appendChild(ta);
-
-    const bar = buat("div","",autoWrap,"quest-tabs");
-    bar.style.marginTop = "8px";
-    const btnApplyTimed = buat("button","SYNC KE TEKS ATAS",bar); btnApplyTimed.type="button";
-    const btnKw = buat("button","AUTO BLANK (KEYWORD)",bar); btnKw.type="button";
-    const btnEvery = buat("button","AUTO BLANK (TIAP 6 KATA)",bar); btnEvery.type="button";
-
-    const clozeBox = document.createElement("div");
-    clozeBox.className = "quest-passage-box";
-    const sampleForDir = ta.value || baseCloze;
-    clozeBox.dir = /[\u0600-\u06FF]/.test(sampleForDir) ? "rtl" : "ltr";
-    detail.appendChild(clozeBox);
-
-    const currentAnswers = { ...userAnswers };
-    let stats = buildClozeElements(ta.value, clozeBox, currentAnswers, graded);
-    const refreshCloze = (textVal, isGraded=false) => {
-      clozeBox.innerHTML = "";
-      clozeBox.dir = /[\u0600-\u06FF]/.test(textVal) ? "rtl" : "ltr";
-      stats = buildClozeElements(textVal, clozeBox, currentAnswers, isGraded);
-    };
-
-    btnApplyTimed.onclick = () => { SFX.click(); segments = parseTimedTranscript(ta.value, ta.value); redrawSync(); };
-    btnKw.onclick = () => { SFX.click(); ta.value = autoBlankText(ta.value, "keyword"); refreshCloze(ta.value, false); };
-    btnEvery.onclick = () => { SFX.click(); ta.value = autoBlankText(ta.value, "every", 6); refreshCloze(ta.value, false); };
-
-    const submitBtn = buat("button","SUBMIT ANSWERS & SCORE",detail);
-    submitBtn.type = "button"; submitBtn.style.width = "100%"; submitBtn.style.marginTop = "12px";
-    const resultHolder = document.createElement("div");
-    detail.appendChild(resultHolder);
-
-    submitBtn.onclick = () => {
-      SFX.access(); stopSeriousTimer(); refreshCloze(ta.value, true);
-      const band = estimateBand(stats.correctCount, stats.totalBlanks);
-      const fullText = ta.value.replace(/\[([^\]]+)\]/g, (_, k) => `**${k}**`);
-      resultHolder.innerHTML = `
-        <div class="result-card">
-          <div class="result-score">SCORE: ${stats.correctCount} / ${stats.totalBlanks} · EST. IELTS BAND ${band}</div>
-          <div class="result-transcript">${fullText}</div>
-        </div>
-      `;
-    };
-  }
-}
-
-/* QUEST BOARD - 3 KOLOM LEVEL & TOMBOL MISI */
 function normalizeLevel(lvl) {
   const u = (lvl || "BEGINNER").trim().toUpperCase();
   if (u.startsWith("ADV")) return "ADVANCED";
-  if (u.startsWith("INT")) return "INTERMEDIETTE";
+  if (u.startsWith("INT")) return "INTERMEDIATE";
   return "BEGINNER";
 }
 function normalizeSkill(sk) {
   const u = (sk || "READING").trim().toUpperCase();
   return u.includes("LIST") ? "LISTENING" : "READING";
 }
-function syncQuestUrlInput() {
+function syncQuestUrlInputs() {
   if ($("q-url-input")) $("q-url-input").value = QUEST_SHEET_URL;
+  if ($("q-transcript-url-input")) $("q-transcript-url-input").value = TRANSCRIPT_SHEET_URL;
 }
 function renderQuests() {
-  syncQuestUrlInput();
-  const skillLabel = questSkill === "ALL" ? "ALL QUEST" : questSkill;
-  if ($("q-active-skill-label")) $("q-active-skill-label").textContent = skillLabel;
-
+  syncQuestUrlInputs();
+  if ($("q-active-skill-label")) $("q-active-skill-label").textContent = questSkill === "ALL" ? "ALL QUEST" : questSkill;
   const baseList = quests.filter(q => questSkill === "ALL" || q.SKILL === questSkill);
   $("q-count").textContent = `${baseList.length} MISI`;
-
-  const grid = $("quest-grid");
-  grid.innerHTML = "";
-
+  const grid = $("quest-grid"); grid.innerHTML = "";
   if (questKeadaan === "memuat") { buat("div","Memuat daftar misi dari Sheet2...",grid,"quest-empty"); return; }
   if (!quests.length) { buat("div","Belum ada misi tampil. Cek link CSV / gid Sheet2 di atas.",grid,"quest-empty"); return; }
-
   const levels = [
-    { key: "BEGINNER",      label: "BEGINNER",      cls: "lvl-beginner" },
-    { key: "INTERMEDIETTE", label: "INTERMEDIETTE", cls: "lvl-inter" },
-    { key: "ADVANCED",      label: "ADVANCED",      cls: "lvl-advanced" }
+    { key: "BEGINNER",     label: "BEGINNER",     cls: "lvl-beginner" },
+    { key: "INTERMEDIATE", label: "INTERMEDIATE", cls: "lvl-intermediate" },
+    { key: "ADVANCED",     label: "ADVANCED",     cls: "lvl-advanced" }
   ];
-
   levels.forEach(lv => {
     const items = baseList.filter(q => q.LEVEL === lv.key);
     const col = buat("div","",grid,`quest-col ${lv.cls}`);
     const head = buat("div","",col,"quest-col-head");
     buat("span",lv.label,head,"quest-col-title");
     buat("span",`${items.length} MISI`,head,"quest-col-count");
-
     const listWrap = buat("div","",col,"mission-list");
     if (!items.length) { buat("div","Belum ada misi di level ini",listWrap,"quest-empty"); return; }
-
     items.forEach((q, idx) => {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "mission-btn";
       const left = document.createElement("span"); left.textContent = `MISI ${idx + 1}`;
       const right = document.createElement("span"); right.className = "mission-tag";
-      right.textContent = q.MEDIA ? (questSkill === "ALL" ? `${q.SKILL} · LINK` : "LINK") : (questSkill === "ALL" ? `${q.SKILL} · TEKS` : "TEKS");
-      btn.append(left, right);
-      btn.onclick = () => bukaQuest(q);
-      listWrap.appendChild(btn);
+      const hasTr = Boolean(q.TRANSCRIPT || (q.MEDIA && transcriptsMap.has(normalizeMediaKey(q.MEDIA))));
+      right.textContent = q.MEDIA ? (hasTr ? `${q.SKILL} · SYNC` : `${q.SKILL} · LINK`) : (hasTr ? `${q.SKILL} · TEKS` : `${q.SKILL} · KOSONG`);
+      btn.append(left, right); btn.onclick = () => bukaQuest(q); listWrap.appendChild(btn);
     });
   });
 }
@@ -1467,16 +1112,22 @@ function setQuestSkill(sk) {
 $("q-skill-all").onclick = () => setQuestSkill("ALL");
 $("q-skill-reading").onclick = () => setQuestSkill("READING");
 $("q-skill-listening").onclick = () => setQuestSkill("LISTENING");
+
+function resolveSheetUrl(raw, fallback) {
+  const t = (raw || "").trim();
+  if (!t) return fallback;
+  if (/^\d+$/.test(t)) return `${PUB_BASE}?gid=${t}&single=true&output=csv`;
+  return t;
+}
 $("q-save-url").onclick = () => {
   SFX.click();
-  const raw = ($("q-url-input")?.value || "").trim();
-  if (/^\d+$/.test(raw)) QUEST_SHEET_URL = `${PUB_BASE}?gid=${raw}&single=true&output=csv`;
-  else QUEST_SHEET_URL = raw || DEFAULT_QUEST_SHEET_URL;
+  QUEST_SHEET_URL = resolveSheetUrl($("q-url-input")?.value, DEFAULT_QUEST_SHEET_URL);
+  TRANSCRIPT_SHEET_URL = resolveSheetUrl($("q-transcript-url-input")?.value, "");
   localStorage.setItem(QUEST_STORAGE_KEY, QUEST_SHEET_URL);
+  localStorage.setItem(TRANSCRIPT_STORAGE_KEY, TRANSCRIPT_SHEET_URL);
   muatQuests();
 };
 
-/* FILTER & SPIN */
 function isiSelectKelas(id) {
   const sel = $(id), cur = sel.value;
   const classes = [...new Set(data.map(s => (s.CLASS||"").trim()).filter(Boolean))].sort();
@@ -1559,7 +1210,6 @@ $("btn-inspect-winner").onclick = () => { if (lastWinner) bukaStatus(lastWinner)
 $("btn-remove-winner").onclick = () => { if (!lastWinner) return; SFX.click(); removedIds.add(lastWinner._id); $("spin-winner-sub").textContent = `${lastWinner.NAME} eliminated from pool`; syncSpinUI(); };
 $("btn-restore-all").onclick = () => { SFX.click(); getFilteredPool().removed.forEach(s => removedIds.delete(s._id)); syncSpinUI(); };
 
-/* WORLD CUP MIRROR BRACKET */
 function getCustomTeamSize() {
   const raw = parseInt($("wc-team-size").value, 10);
   const size = Number.isFinite(raw) ? Math.min(20, Math.max(2, raw)) : 5;
@@ -1726,7 +1376,6 @@ function spinBracketMatch() {
   const timer = setInterval(() => { SFX.tick(); ticks++; if (ticks >= 10) { clearInterval(timer); wcBusy = false; winBracketSlot(Math.random() < 0.5 ? 0 : 1); } }, 115);
 }
 
-/* EVENTS */
 $("wc-class").onchange = () => { SFX.click(); renderWcManualGrid(); };
 $("wc-rank").onchange = () => { SFX.click(); renderWcManualGrid(); };
 $("wc-search").oninput = renderWcManualGrid;
@@ -1758,7 +1407,6 @@ $("hud-spin").onclick = spinBracketMatch;
 $("wc-undo").onclick = () => { if (!wcHistory.length || wcBusy) return; SFX.click(); const snap = JSON.parse(wcHistory.pop()); wcFormat = snap.wcFormat; wcSquads = snap.wcSquads; wcBracket = snap.wcBracket; wcSelectedMatch = snap.wcSelectedMatch; $("wc-format").value = wcFormat; renderBracket(); };
 $("wc-reset").onclick = () => { if (wcBusy) return; SFX.click(); wcBracket = null; wcSelectedMatch = null; wcHistory = []; renderBracket(); };
 
-/* VIEW SWITCHER & TABLE */
 function setView(view) {
   SFX.click(); activeView = view;
   $("wadah-tabel").hidden = view !== "table";
@@ -1798,7 +1446,7 @@ function tampilkan() {
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING → KOLOM BEGINNER, INTERMEDIETTE, ADVANCED → KLIK MISI 1 / MISI 2.";
+  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING → KOLOM BEGINNER, INTERMEDIATE, ADVANCED → KLIK MISI.";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
@@ -1806,7 +1454,6 @@ function tampilkan() {
   else $("status").textContent = "";
 }
 
-/* AUTH & SHEETS */
 $("welcome").onclick = () => { SFX.boot(); $("welcome").hidden = true; $("kunci").hidden = false; $("sandi").focus(); };
 $("kunci").onsubmit = e => {
   e.preventDefault();
@@ -1815,49 +1462,79 @@ $("kunci").onsubmit = e => {
 };
 $("cari").oninput = tampilkan;
 
-function splitCellMediaAndCloze(val) {
-  const sepIdx = val.indexOf("===");
-  if (sepIdx >= 0) {
-    const media = val.slice(0, sepIdx).trim();
-    const cloze = val.slice(sepIdx + 3).trim();
-    return { media, cloze };
-  }
-  const isUrl = /^https?:\/\//i.test(val);
-  return { media: isUrl ? val : "", cloze: isUrl ? "" : val };
-}
-
+/* AUTO-DETECT MULTI-BLOCK MATRIX + MATCHING PER BARIS */
 function parseQuestMatrixRows(rows) {
-  const specs = [
-    { col: 0, skill: "READING",   level: "BEGINNER" },
-    { col: 1, skill: "READING",   level: "INTERMEDIETTE" },
-    { col: 2, skill: "READING",   level: "ADVANCED" },
-    { col: 3, skill: "LISTENING", level: "BEGINNER" },
-    { col: 4, skill: "LISTENING", level: "INTERMEDIETTE" },
-    { col: 5, skill: "LISTENING", level: "ADVANCED" }
-  ];
-  const isHeaderCell = v => /^(QUEST|READING|LISTENING|BEGINNER|INTER|INTERMEDIATE|INTERMEDIETTE|ADVANCED)$/i.test(v.trim());
-  const counters = {};
-  const out = [];
+  const maxCols = Math.max(0, ...rows.map(r => r.length));
+  if (maxCols < 3) return [];
 
-  rows.forEach(r => {
-    specs.forEach(({ col, skill, level }) => {
-      const val = (r[col] || "").trim();
-      if (!val || isHeaderCell(val)) return;
-      const key = `${skill}_${level}`;
-      counters[key] = (counters[key] || 0) + 1;
-      const misiNo = counters[key];
-      const { media, cloze } = splitCellMediaAndCloze(val);
-      out.push({
-        SKILL: skill,
-        LEVEL: level,
-        TITLE: `${skill} · ${level} · MISI ${misiNo}`,
-        MEDIA: media,
-        CLOZE: cloze,
-        TIMED: cloze,
-        RAW: { PASSAGE: cloze, URL: media }
+  const blocks = [];
+  for (let c = 0; c < maxCols; c++) {
+    const headerRow = rows.slice(0, 4).map(r => (r[c] || "").trim().toUpperCase());
+    const joined = headerRow.join(" ");
+    if (/\b(BEGINNER|INTER|INTERMEDIATE|ADVANCED)\b/.test(joined)) {
+      let skill = "READING";
+      if (/\bLISTENING\b/.test(joined)) skill = "LISTENING";
+      else if (/\bREADING\b/.test(joined)) skill = "READING";
+      else {
+        for (let k = c - 1; k >= Math.max(0, c - 3); k--) {
+          const prev = rows.slice(0, 3).map(r => (r[k] || "").trim().toUpperCase()).join(" ");
+          if (/\bLISTENING\b/.test(prev)) { skill = "LISTENING"; break; }
+          if (/\bREADING\b/.test(prev)) { skill = "READING"; break; }
+        }
+      }
+      const level = normalizeLevel(headerRow.find(h => /^(BEGINNER|INTER|INTERMEDIATE|ADVANCED)$/i.test(h)) || "BEGINNER");
+      blocks.push({ col: c, skill, level });
+    }
+  }
+
+  const isHeaderCell = v => /^(QUEST|READING|LISTENING|BEGINNER|INTER|INTERMEDIATE|ADVANCED|TRANSCRIPT)$/i.test(v.trim());
+  const questsByKey = new Map();
+  const transcriptsByKey = new Map();
+
+  blocks.forEach(({ col, skill, level }) => {
+    const key = `${skill}_${level}`;
+    const entries = rows
+      .map((valRow, rIdx) => ({ rIdx, val: (valRow[col] || "").trim() }))
+      .filter(x => x.val && !isHeaderCell(x.val));
+    if (!entries.length) return;
+
+    const hasTimestamp = entries.some(x => /\(\d{1,2}:\d{2}/.test(x.val));
+    const hasUrl = entries.some(x => /^https?:\/\//i.test(x.val));
+
+    if (hasTimestamp && !hasUrl) {
+      const map = transcriptsByKey.get(key) || new Map();
+      entries.forEach(x => map.set(x.rIdx, x.val));
+      transcriptsByKey.set(key, map);
+      return;
+    }
+
+    const existing = questsByKey.get(key) || [];
+    entries.forEach(x => {
+      const isUrl = /^https?:\/\//i.test(x.val);
+      existing.push({
+        rIdx: x.rIdx,
+        SKILL: skill, LEVEL: level,
+        TITLE: `${skill} · ${level} · MISI ${existing.length + 1}`,
+        MEDIA: isUrl ? x.val : "",
+        TRANSCRIPT: isUrl ? "" : x.val,
+        RAW: isUrl ? { URL: x.val } : { PASSAGE: x.val }
       });
     });
+    questsByKey.set(key, existing);
   });
+
+  const out = [];
+  questsByKey.forEach((items, key) => {
+    const trMap = transcriptsByKey.get(key);
+    const allTr = trMap ? [...trMap.values()].join("\n") : "";
+    items.forEach((q, idx) => {
+      if (!q.TRANSCRIPT && trMap) {
+        q.TRANSCRIPT = trMap.get(q.rIdx) || (idx === 0 ? allTr : "");
+      }
+      out.push(q);
+    });
+  });
+
   return out;
 }
 
@@ -1867,36 +1544,57 @@ function parseQuestRows(rows) {
   const cols = rows[pos].map(c => c.trim().toUpperCase());
   return rows.slice(pos + 1).map((r, idx) => {
     const o = Object.fromEntries(cols.map((k, i) => [k, (r[i] || "").trim()]));
-    const rawMedia = o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || "";
-    const { media, cloze } = splitCellMediaAndCloze(rawMedia);
-    const timed = o.TRANSCRIPT_TIMED || o.TIMED || cloze;
     return {
       SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
       LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
       TITLE: o.TITLE || o.JUDUL || o.NAME || `MISI ${idx + 1}`,
-      MEDIA: media,
-      CLOZE: o.PASSAGE || cloze,
-      TIMED: timed,
+      MEDIA: o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.YOUTUBE_URL || o.MEDIA || o.URL || "",
+      TRANSCRIPT: o.TRANSCRIPT_TIMED || o.TRANSCRIPT || "",
       RAW: o
     };
   }).filter(q => Object.values(q.RAW).some(v => v !== ""));
+}
+
+async function muatTranscriptsTab() {
+  transcriptsMap.clear();
+  if (!TRANSCRIPT_SHEET_URL) return;
+  try {
+    const res = await fetch(TRANSCRIPT_SHEET_URL);
+    if (!res.ok) return;
+    const rows = bacaCSV(await res.text());
+    const pos = rows.findIndex(r => r.some(c => c.trim() !== ""));
+    if (pos < 0) return;
+    const cols = rows[pos].map(c => c.trim().toUpperCase());
+    rows.slice(pos + 1).forEach(r => {
+      const o = Object.fromEntries(cols.map((k, i) => [k, (r[i] || "").trim()]));
+      const url = o.YOUTUBE_URL || o.AUDIO_URL || o.URL || "";
+      const tr = o.TRANSCRIPT_TIMED || o.TRANSCRIPT || "";
+      if (url && tr) transcriptsMap.set(normalizeMediaKey(url), tr);
+    });
+  } catch (err) { console.warn("Transcript tab gagal dimuat:", err); }
 }
 
 async function muatQuests() {
   questKeadaan = "memuat";
   renderQuests();
   try {
+    await muatTranscriptsTab();
     const res = await fetch(QUEST_SHEET_URL);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const rows = bacaCSV(await res.text());
     const matrixParsed = parseQuestMatrixRows(rows);
     const parsed = matrixParsed.length ? matrixParsed : parseQuestRows(rows);
+    parsed.forEach(q => {
+      if (!q.TRANSCRIPT && q.MEDIA) {
+        const key = normalizeMediaKey(q.MEDIA);
+        if (transcriptsMap.has(key)) q.TRANSCRIPT = transcriptsMap.get(key);
+      }
+    });
     quests = parsed;
     questKeadaan = parsed.length ? "siap" : "gagal";
   } catch (err) {
     console.warn("Quest sheet gagal:", err);
-    quests = [];
-    questKeadaan = "gagal";
+    quests = []; questKeadaan = "gagal";
   }
   renderQuests();
 }
