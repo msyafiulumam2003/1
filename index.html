@@ -821,8 +821,12 @@ function normalizeAudioUrl(raw) {
 
 function extractYouTubeId(rawUrl) {
   const cleaned = cleanBidi(rawUrl || "").trim();
-  const match = cleaned.match(/https?:\/\/(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?v=))([a-zA-Z0-9_-]{6,})/i);
-  if (match) return match[1].split(/[?&/]/)[0];
+  const match = cleaned.match(
+    /(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?v=))?([a-zA-Z0-9_-]{11})(?:[?&=#\s]|$)/i
+  );
+  if (match) return match[1];
+  const vParam = cleaned.match(/[?&]v=([a-zA-Z0-9_-]{11})/i);
+  if (vParam) return vParam[1];
   try {
     const u = new URL(cleaned);
     if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "").split(/[?&/]/)[0];
@@ -848,7 +852,12 @@ function getEmbedUrl(rawUrl, autoplay=false) {
     if (!id) return "";
     const auto = autoplay ? "&autoplay=1" : "";
     return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1${auto}`;
-  } catch { return ""; }
+  } catch {
+    const id = extractYouTubeId(url);
+    if (!id) return "";
+    const auto = autoplay ? "&autoplay=1" : "";
+    return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1${auto}`;
+  }
 }
 
 const RANK = [[90,"S","#ffd54a"],[80,"A","#5dff9b"],[60,"B","#38c6ff"],[40,"C","#c79bff"],[20,"D","#ff9f4a"],[0,"E","#ff6b6b"]];
@@ -1099,13 +1108,25 @@ function renderQuestModalContent() {
   ytHost.id = ytHostId;
   ytHostWrap.appendChild(ytHost);
 
+  const fallbackIframe = document.createElement("iframe");
+  fallbackIframe.className = "video-frame";
+  fallbackIframe.hidden = true;
+  fallbackIframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  fallbackIframe.allowFullscreen = true;
+  ytHostWrap.appendChild(fallbackIframe);
+
   const syncYtVisibility = () => {
-    if (!useYouTube) { ytHostWrap.hidden = true; return; }
+    if (!useYouTube) { ytHostWrap.hidden = true; fallbackIframe.hidden = true; return; }
     ytHostWrap.hidden = false;
     if (listeningMode === "serious") {
       ytHostWrap.style.cssText = "position:fixed;width:2px;height:2px;opacity:0.01;pointer-events:none;overflow:hidden;left:-10px;top:-10px;";
+      fallbackIframe.hidden = true;
     } else {
       ytHostWrap.style.cssText = "margin-top:10px;";
+      if (!ytPlayer || typeof ytPlayer.getPlayerState !== "function") {
+        fallbackIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1&playsinline=1`;
+        fallbackIframe.hidden = false;
+      }
     }
   };
   syncYtVisibility();
@@ -1276,6 +1297,8 @@ function renderQuestModalContent() {
         playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
         events: {
           onReady: (ev) => {
+            fallbackIframe.hidden = true;
+            fallbackIframe.src = "";
             ytDuration = ev.target.getDuration() || 0;
             range.max = ytDuration || 100;
             timeLbl.textContent = `00:00 / ${fmtSec(ytDuration)}`;
@@ -1830,17 +1853,21 @@ $("cari").oninput = tampilkan;
 
 function splitCellMediaAndCloze(val) {
   const cleaned = cleanBidi(val || "").replace(/\r\n/g, "\n").trim();
-  const urlMatch = cleaned.match(/https?:\/\/[^\s|="']+/i);
-  const media = urlMatch ? urlMatch[0].replace(/[=]+$/g, "").trim() : "";
+  const urlMatch = cleaned.match(/https?:\/\/[^\s\]"'<>]+/i);
+  let media = urlMatch ? urlMatch[0].replace(/[=]+$/g, "").trim() : "";
+
+  if (!media) {
+    const idMatch = cleaned.match(/\b([a-zA-Z0-9_-]{11})(?:&list=[^\s\n]+)?/i);
+    if (idMatch) media = `https://youtu.be/${idMatch[1]}`;
+  }
 
   let cloze = cleaned;
-  if (urlMatch) {
-    cloze = cleaned.replace(urlMatch[0], " ");
-  }
+  if (urlMatch) cloze = cloze.replace(urlMatch[0], " ");
   cloze = cloze
+    .replace(/=?[a-zA-Z0-9_-]{11}&list=[^\s\n]+/gi, " ")
+    .replace(/^\s*\[?\s*https?:\/\/[^\s\]\n]+\s*\]?\s*$/gim, "")
     .replace(/={2,}/g, " ")
     .replace(/\b[Ff]\d+\b/g, " ")
-    .replace(/^\s*[\[\(]?\s*(?:url|link)?\s*[:\-]?\s*$/gim, "")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 
