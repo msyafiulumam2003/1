@@ -964,27 +964,33 @@ function kalimatMisi(q, tempel) {
 }
 
 function susunSoal(kal) {
-  const bersih = k => k.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu, "");
-  const semuaKata = kal.flatMap(k => k.ar.split(/\s+/).map(bersih)).filter(k => samakan(k).length >= 3);
-  const semuaAr = kal.map(k => k.ar).filter(Boolean), semuaId = kal.map(k => k.id).filter(Boolean);
+  const semuaAr = kal.map(k => k.ar), semuaId = kal.map(k => k.id).filter(Boolean);
   const soal = [];
+  const tambah = (tanya, teks, kunci, pilihan) => { if (pilihan.length) soal.push({ tanya, teks, kunci, pilihan }); };
   kal.forEach((k, n) => {
-    const kata = k.ar.split(/\s+/);
-    kata.forEach((w, i) => {
-      const inti = bersih(w);
-      if (samakan(inti).length < 3 || kata.length < 3) return;
-      const rumpang = kata.map((x, j) => j === i ? x.replace(inti, "_____") : x).join(" ");
-      soal.push({ tanya: "Isi kata yang hilang:", teks: rumpang, bantu: k.id, kunci: inti, pilihan: opsiAcak(inti, semuaKata), ketik: true });
-    });
-    if (k.ar && k.id) {
-      soal.push({ tanya: "Apa arti kalimat ini?", teks: k.ar, kunci: k.id, pilihan: opsiAcak(k.id, semuaId) });
-      soal.push({ tanya: "Mana kalimat yang artinya:", teks: k.id, kunci: k.ar, pilihan: opsiAcak(k.ar, semuaAr) });
+    if (k.id) {
+      tambah("Apa maksud kalimat ini?", k.ar, k.id, opsiAcak(k.id, semuaId));
+      tambah("Kalimat mana yang maksudnya:", k.id, k.ar, opsiAcak(k.ar, semuaAr));
+      const lain = shuffle(semuaId.filter(x => samakan(x) !== samakan(k.id)))[0];
+      if (lain) {
+        const cocok = Math.random() < 0.5;
+        tambah("Benar atau salah, arti ini sesuai dengan kalimatnya?", k.ar + " = " + (cocok ? k.id : lain), cocok ? "Benar" : "Salah", ["Benar", "Salah"]);
+      }
     }
-    const lanjut = kal[n + 1];
-    if (k.ar && lanjut?.ar) soal.push({ tanya: "Kalimat apa yang muncul setelah ini?", teks: k.ar, kunci: lanjut.ar, pilihan: opsiAcak(lanjut.ar, semuaAr) });
+    const lanjut = kal[n + 1], sebelum = kal[n - 1];
+    if (lanjut) tambah("Menurut teks, kalimat apa sesudah ini?", k.ar, lanjut.ar, opsiAcak(lanjut.ar, semuaAr));
+    if (sebelum) tambah("Menurut teks, kalimat apa sebelum ini?", k.ar, sebelum.ar, opsiAcak(sebelum.ar, semuaAr));
   });
-  /* Soal pilihan tanpa opsi pengecoh dibuang, soal kembar juga */
-  return [...new Map(soal.filter(x => x.ketik || x.pilihan.length).map(x => [x.tanya + x.teks + x.kunci, x])).values()];
+  return [...new Map(soal.map(x => [x.tanya + x.teks + x.kunci, x])).values()];
+}
+
+/* Jawaban ketik: benar kalau minimal 70% kata kunci ada dan kata penyangkalnya sama */
+function mirip(jawab, kunci) {
+  const kata = t => (t || "").split(/\s+/).map(samakan).filter(Boolean);
+  const j = kata(jawab), k = kata(kunci);
+  const sangkal = a => a.some(x => ["tidak", "bukan", "belum", "jangan", "لا", "لم", "لن", "ليس"].includes(x));
+  return j.length > 0 && j.length <= k.length * 1.6 && sangkal(j) === sangkal(k) &&
+    k.filter(x => j.includes(x)).length / k.length >= 0.7;
 }
 
 function pasangKuis(q, detail) {
@@ -1000,7 +1006,7 @@ function pasangKuis(q, detail) {
     buat("h3", "PERTANYAAN MISI", box);
     const otomatis = shuffle(susunSoal(kalimatMisi(q, tempel)));
     const tanpa = tanpaPG;
-    const bank = [...manual, ...otomatis.filter(s => !tanpa || s.ketik)].slice(0, MAKS_BANK);
+    const bank = [...manual, ...otomatis].slice(0, MAKS_BANK);
     const label = buat("label", "", box), cek2 = document.createElement("input");
     cek2.type = "checkbox"; cek2.checked = tanpa; cek2.style.width = "auto";
     label.append(cek2, " Tanpa pilihan ganda (ketik sendiri)");
@@ -1039,7 +1045,7 @@ function pasangKuis(q, detail) {
           });
           b.dir = "auto";
         });
-        if (tanpa || s.ketik || !s.pilihan.length) {
+        if (tanpa || !s.pilihan.length) {
           const inp = item.input = document.createElement("input");
           inp.dir = "auto"; inp.autocomplete = "off"; inp.placeholder = "Tulis jawaban...";
           inp.setAttribute("aria-label", "Jawaban nomor " + (n + 1));
@@ -1054,7 +1060,7 @@ function pasangKuis(q, detail) {
     const cek = tombol("CEK JAWABAN", bar, () => {
       let benar = 0;
       ronde.forEach(({ s, el, jawab, input }) => {
-        const ok = samakan(jawab) === samakan(s.kunci);
+        const ok = tanpa && !manual.includes(s) ? mirip(jawab, s.kunci) : samakan(jawab) === samakan(s.kunci);
         if (ok) benar++;
         el.classList.add(ok ? "benar" : "salah");
         el.style.paddingInline = "8px";
