@@ -1894,8 +1894,8 @@ muatQuests();
 </script>
 <!-- KUIS PEMAHAMAN: tempel seluruh blok ini tepat sebelum </body> -->
 <script>
-/* Isi dengan angka gid tab SOAL (lihat di ujung link tab: ...gid=123456) */
-const GID_SOAL = "12345610025093001201230100012510064";
+/* Link CSV spreadsheet SOAL (dipublikasikan ke web) */
+const URL_SOAL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDWrVYrYLdzNJFhEBP4sbmkao2wlP8KP5e-FaXQcRZXAnd8DFKKv6VWNIQWiD6bJ1fBX4Y3mItUj79/pub?output=csv";
 const BANK_MISI = 100, TAMPIL = 25;
 
 /* Menggantikan pasangKuis lama */
@@ -1910,15 +1910,15 @@ function pasangKuis(q, detail) {
     buat("h3", "SOAL PEMAHAMAN", box);
     const status = buat("div", "Memuat soal...", box);
     let rows = [], gagal = false;
-    if (GID_SOAL) try {
-      const r = await fetch(`${PUB_BASE}?gid=${GID_SOAL}&single=true&output=csv`, { cache: "no-store" });
+    try {
+      const r = await fetch(URL_SOAL, { cache: "no-store" });
       if (!r.ok) throw 0;
       rows = bacaCSV(await r.text());
     } catch { gagal = true; }
     const bank = rows.filter(r => kunciMisi(r[0]) === kunciMisi(q.TITLE) && (r[1] || "").trim() && (r[2] || "").trim())
       .slice(0, BANK_MISI)
       .map(r => ({ tanya: r[1].trim(), kunci: r[2].trim(), pilihan: (r[3] || "").split("|").map(x => x.trim()).filter(Boolean) }));
-    if (gagal) { status.textContent = "Soal gagal dimuat. Cek internet dan GID_SOAL."; tombol("COBA LAGI", box, muat); }
+    if (gagal) { status.textContent = "Soal gagal dimuat. Cek internet dan link URL_SOAL."; tombol("COBA LAGI", box, muat); }
     else if (!bank.length) status.textContent = "Belum ada soal untuk misi ini di tab SOAL.";
     else { status.remove(); kuis(bank); }
     alatGuru();
