@@ -2150,5 +2150,20 @@ body { padding-bottom:110px; }
   document.getElementById("utama").appendChild(x);
 })();
 </script>
+<style>
+#x-jendela { position:absolute; top:14px; right:22px; z-index:30; width:44px; height:44px; padding:0; font-size:22px; color:#fff;
+  background:rgba(4,20,38,.94); border:1px solid #00c8ff; box-shadow:0 0 10px #00c8ff66; cursor:pointer; }
+#jendela .win-top { min-height:44px; padding-right:48px; }
+#jendela .au-dock { padding-right:56px; }
+</style>
+<script>
+/* Tombol X di window status & misi: efeknya sama dengan CLOSE WINDOW */
+(() => {
+  const x = document.createElement("button");
+  x.type = "button"; x.id = "x-jendela"; x.textContent = "✕"; x.setAttribute("aria-label", "Close window");
+  x.onclick = tutupStatus;
+  document.getElementById("jendela").appendChild(x);
+})();
+</script>
 </body>
 </html>
