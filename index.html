@@ -1813,7 +1813,7 @@ $("kunci").onsubmit = async e => {
   e.preventDefault();
   $("salah").textContent = "MEMERIKSA...";
   const r = await kirim({ aksi: "pemilik", sandi: $("sandi").value });
-  if (r.ok) { $("salah").textContent = ""; SFX.access(); $("kunci").hidden = true; $("utama").hidden = false; $("cari").focus(); }
+  if (r.ok) { $("salah").textContent = ""; SFX.access(); $("kunci").hidden = true; $("utama").hidden = false; $("cari").focus(); sambut("[SYSTEM ALERT] Welcome back, Grand Master", "All protocols bow to your command..."); }
   else { SFX.error(); $("salah").textContent = r.pesan || "ACCESS DENIED: INVALID PASSCODE."; $("sandi").value = ""; $("sandi").focus(); }
 };
 $("cari").oninput = tampilkan;
@@ -2018,6 +2018,10 @@ ${area.value.trim()}`;
 <style>
 .member #mode-spin, .member #mode-wc,
 .member .quest-subbar, .member .kz details { display:none !important; }
+#sambutan { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px;
+  padding:24px; text-align:center; background:rgba(2,10,22,.94); border:0; cursor:pointer; }
+#sambutan strong { font:900 clamp(1.4rem,5vw,2.6rem) 'Orbitron',sans-serif; color:#fff; text-shadow:0 0 15px #00cfff,0 0 45px #007bff; }
+#sambutan span { font:clamp(.85rem,3vw,1.1rem) 'Orbitron',sans-serif; color:var(--cyan); }
 .kontak { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:8px 0 16px; }
 .kontak a { padding:10px 18px; border:1px solid var(--blue); color:#fff; text-decoration:none; }
 #pilih-mode, #form-member { display:flex; flex-direction:column; gap:12px; width:min(400px,90%); margin:18vh auto 0; padding:28px;
@@ -2028,16 +2032,27 @@ ${area.value.trim()}`;
 const API_URL = "https://script.google.com/macros/s/AKfycbw9eYr5XaJg9i0GPxJxJYXdegyzMqNAw3uXfxLdRRibd9jtZ5YtiMkuJl7VK5zfbEXzcw/exec";
 let member = null;
 
+/* Layar sambutan: hilang setelah 4 detik atau saat disentuh */
+function sambut(judul, isi) {
+  const layar = document.createElement("button");
+  layar.type = "button"; layar.id = "sambutan";
+  layar.appendChild(document.createElement("strong")).textContent = judul;
+  if (isi) layar.appendChild(document.createElement("span")).textContent = isi;
+  layar.onclick = () => layar.remove();
+  document.body.appendChild(layar);
+  setTimeout(layar.onclick, 4000);
+}
+
 const kirim = async data => {
-  if (!API_URL) return { ok: false, pesan: "API_URL belum diisi oleh pemilik." };
+  if (!API_URL) return { ok: false, pesan: "API_URL belum diisi oleh Master." };
   try { return await (await fetch(API_URL, { method: "POST", body: JSON.stringify(data) })).json(); }
   catch { return { ok: false, pesan: "Gagal terhubung. Cek internet." }; }
 };
 
 document.body.insertAdjacentHTML("afterbegin", `
 <div id="pilih-mode" hidden><h2>PILIH MODE</h2>
-  <button type="button" id="pm-pemilik">PEMILIK SYSTEM</button><button type="button" id="pm-member">MEMBER</button><nav class="kontak"><a href="https://wa.me/6289524992435" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>HUBUNGI WA</span></a><a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>INSTAGRAM</span></a></nav></div>
-<form id="form-member" hidden><h2>MEMBER</h2>
+  <button type="button" id="pm-pemilik">MASTER</button><button type="button" id="pm-member">PLAYER</button><nav class="kontak"><a href="https://wa.me/6289524992435" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>HUBUNGI WA</span></a><a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>INSTAGRAM</span></a></nav></div>
+<form id="form-member" hidden><h2>PLAYER</h2>
   <input id="m-nama" placeholder="Nama lengkap" required>
   <input id="m-kelas" placeholder="Kelas (diisi saat daftar)">
   <input id="m-sandi" type="password" placeholder="Kata sandi (min 6)" required>
@@ -2060,7 +2075,8 @@ $("form-member").onsubmit = async e => {
   if (!r.ok) return SFX.error();
   member = r; $("m-sandi").value = "";
   $("form-member").hidden = true; $("utama").hidden = false; document.body.classList.add("member");
-  document.querySelector(".badge-sys").textContent = `MEMBER: ${r.nama} [${r.kelas}]`;
+  sambut("Welcome to this world, Outlander");
+  document.querySelector(".badge-sys").textContent = `PLAYER: ${r.nama} [${r.kelas}]`;
   const keluar = buat("button", "KELUAR", document.querySelector(".topbar-right"));
   keluar.type = "button"; keluar.onclick = () => location.reload();
   setView("quest");
