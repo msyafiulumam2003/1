@@ -680,7 +680,6 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 <script>
 "use strict";
 
-const KATA_SANDI = "12345";
 const PUB_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiJEBO0UGlH9_RH8-GzwQ2qsNVDHbNtHRv7n5CT8ySudXDP8P-YRAM3JbqkNSLxVIjg7mTB_JPk5tu/pub";
 const SHEET_URL = `${PUB_BASE}?output=csv`;
 const DEFAULT_QUEST_SHEET_URL = `${PUB_BASE}?gid=1948984561&single=true&output=csv`;
@@ -1796,10 +1795,12 @@ function tampilkan() {
 
 /* AUTH & SHEETS */
 $("welcome").onclick = () => { SFX.boot(); $("welcome").hidden = true; $("kunci").hidden = false; $("sandi").focus(); };
-$("kunci").onsubmit = e => {
+$("kunci").onsubmit = async e => {
   e.preventDefault();
-  if ($("sandi").value === KATA_SANDI) { SFX.access(); $("kunci").hidden = true; $("utama").hidden = false; $("cari").focus(); }
-  else { SFX.error(); $("salah").textContent = "ACCESS DENIED: INVALID PASSCODE."; $("sandi").value = ""; $("sandi").focus(); }
+  $("salah").textContent = "MEMERIKSA...";
+  const r = await kirim({ aksi: "pemilik", sandi: $("sandi").value });
+  if (r.ok) { $("salah").textContent = ""; SFX.access(); $("kunci").hidden = true; $("utama").hidden = false; $("cari").focus(); }
+  else { SFX.error(); $("salah").textContent = r.pesan || "ACCESS DENIED: INVALID PASSCODE."; $("sandi").value = ""; $("sandi").focus(); }
 };
 $("cari").oninput = tampilkan;
 
