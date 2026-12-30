@@ -541,7 +541,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
               <button id="q-skill-reading" type="button">READING</button>
               <button id="q-skill-listening" type="button">LISTENING</button>
             </div>
-            <div class="spin-meta" id="q-count">0 MISI</div>
+            <div class="spin-meta" id="q-count">0 MISSIONS</div>
           </div>
           <div class="quest-subbar">
             <input id="q-url-input" type="text" placeholder="Link CSV / gid Sheet2...">
@@ -551,7 +551,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 
         <div class="quest-skill-banner">
           <div>SKILL AKTIF: <span id="q-active-skill-label">ALL QUEST</span></div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:1.05rem;color:#8beaff;">Klik MISI 1 / MISI 2 untuk membuka isi</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:1.05rem;color:#8beaff;">Click MISSION 1 / MISSION 2 to open</div>
         </div>
 
         <div class="quest-levels-grid" id="quest-grid"></div>
@@ -611,32 +611,32 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
             <label>FORMAT
               <select id="wc-format">
                 <option value="solo">SOLO (1v1)</option>
-                <option value="team">TIM (SQUAD)</option>
+                <option value="team">TEAM (SQUAD)</option>
               </select>
             </label>
-            <label id="wc-team-size-wrap" hidden>UKURAN TIM
+            <label id="wc-team-size-wrap" hidden>TEAM SIZE
               <input id="wc-team-size" type="number" min="2" max="20" value="5" style="width:70px;text-align:center;">
               <span id="wc-team-size-label" style="margin-left:4px;color:#ffd54a;">5v5</span>
             </label>
-            <button id="wc-mode-auto" type="button" class="active-mode">ACAK</button>
+            <button id="wc-mode-auto" type="button" class="active-mode">RANDOM</button>
             <button id="wc-mode-manual" type="button">MANUAL</button>
           </div>
           <div class="spin-filter-group">
-            <button id="wc-start" type="button">MULAI BRACKET</button>
+            <button id="wc-start" type="button">START BRACKET</button>
             <button id="wc-undo" type="button" disabled>UNDO</button>
             <button id="wc-reset" type="button">RESET</button>
           </div>
         </div>
 
         <div id="wc-setup" class="wc-setup" hidden>
-          <div class="spin-meta" id="wc-pick-meta">PILIH MANUAL: 0 PEMAIN (MIN 2)</div>
+          <div class="spin-meta" id="wc-pick-meta">MANUAL PICK: 0 PLAYERS (MIN 2)</div>
           <div class="spin-actions" style="margin-top:10px;">
-            <input id="wc-search" type="search" placeholder="Cari nama pemain manual..." style="flex:1 1 210px;min-width:170px;">
-            <button id="wc-pick-all" type="button">PILIH HASIL FILTER</button>
+            <input id="wc-search" type="search" placeholder="Search player name..." style="flex:1 1 210px;min-width:170px;">
+            <button id="wc-pick-all" type="button">SELECT FILTERED</button>
             <button id="wc-clear-pick" type="button">KOSONGKAN</button>
-            <button id="wc-add-squad" type="button" hidden>+ TIM KOSONG</button>
-            <button id="wc-assign-selected" type="button" hidden>MASUKKAN KE TIM AKTIF</button>
-            <button id="wc-auto-fill-squads" type="button" hidden>ACAK SISA KE TIM</button>
+            <button id="wc-add-squad" type="button" hidden>+ EMPTY TEAM</button>
+            <button id="wc-assign-selected" type="button" hidden>ADD TO ACTIVE TEAM</button>
+            <button id="wc-auto-fill-squads" type="button" hidden>SHUFFLE REST INTO TEAMS</button>
           </div>
           <div id="wc-manual-grid" class="wc-manual-grid"></div>
           <div id="wc-squad-builder" class="wc-squad-builder" hidden></div>
@@ -663,7 +663,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
               <button id="hud-win-2" type="button">MENANGKAN ▲</button>
             </div>
           </div>
-          <div class="hud-banner" id="hud-banner">PILIH MATCH DI BRACKET ATAU KLIK MENANGKAN</div>
+          <div class="hud-banner" id="hud-banner">SELECT A MATCH IN THE BRACKET OR CLICK WIN</div>
         </div>
 
         <div class="bracket-shell" id="bracket-shell" hidden>
@@ -898,7 +898,7 @@ function bukaQuest(q) {
   if (!q) return; SFX.window(true);
   hentikanModeAudio();
   $("win-tag").textContent = `${q.SKILL} · ${q.LEVEL}`;
-  $("win-title").textContent = q.TITLE || "MISI";
+  $("win-title").textContent = q.TITLE || "MISSION";
   $("win-kepala").hidden = true;
   const detail = $("detail"); detail.innerHTML = "";
 
@@ -955,7 +955,7 @@ function soalManual(q) {
   if (!SOAL_URL) return Promise.resolve([]);
   muatSoal = muatSoal || fetch(SOAL_URL).then(r => { if (!r.ok) throw 0; return r.text(); }).then(bacaCSV)
     .catch(() => { muatSoal = null; return []; });
-  const kunciMisi = t => (t || "").toUpperCase().replace(/INTERMEDI[A-Z]*/g, "INTERMEDIATE").replace(/MISI|[^A-Z0-9]/g, "");
+  const kunciMisi = t => (t || "").toUpperCase().replace(/INTERMEDI[A-Z]*/g, "INTERMEDIATE").replace(/MISSION|MISI|[^A-Z0-9]/g, "");
   return muatSoal.then(rows => rows.filter(r => kunciMisi(r[0]) === kunciMisi(q.TITLE) && r[1] && r[2]).map(r => ({
     tanya: "Jawab pertanyaan ini:", teks: r[1].trim(), kunci: r[2].trim(),
     pilihan: (r[3] || "").split("|").map(x => x.trim()).filter(Boolean)
@@ -1003,12 +1003,12 @@ function susunSoal(kal) {
   const tambah = (tanya, teks, kunci, pilihan) => { if (pilihan.length) soal.push({ tanya, teks, kunci, pilihan }); };
   kal.forEach(k => {
     if (k.id && k.ar.split(/\s+/).length >= 3) {
-      tambah("Apa maksud kalimat ini?", k.ar, k.id, opsiAcak(k.id, semuaId));
-      tambah("Kalimat mana yang maksudnya:", k.id, k.ar, opsiAcak(k.ar, semuaAr));
+      tambah("What does this sentence mean?", k.ar, k.id, opsiAcak(k.id, semuaId));
+      tambah("Which sentence means:", k.id, k.ar, opsiAcak(k.ar, semuaAr));
       const lain = shuffle(semuaId.filter(x => samakan(x) !== samakan(k.id)))[0];
       if (lain) {
         const cocok = Math.random() < 0.5;
-        tambah("Benar atau salah, arti ini sesuai dengan kalimatnya?", k.ar + " = " + (cocok ? k.id : lain), cocok ? "Benar" : "Salah", ["Benar", "Salah"]);
+        tambah("True or false: does this meaning match the sentence?", k.ar + " = " + (cocok ? k.id : lain), cocok ? "True" : "False", ["True", "False"]);
       }
     }
   });
@@ -1034,10 +1034,10 @@ function pasangKuis(q, detail) {
 
   async function mulai(manual, tempel) {
     box.innerHTML = "";
-    buat("div", "Menyiapkan soal dan arti kalimat...", box);
+    buat("div", "Preparing questions and meanings...", box);
     const kal = await lengkapiArti(kalimatMisi(q, tempel));
     box.innerHTML = "";
-    buat("h3", "PERTANYAAN MISI", box);
+    buat("h3", "MISSION QUESTIONS", box);
     const otomatis = shuffle(susunSoal(kal));
     const tanpa = tanpaPG;
     const bank = [...manual, ...otomatis].slice(0, MAKS_BANK);
@@ -1048,12 +1048,12 @@ function pasangKuis(q, detail) {
     const adaTeksSheet = parseSubtitle(q.SUB).length || q.RAW?.PASSAGE;
     const formTeks = () => {
       const area = document.createElement("textarea"); area.rows = 6; area.dir = "auto"; area.value = tempel;
-      area.placeholder = "Tempel teks materi di sini. Satu kalimat per baris. Boleh: kalimat Arab || artinya";
+      area.placeholder = "Paste the lesson text here. One sentence per line. Optional: Arabic sentence || meaning";
       box.appendChild(area);
-      tombol("BUAT SOAL", box, () => { try { localStorage.setItem(kunciSimpan, area.value); } catch {} mulai(manual, area.value); });
+      tombol("CREATE QUESTIONS", box, () => { try { localStorage.setItem(kunciSimpan, area.value); } catch {} mulai(manual, area.value); });
     };
     if (!bank.length) {
-      buat("div", "Soal belum bisa dibuat: teks belum ada (slide/video tidak terbaca) atau arti kalimat gagal diambil. Cek internet, atau tambahkan || arti.", box);
+      buat("div", "Questions could not be created: no text (slide/video unreadable) or meanings failed to load. Check your connection, or add || meaning.", box);
       formTeks(); return;
     }
     const info = buat("div", "", box), isi = buat("div", "", box), bar = buat("div", "", box);
@@ -1063,12 +1063,12 @@ function pasangKuis(q, detail) {
     function acak() {
       if (antre.length < Math.min(PER_RONDE, bank.length)) antre = shuffle(bank);
       isi.innerHTML = ""; skor.textContent = ""; cek.disabled = false;
-      info.textContent = `Bank: ${bank.length} soal. Tampil ${Math.min(PER_RONDE, bank.length)} soal acak.`;
+      info.textContent = `Bank: ${bank.length} questions. Showing ${Math.min(PER_RONDE, bank.length)} random questions.`;
       ronde = antre.splice(0, PER_RONDE).map((s, n) => {
         const el = buat("div", "", isi, "kz-soal");
         buat("div", `${n + 1}. ${s.tanya}`, el);
         buat("div", s.teks, el, "kz-teks").dir = "auto";
-        if (s.bantu) buat("div", "Arti: " + s.bantu, el);
+        if (s.bantu) buat("div", "Meaning: " + s.bantu, el);
         const item = { s, el, jawab: "", input: null };
         const opsi = buat("div", "", el);
         const isiOpsi = () => s.pilihan.forEach(p => {
@@ -1081,8 +1081,8 @@ function pasangKuis(q, detail) {
         });
         if (tanpa || !s.pilihan.length) {
           const inp = item.input = document.createElement("input");
-          inp.dir = "auto"; inp.autocomplete = "off"; inp.placeholder = "Tulis jawaban...";
-          inp.setAttribute("aria-label", "Jawaban nomor " + (n + 1));
+          inp.dir = "auto"; inp.autocomplete = "off"; inp.placeholder = "Type your answer...";
+          inp.setAttribute("aria-label", "Answer number " + (n + 1));
           inp.oninput = () => { item.jawab = inp.value; };
           el.insertBefore(inp, opsi);
           if (!tanpa && s.pilihan.length) { const h = tombol("BANTUAN PILIHAN", el, () => { h.remove(); isiOpsi(); }); el.insertBefore(h, opsi); }
@@ -1091,7 +1091,7 @@ function pasangKuis(q, detail) {
       });
     }
 
-    const cek = tombol("CEK JAWABAN", bar, () => {
+    const cek = tombol("CHECK ANSWERS", bar, () => {
       let benar = 0;
       ronde.forEach(({ s, el, jawab, input }) => {
         const ok = tanpa && !manual.includes(s) ? mirip(jawab, s.kunci) : samakan(jawab) === samakan(s.kunci);
@@ -1099,13 +1099,13 @@ function pasangKuis(q, detail) {
         el.classList.add(ok ? "benar" : "salah");
         el.style.paddingInline = "8px";
         if (input) input.readOnly = true;
-        buat("div", ok ? "✔ Benar" : "✘ Salah. Jawaban: " + s.kunci, el).dir = "auto";
+        buat("div", ok ? "✔ Correct" : "✘ Wrong. Answer: " + s.kunci, el).dir = "auto";
       });
       cek.disabled = true; totalBenar += benar; totalDijawab += ronde.length;
-      skor.textContent = `BENAR ${benar} | SALAH ${ronde.length - benar} | NILAI ${Math.round(benar / ronde.length * 100)}. Total sesi: ${totalBenar} benar, ${totalDijawab - totalBenar} salah.`;
+      skor.textContent = `CORRECT ${benar} | WRONG ${ronde.length - benar} | SCORE ${Math.round(benar / ronde.length * 100)}. Session total: ${totalBenar} correct, ${totalDijawab - totalBenar} wrong.`;
     });
-    tombol("25 SOAL BARU", bar, () => { acak(); box.scrollIntoView({ block: "start" }); });
-    if (!adaTeksSheet) tombol("GANTI TEKS", bar, () => { box.innerHTML = ""; formTeks(); });
+    tombol("25 NEW QUESTIONS", bar, () => { acak(); box.scrollIntoView({ block: "start" }); });
+    if (!adaTeksSheet) tombol("CHANGE TEXT", bar, () => { box.innerHTML = ""; formTeks(); });
     acak();
   }
 }
@@ -1191,7 +1191,7 @@ function buatModeAudio(wadah, q, fileAudio) {
   const dock = buat("div", "", root, "au-dock");
   const seek = document.createElement("input");
   seek.type = "range"; seek.className = "au-seek"; seek.min = 0; seek.max = 100; seek.step = 0.1; seek.value = 0;
-  seek.setAttribute("aria-label", "Posisi audio");
+  seek.setAttribute("aria-label", "Audio position");
   dock.appendChild(seek);
   const jamBox = buat("div", "", dock, "au-time");
   const jamKini = buat("span", "0:00", jamBox), jamTotal = buat("span", "--:--", jamBox);
@@ -1209,22 +1209,22 @@ function buatModeAudio(wadah, q, fileAudio) {
 
   tombol("« 10s", kontrol, () => api && lompat(api.time() - 10));
   tombol("‹ 5s", kontrol, () => api && lompat(api.time() - 5));
-  const btnPlay = tombol("▶ PUTAR", kontrol, () => api && (api.paused() ? api.play() : api.pause()));
+  const btnPlay = tombol("▶ PLAY", kontrol, () => api && (api.paused() ? api.play() : api.pause()));
   tombol("5s ›", kontrol, () => api && lompat(api.time() + 5));
   tombol("10s »", kontrol, () => api && lompat(api.time() + 10));
-  const laju = pilih([[0.75, "0.75x"], [1, "1x"], [1.25, "1.25x"], [1.5, "1.5x"]], kontrol, "Kecepatan");
+  const laju = pilih([[0.75, "0.75x"], [1, "1x"], [1.25, "1.25x"], [1.5, "1.5x"]], kontrol, "Speed");
   laju.value = 1; laju.onchange = () => api?.rate(+laju.value);
 
   seek.oninput = () => { geser = true; jamKini.textContent = formatJam(+seek.value); };
   seek.onchange = () => { geser = false; lompat(+seek.value); };
 
   const opsiBar = buat("div", "", dock, "au-row");
-  const mode = pilih([["baca", "Mode baca"], ["0.15", "Tes: mudah"], ["0.3", "Tes: sedang"], ["0.5", "Tes: sulit"]], opsiBar, "Mode latihan");
+  const mode = pilih([["baca", "Reading mode"], ["0.15", "Test: easy"], ["0.3", "Test: medium"], ["0.5", "Test: hard"]], opsiBar, "Practice mode");
   const adaTerjemah = baris.some(b => b.id);
-  const bahasa = pilih(adaTerjemah ? [["dua", "Arab + Indo"], ["ar", "Arab saja"], ["id", "Indo saja"]] : [["ar", "Arab saja"]], opsiBar, "Bahasa");
+  const bahasa = pilih(adaTerjemah ? [["dua", "Arabic + Indo"], ["ar", "Arabic only"], ["id", "Indo only"]] : [["ar", "Arabic only"]], opsiBar, "Language");
   const centang = teks => { const l = buat("label", "", opsiBar); const c = document.createElement("input"); c.type = "checkbox"; c.checked = true; l.append(c, teks); return c; };
   const sesuaiMenit = centang("Muncul sesuai menit");
-  const ikuti = centang("Ikuti audio");
+  const ikuti = centang("Follow audio");
 
   const tesBar = buat("div", "", dock, "au-row");
   const skor = buat("div", "", dock, "au-skor");
@@ -1247,11 +1247,11 @@ function buatModeAudio(wadah, q, fileAudio) {
     daftar.innerHTML = ""; elemen = []; celah = []; sudahCek = false; aktif = -1; skor.textContent = "";
     const rasio = +mode.value || 0;
     tesBar.hidden = !rasio; bahasa.disabled = !!rasio;
-    if (!baris.length) { buat("p", "Teks untuk misi ini belum ada di Sheet2 (kolom SUBTITLE).", daftar, "au-note"); return; }
+    if (!baris.length) { buat("p", "No text for this mission in Sheet2 yet (SUBTITLE column).", daftar, "au-note"); return; }
     baris.forEach(b => {
       const box = buat("div", "", daftar, "au-line");
       const jam = tombol(formatJam(b.t), box, () => { lompat(b.mulai); api?.play(); });
-      jam.className = "au-jam"; jam.title = "Putar dari sini";
+      jam.className = "au-jam"; jam.title = "Play from here";
       const isi = buat("div", "", box, "au-teks");
       const ar = buat("div", "", isi, "au-ar"); ar.dir = "rtl"; ar.lang = "ar";
       const kata = b.ar.split(/\s+/);
@@ -1262,7 +1262,7 @@ function buatModeAudio(wadah, q, fileAudio) {
         const bagian = k.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}\p{M}]*)$/u);
         const inp = document.createElement("input");
         inp.className = "au-gap"; inp.autocomplete = "off"; inp.spellcheck = false;
-        inp.setAttribute("aria-label", "Kata yang hilang");
+        inp.setAttribute("aria-label", "Missing word");
         inp.style.width = Math.max(4, bagian[2].length * 0.75) + "em";
         inp.oninput = () => inp.classList.remove("benar", "salah");
         ar.append(bagian[1], inp, bagian[3] + " ");
@@ -1274,7 +1274,7 @@ function buatModeAudio(wadah, q, fileAudio) {
     tampilTeks();
   }
 
-  tombol("CEK JAWABAN", tesBar, () => {
+  tombol("CHECK ANSWERS", tesBar, () => {
     let benar = 0;
     celah.forEach(c => {
       const ok = rapikanArab(c.inp.value) === rapikanArab(c.kunci);
@@ -1282,9 +1282,9 @@ function buatModeAudio(wadah, q, fileAudio) {
       if (ok) benar++;
     });
     sudahCek = true; sesuaiMenit.checked = false; tampilTeks();
-    skor.textContent = `BENAR ${benar} / ${celah.length} (${Math.round(benar / (celah.length || 1) * 100)}%)`;
+    skor.textContent = `CORRECT ${benar} / ${celah.length} (${Math.round(benar / (celah.length || 1) * 100)}%)`;
   });
-  tombol("LIHAT KUNCI", tesBar, () => {
+  tombol("SHOW ANSWERS", tesBar, () => {
     celah.forEach(c => {
       if (c.inp.nextElementSibling?.className !== "au-kunci") {
         const k = document.createElement("span"); k.className = "au-kunci"; k.textContent = `(${c.kunci})`; c.inp.after(k);
@@ -1292,7 +1292,7 @@ function buatModeAudio(wadah, q, fileAudio) {
     });
     sudahCek = true; tampilTeks();
   });
-  tombol("ACAK ULANG", tesBar, gambar);
+  tombol("RESHUFFLE", tesBar, gambar);
 
   mode.onchange = () => { sesuaiMenit.checked = mode.value === "baca"; gambar(); };
   bahasa.onchange = sesuaiMenit.onchange = tampilTeks;
@@ -1302,7 +1302,7 @@ function buatModeAudio(wadah, q, fileAudio) {
     const t = api.time(), d = api.dur();
     if (d) { seek.max = d; jamTotal.textContent = formatJam(d); }
     if (!geser) { seek.value = t; jamKini.textContent = formatJam(t); }
-    btnPlay.textContent = api.paused() ? "▶ PUTAR" : "❚❚ JEDA";
+    btnPlay.textContent = api.paused() ? "▶ PLAY" : "❚❚ PAUSE";
     let kini = -1;
     while (kini + 1 < baris.length && baris[kini + 1].mulai <= t + 0.2) kini++;
     tampilTeks();
@@ -1328,14 +1328,14 @@ function buatModeAudio(wadah, q, fileAudio) {
   if (fileAudio) {
     const a = document.createElement("audio");
     a.src = fileAudio; a.preload = "metadata"; sumber.appendChild(a);
-    a.onerror = () => buat("p", "File audio gagal dimuat. Cek link MP3-nya.", sumber, "au-note");
+    a.onerror = () => buat("p", "Audio file failed to load. Check the MP3 link.", sumber, "au-note");
     api = { play: () => a.play(), pause: () => a.pause(), paused: () => a.paused, time: () => a.currentTime,
             dur: () => a.duration || 0, seek: d => { a.currentTime = d; }, rate: r => { a.playbackRate = r; } };
     sesi.player = { destroy: () => { a.pause(); a.removeAttribute("src"); } };
   } else {
     sumber.className = "au-src";
     const slot = buat("div", "", sumber);
-    const gagal = () => buat("p", "Audio YouTube gagal dimuat. Cek internet, atau pakai MODE VIDIO.", dock, "au-note");
+    const gagal = () => buat("p", "YouTube audio failed to load. Check your connection, or use VIDEO MODE.", dock, "au-note");
     siapkanYT().then(() => {
       if (sesiAudio !== sesi) return;
       const yt = new YT.Player(slot, {
@@ -1363,7 +1363,7 @@ function pasangDuaMode(q, detail) {
   const videoWrap = detail.querySelector(".video-wrap");
   const tabs = document.createElement("div"); tabs.className = "lm-tabs";
   detail.prepend(tabs);
-  const tVideo = buat("button", "MODE VIDIO", tabs, "active-mode"), tAudio = buat("button", "MODE AUDIO", tabs);
+  const tVideo = buat("button", "VIDEO MODE", tabs, "active-mode"), tAudio = buat("button", "AUDIO MODE", tabs);
   tVideo.type = tAudio.type = "button";
   const iframe = videoWrap?.querySelector("iframe"), srcAsli = iframe?.src;
   const ganti = audio => {
@@ -1405,17 +1405,17 @@ function renderQuests() {
   if ($("q-active-skill-label")) $("q-active-skill-label").textContent = skillLabel;
 
   const baseList = quests.filter(q => questSkill === "ALL" || q.SKILL === questSkill);
-  $("q-count").textContent = `${baseList.length} MISI`;
+  $("q-count").textContent = `${baseList.length} MISSIONS`;
 
   const grid = $("quest-grid");
   grid.innerHTML = "";
 
   if (questKeadaan === "memuat") {
-    buat("div","Memuat daftar misi dari Sheet2...",grid,"quest-empty");
+    buat("div","Loading missions from Sheet2...",grid,"quest-empty");
     return;
   }
   if (!quests.length) {
-    buat("div","Belum ada misi tampil. Cek link CSV / gid Sheet2 di atas.",grid,"quest-empty");
+    buat("div","No missions to show. Check the Sheet2 CSV link / gid above.",grid,"quest-empty");
     return;
   }
 
@@ -1430,11 +1430,11 @@ function renderQuests() {
     const col = buat("div","",grid,`quest-col ${lv.cls}`);
     const head = buat("div","",col,"quest-col-head");
     buat("span",lv.label,head,"quest-col-title");
-    buat("span",`${items.length} MISI`,head,"quest-col-count");
+    buat("span",`${items.length} MISSIONS`,head,"quest-col-count");
 
     const listWrap = buat("div","",col,"mission-list");
     if (!items.length) {
-      buat("div","Belum ada misi di level ini",listWrap,"quest-empty");
+      buat("div","No missions at this level yet",listWrap,"quest-empty");
       return;
     }
 
@@ -1444,11 +1444,11 @@ function renderQuests() {
       btn.className = "mission-btn";
 
       const left = document.createElement("span");
-      left.textContent = `MISI ${idx + 1}`;
+      left.textContent = `MISSION ${idx + 1}`;
 
       const right = document.createElement("span");
       right.className = "mission-tag";
-      right.textContent = q.MEDIA ? (questSkill === "ALL" ? `${q.SKILL} · LINK` : "LINK") : (questSkill === "ALL" ? `${q.SKILL} · TEKS` : "TEKS");
+      right.textContent = q.MEDIA ? (questSkill === "ALL" ? `${q.SKILL} · LINK` : "LINK") : (questSkill === "ALL" ? `${q.SKILL} · TEXT` : "TEXT");
 
       btn.append(left, right);
       btn.onclick = () => bukaQuest(q);
@@ -1572,7 +1572,7 @@ $("wc-team-size").oninput = () => {
 function getSquad(id) { return wcSquads.find(q => q.id === id) || null; }
 function getEntryTitle(id) {
   if (!id) return "TBD"; if (id === "__BYE__") return "BYE";
-  if (wcFormat === "team") return getSquad(id)?.name || "TIM";
+  if (wcFormat === "team") return getSquad(id)?.name || "TEAM";
   return getPlayer(id)?.NAME || "-";
 }
 function getEntrySub(id) {
@@ -1587,11 +1587,11 @@ function getEntrySub(id) {
   const info = getRankInfo(p); return `${p.CLASS||"-"} · ${info.rank}`;
 }
 function ensureDefaultSquads() {
-  if (!wcSquads.length) { wcSquads = [{ id:"SQ-1", name:"TIM 1", members:[] }, { id:"SQ-2", name:"TIM 2", members:[] }]; wcActiveSquadIdx = 0; }
+  if (!wcSquads.length) { wcSquads = [{ id:"SQ-1", name:"TEAM 1", members:[] }, { id:"SQ-2", name:"TEAM 2", members:[] }]; wcActiveSquadIdx = 0; }
 }
 function buildAutoSquads(pool, size) {
   const sh = shuffle(pool), squads = [];
-  for (let i=0;i<sh.length;i+=size) squads.push({ id:`SQ-${squads.length+1}`, name:`TIM ${squads.length+1}`, members:sh.slice(i,i+size).map(p=>p._id) });
+  for (let i=0;i<sh.length;i+=size) squads.push({ id:`SQ-${squads.length+1}`, name:`TEAM ${squads.length+1}`, members:sh.slice(i,i+size).map(p=>p._id) });
   return squads;
 }
 function createBracketFromEntries(entries) {
@@ -1632,8 +1632,8 @@ function renderWcManualGrid() {
   $("wc-add-squad").hidden = !isTeam; $("wc-assign-selected").hidden = !isTeam; $("wc-auto-fill-squads").hidden = !isTeam; $("wc-squad-builder").hidden = !isTeam;
   const assigned = new Set(wcSquads.flatMap(q => q.members)), grid = $("wc-manual-grid"); grid.innerHTML = "";
   const qText = ($("wc-search")?.value || "").trim();
-  $("wc-pick-meta").textContent = isTeam ? `PILIH MANUAL: ${wcManualIds.size} PEMAIN · TAMPIL: ${filtered.length} · TIM AKTIF: ${wcSquads[wcActiveSquadIdx]?.name || "TIM 1"}` : `PILIH MANUAL: ${wcManualIds.size} PEMAIN (MIN 2) · TAMPIL: ${filtered.length}`;
-  if (!filtered.length) buat("div", qText ? `Tidak ada pemain cocok dengan "${qText}".` : "Tidak ada pemain pada filter ini.", grid, "spin-winner-sub");
+  $("wc-pick-meta").textContent = isTeam ? `MANUAL PICK: ${wcManualIds.size} PLAYERS · SHOWN: ${filtered.length} · ACTIVE TEAM: ${wcSquads[wcActiveSquadIdx]?.name || "TEAM 1"}` : `MANUAL PICK: ${wcManualIds.size} PLAYERS (MIN 2) · SHOWN: ${filtered.length}`;
+  if (!filtered.length) buat("div", qText ? `No players match "${qText}".` : "No players in this filter.", grid, "spin-winner-sub");
   else filtered.forEach(s => {
     const sel = wcManualIds.has(s._id), inSq = isTeam && assigned.has(s._id);
     const el = buat("div", `${s.NAME} [${getRankInfo(s).rank}]${inSq ? " ✓" : ""}`, grid, "pick-item" + (sel ? " selected" : ""));
@@ -1644,7 +1644,7 @@ function renderWcManualGrid() {
     wcSquads.forEach((sq, idx) => {
       const card = buat("div","",sb,"squad-card"); card.style.borderColor = idx === wcActiveSquadIdx ? "#ffd54a" : "#155880";
       const head = buat("div","",card,"squad-head"); buat("span",`${sq.name} (${sq.members.length})`,head);
-      const b = buat("button",idx === wcActiveSquadIdx ? "AKTIF" : "PILIH",head); b.type="button"; b.onclick = () => { SFX.click(); wcActiveSquadIdx = idx; renderWcManualGrid(); };
+      const b = buat("button",idx === wcActiveSquadIdx ? "ACTIVE" : "SELECT",head); b.type="button"; b.onclick = () => { SFX.click(); wcActiveSquadIdx = idx; renderWcManualGrid(); };
       const mw = buat("div","",card,"squad-members");
       sq.members.forEach(pid => { const p = getPlayer(pid); if (!p) return; const row = buat("div","",mw,"squad-member"); buat("span",p.NAME,row); const rm = buat("button","✕",row); rm.type="button"; rm.onclick = () => { SFX.click(); sq.members = sq.members.filter(x => x !== pid); renderWcManualGrid(); }; });
     });
@@ -1662,11 +1662,11 @@ function renderBracket() {
   const totalMatches = wcBracket.rounds.reduce((acc, rd) => acc + rd.length, 0);
   const doneMatches = wcBracket.rounds.reduce((acc, rd) => acc + rd.filter(mt => mt.winner !== null).length, 0);
   if (wcBracket.champion) {
-    $("hud-round").textContent = "JUARA PIALA DUNIA"; $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
+    $("hud-round").textContent = "WORLD CUP CHAMPION"; $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
     $("hud-name-1").textContent = "🏆 " + getEntryTitle(wcBracket.champion); $("hud-meta-1").textContent = getEntrySub(wcBracket.champion);
     $("hud-name-2").textContent = "-"; $("hud-meta-2").textContent = "COMPLETED";
     $("hud-win-1").disabled = true; $("hud-win-2").disabled = true; $("hud-spin").disabled = true;
-    $("hud-banner").textContent = `🏆 ${getEntryTitle(wcBracket.champion)} JUARA BRACKET!`;
+    $("hud-banner").textContent = `🏆 ${getEntryTitle(wcBracket.champion)} WINS THE BRACKET!`;
   } else if (wcSelectedMatch) {
     const mt = wcBracket.rounds[wcSelectedMatch.r][wcSelectedMatch.m], [id1, id2] = mt.slots;
     $("hud-round").textContent = `ROUND ${wcSelectedMatch.r + 1} · MATCH ${wcSelectedMatch.m + 1}`; $("hud-progress").textContent = `${doneMatches} / ${totalMatches} MATCH`;
@@ -1734,18 +1734,18 @@ $("wc-mode-auto").onclick = () => { SFX.click(); wcMode = "auto"; renderBracket(
 $("wc-mode-manual").onclick = () => { SFX.click(); wcMode = "manual"; ensureDefaultSquads(); renderBracket(); };
 $("wc-pick-all").onclick = () => { SFX.click(); getFilteredManualPool().forEach(s => wcManualIds.add(s._id)); renderWcManualGrid(); };
 $("wc-clear-pick").onclick = () => { SFX.click(); wcManualIds.clear(); if ($("wc-search")) $("wc-search").value = ""; renderWcManualGrid(); };
-$("wc-add-squad").onclick = () => { SFX.click(); const n = wcSquads.length + 1; wcSquads.push({ id:`SQ-${n}-${Date.now().toString().slice(-3)}`, name:`TIM ${n}`, members:[] }); wcActiveSquadIdx = wcSquads.length - 1; renderWcManualGrid(); };
+$("wc-add-squad").onclick = () => { SFX.click(); const n = wcSquads.length + 1; wcSquads.push({ id:`SQ-${n}-${Date.now().toString().slice(-3)}`, name:`TEAM ${n}`, members:[] }); wcActiveSquadIdx = wcSquads.length - 1; renderWcManualGrid(); };
 $("wc-assign-selected").onclick = () => { SFX.click(); ensureDefaultSquads(); const sq = wcSquads[wcActiveSquadIdx]; const existing = new Set(wcSquads.flatMap(q => q.members)); wcManualIds.forEach(id => { if (!existing.has(id)) sq.members.push(id); }); wcManualIds.clear(); renderWcManualGrid(); };
 $("wc-auto-fill-squads").onclick = () => { SFX.click(); const size = getCustomTeamSize(); const pool = wcManualIds.size ? data.filter(s => wcManualIds.has(s._id)) : getFilteredManualPool(); wcSquads = buildAutoSquads(pool, size); wcActiveSquadIdx = 0; renderWcManualGrid(); };
 
 $("wc-start").onclick = () => {
   if (wcBusy) return; const size = getCustomTeamSize(); let entries = [];
   if (wcFormat === "team") {
-    if (wcMode === "manual") { const valid = wcSquads.filter(q => q.members.length > 0); if (valid.length < 2) { SFX.error(); $("status").textContent = "BUAT MINIMAL 2 TIM BERANGGOTA."; return; } entries = valid.map(q => q.id); }
-    else { const pool = filterBy("wc-class","wc-rank"); wcSquads = buildAutoSquads(pool, size); if (wcSquads.length < 2) { SFX.error(); $("status").textContent = "PEMAIN KURANG UNTUK MEMBUAT MINIMAL 2 TIM."; return; } entries = wcSquads.map(q => q.id); }
+    if (wcMode === "manual") { const valid = wcSquads.filter(q => q.members.length > 0); if (valid.length < 2) { SFX.error(); $("status").textContent = "CREATE AT LEAST 2 TEAMS WITH MEMBERS."; return; } entries = valid.map(q => q.id); }
+    else { const pool = filterBy("wc-class","wc-rank"); wcSquads = buildAutoSquads(pool, size); if (wcSquads.length < 2) { SFX.error(); $("status").textContent = "NOT ENOUGH PLAYERS FOR AT LEAST 2 TEAMS."; return; } entries = wcSquads.map(q => q.id); }
   } else {
     const pool = wcMode === "manual" ? data.filter(s => wcManualIds.has(s._id)) : shuffle(filterBy("wc-class","wc-rank"));
-    if (pool.length < 2) { SFX.error(); $("status").textContent = "MINIMAL 2 PEMAIN UNTUK MULAI BRACKET."; return; }
+    if (pool.length < 2) { SFX.error(); $("status").textContent = "AT LEAST 2 PLAYERS NEEDED TO START THE BRACKET."; return; }
     entries = pool.map(s => s._id);
   }
   wcHistory = []; wcBracket = createBracketFromEntries(entries); wcSelectedMatch = findNextPlayableMatch();
@@ -1799,10 +1799,10 @@ function tampilkan() {
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING → KOLOM BEGINNER, INTERMEDIATE, ADVANCED → KLIK MISI 1 / MISI 2.";
+  else if (activeView === "quest") $("status").textContent = "CHOOSE READING / LISTENING → BEGINNER, INTERMEDIATE, ADVANCED COLUMN → CLICK MISSION 1 / MISSION 2.";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
-  else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
+  else if (activeView === "wc") $("status").textContent = "START BRACKET, CLICK WIN ▲ OR SPIN MATCH — THE WINNER’S LINE LIGHTS UP & THE LOSER FADES WITH ✕.";
   else if (!cocok.length) $("status").textContent = "PLAYER NOT FOUND.";
   else $("status").textContent = "";
 }
@@ -1811,7 +1811,7 @@ function tampilkan() {
 $("welcome").onclick = () => { SFX.boot(); $("welcome").hidden = true; $("kunci").hidden = false; $("sandi").focus(); };
 $("kunci").onsubmit = async e => {
   e.preventDefault();
-  $("salah").textContent = "MEMERIKSA...";
+  $("salah").textContent = "VERIFYING...";
   const r = await kirim({ aksi: "pemilik", sandi: $("sandi").value });
   if (r.ok) { $("salah").textContent = ""; SFX.access(); $("kunci").hidden = true; $("utama").hidden = false; $("cari").focus(); sambut("[SYSTEM ALERT]\nWelcome back, Grand Master", "All protocols bow to your command..."); }
   else { SFX.error(); $("salah").textContent = r.pesan || "ACCESS DENIED: INVALID PASSCODE."; $("sandi").value = ""; $("sandi").focus(); }
@@ -1842,7 +1842,7 @@ function parseQuestMatrixRows(rows) {
       out.push({
         SKILL: skill,
         LEVEL: level,
-        TITLE: `${skill} · ${level} · MISI ${misiNo}`,
+        TITLE: `${skill} · ${level} · MISSION ${misiNo}`,
         MEDIA: isUrl ? val : "",
         RAW: isUrl ? { URL: val } : { PASSAGE: val },
         SUB: skill === "LISTENING" ? cariSubtitle(rows, rowIdx, col, val) : ""
@@ -1861,7 +1861,7 @@ function parseQuestRows(rows) {
     return {
       SKILL: normalizeSkill(o.SKILL || o.TYPE || o.CATEGORY),
       LEVEL: normalizeLevel(o.LEVEL || o.LVL || o.TIER),
-      TITLE: o.TITLE || o.JUDUL || o.NAME || `MISI ${idx + 1}`,
+      TITLE: o.TITLE || o.JUDUL || o.NAME || `MISSION ${idx + 1}`,
       MEDIA: o.SLIDE_URL || o.AUDIO_URL || o.VIDEO_URL || o.MEDIA || o.URL || "",
       RAW: o
     };
@@ -1893,7 +1893,7 @@ async function muatDatabase() {
     if (!res.ok) throw new Error("HTTP " + res.status);
     const baris = bacaCSV(await res.text());
     const pos = baris.findIndex(b => b.some(x => x.trim().toUpperCase() === "NAME"));
-    if (pos < 0) throw new Error("Kolom NAME tidak ditemukan.");
+    if (pos < 0) throw new Error("NAME column not found.");
     const kolom = baris[pos].map(x => x.trim().toUpperCase());
     data = baris.slice(pos+1).map((b, idx) => {
       const obj = Object.fromEntries(kolom.map((k,i) => [k, (b[i]||"").trim()]));
@@ -1918,14 +1918,14 @@ const BANK_MISI = 100, TAMPIL = 25;
 /* Menggantikan pasangKuis lama */
 function pasangKuis(q, detail) {
   const box = buat("div", "", detail, "kz");
-  const kunciMisi = t => (t || "").toUpperCase().replace(/INTERMEDI[A-Z]*/g, "INTERMEDIATE").replace(/MISI|[^A-Z0-9]/g, "");
+  const kunciMisi = t => (t || "").toUpperCase().replace(/INTERMEDI[A-Z]*/g, "INTERMEDIATE").replace(/MISSION|MISI|[^A-Z0-9]/g, "");
   const tombol = (teks, induk, aksi) => { const b = buat("button", teks, induk); b.type = "button"; b.onclick = aksi; return b; };
   muat();
 
   async function muat() {
     box.innerHTML = "";
-    buat("h3", "SOAL PEMAHAMAN", box);
-    const status = buat("div", "Memuat soal...", box);
+    buat("h3", "COMPREHENSION QUESTIONS", box);
+    const status = buat("div", "Loading questions...", box);
     let rows = [], gagal = false;
     try {
       const r = await fetch(URL_SOAL, { cache: "no-store" });
@@ -1935,8 +1935,8 @@ function pasangKuis(q, detail) {
     const bank = rows.filter(r => kunciMisi(r[0]) === kunciMisi(q.TITLE) && (r[1] || "").trim() && (r[2] || "").trim())
       .slice(0, BANK_MISI)
       .map(r => ({ tanya: r[1].trim(), kunci: r[2].trim(), pilihan: (r[3] || "").split("|").map(x => x.trim()).filter(Boolean) }));
-    if (gagal) { status.textContent = "Soal gagal dimuat. Cek internet dan link URL_SOAL."; tombol("COBA LAGI", box, muat); }
-    else if (!bank.length) status.textContent = "Belum ada soal untuk misi ini di tab SOAL.";
+    if (gagal) { status.textContent = "Questions failed to load. Check your connection and the URL_SOAL link."; tombol("TRY AGAIN", box, muat); }
+    else if (!bank.length) status.textContent = "No questions for this mission in the SOAL tab yet.";
     else { status.remove(); kuis(bank); }
     alatGuru();
   }
@@ -1944,10 +1944,10 @@ function pasangKuis(q, detail) {
   function kuis(bank) {
     const info = buat("div", "", box);
     const label = buat("label", "", box), cek = document.createElement("input");
-    cek.type = "checkbox"; cek.style.width = "auto"; label.append(cek, " Ketik sendiri (tanpa pilihan ganda)");
+    cek.type = "checkbox"; cek.style.width = "auto"; label.append(cek, " Type your own answer (no multiple choice)");
     const isi = buat("div", "", box), bar = buat("div", "", box), skor = buat("div", "", box, "kz-skor");
     let antre = [], ronde = [];
-    const btnCek = tombol("CEK JAWABAN", bar, () => {
+    const btnCek = tombol("CHECK ANSWERS", bar, () => {
       let benar = 0;
       ronde.forEach(it => {
         const ketik = cek.checked || !it.s.pilihan.length;
@@ -1955,22 +1955,22 @@ function pasangKuis(q, detail) {
         if (ok) benar++;
         it.el.classList.add(ok ? "benar" : "salah");
         it.el.querySelectorAll("button, input").forEach(x => x.disabled = true);
-        buat("div", ok ? "✔ Benar" : "✘ Salah. Jawaban: " + it.s.kunci, it.el).dir = "auto";
+        buat("div", ok ? "✔ Correct" : "✘ Wrong. Answer: " + it.s.kunci, it.el).dir = "auto";
       });
       btnCek.disabled = true;
-      skor.textContent = `BENAR ${benar} | SALAH ${ronde.length - benar} | NILAI ${Math.round(benar / ronde.length * 100)}`;
+      skor.textContent = `CORRECT ${benar} | WRONG ${ronde.length - benar} | SCORE ${Math.round(benar / ronde.length * 100)}`;
       window.laporNilai?.(q, benar, ronde.length, skor);
     });
     function baru() {
       if (antre.length < Math.min(TAMPIL, bank.length)) antre = shuffle(bank);
       isi.innerHTML = ""; skor.textContent = ""; btnCek.disabled = false;
-      info.textContent = `Bank: ${bank.length} soal. Tampil ${Math.min(TAMPIL, bank.length)} soal acak.`;
+      info.textContent = `Bank: ${bank.length} questions. Showing ${Math.min(TAMPIL, bank.length)} random questions.`;
       ronde = antre.splice(0, TAMPIL).map((s, n) => {
         const el = buat("div", "", isi, "kz-soal"), it = { s, el, jawab: "" };
         buat("div", `${n + 1}. ${s.tanya}`, el, "kz-teks").dir = "auto";
         if (cek.checked || !s.pilihan.length) {
           const inp = document.createElement("input");
-          inp.dir = "auto"; inp.placeholder = "Tulis jawaban..."; inp.oninput = () => it.jawab = inp.value;
+          inp.dir = "auto"; inp.placeholder = "Type your answer..."; inp.oninput = () => it.jawab = inp.value;
           el.appendChild(inp);
         } else {
           const semua = s.pilihan.some(p => samakan(p) === samakan(s.kunci)) ? s.pilihan : [...s.pilihan, s.kunci];
@@ -1986,29 +1986,29 @@ function pasangKuis(q, detail) {
       });
     }
     cek.onchange = baru;
-    tombol("25 SOAL BARU", bar, () => { baru(); box.scrollIntoView({ block: "start" }); });
+    tombol("25 NEW QUESTIONS", bar, () => { baru(); box.scrollIntoView({ block: "start" }); });
     baru();
   }
 
   /* Untuk guru: salin perintah ke AI, lalu tempel hasilnya ke tab SOAL */
   function alatGuru() {
     const d = buat("details", "", box);
-    buat("summary", "Guru: buat 100 soal untuk misi ini", d);
+    buat("summary", "Teacher: create 100 questions for this mission", d);
     const area = document.createElement("textarea");
-    area.rows = 6; area.dir = "auto"; area.placeholder = "Tempel teks materi di sini";
+    area.rows = 6; area.dir = "auto"; area.placeholder = "Paste the lesson text here";
     area.value = parseSubtitle(q.SUB).map(b => b.ar).join("\n") || q.RAW?.PASSAGE || "";
     d.appendChild(area);
     const pesan = buat("div", "", d);
     tombol("SALIN PERINTAH AI", d, async () => {
-      if (!area.value.trim()) { pesan.textContent = "Tempel teks materinya dulu."; return; }
+      if (!area.value.trim()) { pesan.textContent = "Paste the lesson text first."; return; }
       const perintah = `Buat ${BANK_MISI} soal PEMAHAMAN berbeda dalam bahasa Indonesia dari teks di bawah: gagasan pokok, informasi rinci, sebab-akibat, kesimpulan, makna kosakata dalam konteks, rujukan kata ganti, sikap atau tujuan penulis. Jangan menanyakan kalimat sebelum atau sesudah suatu kalimat. Semua jawaban harus bisa dibuktikan dari teks. Kalau teks terlalu pendek untuk ${BANK_MISI} soal yang berbeda, buat sebanyak yang layak dan katakan jumlahnya.
 Keluarkan CSV tanpa judul kolom: MISI,PERTANYAAN,JAWABAN,PILIHAN
 MISI selalu "${q.TITLE}". PILIHAN berisi 4 opsi dipisah tanda | dan salah satunya sama persis dengan JAWABAN. Apit setiap kolom dengan tanda kutip.
 
 TEKS:
 ${area.value.trim()}`;
-      try { await navigator.clipboard.writeText(perintah); pesan.textContent = "Tersalin. Tempel ke AI."; }
-      catch { area.value = perintah; area.select(); pesan.textContent = "Salin manual teks di kotak."; }
+      try { await navigator.clipboard.writeText(perintah); pesan.textContent = "Copied. Paste it into an AI."; }
+      catch { area.value = perintah; area.select(); pesan.textContent = "Copy the text in the box manually."; }
     });
   }
 }
@@ -2044,21 +2044,21 @@ function sambut(judul, isi) {
 }
 
 const kirim = async data => {
-  if (!API_URL) return { ok: false, pesan: "API_URL belum diisi oleh Master." };
+  if (!API_URL) return { ok: false, pesan: "API_URL has not been set by the Master." };
   try { return await (await fetch(API_URL, { method: "POST", body: JSON.stringify(data) })).json(); }
-  catch { return { ok: false, pesan: "Gagal terhubung. Cek internet." }; }
+  catch { return { ok: false, pesan: "Connection failed. Check your internet." }; }
 };
 
 document.body.insertAdjacentHTML("afterbegin", `
-<div id="pilih-mode" hidden><h2>PILIH MODE</h2>
+<div id="pilih-mode" hidden><h2>SELECT MODE</h2>
   <button type="button" id="pm-pemilik">MASTER</button><button type="button" id="pm-member">PLAYER</button></div>
 <form id="form-member" hidden><h2>PLAYER</h2>
-  <input id="m-nama" placeholder="Nama lengkap" required>
-  <input id="m-kelas" placeholder="Kelas (diisi saat daftar)">
-  <input id="m-sandi" type="password" placeholder="Kata sandi (min 6)" required>
+  <input id="m-nama" placeholder="Full name" required>
+  <input id="m-kelas" placeholder="Class (for sign-up)">
+  <input id="m-sandi" type="password" placeholder="Password (min 6)" required>
   <p id="m-pesan"></p>
-  <button type="submit" value="masuk">MASUK</button><button type="submit" value="daftar">DAFTAR BARU</button>
-  <button type="button" id="m-kembali">KEMBALI</button></form>`);
+  <button type="submit" value="masuk">LOG IN</button><button type="submit" value="daftar">SIGN UP</button>
+  <button type="button" id="m-kembali">BACK</button></form>`);
 
 $("welcome").onclick = () => { SFX.boot(); $("welcome").hidden = true; $("pilih-mode").hidden = false; };
 $("pm-pemilik").onclick = () => { $("pilih-mode").hidden = true; $("kunci").hidden = false; $("sandi").focus(); };
@@ -2069,7 +2069,7 @@ $("form-member").onsubmit = async e => {
   e.preventDefault();
   const aksi = e.submitter?.value || "masuk";
   const tombol = $("form-member").querySelectorAll("button");
-  tombol.forEach(b => b.disabled = true); $("m-pesan").textContent = "Menghubungi server...";
+  tombol.forEach(b => b.disabled = true); $("m-pesan").textContent = "Connecting to server...";
   const r = await kirim({ aksi, nama: $("m-nama").value, kelas: $("m-kelas").value, sandi: $("m-sandi").value });
   tombol.forEach(b => b.disabled = false); $("m-pesan").textContent = r.ok ? "" : r.pesan;
   if (!r.ok) return SFX.error();
@@ -2077,10 +2077,10 @@ $("form-member").onsubmit = async e => {
   $("form-member").hidden = true; $("utama").hidden = false; document.body.classList.add("member");
   sambut("Outlander recognized.\nWelcome to the world");
   document.querySelector(".badge-sys").textContent = `PLAYER: ${r.nama} [${r.kelas}]`;
-  const keluar = buat("button", "KELUAR", document.querySelector(".topbar-right"));
+  const keluar = buat("button", "LOG OUT", document.querySelector(".topbar-right"));
   keluar.type = "button"; keluar.onclick = () => location.reload();
   setView("quest");
-  const st = buat("button", "STATUS SAYA", document.querySelector(".hero-quest-wrap"), "btn-quest-hero");
+  const st = buat("button", "MY STATUS", document.querySelector(".hero-quest-wrap"), "btn-quest-hero");
   st.type = "button"; st.onclick = lihatStatus;
   $("mode-table").addEventListener("click", muatDatabase);
 };
@@ -2093,13 +2093,13 @@ async function lihatStatus() {
   bukaStatus({ NAME: member.nama, CLASS: member.kelas, ...baris, ...nilaiSesi });
 }
 
-/* Dipanggil kuis setelah CEK JAWABAN */
+/* Dipanggil kuis setelah CHECK ANSWERS */
 window.laporNilai = async (q, benar, total, induk) => {
   if (!member) return;
-  const info = buat("div", "Menyimpan nilai...", induk);
+  const info = buat("div", "Saving score...", induk);
   const r = await kirim({ aksi: "nilai", nama: member.nama, token: member.token, skill: q.SKILL, level: q.LEVEL, benar, total });
   if (r.ok) nilaiSesi[q.SKILL] = String(r.jumlah);
-  info.textContent = r.ok ? `Tersimpan: ${r.poin}/${r.maks} poin. Total ${q.SKILL}: ${r.jumlah}/100.` : r.pesan;
+  info.textContent = r.ok ? `Saved: ${r.poin}/${r.maks} points. Total ${q.SKILL}: ${r.jumlah}/100.` : r.pesan;
 };
 </script>
 <style>
@@ -2120,5 +2120,20 @@ body { padding-bottom:110px; }
     <a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
   </nav>
 </footer>
+<script>
+/* Tombol lihat/sembunyikan password (Master & Player) */
+["sandi", "m-sandi"].forEach(id => {
+  const input = document.getElementById(id), tombol = document.createElement("button");
+  tombol.type = "button";
+  const atur = lihat => {
+    input.type = lihat ? "text" : "password";
+    tombol.innerHTML = `<i class="fa-solid ${lihat ? "fa-eye-slash" : "fa-eye"}" aria-hidden="true"></i> ${lihat ? "HIDE" : "SHOW"} PASSWORD`;
+  };
+  tombol.onclick = () => atur(input.type === "password");
+  input.form.addEventListener("submit", () => atur(false));
+  atur(false);
+  input.after(tombol);
+});
+</script>
 </body>
 </html>
