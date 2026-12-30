@@ -439,6 +439,19 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 .kz .salah { border-color:#ff5d6c; box-shadow:0 0 0 1px #ff5d6c; }
 .kz-skor { font-size:1.3rem; color:#ffd54a; margin-top:8px; }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+.kontak a { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:10px; min-height:44px;
+  letter-spacing:2px; font-size:13px; color:#bff3ff !important; background:rgba(0,190,255,.08);
+  border:1px solid #00c8ff !important; box-shadow:0 0 10px rgba(0,200,255,.35), inset 0 0 12px rgba(0,200,255,.2);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); transition:.2s; }
+.kontak i { font-size:20px; filter:drop-shadow(0 0 6px #00c8ff); }
+.kontak a::after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%;
+  background:linear-gradient(100deg,transparent,rgba(160,240,255,.35),transparent); animation:pindai 3s linear infinite; }
+.kontak a:hover, .kontak a:focus-visible { background:rgba(0,200,255,.25); color:#fff !important; transform:translateY(-2px); }
+@keyframes pindai { 60%,100% { left:130%; } }
+@media (prefers-reduced-motion:reduce) { .kontak a::after { animation:none; display:none; } }
+</style>
 </head>
 
 <body>
@@ -660,7 +673,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 
       <p id="status">SYNCING DATABASE...</p>
     </section>
-  <nav class="kontak"><a href="https://wa.me/6289524992435" target="_blank" rel="noopener">HUBUNGI WA</a><a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener">INSTAGRAM</a></nav>
+  <nav class="kontak"><a href="https://wa.me/6289524992435" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>HUBUNGI WA</span></a><a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>INSTAGRAM</span></a></nav>
   </main>
 </div>
 
@@ -2023,7 +2036,7 @@ const kirim = async data => {
 
 document.body.insertAdjacentHTML("afterbegin", `
 <div id="pilih-mode" hidden><h2>PILIH MODE</h2>
-  <button type="button" id="pm-pemilik">PEMILIK SYSTEM</button><button type="button" id="pm-member">MEMBER</button><nav class="kontak"><a href="https://wa.me/6289524992435" target="_blank" rel="noopener">HUBUNGI WA</a><a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener">INSTAGRAM</a></nav></div>
+  <button type="button" id="pm-pemilik">PEMILIK SYSTEM</button><button type="button" id="pm-member">MEMBER</button><nav class="kontak"><a href="https://wa.me/6289524992435" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>HUBUNGI WA</span></a><a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>INSTAGRAM</span></a></nav></div>
 <form id="form-member" hidden><h2>MEMBER</h2>
   <input id="m-nama" placeholder="Nama lengkap" required>
   <input id="m-kelas" placeholder="Kelas (diisi saat daftar)">
