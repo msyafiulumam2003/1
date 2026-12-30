@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THE SECRET - SOLO LEVELING</title>
+<title>Altair Academy</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -452,6 +452,11 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 @keyframes pindai { 60%,100% { left:130%; } }
 @media (prefers-reduced-motion:reduce) { .kontak a::after { animation:none; display:none; } }
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#020a16">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));</script>
 </head>
 
 <body>
@@ -1224,7 +1229,7 @@ function buatModeAudio(wadah, q, fileAudio) {
   const adaTerjemah = baris.some(b => b.id);
   const bahasa = pilih(adaTerjemah ? [["dua", "Arabic + Indo"], ["ar", "Arabic only"], ["id", "Indo only"]] : [["ar", "Arabic only"]], opsiBar, "Language");
   const centang = teks => { const l = buat("label", "", opsiBar); const c = document.createElement("input"); c.type = "checkbox"; c.checked = true; l.append(c, teks); return c; };
-  const sesuaiMenit = centang("Muncul sesuai menit");
+  const sesuaiMenit = centang("Show by timestamp");
   const ikuti = centang("Follow audio");
 
   const tesBar = buat("div", "", dock, "au-row");
