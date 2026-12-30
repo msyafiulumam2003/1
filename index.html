@@ -2075,7 +2075,7 @@ $("form-member").onsubmit = async e => {
   if (!r.ok) return SFX.error();
   member = r; $("m-sandi").value = "";
   $("form-member").hidden = true; $("utama").hidden = false; document.body.classList.add("member");
-  sambut("Welcome to this world, Outlander");
+  sambut("Outlander recognized.\nWelcome to the world");
   document.querySelector(".badge-sys").textContent = `PLAYER: ${r.nama} [${r.kelas}]`;
   const keluar = buat("button", "KELUAR", document.querySelector(".topbar-right"));
   keluar.type = "button"; keluar.onclick = () => location.reload();
