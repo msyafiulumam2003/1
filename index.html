@@ -1999,7 +1999,7 @@ ${area.value.trim()}`;
 
 <!-- DUA MODE: PEMILIK & MEMBER -->
 <style>
-.member .stats-grid, .member #mode-table, .member #mode-spin, .member #mode-wc, .member #cari,
+.member #mode-spin, .member #mode-wc,
 .member .quest-subbar, .member .kz details { display:none !important; }
 #pilih-mode, #form-member { display:flex; flex-direction:column; gap:12px; width:min(400px,90%); margin:18vh auto 0; padding:28px;
   text-align:center; background:#06182b; border:1px solid var(--blue); position:relative; z-index:2; }
@@ -2047,6 +2047,7 @@ $("form-member").onsubmit = async e => {
   setView("quest");
   const st = buat("button", "STATUS SAYA", document.querySelector(".hero-quest-wrap"), "btn-quest-hero");
   st.type = "button"; st.onclick = lihatStatus;
+  $("mode-table").addEventListener("click", muatDatabase);
 };
 
 /* Status milik member yang sedang masuk */
