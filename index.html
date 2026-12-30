@@ -942,7 +942,7 @@ function soalManual(q) {
   if (!SOAL_URL) return Promise.resolve([]);
   muatSoal = muatSoal || fetch(SOAL_URL).then(r => { if (!r.ok) throw 0; return r.text(); }).then(bacaCSV)
     .catch(() => { muatSoal = null; return []; });
-  const kunciMisi = t => (t || "").toUpperCase().replace(/MISI|[^A-Z0-9]/g, "");
+  const kunciMisi = t => (t || "").toUpperCase().replace(/INTERMEDI[A-Z]*/g, "INTERMEDIATE").replace(/MISI|[^A-Z0-9]/g, "");
   return muatSoal.then(rows => rows.filter(r => kunciMisi(r[0]) === kunciMisi(q.TITLE) && r[1] && r[2]).map(r => ({
     tanya: "Jawab pertanyaan ini:", teks: r[1].trim(), kunci: r[2].trim(),
     pilihan: (r[3] || "").split("|").map(x => x.trim()).filter(Boolean)
@@ -1376,7 +1376,7 @@ function pasangDuaMode(q, detail) {
 function normalizeLevel(lvl) {
   const u = (lvl || "BEGINNER").trim().toUpperCase();
   if (u.startsWith("ADV")) return "ADVANCED";
-  if (u.startsWith("INT")) return "INTERMEDIETTE";
+  if (u.startsWith("INT")) return "INTERMEDIATE";
   return "BEGINNER";
 }
 function normalizeSkill(sk) {
@@ -1408,7 +1408,7 @@ function renderQuests() {
 
   const levels = [
     { key: "BEGINNER",      label: "BEGINNER",      cls: "lvl-beginner" },
-    { key: "INTERMEDIETTE", label: "INTERMEDIETTE", cls: "lvl-inter" },
+    { key: "INTERMEDIATE", label: "INTERMEDIATE", cls: "lvl-inter" },
     { key: "ADVANCED",      label: "ADVANCED",      cls: "lvl-advanced" }
   ];
 
@@ -1784,7 +1784,7 @@ function tampilkan() {
 
   if (keadaan === "memuat") $("status").textContent = "SYNCING DATABASE...";
   else if (keadaan === "gagal") $("status").textContent = "CONNECTION ERROR. CHECK SHEET URL.";
-  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING → KOLOM BEGINNER, INTERMEDIETTE, ADVANCED → KLIK MISI 1 / MISI 2.";
+  else if (activeView === "quest") $("status").textContent = "PILIH READING / LISTENING → KOLOM BEGINNER, INTERMEDIATE, ADVANCED → KLIK MISI 1 / MISI 2.";
   else if (!data.length) $("status").textContent = "NO REGISTERED PLAYERS.";
   else if (activeView === "spin") $("status").textContent = "SELECT FILTERS, SPIN, THEN ELIMINATE OR OPEN STATUS.";
   else if (activeView === "wc") $("status").textContent = "MULAI BRACKET, KLIK MENANGKAN ▲ ATAU SPIN MATCH — GARIS PEMENANG MENYALA & YANG KALAH KENA ✕ REDUP.";
@@ -1804,13 +1804,13 @@ $("cari").oninput = tampilkan;
 function parseQuestMatrixRows(rows) {
   const specs = [
     { col: 0, skill: "READING",   level: "BEGINNER" },
-    { col: 1, skill: "READING",   level: "INTERMEDIETTE" },
+    { col: 1, skill: "READING",   level: "INTERMEDIATE" },
     { col: 2, skill: "READING",   level: "ADVANCED" },
     { col: 3, skill: "LISTENING", level: "BEGINNER" },
-    { col: 4, skill: "LISTENING", level: "INTERMEDIETTE" },
+    { col: 4, skill: "LISTENING", level: "INTERMEDIATE" },
     { col: 5, skill: "LISTENING", level: "ADVANCED" }
   ];
-  const isHeaderCell = v => /^(QUEST|READING|LISTENING|BEGINNER|INTER|INTERMEDIATE|INTERMEDIETTE|ADVANCED)$/i.test(v.trim());
+  const isHeaderCell = v => /^(QUEST|READING|LISTENING|BEGINNER|INTER|INTERMEDIATE|ADVANCED)$/i.test(v.trim());
   const counters = {};
   const out = [];
 
@@ -1901,7 +1901,7 @@ const BANK_MISI = 100, TAMPIL = 25;
 /* Menggantikan pasangKuis lama */
 function pasangKuis(q, detail) {
   const box = buat("div", "", detail, "kz");
-  const kunciMisi = t => (t || "").toUpperCase().replace(/MISI|[^A-Z0-9]/g, "");
+  const kunciMisi = t => (t || "").toUpperCase().replace(/INTERMEDI[A-Z]*/g, "INTERMEDIATE").replace(/MISI|[^A-Z0-9]/g, "");
   const tombol = (teks, induk, aksi) => { const b = buat("button", teks, induk); b.type = "button"; b.onclick = aksi; return b; };
   muat();
 
