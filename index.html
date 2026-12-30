@@ -700,6 +700,7 @@ const DEFAULT_QUEST_SHEET_URL = `${PUB_BASE}?gid=1948984561&single=true&output=c
 const QUEST_STORAGE_KEY = "THE_SECRET_QUEST_SHEET_URL_V2";
 let QUEST_SHEET_URL = localStorage.getItem(QUEST_STORAGE_KEY) || DEFAULT_QUEST_SHEET_URL;
 const SYSTEM_NOTIFY_SRC = "./system-notifikason-solo-leveling.mp3";
+const ALERT_SRC = "./zenosounds-futuristic-hologram-alert-649088.mp3";
 const DURASI_BUKA = 900, DURASI_TUTUP = 700, SFX_MASTER = 0.85;
 const $ = id => document.getElementById(id);
 
@@ -755,9 +756,9 @@ function tone({ freq, endFreq, type="sine", dur=.35, gainPeak=.35, filterFreq=42
   osc.start(start); osc.stop(start + dur + .02);
 }
 
-function playSoloClip({ rate=1, volume=.95, maxMs=0, fallback } = {}) {
+function playSoloClip({ rate=1, volume=.95, maxMs=0, fallback, src=SYSTEM_NOTIFY_SRC } = {}) {
   if (!sfxAktif) return;
-  const clip = new Audio(SYSTEM_NOTIFY_SRC);
+  const clip = new Audio(src);
   clip.preload = "auto"; clip.playbackRate = rate; clip.volume = Math.min(1, Math.max(0, volume));
   let timer = null;
   if (maxMs > 0) timer = setTimeout(() => { clip.pause(); clip.currentTime = 0; }, maxMs);
@@ -770,12 +771,12 @@ function playSoloClip({ rate=1, volume=.95, maxMs=0, fallback } = {}) {
 const SFX = {
   boot() { playSoloClip({ rate:.96, volume:.95, fallback: () => tone({ freq:440, endFreq:880, dur:.28 }) }); },
   access() { playSoloClip({ rate:1.06, volume:1, fallback: () => tone({ freq:880, dur:.35 }) }); },
-  error() { playSoloClip({ rate:.78, volume:.9, maxMs:650, fallback: () => tone({ freq:311, endFreq:207, type:"triangle", dur:.28 }) }); },
-  click() { playSoloClip({ rate:1.24, volume:.65, maxMs:320, fallback: () => tone({ freq:1650, endFreq:980, dur:.07 }) }); },
-  tick() { playSoloClip({ rate:1.38, volume:.45, maxMs:180, fallback: () => tone({ freq:1420, endFreq:760, dur:.045 }) }); },
-  window(buka=true) { playSoloClip(buka ? { rate:1, volume:.98 } : { rate:.86, volume:.75, maxMs:520 }); },
-  type() { const now = Date.now(); if (now - lastTypeSfx < 65) return; lastTypeSfx = now; playSoloClip({ rate:1.5, volume:.32, maxMs:110 }); },
-  glitch() { if (!$("utama").hidden && document.visibilityState === "visible") playSoloClip({ rate:1.18, volume:.25, maxMs:220 }); }
+  error() { playSoloClip({ src:ALERT_SRC, volume:.9, fallback: () => tone({ freq:311, endFreq:207, type:"triangle", dur:.28 }) }); },
+  click() { playSoloClip({ src:ALERT_SRC, volume:.65, fallback: () => tone({ freq:1650, endFreq:980, dur:.07 }) }); },
+  tick() { playSoloClip({ src:ALERT_SRC, volume:.45, maxMs:180, fallback: () => tone({ freq:1420, endFreq:760, dur:.045 }) }); },
+  window(buka=true) { playSoloClip(buka ? { rate:1, volume:.98 } : { src:ALERT_SRC, volume:.75 }); },
+  type() { const now = Date.now(); if (now - lastTypeSfx < 65) return; lastTypeSfx = now; playSoloClip({ src:ALERT_SRC, volume:.32, maxMs:110 }); },
+  glitch() { if (!$("utama").hidden && document.visibilityState === "visible") playSoloClip({ src:ALERT_SRC, volume:.25, maxMs:220 }); }
 };
 
 $("btn-test-sfx").onclick = () => { if (!sfxAktif) { sfxAktif = true; updateSfxLabel(); } SFX.window(true); };
@@ -2134,6 +2135,20 @@ body { padding-bottom:110px; }
   atur(false);
   input.after(tombol);
 });
+</script>
+<style>
+#tombol-x { position:fixed; top:calc(8px + env(safe-area-inset-top,0px)); right:8px; z-index:997; width:44px; height:44px; padding:0;
+  font-size:22px; color:#fff; background:rgba(4,20,38,.94); border:1px solid #00c8ff; box-shadow:0 0 10px #00c8ff66; cursor:pointer; }
+#utama .topbar { padding-right:56px; }
+</style>
+<script>
+/* Tombol X melayang: keluar ke layar awal */
+(() => {
+  const x = document.createElement("button");
+  x.type = "button"; x.id = "tombol-x"; x.textContent = "✕"; x.setAttribute("aria-label", "Exit");
+  x.onclick = () => { if (confirm("Exit the system?")) location.reload(); };
+  document.getElementById("utama").appendChild(x);
+})();
 </script>
 </body>
 </html>
