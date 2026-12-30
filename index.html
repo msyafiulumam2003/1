@@ -2045,13 +2045,24 @@ $("form-member").onsubmit = async e => {
   const keluar = buat("button", "KELUAR", document.querySelector(".topbar-right"));
   keluar.type = "button"; keluar.onclick = () => location.reload();
   setView("quest");
+  const st = buat("button", "STATUS SAYA", document.querySelector(".hero-quest-wrap"), "btn-quest-hero");
+  st.type = "button"; st.onclick = lihatStatus;
 };
+
+/* Status milik member yang sedang masuk */
+const nilaiSesi = {};
+async function lihatStatus() {
+  await muatDatabase();
+  const baris = data.find(x => (x.NAME || "").trim().toLowerCase() === member.nama.toLowerCase());
+  bukaStatus({ NAME: member.nama, CLASS: member.kelas, ...baris, ...nilaiSesi });
+}
 
 /* Dipanggil kuis setelah CEK JAWABAN */
 window.laporNilai = async (q, benar, total, induk) => {
   if (!member) return;
   const info = buat("div", "Menyimpan nilai...", induk);
   const r = await kirim({ aksi: "nilai", nama: member.nama, token: member.token, skill: q.SKILL, level: q.LEVEL, benar, total });
+  if (r.ok) nilaiSesi[q.SKILL] = String(r.jumlah);
   info.textContent = r.ok ? `Tersimpan: ${r.poin}/${r.maks} poin. Total ${q.SKILL}: ${r.jumlah}/100.` : r.pesan;
 };
 </script>
