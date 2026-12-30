@@ -660,6 +660,7 @@ h3 { margin:0 0 18px; padding:13px; text-align:center; background:#052744; borde
 
       <p id="status">SYNCING DATABASE...</p>
     </section>
+  <nav class="kontak"><a href="https://wa.me/6289524992435" target="_blank" rel="noopener">HUBUNGI WA</a><a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener">INSTAGRAM</a></nav>
   </main>
 </div>
 
@@ -2004,6 +2005,8 @@ ${area.value.trim()}`;
 <style>
 .member #mode-spin, .member #mode-wc,
 .member .quest-subbar, .member .kz details { display:none !important; }
+.kontak { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:8px 0 16px; }
+.kontak a { padding:10px 18px; border:1px solid var(--blue); color:#fff; text-decoration:none; }
 #pilih-mode, #form-member { display:flex; flex-direction:column; gap:12px; width:min(400px,90%); margin:18vh auto 0; padding:28px;
   text-align:center; background:#06182b; border:1px solid var(--blue); position:relative; z-index:2; }
 </style>
@@ -2020,7 +2023,7 @@ const kirim = async data => {
 
 document.body.insertAdjacentHTML("afterbegin", `
 <div id="pilih-mode" hidden><h2>PILIH MODE</h2>
-  <button type="button" id="pm-pemilik">PEMILIK SYSTEM</button><button type="button" id="pm-member">MEMBER</button></div>
+  <button type="button" id="pm-pemilik">PEMILIK SYSTEM</button><button type="button" id="pm-member">MEMBER</button><nav class="kontak"><a href="https://wa.me/6289524992435" target="_blank" rel="noopener">HUBUNGI WA</a><a href="https://www.instagram.com/muhammad_syafiul_umam/" target="_blank" rel="noopener">INSTAGRAM</a></nav></div>
 <form id="form-member" hidden><h2>MEMBER</h2>
   <input id="m-nama" placeholder="Nama lengkap" required>
   <input id="m-kelas" placeholder="Kelas (diisi saat daftar)">
