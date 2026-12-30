@@ -1768,11 +1768,13 @@ $("btn-hero-quest").onclick = () => { setView("quest"); $("quest-panel").scrollI
 
 function tampilkan() {
   const kata = $("cari").value.trim().toLowerCase();
-  const cocok = kata ? data.filter(s => (s.NAME||"").toLowerCase().includes(kata) || (s.CLASS||"").toLowerCase().includes(kata)) : data;
+  /* Peringkat: rata-rata 4 nilai tertinggi di atas */
+  const urut = [...data].sort((a, b) => getRankInfo(b).avg - getRankInfo(a).avg || (a.NAME || "").localeCompare(b.NAME || ""));
+  const cocok = kata ? urut.filter(s => (s.NAME||"").toLowerCase().includes(kata) || (s.CLASS||"").toLowerCase().includes(kata)) : urut;
   $("daftar").innerHTML = "";
   cocok.forEach((s, idx) => {
     const tr = buat("tr","",$("daftar"));
-    buat("td",String(idx+1).padStart(2,"0"),tr,"td-no");
+    buat("td",String(urut.indexOf(s)+1).padStart(2,"0"),tr,"td-no");
     buat("td",s.CLASS?`${s.NAME} [${s.CLASS}]`:s.NAME,tr,"td-name");
     ["READING","SPEAKING","LISTENING","WRITING"].forEach(k => buat("td",(s[k]||"0")+"%",tr,"td-stat"));
     buat("td",s.STRENGTH||s.STRENGHT||"-",tr,"td-note");
