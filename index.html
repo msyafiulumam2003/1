@@ -785,7 +785,6 @@ const SFX = {
 };
 
 $("btn-test-sfx").onclick = () => { if (!sfxAktif) { sfxAktif = true; updateSfxLabel(); } SFX.window(true); };
-setInterval(() => SFX.glitch(), 7000);
 $("btn-sfx").onclick = () => { sfxAktif = !sfxAktif; updateSfxLabel(); if (sfxAktif) SFX.click(); };
 ["sandi", "cari", "wc-search", "q-url-input"].forEach(id => $(id)?.addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace") SFX.type(); }));
 
