@@ -2374,6 +2374,20 @@ body:has(> #bahasa) > :not(#bahasa):not(#kabel):not(script):not(style) { visibil
 #bahasa h2 { font-family:'Bruno Ace SC','Reem Kufi',sans-serif !important; font-size:clamp(1.2rem,6vw,1.7rem) !important; }
 #bahasa button { background:rgba(6,36,66,.75); }
 </style>
+<style>
+/* Kotak kaca di belakang tulisan "touch to enter" */
+#welcome span { display:inline-block; padding:14px 26px; font-size:clamp(.85rem,3.4vw,1.05rem) !important; color:#fff !important; text-shadow:0 0 8px #00c8ff;
+  background:rgba(3,16,32,.82); border:1px solid #00c8ff; box-shadow:0 0 18px #00c8ff66, inset 0 0 14px #00c8ff33;
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+</style>
+<style>
+/* Kotak pilih mode & login: kaca tembus pandang */
+#pilih-mode, #form-member, #kunci {
+  background:rgba(3,16,32,.55) !important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); text-shadow:0 1px 3px #000; }
+#pilih-mode button, #form-member button, #kunci button, #form-member input, #kunci input { background:rgba(6,36,66,.7) !important; }
+#pilih-mode button:hover, #form-member button:hover, #kunci button:hover { background:rgba(0,110,180,.8) !important; }
+</style>
 <script>
 /* Lapisan bahasa: HANYA mengubah teks tampilan. Nilai yang dikirim ke Spreadsheet tetap sama. */
 (() => {
