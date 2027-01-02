@@ -2169,5 +2169,146 @@ body { padding-bottom:110px; }
   document.getElementById("jendela").appendChild(x);
 })();
 </script>
+<style>
+#bahasa { position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px; background:#020a16; }
+#bahasa h2 { color:#fff; font:900 1.2rem 'Orbitron',sans-serif; text-align:center; }
+#bahasa button { width:min(280px,80vw); min-height:52px; font:700 1.1rem 'Orbitron','Amiri',serif; color:#fff; background:#041426; border:1px solid #00c8ff; cursor:pointer; }
+html[lang="ar"] body { font-family:'Rajdhani','Amiri','Noto Naskh Arabic',serif; }
+</style>
+<script>
+/* Lapisan bahasa: HANYA mengubah teks tampilan. Nilai yang dikirim ke Spreadsheet tetap sama. */
+(() => {
+const KAMUS = `
+WELCOME, SAVIOR~SELAMAT DATANG, SANG PENYELAMAT~أهلًا بك أيها المنقذ
+[ TOUCH TO ENTER SYSTEM ]~[ SENTUH, DAN MASUKILAH SYSTEM ]~[ المس لتلج النظام ]
+THE SECRET~SANG RAHASIA~السِّرّ
+[SYSTEM ALERT]\\nWelcome back, Grand Master~[PERINGATAN SYSTEM]\\nSelamat kembali, Maharaja Guru~[تنبيه النظام]\\nعَوْدًا حميدًا أيها الأستاذ الأعظم
+All protocols bow to your command...~Segenap titah tunduk pada perintahmu...~كلُّ العهودِ لأمرِكَ خاضعة...
+Outlander recognized.\\nWelcome to the world~Sang pengembara telah dikenali.\\nSelamat datang di semesta~عُرِفَ الغريبُ القادم\\nفمرحبًا بك في هذا العالَم
+True ascension lies sealed, only the Grand Master’s assent may unbind thy dormant potential~Kemuliaan sejati masih tersegel; hanya restu Maharaja Guru yang mampu membangunkan daya yang terlelap dalam dirimu~المجدُ الحقُّ مختومٌ، ولا يفكُّ قيدَ طاقتِك الكامنةِ إلا إذنُ الأستاذِ الأعظم
+Dispatch a signal~Kirimkan isyarat~أرسِل إشارة
+SELECT MODE~PILIH PERAN~اختر الدور
+MASTER~MASTER~الأستاذ
+PLAYER~PEMAIN~اللاعب
+ACCESS SYSTEM~BUKA SYSTEM~ادخل النظام
+SYSTEM AUTHENTICATION~PENGESAHAN SYSTEM~التحقق من الهوية
+ENTER PASSCODE~MASUKKAN KODE~أدخل رمز المرور
+SHOW PASSWORD~LIHAT SANDI~إظهار كلمة المرور
+HIDE PASSWORD~SEMBUNYIKAN SANDI~إخفاء كلمة المرور
+Full name~Nama lengkap~الاسم الكامل
+Class (for sign-up)~Kelas (saat daftar)~الصف (عند التسجيل)
+Password (min 6)~Kata sandi (min 6)~كلمة المرور (٦ على الأقل)
+LOG IN~MASUK~دخول
+SIGN UP~DAFTAR~تسجيل جديد
+BACK~KEMBALI~رجوع
+LOG OUT~KELUAR~خروج
+MY STATUS~STATUS SAYA~حالتي
+Connecting to server...~Menghubungi server...~جارٍ الاتصال...
+VERIFYING...~MEMERIKSA...~جارٍ التحقق...
+Connection failed. Check your internet.~Gagal terhubung. Cek internet.~تعذر الاتصال. تحقق من الإنترنت.
+Exit the system?~Keluar dari system?~أتغادر النظام؟
+SYSTEM ONLINE~SYSTEM AKTIF~النظام متصل
+QUEST~MISI~المهمات
+⚔ QUEST~⚔ MISI~⚔ المهمات
+ALL QUEST~SEMUA MISI~كل المهمات
+WORLD CUP~PIALA DUNIA~كأس العالم
+READING~MEMBACA~القراءة
+LISTENING~MENYIMAK~الاستماع
+SPEAKING~BERBICARA~المحادثة
+WRITING~MENULIS~الكتابة
+CURRENT PATH:~JALAN YANG DITEMPUH:~المسار الحالي:
+Click MISSION 1 / MISSION 2 to open~Ketuk MISI 1 / MISI 2 untuk membuka~اضغط المهمة لفتحها
+No missions at this level yet~Belum ada misi di tingkat ini~لا مهمات في هذا المستوى بعد
+Loading missions from Sheet2...~Memuat daftar misi...~جارٍ تحميل المهمات...
+CLOSE WINDOW~TUTUP JENDELA~إغلاق النافذة
+STATUS WINDOW~JENDELA STATUS~نافذة الحالة
+OPEN STATUS~BUKA STATUS~افتح الحالة
+PLAYER DOSSIER~BERKAS PEMAIN~ملف اللاعب
+PLAYER DATABASE~DATA PEMAIN~سجل اللاعبين
+REGISTERED PLAYERS~PEMAIN TERDAFTAR~اللاعبون المسجلون
+STRENGTH~KEKUATAN~مواطن القوة
+WEAKNESS~KELEMAHAN~مواطن الضعف
+Search player...~Cari pemain...~ابحث عن لاعب...
+Search player name...~Cari nama pemain...~ابحث باسم اللاعب...
+ALL CLASS~SEMUA KELAS~كل الصفوف
+ALL RANK~SEMUA PERINGKAT~كل الرتب
+SPIN WHEEL~RODA PUTAR~عجلة الاختيار
+SPIN MATCH~PUTAR LAGA~دوِّر المباراة
+READY TO SPIN~SIAP DIPUTAR~جاهز للدوران
+SELECTED TARGET~YANG TERPILIH~المختار
+ELIMINATE~SINGKIRKAN~استبعاد
+UNDO~BATALKAN~تراجع
+RESET~ULANG~إعادة
+RESTORE ALL~PULIHKAN SEMUA~استعادة الكل
+RANDOM~ACAK~عشوائي
+MANUAL~PILIH SENDIRI~يدوي
+START BRACKET~MULAI BAGAN~ابدأ التصفيات
+TEAM (SQUAD)~TIM (REGU)~فريق
+SOLO (1v1)~SOLO (1 lawan 1)~فردي
+SELECT FILTERED~PILIH HASIL SARINGAN~اختر المصفّين
++ EMPTY TEAM~+ TIM KOSONG~+ فريق فارغ
+ADD TO ACTIVE TEAM~MASUKKAN KE TIM AKTIF~أضف إلى الفريق
+SHUFFLE REST INTO TEAMS~ACAK SISA KE TIM~وزّع الباقين
+KOSONGKAN~KOSONGKAN~إفراغ
+MENANGKAN ▲~MENANGKAN ▲~تأهيل ▲
+COMPREHENSION QUESTIONS~SOAL PEMAHAMAN~أسئلة الفهم
+MISSION QUESTIONS~PERTANYAAN MISI~أسئلة المهمة
+CHECK ANSWERS~PERIKSA JAWABAN~تحقق من الإجابات
+SHOW ANSWERS~LIHAT KUNCI~أظهر الإجابات
+Loading questions...~Memuat soal...~جارٍ تحميل الأسئلة...
+Type your answer...~Tulis jawabanmu...~اكتب إجابتك...
+No questions for this mission in the SOAL tab yet.~Belum ada soal untuk misi ini.~لا أسئلة لهذه المهمة بعد.
+No text for this mission in Sheet2 yet (SUBTITLE column).~Belum ada teks untuk misi ini.~لا نص لهذه المهمة بعد.
+▶ PLAY~▶ PUTAR~▶ تشغيل
+❚❚ PAUSE~❚❚ JEDA~❚❚ إيقاف
+Reading mode~Mode baca~وضع القراءة
+Practice mode~Mode latihan~وضع التدريب
+Follow audio~Ikuti audio~تتبّع الصوت
+Show by timestamp~Muncul sesuai menit~إظهار حسب التوقيت
+Arabic + Indo~Arab + Indo~عربي + إندونيسي
+Arabic only~Arab saja~العربية فقط
+Indo only~Indo saja~الإندونيسية فقط
+AUDIO MODE~MODE AUDIO~وضع الصوت
+VIDEO MODE~MODE VIDEO~وضع المرئي
+Saving score...~Menyimpan nilai...~جارٍ حفظ الدرجة...`;
+const peta = {};
+KAMUS.trim().split("\n").forEach(b => { const [en, id, ar] = b.split("~").map(x => x.replace(/\\n/g, "\n")); peta[en] = { id, ar }; });
+let bhs = "en";
+const terjemah = asli => { const k = asli.trim(), h = peta[k]; return bhs !== "en" && h ? asli.replace(k, () => h[bhs]) : asli; };
+const ATR = ["placeholder", "aria-label"];
+function proses(n) {
+  if (n.nodeType === 3) {
+    if (n.parentElement && n.parentElement.closest("script,style,textarea,#bahasa")) return;
+    if (n.nodeValue !== n.__hasil) n.__asli = n.nodeValue;
+    n.__hasil = terjemah(n.__asli);
+    if (n.nodeValue !== n.__hasil) n.nodeValue = n.__hasil;
+  } else if (n.nodeType === 1 && !n.matches("script,style,#bahasa")) {
+    /* option tanpa value: kunci nilainya dulu agar tidak ikut diterjemahkan */
+    if (n.tagName === "OPTION" && !n.hasAttribute("value")) n.setAttribute("value", n.value);
+    ATR.forEach(a => {
+      if (!n.hasAttribute(a)) return;
+      n.__a = n.__a || {};
+      if (!(a in n.__a)) n.__a[a] = n.getAttribute(a);
+      n.setAttribute(a, terjemah(n.__a[a]));
+    });
+    n.childNodes.forEach(proses);
+  }
+}
+new MutationObserver(ubah => ubah.forEach(u => u.type === "characterData" ? proses(u.target) : u.addedNodes.forEach(proses)))
+  .observe(document.body, { subtree:true, childList:true, characterData:true });
+const konfirmasi = window.confirm.bind(window);
+window.confirm = pesan => konfirmasi(terjemah(String(pesan)));
+
+const layar = document.createElement("div");
+layar.id = "bahasa";
+layar.innerHTML = "<h2>SELECT LANGUAGE<br>اختر اللغة<br>PILIH BAHASA</h2>";
+[["id", "Bahasa Indonesia"], ["ar", "العربية"], ["en", "English"]].forEach(([kode, nama]) => {
+  const t = layar.appendChild(document.createElement("button"));
+  t.type = "button"; t.textContent = nama;
+  t.onclick = e => { e.stopPropagation(); bhs = kode; document.documentElement.lang = kode; proses(document.body); layar.remove(); };
+});
+document.body.appendChild(layar);
+})();
+</script>
 </body>
 </html>
