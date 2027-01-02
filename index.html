@@ -2170,7 +2170,9 @@ body { padding-bottom:110px; }
 })();
 </script>
 <style>
-#kabel { position:fixed; inset:0; z-index:1; pointer-events:none; mix-blend-mode:screen; opacity:.6; }
+#kabel { position:fixed; left:0; top:0; z-index:-1; pointer-events:none; }
+html { background:#020a16 !important; }
+body { background:transparent !important; }
 #hub { display:none; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:16px; padding:16px 0; }
 #hub button, #kembali-menu { font:900 1.05rem 'Orbitron',sans-serif; color:#fff; background:rgba(4,26,50,.92); border:1px solid #00c8ff; cursor:pointer; }
 #hub button { min-height:120px; padding:18px; box-shadow:inset 0 0 24px #00c8ff33; clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px); }
@@ -2224,47 +2226,84 @@ body[data-view="kosong"] #kosong { display:block; }
   document.body.dataset.view = "menu";
 })();
 
-/* Kabel system dengan titik cahaya berjalan */
+/* Papan sirkuit penuh layar dengan beragam arus cahaya */
 (() => {
   const c = document.body.appendChild(Object.assign(document.createElement("canvas"), { id:"kabel" }));
-  const g = c.getContext("2d"), dasar = document.createElement("canvas");
+  const g = c.getContext("2d"), dasar = document.createElement("canvas"), d = dasar.getContext("2d");
   const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let jalur = [];
+  const WARNA = ["#00e5ff", "#00e5ff", "#00e5ff", "#ffffff", "#8f7bff", "#3dffb0", "#ffc24d"];
+  const ARAH = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+  const acak = n => Math.floor(Math.random() * n);
+  let jalur = [], arus = [], simpul = [], lebarLama = 0;
   function susun() {
-    const w = c.width = dasar.width = innerWidth, h = c.height = dasar.height = innerHeight;
-    jalur = [];
-    const lebar = Math.max(40, w * .18), sela = 14;
-    [[0, 1], [w, -1]].forEach(([x0, a]) => [.14, .45, .76].forEach((p, n) => {
-      for (let i = 0; i < 4; i++) {
-        const y = h * p + i * sela, x1 = x0 + a * (lebar * (.35 + n * .12) - i * 6), t = n % 2 ? -50 : 50;
-        jalur.push([[x0, y], [x1, y], [x1 + a * 50, y + t], [x0 + a * (lebar + 60 - i * 12), y + t]]);
+    const w = c.width = dasar.width = innerWidth, h = c.height = dasar.height = Math.max(innerHeight, screen.height || 0);
+    lebarLama = w; jalur = []; simpul = [];
+    const S = 24, banyak = Math.min(170, Math.round(w * h / 8500));
+    for (let n = 0; n < banyak; n++) {
+      let x = acak(w / S + 1) * S, y = acak(h / S + 1) * S, a = acak(4) * 2;
+      const p = [[x, y]];
+      for (let i = 0, belok = 3 + acak(4); i < belok; i++) {
+        const j = i % 2 ? 1 : 2 + acak(6);
+        x += ARAH[a][0] * j * S; y += ARAH[a][1] * j * S; p.push([x, y]);
+        a = (a + (Math.random() < .5 ? 1 : 7)) % 8;
       }
-    }));
-    const d = dasar.getContext("2d");
-    d.strokeStyle = "#0a6f99"; d.fillStyle = "#19b8ea"; d.lineWidth = 1.5;
-    jalur.forEach(j => {
+      /* sebagian jadi berkas kabel sejajar */
+      const berkas = n % 4 === 0 ? 3 : 1;
+      for (let k = 0; k < berkas; k++) jalur.push(p.map(([px, py]) => [px + k * 6, py + k * 6]));
+      simpul.push(p[0], p[p.length - 1]);
+    }
+    d.clearRect(0, 0, w, h); d.lineWidth = 1;
+    jalur.forEach((j, n) => {
+      d.strokeStyle = n % 7 ? "rgba(0,170,230,.34)" : "rgba(143,123,255,.4)";
       d.beginPath(); j.forEach(([x, y], i) => i ? d.lineTo(x, y) : d.moveTo(x, y)); d.stroke();
-      const [x, y] = j[j.length - 1]; d.fillRect(x - 3, y - 3, 6, 6);
+    });
+    d.strokeStyle = "rgba(0,229,255,.6)"; d.fillStyle = "#041a30";
+    simpul.forEach(([x, y], i) => {
+      d.beginPath();
+      if (i % 11 === 0) { /* chip berkaki */
+        d.rect(x - 14, y - 14, 28, 28);
+        for (let k = -8; k <= 8; k += 8) { d.moveTo(x + k, y - 14); d.lineTo(x + k, y - 20); d.moveTo(x + k, y + 14); d.lineTo(x + k, y + 20); d.moveTo(x - 14, y + k); d.lineTo(x - 20, y + k); d.moveTo(x + 14, y + k); d.lineTo(x + 20, y + k); }
+        d.rect(x - 6, y - 6, 12, 12);
+      } else d.arc(x, y, 3, 0, 7);
+      d.fill(); d.stroke();
+    });
+    arus = Array.from({ length: Math.min(110, Math.round(jalur.length * .55)) }, (_, i) => {
+      const j = jalur[acak(jalur.length)];
+      const pj = j.slice(1).map((p, k) => Math.hypot(p[0] - j[k][0], p[1] - j[k][1]));
+      return { j, pj, total: pj.reduce((a, b) => a + b, 0), awal: Math.random() * 2000, laju: (.04 + Math.random() * .16) * (i % 5 ? 1 : -1), warna: WARNA[i % WARNA.length], jenis: i % 4 };
     });
   }
-  function titik(j, f) {
-    const pj = j.slice(1).map((p, i) => Math.hypot(p[0] - j[i][0], p[1] - j[i][1]));
-    let s = f * pj.reduce((a, b) => a + b, 0), i = 0;
-    while (i < pj.length - 1 && s > pj[i]) s -= pj[i++];
-    const r = s / (pj[i] || 1);
-    return [j[i][0] + (j[i + 1][0] - j[i][0]) * r, j[i][1] + (j[i + 1][1] - j[i][1]) * r];
+  function letak(a, s) {
+    let i = 0;
+    while (i < a.pj.length - 1 && s > a.pj[i]) s -= a.pj[i++];
+    const r = s / (a.pj[i] || 1), p = a.j[i], q = a.j[i + 1];
+    return [p[0] + (q[0] - p[0]) * r, p[1] + (q[1] - p[1]) * r];
   }
-  function gambar(waktu) {
-    g.clearRect(0, 0, c.width, c.height); g.drawImage(dasar, 0, 0);
-    if (!diam) jalur.forEach((j, n) => {
-      if (n % 2) return;
-      const [x, y] = titik(j, (waktu / 3200 + n * .137) % 1);
-      [[8, .18], [4, .5], [2, 1]].forEach(([r, o]) => { g.globalAlpha = o; g.fillStyle = "#bff6ff"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
-      g.globalAlpha = 1;
+  function gambar(t) {
+    g.clearRect(0, 0, c.width, c.height); g.globalAlpha = 1; g.drawImage(dasar, 0, 0);
+    if (diam) return;
+    arus.forEach(a => {
+      const s = (((a.awal + t * a.laju) % a.total) + a.total) % a.total;
+      g.fillStyle = a.warna;
+      /* 0 komet, 1 paket data, 2 deretan titik, 3 titik berdenyut */
+      const ekor = [10, 3, 4, 1][a.jenis], jarak = [5, 7, 16, 0][a.jenis];
+      for (let k = 0; k < ekor; k++) {
+        const u = s - Math.sign(a.laju) * k * jarak;
+        if (u < 0 || u > a.total) continue;
+        const [x, y] = letak(a, u), r = a.jenis === 3 ? 3 + Math.sin(t / 150 + a.awal) * 1.5 : a.jenis === 1 ? 3 : 2.4;
+        g.globalAlpha = .18; g.beginPath(); g.arc(x, y, r * 3, 0, 7); if (!k) g.fill();
+        g.globalAlpha = 1 - k / (ekor + 1);
+        if (a.jenis === 1) g.fillRect(x - r, y - r, r * 2, r * 2); else { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+      }
     });
-    if (!diam) requestAnimationFrame(gambar);
+    simpul.forEach(([x, y], i) => {
+      if (i % 9) return;
+      const f = (t / 1400 + i * .17) % 1;
+      g.globalAlpha = 1 - f; g.strokeStyle = WARNA[i % WARNA.length]; g.beginPath(); g.arc(x, y, 3 + f * 16, 0, 7); g.stroke();
+    });
+    requestAnimationFrame(gambar);
   }
-  addEventListener("resize", () => { susun(); if (diam) gambar(0); });
+  addEventListener("resize", () => { if (innerWidth !== lebarLama) { susun(); if (diam) gambar(0); } });
   susun(); gambar(0);
 })();
 </script>
@@ -2275,13 +2314,13 @@ body[data-view="kosong"] #kosong { display:block; }
 html[lang="ar"] body { font-family:'Rajdhani','Amiri','Noto Naskh Arabic',serif; }
 </style>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&family=Reem+Kufi:wght@500;700&family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&family=Reem+Kufi:wght@500;700&family=Share+Tech+Mono&display=swap');
 /* Font per peran: judul sastra, tombol system, teks, data */
-body { font-family:'Rajdhani','Reem Kufi',sans-serif; }
-h1, #sambutan strong, #sinyal p, #sambutan span { font-family:'Cinzel','Aref Ruqaa',serif !important; }
-h2, h3, button, #hub button { font-family:'Orbitron','Reem Kufi',sans-serif !important; letter-spacing:.06em; }
+body { font-family:'Chakra Petch','Reem Kufi',sans-serif; }
+h1, #sambutan strong, #sinyal p, #sambutan span { font-family:'Bruno Ace SC','Reem Kufi',serif !important; }
+h2, h3, button, #hub button { font-family:'Chakra Petch','Reem Kufi',sans-serif !important; letter-spacing:.06em; }
 input, select, table, small, .badge-sys, #hub small { font-family:'Share Tech Mono','Reem Kufi',monospace !important; }
-html[lang="ar"] h1, html[lang="ar"] #sambutan strong { font-family:'Aref Ruqaa',serif !important; }
+html[lang="ar"] h1, html[lang="ar"] #sambutan strong { font-family:'Reem Kufi',serif !important; }
 html[lang="ar"] * { letter-spacing:0 !important; }
 
 #bahasa { left:0; top:0; width:100vw; height:100dvh; margin:0; box-sizing:border-box; padding:16px; overflow:auto; justify-content:safe center;
@@ -2298,21 +2337,21 @@ html[lang="ar"] * { letter-spacing:0 !important; }
 #bahasa .panel::before { left:-7px; top:-7px; border-width:3px 0 0 3px; }
 #bahasa .panel::after { right:-7px; bottom:-7px; border-width:0 3px 3px 0; }
 #bahasa .tanda { font:14px 'Share Tech Mono',monospace; color:#00c8ff; letter-spacing:.3em; }
-#bahasa h2 { margin:0; font:900 1.7rem 'Cinzel',serif !important; color:#fff; text-shadow:0 0 18px #00c8ff; }
-#bahasa .sub { margin:0 0 8px; font:700 1.2rem 'Aref Ruqaa',serif; color:#bff3ff; }
+#bahasa h2 { margin:0; font:900 1.7rem 'Bruno Ace SC',serif !important; color:#fff; text-shadow:0 0 18px #00c8ff; }
+#bahasa .sub { margin:0 0 8px; font:700 1.2rem 'Reem Kufi',serif; color:#bff3ff; }
 #bahasa button { width:100%; min-height:58px; clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); background:linear-gradient(90deg,#00c8ff33,#041426); }
-#bahasa button:nth-of-type(2) { font:700 1.5rem 'Aref Ruqaa',serif !important; }
+#bahasa button:nth-of-type(2) { font:700 1.5rem 'Reem Kufi',serif !important; }
 #bahasa button:hover, #bahasa button:focus-visible { background:#0877b5; }
 @media (prefers-reduced-motion:reduce) { #bahasa * { animation:none !important; } }
 </style>
 <style>
 /* Font bagian dalam: menimpa aturan lama */
 h1, h3, #welcome strong, #kunci h2, .db-title, .quest-col-head, .quest-skill-banner, #nama, #rank, .spin-winner-name, .champion-box, .hud-vs, .hud-name, .stat-value, .td-name
-  { font-family:'Cinzel','Aref Ruqaa',serif !important; }
+  { font-family:'Bruno Ace SC','Reem Kufi',serif !important; }
 .topbar, .subtitle, .sub-badge, #welcome span, .stat-label, th, .td-no, .td-stat, #status, #kelas, .kotakrank, .label, .info b, .info, .au-time, .au-skor, .video-label, .win-top, .spin-meta, .spin-winner-label, .spin-winner-sub, .spin-filter-group label, .removed-title, .removed-chip, .hud-meta, .hud-round, .round-title, .slot-sub, .mission-tag, #sinyal small
   { font-family:'Share Tech Mono','Reem Kufi',monospace !important; }
-.mission-btn, .slot-name, .squad-head, .hud-banner, .trophy-badge, #tutup { font-family:'Orbitron','Reem Kufi',sans-serif !important; }
-.kz, p, li, .spin-filter-group, .db-panel { font-family:'Rajdhani','Reem Kufi',sans-serif; }
+.mission-btn, .slot-name, .squad-head, .hud-banner, .trophy-badge, #tutup { font-family:'Chakra Petch','Reem Kufi',sans-serif !important; }
+.kz, p, li, .spin-filter-group, .db-panel { font-family:'Chakra Petch','Reem Kufi',sans-serif; }
 .au-ar, .quest-passage-box[dir="rtl"], .quest-passage-box:not([dir]) { font-family:'Amiri','Traditional Arabic',serif !important; line-height:2; }
 </style>
 <script>
