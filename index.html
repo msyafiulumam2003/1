@@ -2394,6 +2394,43 @@ body:has(> #bahasa) > :not(#bahasa):not(#kabel):not(script):not(style) { visibil
 #bahasa .sub, #bahasa button:nth-of-type(2) { font-family:'IBM Plex Sans Arabic',sans-serif !important; font-weight:600; letter-spacing:0 !important; }
 html[lang="ar"] body, html[lang="ar"] body :not(i) { font-family:'IBM Plex Sans Arabic',sans-serif !important; letter-spacing:0 !important; }
 </style>
+<style>
+.member #hub button[data-tile="status"] { display:none !important; }
+#status-layang { display:none; position:fixed; z-index:997; width:68px; height:68px; padding:4px; border-radius:50%; touch-action:none; cursor:grab;
+  font:700 10px/1.25 'Chakra Petch','IBM Plex Sans Arabic',sans-serif !important; color:#fff; background:radial-gradient(circle,#0a4f86,#04182e); border:2px solid #7fefff;
+  animation:denyut 2s ease-in-out infinite; transition:left .25s,opacity .3s; }
+.member #status-layang { display:block; }
+#status-layang.redup { opacity:.55; animation:none; }
+#status-layang.geser { transition:none; cursor:grabbing; }
+@keyframes denyut { 0%,100% { box-shadow:0 0 8px #00c8ff; } 50% { box-shadow:0 0 22px 5px #00c8ff; } }
+@media (prefers-reduced-motion:reduce) { #status-layang { animation:none; } }
+</style>
+<script>
+/* Tombol MY STATUS melayang: bisa digeser, selalu menepi ke sisi layar */
+(() => {
+  const t = document.createElement("button");
+  t.type = "button"; t.id = "status-layang"; t.textContent = "MY STATUS";
+  document.getElementById("utama").appendChild(t);
+  let kanan = true, y = innerHeight * .6, awal = null, digeser = false, jeda;
+  const batas = v => Math.max(70, Math.min(v, innerHeight - 68 - (document.getElementById("sinyal")?.offsetHeight || 0) - 8));
+  const taruh = () => { y = batas(y); t.style.top = y + "px"; t.style.left = (kanan ? document.documentElement.clientWidth - 74 : 6) + "px"; };
+  /* meredup saat layar di-scroll supaya isi di bawahnya tetap terbaca */
+  const redup = () => { t.classList.add("redup"); clearTimeout(jeda); jeda = setTimeout(() => t.classList.remove("redup"), 900); };
+  t.onpointerdown = e => { awal = [e.clientX, e.clientY]; digeser = false; t.setPointerCapture(e.pointerId); };
+  t.onpointermove = e => {
+    if (!awal || (!digeser && Math.hypot(e.clientX - awal[0], e.clientY - awal[1]) < 8)) return;
+    digeser = true; t.classList.add("geser"); t.style.left = e.clientX - 34 + "px"; t.style.top = batas(e.clientY - 34) + "px";
+  };
+  t.onpointerup = t.onpointercancel = e => {
+    awal = null; t.classList.remove("geser");
+    if (digeser) { kanan = e.clientX > innerWidth / 2; y = e.clientY - 34; taruh(); }
+  };
+  t.onclick = () => { if (!digeser) document.querySelector('#hub button[data-tile="status"]').click(); digeser = false; };
+  addEventListener("scroll", redup, { passive:true });
+  addEventListener("resize", taruh);
+  taruh();
+})();
+</script>
 <script>
 /* Lapisan bahasa: HANYA mengubah teks tampilan. Nilai yang dikirim ke Spreadsheet tetap sama. */
 (() => {
