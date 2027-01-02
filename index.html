@@ -2314,13 +2314,13 @@ body[data-view="kosong"] #kosong { display:block; }
 html[lang="ar"] body { font-family:'Rajdhani','Amiri','Noto Naskh Arabic',serif; }
 </style>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&family=Reem+Kufi:wght@500;700&family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Share+Tech+Mono&display=swap');
 /* Font per peran: judul sastra, tombol system, teks, data */
-body { font-family:'Chakra Petch','Reem Kufi',sans-serif; }
-h1, #sambutan strong, #sinyal p, #sambutan span { font-family:'Bruno Ace SC','Reem Kufi',serif !important; }
-h2, h3, button, #hub button { font-family:'Chakra Petch','Reem Kufi',sans-serif !important; letter-spacing:.06em; }
-input, select, table, small, .badge-sys, #hub small { font-family:'Share Tech Mono','Reem Kufi',monospace !important; }
-html[lang="ar"] h1, html[lang="ar"] #sambutan strong { font-family:'Reem Kufi',serif !important; }
+body { font-family:'Chakra Petch','IBM Plex Sans Arabic',sans-serif; }
+h1, #sambutan strong, #sinyal p, #sambutan span { font-family:'Bruno Ace SC','IBM Plex Sans Arabic',serif !important; }
+h2, h3, button, #hub button { font-family:'Chakra Petch','IBM Plex Sans Arabic',sans-serif !important; letter-spacing:.06em; }
+input, select, table, small, .badge-sys, #hub small { font-family:'Share Tech Mono','IBM Plex Sans Arabic',monospace !important; }
+html[lang="ar"] h1, html[lang="ar"] #sambutan strong { font-family:'IBM Plex Sans Arabic',serif !important; }
 html[lang="ar"] * { letter-spacing:0 !important; }
 
 #bahasa { left:0; top:0; width:100vw; height:100dvh; margin:0; box-sizing:border-box; padding:16px; overflow:auto; justify-content:safe center;
@@ -2338,20 +2338,20 @@ html[lang="ar"] * { letter-spacing:0 !important; }
 #bahasa .panel::after { right:-7px; bottom:-7px; border-width:0 3px 3px 0; }
 #bahasa .tanda { font:14px 'Share Tech Mono',monospace; color:#00c8ff; letter-spacing:.3em; }
 #bahasa h2 { margin:0; font:900 1.7rem 'Bruno Ace SC',serif !important; color:#fff; text-shadow:0 0 18px #00c8ff; }
-#bahasa .sub { margin:0 0 8px; font:700 1.2rem 'Reem Kufi',serif; color:#bff3ff; }
+#bahasa .sub { margin:0 0 8px; font:700 1.2rem 'IBM Plex Sans Arabic',serif; color:#bff3ff; }
 #bahasa button { width:100%; min-height:58px; clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); background:linear-gradient(90deg,#00c8ff33,#041426); }
-#bahasa button:nth-of-type(2) { font:700 1.5rem 'Reem Kufi',serif !important; }
+#bahasa button:nth-of-type(2) { font:700 1.5rem 'IBM Plex Sans Arabic',serif !important; }
 #bahasa button:hover, #bahasa button:focus-visible { background:#0877b5; }
 @media (prefers-reduced-motion:reduce) { #bahasa * { animation:none !important; } }
 </style>
 <style>
 /* Font bagian dalam: menimpa aturan lama */
 h1, h3, #welcome strong, #kunci h2, .db-title, .quest-col-head, .quest-skill-banner, #nama, #rank, .spin-winner-name, .champion-box, .hud-vs, .hud-name, .stat-value, .td-name
-  { font-family:'Bruno Ace SC','Reem Kufi',serif !important; }
+  { font-family:'Bruno Ace SC','IBM Plex Sans Arabic',serif !important; }
 .topbar, .subtitle, .sub-badge, #welcome span, .stat-label, th, .td-no, .td-stat, #status, #kelas, .kotakrank, .label, .info b, .info, .au-time, .au-skor, .video-label, .win-top, .spin-meta, .spin-winner-label, .spin-winner-sub, .spin-filter-group label, .removed-title, .removed-chip, .hud-meta, .hud-round, .round-title, .slot-sub, .mission-tag, #sinyal small
-  { font-family:'Share Tech Mono','Reem Kufi',monospace !important; }
-.mission-btn, .slot-name, .squad-head, .hud-banner, .trophy-badge, #tutup { font-family:'Chakra Petch','Reem Kufi',sans-serif !important; }
-.kz, p, li, .spin-filter-group, .db-panel { font-family:'Chakra Petch','Reem Kufi',sans-serif; }
+  { font-family:'Share Tech Mono','IBM Plex Sans Arabic',monospace !important; }
+.mission-btn, .slot-name, .squad-head, .hud-banner, .trophy-badge, #tutup { font-family:'Chakra Petch','IBM Plex Sans Arabic',sans-serif !important; }
+.kz, p, li, .spin-filter-group, .db-panel { font-family:'Chakra Petch','IBM Plex Sans Arabic',sans-serif; }
 .au-ar, .quest-passage-box[dir="rtl"], .quest-passage-box:not([dir]) { font-family:'Amiri','Traditional Arabic',serif !important; line-height:2; }
 </style>
 <style>
@@ -2371,7 +2371,7 @@ body:has(> #bahasa) > :not(#bahasa):not(#kabel):not(script):not(style) { visibil
 #bahasa { background:radial-gradient(circle at 50% 50%,rgba(0,110,190,.22),transparent 60%) !important; }
 #bahasa .latar { display:none; }
 #bahasa .panel { background:rgba(3,16,32,.6) !important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
-#bahasa h2 { font-family:'Bruno Ace SC','Reem Kufi',sans-serif !important; font-size:clamp(1.2rem,6vw,1.7rem) !important; }
+#bahasa h2 { font-family:'Bruno Ace SC','IBM Plex Sans Arabic',sans-serif !important; font-size:clamp(1.2rem,6vw,1.7rem) !important; }
 #bahasa button { background:rgba(6,36,66,.75); }
 </style>
 <style>
@@ -2387,6 +2387,12 @@ body:has(> #bahasa) > :not(#bahasa):not(#kabel):not(script):not(style) { visibil
   background:rgba(3,16,32,.55) !important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); text-shadow:0 1px 3px #000; }
 #pilih-mode button, #form-member button, #kunci button, #form-member input, #kunci input { background:rgba(6,36,66,.7) !important; }
 #pilih-mode button:hover, #form-member button:hover, #kunci button:hover { background:rgba(0,110,180,.8) !important; }
+</style>
+<style>
+/* Arab: satu font yang jelas, tanpa jarak antarhuruf */
+.au-ar, .quest-passage-box[dir="rtl"], .quest-passage-box:not([dir]) { font-family:'IBM Plex Sans Arabic',sans-serif !important; font-weight:500; line-height:2.1; letter-spacing:0 !important; }
+#bahasa .sub, #bahasa button:nth-of-type(2) { font-family:'IBM Plex Sans Arabic',sans-serif !important; font-weight:600; letter-spacing:0 !important; }
+html[lang="ar"] body, html[lang="ar"] body :not(i) { font-family:'IBM Plex Sans Arabic',sans-serif !important; letter-spacing:0 !important; }
 </style>
 <script>
 /* Lapisan bahasa: HANYA mengubah teks tampilan. Nilai yang dikirim ke Spreadsheet tetap sama. */
