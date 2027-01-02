@@ -2176,6 +2176,8 @@ body { padding-bottom:110px; }
 #hub button { min-height:120px; padding:18px; box-shadow:inset 0 0 24px #00c8ff33; clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px); }
 #hub button:hover, #hub button:focus-visible { background:rgba(0,120,190,.6); }
 #hub small { display:block; margin-top:8px; font:500 .85rem 'Rajdhani',sans-serif; color:#7fe6ff; }
+#hub button[data-tile="status"], .member #hub button[data-tile="spin"], .member #hub button[data-tile="wc"] { display:none; }
+.member #hub button[data-tile="status"] { display:block; }
 #kembali-menu { display:none; min-height:44px; padding:0 20px; margin:10px 0; }
 #kosong { display:none; text-align:center; padding:48px 16px; border:1px dashed #00c8ff; background:rgba(4,26,50,.9); }
 body[data-view="menu"] #hub { display:grid; }
@@ -2206,9 +2208,14 @@ body[data-view="kosong"] #kosong { display:block; }
    ["SPIN WHEEL", "Pick a target", "spin", "mode-spin"], ["WORLD CUP", "Tournament bracket", "wc", "mode-wc"]
   ].forEach(([nama, ket, view, tab]) => {
     const b = hub.appendChild(document.createElement("button"));
-    b.type = "button"; b.append(nama, Object.assign(document.createElement("small"), { textContent: ket }));
+    b.type = "button"; b.dataset.tile = view; b.append(nama, Object.assign(document.createElement("small"), { textContent: ket }));
     b.onclick = () => { if (tab && getComputedStyle(document.getElementById(tab)).display === "none") return; ke(view, nama); };
   });
+  /* Khusus Player: kotak MY STATUS memakai tombol status yang sudah ada */
+  const status = hub.appendChild(document.createElement("button"));
+  status.type = "button"; status.dataset.tile = "status";
+  status.append("MY STATUS", Object.assign(document.createElement("small"), { textContent:"Your scores and rank" }));
+  status.onclick = () => { const asli = hero.querySelector(".hero-quest-wrap .btn-quest-hero:not(#btn-hero-quest)"); if (asli) asli.click(); };
   kembali.onclick = () => ke("menu");
   hero.after(hub, kembali, kosong);
   utama.prepend(kembali);
@@ -2360,6 +2367,7 @@ Arabic only~Arab saja~العربية فقط
 Indo only~Indo saja~الإندونيسية فقط
 AUDIO MODE~MODE AUDIO~وضع الصوت
 VIDEO MODE~MODE VIDEO~وضع المرئي
+Your scores and rank~Nilai dan peringkatmu~درجاتك ورتبتك
 Saving score...~Menyimpan nilai...~جارٍ حفظ الدرجة...
 ◀ MAIN MENU~◀ MENU UTAMA~◀ القائمة الرئيسية
 QUEST ARABIC~MISI BAHASA ARAB~مهمات العربية
