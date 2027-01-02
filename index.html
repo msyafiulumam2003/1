@@ -2274,6 +2274,47 @@ body[data-view="kosong"] #kosong { display:block; }
 #bahasa button { width:min(280px,80vw); min-height:52px; font:700 1.1rem 'Orbitron','Amiri',serif; color:#fff; background:#041426; border:1px solid #00c8ff; cursor:pointer; }
 html[lang="ar"] body { font-family:'Rajdhani','Amiri','Noto Naskh Arabic',serif; }
 </style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&family=Reem+Kufi:wght@500;700&family=Share+Tech+Mono&display=swap');
+/* Font per peran: judul sastra, tombol system, teks, data */
+body { font-family:'Rajdhani','Reem Kufi',sans-serif; }
+h1, #sambutan strong, #sinyal p, #sambutan span { font-family:'Cinzel','Aref Ruqaa',serif !important; }
+h2, h3, button, #hub button { font-family:'Orbitron','Reem Kufi',sans-serif !important; letter-spacing:.06em; }
+input, select, table, small, .badge-sys, #hub small { font-family:'Share Tech Mono','Reem Kufi',monospace !important; }
+html[lang="ar"] h1, html[lang="ar"] #sambutan strong { font-family:'Aref Ruqaa',serif !important; }
+html[lang="ar"] * { letter-spacing:0 !important; }
+
+#bahasa { left:0; top:0; width:100vw; height:100dvh; margin:0; box-sizing:border-box; padding:16px; overflow:auto; justify-content:safe center;
+  background:radial-gradient(circle at 50% 45%,#0b3866 0,#041226 45%,#01050d 100%); }
+#bahasa .latar { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+#bahasa .latar path { fill:none; stroke:#00c8ff; stroke-width:1.5; opacity:.3; }
+#bahasa .latar path.arus { stroke:#d8fbff; stroke-width:4; stroke-linecap:round; stroke-dasharray:2 600; opacity:1; animation:arus 3s linear infinite; filter:drop-shadow(0 0 5px #00c8ff); }
+@keyframes arus { to { stroke-dashoffset:-602; } }
+#bahasa .cincin { position:fixed; left:50%; top:50%; width:min(760px,130vw); aspect-ratio:1; translate:-50% -50%; border:2px dashed #00c8ff44; border-radius:50%; animation:putar 60s linear infinite; pointer-events:none; }
+@keyframes putar { to { rotate:360deg; } }
+#bahasa .panel { position:relative; display:flex; flex-direction:column; align-items:center; gap:14px; width:min(420px,100%); box-sizing:border-box; padding:28px 24px;
+  background:rgba(4,20,38,.93); border:1px solid #00c8ff; box-shadow:0 0 40px #00c8ff55, inset 0 0 30px #00c8ff22; }
+#bahasa .panel::before, #bahasa .panel::after { content:""; position:absolute; width:34px; height:34px; border:3px solid #7fefff; }
+#bahasa .panel::before { left:-7px; top:-7px; border-width:3px 0 0 3px; }
+#bahasa .panel::after { right:-7px; bottom:-7px; border-width:0 3px 3px 0; }
+#bahasa .tanda { font:14px 'Share Tech Mono',monospace; color:#00c8ff; letter-spacing:.3em; }
+#bahasa h2 { margin:0; font:900 1.7rem 'Cinzel',serif !important; color:#fff; text-shadow:0 0 18px #00c8ff; }
+#bahasa .sub { margin:0 0 8px; font:700 1.2rem 'Aref Ruqaa',serif; color:#bff3ff; }
+#bahasa button { width:100%; min-height:58px; clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); background:linear-gradient(90deg,#00c8ff33,#041426); }
+#bahasa button:nth-of-type(2) { font:700 1.5rem 'Aref Ruqaa',serif !important; }
+#bahasa button:hover, #bahasa button:focus-visible { background:#0877b5; }
+@media (prefers-reduced-motion:reduce) { #bahasa * { animation:none !important; } }
+</style>
+<style>
+/* Font bagian dalam: menimpa aturan lama */
+h1, h3, #welcome strong, #kunci h2, .db-title, .quest-col-head, .quest-skill-banner, #nama, #rank, .spin-winner-name, .champion-box, .hud-vs, .hud-name, .stat-value, .td-name
+  { font-family:'Cinzel','Aref Ruqaa',serif !important; }
+.topbar, .subtitle, .sub-badge, #welcome span, .stat-label, th, .td-no, .td-stat, #status, #kelas, .kotakrank, .label, .info b, .info, .au-time, .au-skor, .video-label, .win-top, .spin-meta, .spin-winner-label, .spin-winner-sub, .spin-filter-group label, .removed-title, .removed-chip, .hud-meta, .hud-round, .round-title, .slot-sub, .mission-tag, #sinyal small
+  { font-family:'Share Tech Mono','Reem Kufi',monospace !important; }
+.mission-btn, .slot-name, .squad-head, .hud-banner, .trophy-badge, #tutup { font-family:'Orbitron','Reem Kufi',sans-serif !important; }
+.kz, p, li, .spin-filter-group, .db-panel { font-family:'Rajdhani','Reem Kufi',sans-serif; }
+.au-ar, .quest-passage-box[dir="rtl"], .quest-passage-box:not([dir]) { font-family:'Amiri','Traditional Arabic',serif !important; line-height:2; }
+</style>
 <script>
 /* Lapisan bahasa: HANYA mengubah teks tampilan. Nilai yang dikirim ke Spreadsheet tetap sama. */
 (() => {
@@ -2410,9 +2451,18 @@ window.confirm = pesan => konfirmasi(terjemah(String(pesan)));
 
 const layar = document.createElement("div");
 layar.id = "bahasa";
-layar.innerHTML = "<h2>SELECT LANGUAGE<br>اختر اللغة<br>PILIH BAHASA</h2>";
+/* latar kabel + arus cahaya, lalu panel pilihan */
+let kabel = "";
+for (let i = 0; i < 7; i++) {
+  const y = 60 + i * 22, y2 = 940 - i * 22, x = 330 - i * 22;
+  [`M0 ${y}H${x}l60 60V${300 + i * 14}`, `M1600 ${y}H${1600 - x}l-60 60V${300 + i * 14}`, `M0 ${y2}H${x}l60 -60V${700 - i * 14}`, `M1600 ${y2}H${1600 - x}l-60 -60V${700 - i * 14}`]
+    .forEach((d, n) => { kabel += `<path d="${d}"/>` + ((i + n) % 2 ? "" : `<path class="arus" style="animation-delay:-${(i * .4 + n * .3).toFixed(1)}s" d="${d}"/>`); });
+}
+layar.innerHTML = `<svg class="latar" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${kabel}</svg><div class="cincin"></div>
+  <div class="panel"><span class="tanda">[ SYSTEM ]</span><h2>Select Language</h2><p class="sub">اختر اللغة · Pilih Bahasa</p></div>`;
+const panel = layar.querySelector(".panel");
 [["id", "Bahasa Indonesia"], ["ar", "العربية"], ["en", "English"]].forEach(([kode, nama]) => {
-  const t = layar.appendChild(document.createElement("button"));
+  const t = panel.appendChild(document.createElement("button"));
   t.type = "button"; t.textContent = nama;
   t.onclick = e => { e.stopPropagation(); bhs = kode; document.documentElement.lang = kode; proses(document.body); layar.remove(); };
 });
