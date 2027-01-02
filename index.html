@@ -2354,6 +2354,26 @@ h1, h3, #welcome strong, #kunci h2, .db-title, .quest-col-head, .quest-skill-ban
 .kz, p, li, .spin-filter-group, .db-panel { font-family:'Chakra Petch','Reem Kufi',sans-serif; }
 .au-ar, .quest-passage-box[dir="rtl"], .quest-passage-box:not([dir]) { font-family:'Amiri','Traditional Arabic',serif !important; line-height:2; }
 </style>
+<style>
+/* Kaca buram: sirkuit di belakang tetap terlihat, tulisan tetap jelas */
+.db-panel, .stat-card, #hub button, #kosong, #kartu, #sinyal, .hero {
+  background:rgba(3,16,32,.62) !important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+.quest-top, .quest-skill-banner, .quest-col, .spin-filters, .wc-bar, .wc-setup, .bracket-shell, .spin-winner, .wc-match-hud, .table-wrap
+  { background:rgba(3,18,36,.35) !important; }
+.mission-btn, .squad-card { background:rgba(6,36,66,.72) !important; }
+.mission-btn:hover, #hub button:hover, #hub button:focus-visible { background:rgba(0,110,180,.75) !important; }
+.db-panel, .stat-card, #hub button, .quest-col, #kartu { text-shadow:0 1px 3px #000; }
+.hero { border:1px solid #00c8ff33; }
+</style>
+<style>
+/* Layar bahasa memakai sirkuit yang sama dengan bagian dalam */
+body:has(> #bahasa) > :not(#bahasa):not(#kabel):not(script):not(style) { visibility:hidden !important; }
+#bahasa { background:radial-gradient(circle at 50% 50%,rgba(0,110,190,.22),transparent 60%) !important; }
+#bahasa .latar { display:none; }
+#bahasa .panel { background:rgba(3,16,32,.6) !important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+#bahasa h2 { font-family:'Bruno Ace SC','Reem Kufi',sans-serif !important; font-size:clamp(1.2rem,6vw,1.7rem) !important; }
+#bahasa button { background:rgba(6,36,66,.75); }
+</style>
 <script>
 /* Lapisan bahasa: HANYA mengubah teks tampilan. Nilai yang dikirim ke Spreadsheet tetap sama. */
 (() => {
