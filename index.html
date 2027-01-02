@@ -2170,6 +2170,98 @@ body { padding-bottom:110px; }
 })();
 </script>
 <style>
+#kabel { position:fixed; inset:0; z-index:1; pointer-events:none; mix-blend-mode:screen; opacity:.6; }
+#hub { display:none; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:16px; padding:16px 0; }
+#hub button, #kembali-menu { font:900 1.05rem 'Orbitron',sans-serif; color:#fff; background:rgba(4,26,50,.92); border:1px solid #00c8ff; cursor:pointer; }
+#hub button { min-height:120px; padding:18px; box-shadow:inset 0 0 24px #00c8ff33; clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px); }
+#hub button:hover, #hub button:focus-visible { background:rgba(0,120,190,.6); }
+#hub small { display:block; margin-top:8px; font:500 .85rem 'Rajdhani',sans-serif; color:#7fe6ff; }
+#kembali-menu { display:none; min-height:44px; padding:0 20px; margin:10px 0; }
+#kosong { display:none; text-align:center; padding:48px 16px; border:1px dashed #00c8ff; background:rgba(4,26,50,.9); }
+body[data-view="menu"] #hub { display:grid; }
+body[data-view="menu"] main > section:not(.hero), body[data-view="menu"] main .btn-quest-hero { display:none; }
+body:not([data-view="menu"]) main > .hero, body:not([data-view="menu"]) #kembali-menu ~ .stats-grid { display:none; }
+body:not([data-view="menu"]) #kembali-menu { display:inline-block; }
+body[data-view="table"] #kembali-menu ~ .stats-grid { display:grid; }
+body[data-view="kosong"] .db-panel { display:none; }
+body[data-view="kosong"] #kosong { display:block; }
+</style>
+<script>
+/* Menu utama: fitur baru muncul setelah dipilih */
+(() => {
+  const utama = document.querySelector("#utama main"), hero = utama.querySelector(".hero");
+  const buat = (tag, id) => { const e = document.createElement(tag); e.id = id; return e; };
+  const hub = buat("div", "hub"), kembali = buat("button", "kembali-menu"), kosong = buat("div", "kosong");
+  kembali.type = "button"; kembali.textContent = "◀ MAIN MENU";
+  const judul = kosong.appendChild(document.createElement("h2"));
+  kosong.appendChild(document.createElement("p")).textContent = "No missions yet. Coming soon.";
+  const ke = (view, nama) => {
+    SFX.click(); document.body.dataset.view = view;
+    if (view === "kosong") judul.textContent = nama; else if (view !== "menu") setView(view);
+    window.scrollTo(0, 0);
+  };
+  [["QUEST ARABIC", "Reading & listening missions", "quest", "mode-quest"],
+   ["QUEST ENGLISH", "Coming soon", "kosong"], ["QUEST SCIENCE", "Coming soon", "kosong"],
+   ["TABLE VIEW", "Player database", "table", "mode-table"],
+   ["SPIN WHEEL", "Pick a target", "spin", "mode-spin"], ["WORLD CUP", "Tournament bracket", "wc", "mode-wc"]
+  ].forEach(([nama, ket, view, tab]) => {
+    const b = hub.appendChild(document.createElement("button"));
+    b.type = "button"; b.append(nama, Object.assign(document.createElement("small"), { textContent: ket }));
+    b.onclick = () => { if (tab && getComputedStyle(document.getElementById(tab)).display === "none") return; ke(view, nama); };
+  });
+  kembali.onclick = () => ke("menu");
+  hero.after(hub, kembali, kosong);
+  utama.prepend(kembali);
+  utama.querySelectorAll(".stats-grid").forEach(x => kembali.after(x));
+  document.getElementById("mode-table").parentElement.style.display = "none";
+  document.body.dataset.view = "menu";
+})();
+
+/* Kabel system dengan titik cahaya berjalan */
+(() => {
+  const c = document.body.appendChild(Object.assign(document.createElement("canvas"), { id:"kabel" }));
+  const g = c.getContext("2d"), dasar = document.createElement("canvas");
+  const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let jalur = [];
+  function susun() {
+    const w = c.width = dasar.width = innerWidth, h = c.height = dasar.height = innerHeight;
+    jalur = [];
+    const lebar = Math.max(40, w * .18), sela = 14;
+    [[0, 1], [w, -1]].forEach(([x0, a]) => [.14, .45, .76].forEach((p, n) => {
+      for (let i = 0; i < 4; i++) {
+        const y = h * p + i * sela, x1 = x0 + a * (lebar * (.35 + n * .12) - i * 6), t = n % 2 ? -50 : 50;
+        jalur.push([[x0, y], [x1, y], [x1 + a * 50, y + t], [x0 + a * (lebar + 60 - i * 12), y + t]]);
+      }
+    }));
+    const d = dasar.getContext("2d");
+    d.strokeStyle = "#0a6f99"; d.fillStyle = "#19b8ea"; d.lineWidth = 1.5;
+    jalur.forEach(j => {
+      d.beginPath(); j.forEach(([x, y], i) => i ? d.lineTo(x, y) : d.moveTo(x, y)); d.stroke();
+      const [x, y] = j[j.length - 1]; d.fillRect(x - 3, y - 3, 6, 6);
+    });
+  }
+  function titik(j, f) {
+    const pj = j.slice(1).map((p, i) => Math.hypot(p[0] - j[i][0], p[1] - j[i][1]));
+    let s = f * pj.reduce((a, b) => a + b, 0), i = 0;
+    while (i < pj.length - 1 && s > pj[i]) s -= pj[i++];
+    const r = s / (pj[i] || 1);
+    return [j[i][0] + (j[i + 1][0] - j[i][0]) * r, j[i][1] + (j[i + 1][1] - j[i][1]) * r];
+  }
+  function gambar(waktu) {
+    g.clearRect(0, 0, c.width, c.height); g.drawImage(dasar, 0, 0);
+    if (!diam) jalur.forEach((j, n) => {
+      if (n % 2) return;
+      const [x, y] = titik(j, (waktu / 3200 + n * .137) % 1);
+      [[8, .18], [4, .5], [2, 1]].forEach(([r, o]) => { g.globalAlpha = o; g.fillStyle = "#bff6ff"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
+      g.globalAlpha = 1;
+    });
+    if (!diam) requestAnimationFrame(gambar);
+  }
+  addEventListener("resize", () => { susun(); if (diam) gambar(0); });
+  susun(); gambar(0);
+})();
+</script>
+<style>
 #bahasa { position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px; background:#020a16; }
 #bahasa h2 { color:#fff; font:900 1.2rem 'Orbitron',sans-serif; text-align:center; }
 #bahasa button { width:min(280px,80vw); min-height:52px; font:700 1.1rem 'Orbitron','Amiri',serif; color:#fff; background:#041426; border:1px solid #00c8ff; cursor:pointer; }
@@ -2179,13 +2271,11 @@ html[lang="ar"] body { font-family:'Rajdhani','Amiri','Noto Naskh Arabic',serif;
 /* Lapisan bahasa: HANYA mengubah teks tampilan. Nilai yang dikirim ke Spreadsheet tetap sama. */
 (() => {
 const KAMUS = `
-WELCOME, SAVIOR~SELAMAT DATANG, SANG PENYELAMAT~أهلًا بك أيها المنقذ
 [ TOUCH TO ENTER SYSTEM ]~[ SENTUH, DAN MASUKILAH SYSTEM ]~[ المس لتلج النظام ]
-THE SECRET~SANG RAHASIA~السِّرّ
-[SYSTEM ALERT]\\nWelcome back, Grand Master~[PERINGATAN SYSTEM]\\nSelamat kembali, Maharaja Guru~[تنبيه النظام]\\nعَوْدًا حميدًا أيها الأستاذ الأعظم
-All protocols bow to your command...~Segenap titah tunduk pada perintahmu...~كلُّ العهودِ لأمرِكَ خاضعة...
+[SYSTEM ALERT]\\nWelcome back, Grand Master~[PERINGATAN SYSTEM]\\nSelamat datang kembali, Grand Master~[تنبيه النظام]\\nأهلًا بعودتكم الميمونة، أستاذَنا الأعظم
+All protocols bow to your command...~Segenap titah menanti perintahmu...~جميعُ الأنظمةِ رهنُ إشارتِكم الكريمة...
 Outlander recognized.\\nWelcome to the world~Sang pengembara telah dikenali.\\nSelamat datang di semesta~عُرِفَ الغريبُ القادم\\nفمرحبًا بك في هذا العالَم
-True ascension lies sealed, only the Grand Master’s assent may unbind thy dormant potential~Kemuliaan sejati masih tersegel; hanya restu Maharaja Guru yang mampu membangunkan daya yang terlelap dalam dirimu~المجدُ الحقُّ مختومٌ، ولا يفكُّ قيدَ طاقتِك الكامنةِ إلا إذنُ الأستاذِ الأعظم
+True ascension lies sealed, only the Grand Master’s assent may unbind thy dormant potential~Puncak kemuliaan masih tersegel; dengan restu dan bimbingan Grand Master, daya yang terlelap dalam dirimu akan terbangun~الارتقاءُ الحقُّ لا يزالُ مكنونًا، ولا تتفتّحُ طاقاتُك الكامنةُ إلا بعونٍ كريمٍ من أستاذِك الأعظم
 Dispatch a signal~Kirimkan isyarat~أرسِل إشارة
 SELECT MODE~PILIH PERAN~اختر الدور
 MASTER~MASTER~الأستاذ
@@ -2270,7 +2360,18 @@ Arabic only~Arab saja~العربية فقط
 Indo only~Indo saja~الإندونيسية فقط
 AUDIO MODE~MODE AUDIO~وضع الصوت
 VIDEO MODE~MODE VIDEO~وضع المرئي
-Saving score...~Menyimpan nilai...~جارٍ حفظ الدرجة...`;
+Saving score...~Menyimpan nilai...~جارٍ حفظ الدرجة...
+◀ MAIN MENU~◀ MENU UTAMA~◀ القائمة الرئيسية
+QUEST ARABIC~MISI BAHASA ARAB~مهمات العربية
+QUEST ENGLISH~MISI BAHASA INGGRIS~مهمات الإنجليزية
+QUEST SCIENCE~MISI SAINS~مهمات العلوم
+TABLE VIEW~TAMPILAN TABEL~عرض الجدول
+Reading & listening missions~Misi membaca & menyimak~مهمات القراءة والاستماع
+Coming soon~Segera hadir~قريبًا
+Player database~Data pemain~سجل اللاعبين
+Pick a target~Pilih sasaran~اختيار لاعب
+Tournament bracket~Bagan turnamen~جدول البطولة
+No missions yet. Coming soon.~Belum ada misi. Segera hadir.~لا مهمات بعد، قريبًا بإذن الله.`;
 const peta = {};
 KAMUS.trim().split("\n").forEach(b => { const [en, id, ar] = b.split("~").map(x => x.replace(/\\n/g, "\n")); peta[en] = { id, ar }; });
 let bhs = "en";
